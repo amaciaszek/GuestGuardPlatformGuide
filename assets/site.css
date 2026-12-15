@@ -208,7 +208,7 @@ body { background-image: none; background-attachment: fixed; }
 ::selection { color: var(--fg); background: color-mix(in srgb, var(--accent-fill) 28%, transparent); }
 .gg-side { background: color-mix(in srgb, var(--gg-side-bg) 92%, transparent); backdrop-filter: blur(18px) saturate(1.15); }
 .gg-brand a { position: relative; padding-left: 33px; }
-.gg-brand a::before { content: "G"; position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 25px; height: 25px; border-radius: 8px 8px 8px 2px; color: white; background: var(--accent-fill); box-shadow: 0 7px 18px color-mix(in srgb, var(--accent) 24%, transparent); font-size: 13px; font-weight: 800; }
+.gg-brand a::before { content: ""; position: absolute; left: 0; top: 0; width: 25px; height: 25px; background: url("gg-shield.png") center / contain no-repeat; }
 .gg-brand-name { letter-spacing: -.025em; }
 .gg-search input { box-shadow: 0 6px 18px color-mix(in srgb, var(--fg) 5%, transparent); transition: box-shadow .22s ease, border-color .22s ease, transform .22s ease; }
 .gg-search input:focus-visible { transform: translateY(-1px); box-shadow: 0 12px 26px color-mix(in srgb, var(--fg) 9%, transparent); }

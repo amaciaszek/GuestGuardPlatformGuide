@@ -124,7 +124,7 @@
 /* ---------- presentation-led finish ---------- */
 .exec-top { box-shadow: 0 8px 30px color-mix(in srgb, var(--fg) 5%, transparent); }
 .exec-brand { position: relative; padding-left: 34px; }
-.exec-brand::before { content: "G"; position: absolute; left: 0; top: -2px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px 8px 8px 2px; color: white; background: var(--accent-fill); box-shadow: 0 7px 18px color-mix(in srgb, var(--accent) 24%, transparent); font-size: 13px; font-weight: 800; }
+.exec-brand::before { content: ""; position: absolute; left: 0; top: -2px; width: 26px; height: 26px; background: url("gg-shield.png") center / contain no-repeat; }
 .exec-hero { position: relative; overflow: hidden; padding: 28px 28px 32px; border: 1px solid color-mix(in srgb, var(--accent-fill) 20%, var(--line)); border-radius: 22px; background: var(--surface); box-shadow: 0 24px 60px color-mix(in srgb, var(--fg) 7%, transparent); }
 .exec-hero::after { content: ""; position: absolute; right: -70px; top: -100px; width: 280px; height: 280px; border-radius: 50%; background: none; }
 .exec-hero > * { position: relative; z-index: 1; }
