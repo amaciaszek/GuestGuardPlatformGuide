@@ -1,0 +1,729 @@
+!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inspector submits an inspection · GuestGuard Flows</title>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/flows.css"><link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="gg-p-flows">
+<div class="gg-shell">
+<aside class="gg-side" id="gg-side">
+<div class="gg-brand"><a href="../index.html"><span class="gg-brand-name">GuestGuard</span><span class="gg-brand-sub">Platform guide</span></a><button class="gg-menu-btn" type="button" id="gg-menu-btn" aria-expanded="false" aria-controls="gg-tree">Menu</button></div>
+<div class="gg-search gg-search-side"><label class="gg-sr" for="gg-q-side">Search the guide</label><input type="search" id="gg-q-side" data-gg-search="gg-res-side" placeholder="Search  ( / )" autocomplete="off"><div class="gg-results gg-results-pop" id="gg-res-side" hidden></div></div>
+<nav class="gg-tree" id="gg-tree" aria-label="Guide">
+<a class="gg-home" href="../index.html">Start here</a>
+<details class="gg-sec"><summary><span>Concepts</span><span class="gg-cnt">18 topics</span></summary>
+<a class="gg-ov" href="../concepts/index.html">Overview</a>
+<a class="gg-gl" href="../concepts/tanstack.html">TanStack</a>
+<ol>
+<li><a class="" href="../concepts/tanstack.html#where"><span>Where TanStack sits</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#sim"><span>Try the cache</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#pattern"><span>The use… hook pattern</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#card"><span>Host property card: &quot;Next inspection&quot;</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#types"><span>Job types and joins</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/access.html">Access</a>
+<ol>
+<li><a class="" href="../concepts/access.html#keys"><span>Keys and row-level security</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/stripe.html">Stripe</a>
+<ol>
+<li><a class="" href="../concepts/stripe.html#modes"><span>Test mode and live mode</span></a></li>
+<li><a class="" href="../concepts/stripe.html#prices"><span>Products, prices and discounts</span></a></li>
+<li><a class="" href="../concepts/stripe.html#money"><span>How money moves (Stripe Connect)</span></a></li>
+<li><a class="" href="../concepts/stripe.html#webhook"><span>The payment webhook, step by step</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/host-tasks.html">Host tasks</a>
+<ol>
+<li><a class="" href="../concepts/host-tasks.html#tasks"><span>A host task&#x27;s life</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-tanstack.html">Around TanStack</a>
+<ol>
+<li><a class="" href="../concepts/around-tanstack.html#auth"><span>Where user.id and the login token come from</span></a></li>
+<li><a class="" href="../concepts/around-tanstack.html#refresh"><span>What refreshes what</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-stripe.html">Around Stripe</a>
+<ol>
+<li><a class="" href="../concepts/around-stripe.html#connect"><span>How a company sets up payouts</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#holds"><span>Payout holds and issue reports</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#practice"><span>Jobs that skip payment</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/shared.html">Shared by both</a>
+<ol>
+<li><a class="" href="../concepts/shared.html#callers"><span>How outside callers prove who they are</span></a></li>
+<li><a class="" href="../concepts/shared.html#env"><span>The settings these pieces need</span></a></li>
+</ol>
+</details>
+<details class="gg-sec" open><summary><span>Supabase flows</span><span class="gg-cnt">27 pages</span></summary>
+<a class="gg-ov" href="../flows/index.html">Overview</a>
+<a class="gg-gl" href="../flows/index.html#g-jobs">Jobs</a>
+<ol>
+<li><a class="" href="../flows/schedule.html"><span>Host schedules an inspection</span></a></li>
+<li><a class="" href="../flows/company.html"><span>How a job gets a company</span></a></li>
+<li><a class="" href="../flows/assign.html"><span>Manager assigns a job to an inspector</span></a></li>
+<li><a class="" href="../flows/accept.html"><span>Inspector accepts a job</span></a></li>
+<li><a class="" href="../flows/read.html"><span>Reading an inspector&#x27;s jobs</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-pay">Payments</a>
+<ol>
+<li><a class="" href="../flows/checkout.html"><span>Host pays for an inspection</span></a></li>
+<li><a class="" href="../flows/webhook.html"><span>Stripe confirms the payment</span></a></li>
+<li><a class="" href="../flows/payout.html"><span>Company gets paid out</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-promo">Promo codes</a>
+<ol>
+<li><a class="" href="../flows/promovalidate.html"><span>Host checks a promo code</span></a></li>
+<li><a class="" href="../flows/promocreate.html"><span>Admin creates a promo code</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-profiles">Profiles and sign-up</a>
+<ol>
+<li><a class="" href="../flows/signup.html"><span>New user signs up and gets a profile</span></a></li><li><a class="" href="../flows/signin.html"><span>Logging in, email confirmation and password reset</span></a></li>
+<li><a class="" href="../flows/finalize.html"><span>User confirms their name during onboarding</span></a></li>
+<li><a class="" href="../flows/profile.html"><span>Loading a user&#x27;s profile</span></a></li>
+<li><a class="" href="../flows/favorite.html"><span>Guest favorites a property</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-props">Properties</a>
+<ol>
+<li><a class="" href="../flows/addprop.html"><span>Host adds a property</span></a></li>
+<li><a class="" href="../flows/editprop.html"><span>Host edits a property</span></a></li>
+<li><a class="" href="../flows/visibility.html"><span>Host shows or hides a property</span></a></li>
+<li><a class="" href="../flows/search.html"><span>Guest portal property search</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-companies">Companies</a>
+<ol>
+<li><a class="" href="../flows/createco.html"><span>Inspector creates a company</span></a></li>
+<li><a class="" href="../flows/joinco.html"><span>Inspector asks to join a company</span></a></li>
+<li><a class="" href="../flows/approveco.html"><span>Manager approves a join request</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-insp">Inspections and remediations</a>
+<ol>
+<li><a class="on" href="../flows/inspdone.html" aria-current="page"><span>Inspector submits an inspection</span></a></li>
+<li><a class="" href="../flows/remsubmit.html"><span>Host submits a remediation</span></a></li>
+<li><a class="" href="../flows/remapprove.html"><span>Admin approves a remediation</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-msg">Messaging</a>
+<ol>
+<li><a class="" href="../flows/messages.html"><span>Starting a thread and sending messages</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-email">Emails</a>
+<ol>
+<li><a class="" href="../flows/emails.html"><span>How emails get sent</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Inspections</span><span class="gg-cnt">12 pages</span></summary>
+<a class="gg-ov" href="../inspect/index.html">Overview</a>
+<a class="gg-gl" href="../inspect/index.html#g-run">Running an inspection</a>
+<ol>
+<li><a class="" href="../inspect/init.html"><span>Inspector starts a new inspection</span></a></li>
+<li><a class="" href="../inspect/autosave.html"><span>The inspection form and autosave</span></a></li>
+<li><a class="" href="../inspect/conditional.html"><span>Conditional questions</span></a></li>
+<li><a class="" href="../inspect/scoring.html"><span>Scoring, badges and certification</span></a></li>
+<li><a class="" href="../inspect/rubric.html"><span>Rubric versions</span></a></li>
+<li><a class="" href="../inspect/media.html"><span>Photo and video uploads</span></a></li>
+<li><a class="" href="../inspect/report-cache.html"><span>Report caches: badges and room-by-room</span></a></li>
+<li><a class="" href="../inspect/edit-requests.html"><span>Edit requests: correcting a submitted inspection</span></a></li>
+<li><a class="" href="../inspect/pages.html"><span>The other inspection pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../inspect/index.html#g-review">Review and remediation</a>
+<ol>
+<li><a class="" href="../inspect/review.html"><span>The review page and a single remediation</span></a></li>
+<li><a class="" href="../inspect/products.html"><span>Product recommendations on a remediation</span></a></li>
+<li><a class="" href="../inspect/disapprove.html"><span>Admin disapproves a remediation</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Portals and services</span><span class="gg-cnt">21 pages</span></summary>
+<a class="gg-ov" href="../platform/index.html">Overview</a>
+<a class="gg-gl" href="../platform/index.html#g-inspector">Inspector portal</a>
+<ol>
+<li><a class="" href="../platform/my-inspections.html"><span>My Inspections: the list, the dialog and the map</span></a></li>
+<li><a class="" href="../platform/management.html"><span>The Management page</span></a></li>
+<li><a class="" href="../platform/job-stages.html"><span>Job Stages and Company Roles</span></a></li>
+<li><a class="" href="../platform/admin-pages.html"><span>Admin screens: Create Job, Outstanding Remediations, Promo Codes</span></a></li>
+<li><a class="" href="../platform/legacy.html"><span>What&#x27;s left in inspector-portal/legacy</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-host">Host portal and properties</a>
+<ol>
+<li><a class="" href="../platform/host-portal.html"><span>The host portal page: sorting, paging and the task count</span></a></li>
+<li><a class="" href="../platform/property-form.html"><span>Adding and editing a property: the form and Google address lookup</span></a></li>
+<li><a class="" href="../platform/property-photos.html"><span>Uploading property photos</span></a></li>
+<li><a class="" href="../platform/service-area.html"><span>The service-area check</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-guest">Guest portal</a>
+<ol>
+<li><a class="" href="../platform/guest-search.html"><span>The guest search screen: filters and sorting</span></a></li>
+<li><a class="" href="../platform/guest-map.html"><span>The guest map, clustering and mapBounds</span></a></li>
+<li><a class="" href="../platform/link-search.html"><span>Searching by a pasted Airbnb or VRBO link</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-legal">Legal agreements</a>
+<ol>
+<li><a class="" href="../platform/agreements.html"><span>Agreement versions and the consent rules</span></a></li>
+<li><a class="" href="../platform/signing.html"><span>Signing an agreement</span></a></li>
+<li><a class="" href="../platform/legal-pages.html"><span>The agreements banner and the terms, privacy and confidentiality pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-email">Email</a>
+<ol>
+<li><a class="" href="../platform/email-templates.html"><span>What each email says, and how it reaches SES</span></a></li>
+<li><a class="" href="../platform/reminders.html"><span>Daily reminders and the test route</span></a></li>
+<li><a class="" href="../platform/unsubscribe.html"><span>The unsubscribe page and the referral bonus email</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-verify">ID verification and training sign-in</a>
+<ol>
+<li><a class="" href="../platform/verification.html"><span>Persona ID verification, start to finish</span></a></li>
+<li><a class="" href="../platform/training-signin.html"><span>Signing in to the training sites</span></a></li>
+<li><a class="" href="../platform/training-progress.html"><span>Training progress and completion routes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Data and foundations</span><span class="gg-cnt">18 pages</span></summary>
+<a class="gg-ov" href="../foundations/index.html">Overview</a>
+<a class="gg-gl" href="../foundations/index.html#g-stripe">Stripe extras</a>
+<ol>
+<li><a class="" href="../foundations/connect-status.html"><span>Stripe Connect status</span></a></li>
+<li><a class="" href="../foundations/old-checkouts.html"><span>The older checkouts: subscription, per-property, billing portal</span></a></li>
+<li><a class="" href="../foundations/pricing.html"><span>Where the inspection price comes from</span></a></li>
+<li><a class="" href="../foundations/referrals.html"><span>How referral bonuses work</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-admin">Admin API routes</a>
+<ol>
+<li><a class="" href="../foundations/admin-routes.html"><span>The admin API routes not shown elsewhere</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-db">Database (Supabase)</a>
+<ol>
+<li><a class="" href="../foundations/schema-map.html"><span>Schema map: the 29 tables and how they connect</span></a></li>
+<li><a class="" href="../foundations/views.html"><span>The three views and what they join</span></a></li>
+<li><a class="" href="../foundations/functions-triggers.html"><span>Database functions and triggers</span></a></li>
+<li><a class="" href="../foundations/rls.html"><span>Row-level security, table by table</span></a></li>
+<li><a class="" href="../foundations/buckets.html"><span>Storage buckets and who can read or write each</span></a></li>
+<li><a class="" href="../foundations/migrations.html"><span>Migrations: adding one, applying it, and what they leave out</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-mongo">MongoDB</a>
+<ol>
+<li><a class="" href="../foundations/mongo-connection.html"><span>The MongoDB connection</span></a></li>
+<li><a class="" href="../foundations/mongo-models.html"><span>The MongoDB data models</span></a></li>
+<li><a class="" href="../foundations/inspection-document.html"><span>What an inspection document looks like</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-shell">App shell and UI system</a>
+<ol>
+<li><a class="" href="../foundations/app-layout.html"><span>App-wide setup: providers, header, navigation, footer, 404</span></a></li>
+<li><a class="" href="../foundations/theming.html"><span>Look and feel: theming, CSS variables, shadcn/ui and the search dialog</span></a></li>
+<li><a class="" href="../foundations/shared-habits.html"><span>Shared habits: toasts, ConfirmDialog, tooltips, hooks and utils</span></a></li>
+<li><a class="" href="../foundations/types-constants.html"><span>Types and constants</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Async hooks</span><span class="gg-cnt">133</span></summary>
+<a class="gg-ov" href="../hooks/index.html">Overview: Every use… hook, searchable</a>
+<ol>
+<li><a class="" href="../hooks/companies.html"><span>Companies</span></a></li>
+<li><a class="" href="../hooks/inspections.html"><span>Inspections</span></a></li>
+<li><a class="" href="../hooks/jobs.html"><span>Jobs</span></a></li>
+<li><a class="" href="../hooks/messaging.html"><span>Messaging</span></a></li>
+<li><a class="" href="../hooks/products.html"><span>Products</span></a></li>
+<li><a class="" href="../hooks/profiles.html"><span>Profiles</span></a></li>
+<li><a class="" href="../hooks/properties.html"><span>Properties</span></a></li>
+<li><a class="" href="../hooks/remediations.html"><span>Remediations</span></a></li>
+<li><a class="" href="../hooks/tasks.html"><span>Host tasks</span></a></li>
+<li><a class="" href="../hooks/verification.html"><span>Verification</span></a></li>
+<li><a class="" href="../hooks/admin-promo-codes.html"><span>Promo codes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Cards</span><span class="gg-cnt">18 cards</span></summary>
+<a class="gg-ov" href="../cards/index.html">Overview</a>
+<span class="gg-gl">Guests and properties</span>
+<ol>
+<li><a class="" href="../cards/gcard.html"><span>Guest property card</span></a></li>
+<li><a class="" href="../cards/titlecard.html"><span>Property page title card</span></a></li>
+</ol>
+<span class="gg-gl">Inspector portal</span>
+<ol>
+<li><a class="" href="../cards/portal.html"><span>Inspector portal cards</span></a></li>
+<li><a class="" href="../cards/roadmap.html"><span>Qualification roadmap</span></a></li>
+<li><a class="" href="../cards/training.html"><span>Training card</span></a></li>
+</ol>
+<span class="gg-gl">Company page</span>
+<ol>
+<li><a class="" href="../cards/cotiers.html"><span>Info, contact and compliance</span></a></li>
+<li><a class="" href="../cards/licenses.html"><span>Licenses</span></a></li>
+<li><a class="" href="../cards/team.html"><span>Team members</span></a></li>
+<li><a class="" href="../cards/invites.html"><span>Invitation card</span></a></li>
+</ol>
+<span class="gg-gl">Inspections</span>
+<ol>
+<li><a class="" href="../cards/start.html"><span>Inspection start cards</span></a></li>
+<li><a class="" href="../cards/room.html"><span>Room inspection card</span></a></li>
+<li><a class="" href="../cards/status.html"><span>Inspection status card</span></a></li>
+</ol>
+<span class="gg-gl">Settings</span>
+<ol>
+<li><a class="" href="../cards/setname.html"><span>Name card</span></a></li>
+<li><a class="" href="../cards/photo.html"><span>Profile photo card</span></a></li>
+<li><a class="" href="../cards/verify.html"><span>Verification and companies</span></a></li>
+<li><a class="" href="../cards/legal.html"><span>Legal agreements card</span></a></li>
+</ol>
+<span class="gg-gl">Everything else</span>
+<ol>
+<li><a class="" href="../cards/product.html"><span>Store product card</span></a></li>
+<li><a class="" href="../cards/simple.html"><span>The rest of the cards</span></a></li>
+</ol>
+</details>
+</nav></aside>
+<main class="gg-main" id="main">
+<nav class="gg-crumbs" aria-label="Breadcrumb"><a href="../index.html">Guide</a><span class="gg-sep">/</span><a href="../flows/index.html">Supabase flows</a><span class="gg-sep">/</span><a href="../flows/index.html#g-insp">Inspections and remediations</a><span class="gg-sep">/</span><span aria-current="page"><a href="inspdone.html">Inspector submits an inspection</a></span></nav>
+<div class="wrap" id="top">
+<details class="gg-legend"><summary>Key: step types, status codes and the two Supabase clients</summary><div class="legend">
+    <div>
+      <h3>Step types</h3>
+      <div class="chips">
+        <span class="tag k-gate">Check</span>
+        <span class="tag k-read">Supabase read</span>
+        <span class="tag k-write">Supabase write</span>
+        <span class="tag k-side">Side effect</span>
+        <span class="tag k-trig">Database trigger</span>
+        <span class="tag k-ask">Open question</span>
+        <span class="tag k-ui">Screen / TanStack / Result</span>
+      </div>
+    </div>
+    <div>
+      <h3>When a check fails, the route returns</h3>
+      <div class="codes">
+        <span>400</span><span>request is missing something, or job isn't paid</span>
+        <span>401</span><span>not logged in</span>
+        <span>403</span><span>logged in, but not allowed</span>
+        <span>404</span><span>job doesn't exist</span>
+        <span>409</span><span>job is in the wrong state</span>
+        <span>500</span><span>the database write failed</span>
+      </div>
+    </div>
+    <div>
+      <h3>Two Supabase clients</h3>
+      <p class="note" style="margin:0"><b>supabase</b> (client side) uses the anon key and the user's login, so row-level security applies. <b>supabaseAdmin</b> (server routes only) uses the secret key and skips row-level security, which is why every route checks the user itself.</p>
+    </div>
+  </div></details>
+<section class="panel" id="inspdone">
+  <header class="ph">
+    <span class="num">Server helper · processCompletedInspection()</span>
+    <h3>Inspector submits an inspection</h3>
+    <p class="lede">Called by the inspection routes (app/api/inspections) when an inspection is submitted. Mixes MongoDB and Supabase. Moves the job to completed.</p>
+    <div class="files"><span>Files</span><ul><li><code>app/api/inspections/processCompletedInspection.ts</code></li><li><code>app/api/inspections/inspection-helpers.ts</code></li></ul></div>
+    
+    <a class="totop" href="index.html#index">↑ Index</a>
+  </header>
+  <div class="split">
+    <div class="codecol"><div class="code" tabindex="0" aria-label="Source code for Inspector submits an inspection"><div class="file">app/api/inspections/processCompletedInspection.ts</div>
+<div class="cl" data-k="pi:45"><span class="no">45</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> processCompletedInspection(</span></div>
+<div class="cl" data-k="pi:46"><span class="no">46</span><span class="tx">  inspectionData: InspectionData,</span></div>
+<div class="cl" data-k="pi:47"><span class="no">47</span><span class="tx">): Promise&lt;InspectionOperationResult&gt; {</span></div>
+<div class="cl" data-k="pi:48"><span class="no">48</span><span class="tx">  <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="pi:49"><span class="no">49</span><span class="tx">    console.log(<span class="t-s">&quot;🔄 Processing completed inspection:&quot;</span>, inspectionData.id);</span></div>
+<div class="cl" data-k="pi:50"><span class="no">50</span><span class="tx"> </span></div>
+<div class="cl" data-k="pi:51"><span class="no">51</span><span class="tx">    <span class="t-k">const</span> jobId = inspectionData.jobId;</span></div>
+<div class="cl" data-k="pi:52"><span class="no">52</span><span class="tx"> </span></div>
+<div class="cl" data-k="pi:53"><span class="no">53</span><span class="tx">    <span class="t-c">// Step 1: Ensure Supabase inspection exists (needed for future steps)</span></span></div>
+<div class="cl" data-k="pi:54"><span class="no">54</span><span class="tx">    <span class="t-k">const</span> supabaseResult = <span class="t-k">await</span> ensureSupabaseInspection(</span></div>
+<div class="cl" data-k="pi:55"><span class="no">55</span><span class="tx">      inspectionData.id,</span></div>
+<div class="cl" data-k="pi:56"><span class="no">56</span><span class="tx">      inspectionData.propertyId,</span></div>
+<div class="cl" data-k="pi:57"><span class="no">57</span><span class="tx">      inspectionData.inspectorId,</span></div>
+<div class="cl" data-k="pi:58"><span class="no">58</span><span class="tx">      jobId,</span></div>
+<div class="cl" data-k="pi:59"><span class="no">59</span><span class="tx">    );</span></div>
+<div class="cl" data-k="pi:60"><span class="no">60</span><span class="tx"> </span></div>
+<div class="cl" data-k="pi:61"><span class="no">61</span><span class="tx">    <span class="t-k">if</span> (!supabaseResult.success || !supabaseResult.supabaseId) {</span></div>
+<div class="cl" data-k="pi:62"><span class="no">62</span><span class="tx">      <span class="t-k">return</span> { success: false, error: supabaseResult.error };</span></div>
+<div class="cl" data-k="pi:63"><span class="no">63</span><span class="tx">    }</span></div>
+<div class="cl" data-k="pi:64"><span class="no">64</span><span class="tx"> </span></div>
+<div class="cl" data-k="pi:65"><span class="no">65</span><span class="tx">    <span class="t-k">const</span> supabaseId = supabaseResult.supabaseId;</span></div>
+<div class="cl" data-k="pi:66"><span class="no">66</span><span class="tx">    console.log(<span class="t-s">`✅ Step 1: Supabase inspection ID ${supabaseId}`</span>);</span></div>
+<div class="cl" data-k="pi:67"><span class="no">67</span><span class="tx"> </span></div>
+<div class="cl" data-k="pi:68"><span class="no">68</span><span class="tx">    <span class="t-c">// Step 1b: Mark job as completed (now that inspection is submitted)</span></span></div>
+<div class="cl" data-k="pi:69"><span class="no">69</span><span class="tx">    <span class="t-k">if</span> (jobId) {</span></div>
+<div class="cl" data-k="pi:70"><span class="no">70</span><span class="tx">      <span class="t-k">await</span> updateJobInspectionLink(jobId, supabaseId);</span></div>
+<div class="cl" data-k="pi:71"><span class="no">71</span><span class="tx">      console.log(<span class="t-s">`✅ Step 1b: Marked job ${jobId} as completed`</span>);</span></div>
+<div class="cl" data-k="pi:72"><span class="no">72</span><span class="tx">    }</span></div>
+<div class="cl" data-k="pi:73"><span class="no">73</span><span class="tx"> </span></div>
+<div class="cl" data-k="pi:74"><span class="no">74</span><span class="tx">    <span class="t-c">// Step 1c: Resolve rubric version for scoring/display consistency</span></span></div>
+<div class="cl" data-k="pi:75"><span class="no">75</span><span class="tx">    <span class="t-k">const</span> rubricVersionId = inspectionData.rubricVersionId;</span></div>
+<div class="cl" data-k="pi:76"><span class="no">76</span><span class="tx">    <span class="t-k">const</span> rubricConfig = <span class="t-k">await</span> getRoomTypesForInspection(rubricVersionId);</span></div>
+<div class="cl" data-k="pi:77"><span class="no">77</span><span class="tx">    console.log(</span></div>
+<div class="cl" data-k="pi:78"><span class="no">78</span><span class="tx">      <span class="t-s">`✅ Step 1c: Using inspection&#x27;s stored rubric ${rubricVersionId}`</span>,</span></div>
+<div class="cl" data-k="pi:79"><span class="no">79</span><span class="tx">    );</span></div>
+<div class="cl" data-k="pi:80"><span class="no">80</span><span class="tx"> </span></div>
+<div class="cl" data-k="pi:81"><span class="no">81</span><span class="tx">    <span class="t-c">// Step 2: Calculate scores using the resolved rubric (pure logic, no side effects)</span></span></div>
+<div class="cl" data-k="pi:82"><span class="no">82</span><span class="tx">    <span class="t-k">const</span> scoredInspection = scoreInspectionSync(inspectionData, rubricConfig);</span></div>
+<div class="cl" data-k="pi:83"><span class="no">83</span><span class="tx">    console.log(<span class="t-s">`✅ Step 2: Calculated scores`</span>);</span></div>
+<div class="cl" data-k="pi:84"><span class="no">84</span><span class="tx"> </span></div>
+<div class="cl" data-k="pi:85"><span class="no">85</span><span class="tx">    <span class="t-c">// Step 3: Pre-compute display data using the same rubric</span></span></div>
+<div class="cl" data-k="pi:86"><span class="no">86</span><span class="tx">    <span class="t-k">const</span> displayCache = precomputeDisplayData(scoredInspection, rubricConfig);</span></div>
+<div class="cl" data-k="pi:87"><span class="no">87</span><span class="tx">    console.log(<span class="t-s">`✅ Step 3: Pre-computed display data`</span>);</span></div>
+<div class="cl" data-k="pi:88"><span class="no">88</span><span class="tx"> </span></div>
+<div class="cl" data-k="pi:89"><span class="no">89</span><span class="tx">    <span class="t-c">// Step 4: Update MongoDB with calculated scores, displayCache, and rubric version</span></span></div>
+<div class="cl" data-k="pi:90"><span class="no">90</span><span class="tx">    <span class="t-k">await</span> updateMongoScores(</span></div>
+<div class="cl" data-k="pi:91"><span class="no">91</span><span class="tx">      inspectionData.id,</span></div>
+<div class="cl" data-k="pi:92"><span class="no">92</span><span class="tx">      scoredInspection,</span></div>
+<div class="cl" data-k="pi:93"><span class="no">93</span><span class="tx">      displayCache,</span></div>
+<div class="cl" data-k="pi:94"><span class="no">94</span><span class="tx">      rubricVersionId,</span></div>
+<div class="cl" data-k="pi:95"><span class="no">95</span><span class="tx">    );</span></div>
+<div class="cl" data-k="pi:96"><span class="no">96</span><span class="tx">    console.log(</span></div>
+<div class="cl" data-k="pi:97"><span class="no">97</span><span class="tx">      <span class="t-s">`✅ Step 4: Updated MongoDB with scores, displayCache, and rubric version`</span>,</span></div>
+<div class="cl" data-k="pi:98"><span class="no">98</span><span class="tx">    );</span></div>
+<div class="cl" data-k="pi:99"><span class="no">99</span><span class="tx"> </span></div>
+<div class="cl" data-k="pi:100"><span class="no">100</span><span class="tx">    <span class="t-c">// Step 5: Update Supabase with certification status based on scores</span></span></div>
+<div class="cl" data-k="pi:101"><span class="no">101</span><span class="tx">    <span class="t-k">if</span> (scoredInspection.score) {</span></div>
+<div class="cl" data-k="pi:102"><span class="no">102</span><span class="tx">      <span class="t-k">await</span> updateSupabaseCertification(supabaseId, scoredInspection.score);</span></div>
+<div class="cl" data-k="pi:103"><span class="no">103</span><span class="tx">    }</span></div>
+<div class="cl" data-k="pi:104"><span class="no">104</span><span class="tx">    console.log(<span class="t-s">`✅ Step 5: Updated Supabase certification`</span>);</span></div>
+<div class="cl" data-k="pi:105"><span class="no">105</span><span class="tx"> </span></div>
+<div class="cl" data-k="pi:106"><span class="no">106</span><span class="tx">    <span class="t-c">// Step 6: Create remediations from frontend data (uses Supabase ID)</span></span></div>
+<div class="cl" data-k="pi:107"><span class="no">107</span><span class="tx">    <span class="t-k">const</span> { remediationsCreated, errors } =</span></div>
+<div class="cl" data-k="pi:108"><span class="no">108</span><span class="tx">      <span class="t-k">await</span> createRemediationsFromInspectionData(</span></div>
+<div class="cl" data-k="pi:109"><span class="no">109</span><span class="tx">        inspectionData,</span></div>
+<div class="cl" data-k="pi:110"><span class="no">110</span><span class="tx">        supabaseId,</span></div>
+<div class="cl" data-k="pi:111"><span class="no">111</span><span class="tx">        rubricConfig,</span></div>
+<div class="cl" data-k="pi:112"><span class="no">112</span><span class="tx">      );</span></div>
+<div class="cl" data-k="pi:113"><span class="no">113</span><span class="tx"> </span></div>
+<div class="cl" data-k="pi:114"><span class="no">114</span><span class="tx">    <span class="t-k">if</span> (errors.length &gt; <span class="t-n">0</span>) {</span></div>
+<div class="cl" data-k="pi:115"><span class="no">115</span><span class="tx">      console.warn(<span class="t-s">`⚠️ Remediation warnings:`</span>, errors);</span></div>
+<div class="cl" data-k="pi:116"><span class="no">116</span><span class="tx">    }</span></div>
+<div class="cl" data-k="pi:117"><span class="no">117</span><span class="tx">    console.log(<span class="t-s">`✅ Step 6: Created ${remediationsCreated} remediations`</span>);</span></div>
+<div class="cl" data-k="pi:118"><span class="no">118</span><span class="tx"> </span></div>
+<div class="cl" data-k="pi:119"><span class="no">119</span><span class="tx">    <span class="t-c">// Step 7: Create remediation host task if score &lt; 100%</span></span></div>
+<div class="cl" data-k="pi:120"><span class="no">120</span><span class="tx">    <span class="t-k">const</span> totalScore = Math.round(</span></div>
+<div class="cl" data-k="pi:121"><span class="no">121</span><span class="tx">      scoredInspection.score?.completionPercentage || <span class="t-n">0</span>,</span></div>
+<div class="cl" data-k="pi:122"><span class="no">122</span><span class="tx">    );</span></div>
+<div class="cl" data-k="pi:123"><span class="no">123</span><span class="tx">    <span class="t-k">if</span> (totalScore &lt; <span class="t-n">100</span>) {</span></div>
+<div class="cl" data-k="pi:124"><span class="no">124</span><span class="tx">      <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="pi:125"><span class="no">125</span><span class="tx">        <span class="t-k">const</span> dueDate = <span class="t-k">new</span> Date();</span></div>
+<div class="cl" data-k="pi:126"><span class="no">126</span><span class="tx">        dueDate.setDate(dueDate.getDate() + SERVICE_REMEDIATIONS.dueDays);</span></div>
+<div class="cl" data-k="pi:127"><span class="no">127</span><span class="tx"> </span></div>
+<div class="cl" data-k="pi:128"><span class="no">128</span><span class="tx">        <span class="t-k">const</span> isCertified = scoredInspection.score?.core === true;</span></div>
+<div class="cl" data-k="pi:129"><span class="no">129</span><span class="tx"> </span></div>
+<div class="cl" data-k="pi:130"><span class="no">130</span><span class="tx">        <span class="t-k">await</span> createHostTask({</span></div>
+<div class="cl" data-k="pi:131"><span class="no">131</span><span class="tx">          title: SERVICE_REMEDIATIONS.title,</span></div>
+<div class="cl" data-k="pi:132"><span class="no">132</span><span class="tx">          property_id: String(inspectionData.propertyId),</span></div>
+<div class="cl" data-k="pi:133"><span class="no">133</span><span class="tx">          due_date: dueDate.toISOString(),</span></div>
+<div class="cl" data-k="pi:134"><span class="no">134</span><span class="tx">          message: isCertified</span></div>
+<div class="cl" data-k="pi:135"><span class="no">135</span><span class="tx">            ? SERVICE_REMEDIATIONS.message.certified</span></div>
+<div class="cl" data-k="pi:136"><span class="no">136</span><span class="tx">            : SERVICE_REMEDIATIONS.message.uncertified,</span></div>
+<div class="cl" data-k="pi:137"><span class="no">137</span><span class="tx">          assigned_by: inspectionData.inspectorId,</span></div>
+<div class="cl" data-k="pi:138"><span class="no">138</span><span class="tx">          required: !isCertified,</span></div>
+<div class="cl" data-k="pi:139"><span class="no">139</span><span class="tx">          link: SERVICE_REMEDIATIONS.link(supabaseId),</span></div>
+<div class="cl" data-k="pi:140"><span class="no">140</span><span class="tx">          ...(jobId ? { job_id: parseInt(jobId) } : {}),</span></div>
+<div class="cl" data-k="pi:141"><span class="no">141</span><span class="tx">        });</span></div>
+<div class="cl" data-k="pi:142"><span class="no">142</span><span class="tx">        console.log(</span></div>
+<div class="cl" data-k="pi:143"><span class="no">143</span><span class="tx">          <span class="t-s">`✅ Step 7: Created &#x27;${SERVICE_REMEDIATIONS.title}&#x27; host task (score: ${totalScore}%)`</span>,</span></div>
+<div class="cl" data-k="pi:144"><span class="no">144</span><span class="tx">        );</span></div>
+<div class="cl" data-k="pi:145"><span class="no">145</span><span class="tx">      } <span class="t-k">catch</span> (taskError) {</span></div>
+<div class="cl" data-k="pi:146"><span class="no">146</span><span class="tx">        <span class="t-c">// Non-fatal: log but don&#x27;t fail the whole operation</span></span></div>
+<div class="cl" data-k="pi:147"><span class="no">147</span><span class="tx">        console.error(</span></div>
+<div class="cl" data-k="pi:148"><span class="no">148</span><span class="tx">          <span class="t-s">`⚠️ Failed to create ${SERVICE_REMEDIATIONS.title} task:`</span>,</span></div>
+<div class="cl" data-k="pi:149"><span class="no">149</span><span class="tx">          taskError,</span></div>
+<div class="cl" data-k="pi:150"><span class="no">150</span><span class="tx">        );</span></div>
+<div class="cl" data-k="pi:151"><span class="no">151</span><span class="tx">      }</span></div>
+<div class="cl" data-k="pi:152"><span class="no">152</span><span class="tx">    } else {</span></div>
+<div class="cl" data-k="pi:153"><span class="no">153</span><span class="tx">      console.log(</span></div>
+<div class="cl" data-k="pi:154"><span class="no">154</span><span class="tx">        <span class="t-s">`✅ Step 7: Skipped task creation — score is ${totalScore}% (perfect)`</span>,</span></div>
+<div class="cl" data-k="pi:155"><span class="no">155</span><span class="tx">      );</span></div>
+<div class="cl" data-k="pi:156"><span class="no">156</span><span class="tx">    }</span></div>
+<div class="cl" data-k="pi:157"><span class="no">157</span><span class="tx"> </span></div>
+<div class="cl" data-k="pi:158"><span class="no">158</span><span class="tx">    <span class="t-c">// Step 8: Queue email notification to host (certified or not certified)</span></span></div>
+<div class="cl" data-k="pi:159"><span class="no">159</span><span class="tx">    <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="pi:160"><span class="no">160</span><span class="tx">      <span class="t-k">const</span> property = <span class="t-k">await</span> getPropertyEmailData(inspectionData.propertyId);</span></div>
+<div class="cl" data-k="pi:161"><span class="no">161</span><span class="tx">      <span class="t-k">if</span> (property &amp;&amp; scoredInspection.score) {</span></div>
+<div class="cl" data-k="pi:162"><span class="no">162</span><span class="tx">        <span class="t-k">const</span> hostProfile = <span class="t-k">await</span> getProfileEmailData(property.hostId);</span></div>
+<div class="cl" data-k="pi:163"><span class="no">163</span><span class="tx">        <span class="t-k">if</span> (hostProfile) {</span></div>
+<div class="cl" data-k="pi:164"><span class="no">164</span><span class="tx">          <span class="t-k">const</span> overallScore = Math.round(</span></div>
+<div class="cl" data-k="pi:165"><span class="no">165</span><span class="tx">            scoredInspection.score.completionPercentage || <span class="t-n">0</span>,</span></div>
+<div class="cl" data-k="pi:166"><span class="no">166</span><span class="tx">          );</span></div>
+<div class="cl" data-k="pi:167"><span class="no">167</span><span class="tx">          <span class="t-k">const</span> reportUrl = <span class="t-s">`https://portal.guestguard.com/review-inspection/${supabaseId}`</span>;</span></div>
+<div class="cl" data-k="pi:168"><span class="no">168</span><span class="tx"> </span></div>
+<div class="cl" data-k="pi:169"><span class="no">169</span><span class="tx">          <span class="t-k">if</span> (scoredInspection.score.core) {</span></div>
+<div class="cl" data-k="pi:170"><span class="no">170</span><span class="tx">            <span class="t-c">// Property passed — send certified email</span></span></div>
+<div class="cl" data-k="pi:171"><span class="no">171</span><span class="tx">            <span class="t-k">await</span> queueEmail(</span></div>
+<div class="cl" data-k="pi:172"><span class="no">172</span><span class="tx">              <span class="t-s">&quot;inspection_certified&quot;</span>,</span></div>
+<div class="cl" data-k="pi:173"><span class="no">173</span><span class="tx">              {</span></div>
+<div class="cl" data-k="pi:174"><span class="no">174</span><span class="tx">                recipientName: hostProfile.firstName,</span></div>
+<div class="cl" data-k="pi:175"><span class="no">175</span><span class="tx">                propertyAddress: property.address,</span></div>
+<div class="cl" data-k="pi:176"><span class="no">176</span><span class="tx">                overallScore,</span></div>
+<div class="cl" data-k="pi:177"><span class="no">177</span><span class="tx">                earnedBadges: getEarnedBadgeTitles(scoredInspection.score),</span></div>
+<div class="cl" data-k="pi:178"><span class="no">178</span><span class="tx">                reportUrl,</span></div>
+<div class="cl" data-k="pi:179"><span class="no">179</span><span class="tx">              },</span></div>
+<div class="cl" data-k="pi:180"><span class="no">180</span><span class="tx">              property.hostId,</span></div>
+<div class="cl" data-k="pi:181"><span class="no">181</span><span class="tx">            );</span></div>
+<div class="cl" data-k="pi:182"><span class="no">182</span><span class="tx">            console.log(</span></div>
+<div class="cl" data-k="pi:183"><span class="no">183</span><span class="tx">              <span class="t-s">`✅ Step 8: Queued inspection_certified email for host ${property.hostId}`</span>,</span></div>
+<div class="cl" data-k="pi:184"><span class="no">184</span><span class="tx">            );</span></div>
+<div class="cl" data-k="pi:185"><span class="no">185</span><span class="tx">          } else {</span></div>
+<div class="cl" data-k="pi:186"><span class="no">186</span><span class="tx">            <span class="t-c">// Property did not pass — send not-certified email</span></span></div>
+<div class="cl" data-k="pi:187"><span class="no">187</span><span class="tx">            <span class="t-k">await</span> queueEmail(</span></div>
+<div class="cl" data-k="pi:188"><span class="no">188</span><span class="tx">              <span class="t-s">&quot;inspection_not_certified&quot;</span>,</span></div>
+<div class="cl" data-k="pi:189"><span class="no">189</span><span class="tx">              {</span></div>
+<div class="cl" data-k="pi:190"><span class="no">190</span><span class="tx">                recipientName: hostProfile.firstName,</span></div>
+<div class="cl" data-k="pi:191"><span class="no">191</span><span class="tx">                propertyAddress: property.address,</span></div>
+<div class="cl" data-k="pi:192"><span class="no">192</span><span class="tx">                reportUrl,</span></div>
+<div class="cl" data-k="pi:193"><span class="no">193</span><span class="tx">              },</span></div>
+<div class="cl" data-k="pi:194"><span class="no">194</span><span class="tx">              property.hostId,</span></div>
+<div class="cl" data-k="pi:195"><span class="no">195</span><span class="tx">            );</span></div>
+<div class="cl" data-k="pi:196"><span class="no">196</span><span class="tx">            console.log(</span></div>
+<div class="cl" data-k="pi:197"><span class="no">197</span><span class="tx">              <span class="t-s">`✅ Step 8: Queued inspection_not_certified email for host ${property.hostId}`</span>,</span></div>
+<div class="cl" data-k="pi:198"><span class="no">198</span><span class="tx">            );</span></div>
+<div class="cl" data-k="pi:199"><span class="no">199</span><span class="tx">          }</span></div>
+<div class="cl" data-k="pi:200"><span class="no">200</span><span class="tx">        }</span></div>
+<div class="cl" data-k="pi:201"><span class="no">201</span><span class="tx">      }</span></div>
+<div class="cl" data-k="pi:202"><span class="no">202</span><span class="tx">    } <span class="t-k">catch</span> (emailError) {</span></div>
+<div class="cl" data-k="pi:203"><span class="no">203</span><span class="tx">      <span class="t-c">// Non-fatal: inspection processing succeeded</span></span></div>
+<div class="cl" data-k="pi:204"><span class="no">204</span><span class="tx">      console.error(<span class="t-s">&quot;⚠️ Failed to queue inspection result email:&quot;</span>, emailError);</span></div>
+<div class="cl" data-k="pi:205"><span class="no">205</span><span class="tx">    }</span></div>
+<div class="cl" data-k="pi:206"><span class="no">206</span><span class="tx"> </span></div>
+<div class="cl" data-k="pi:207"><span class="no">207</span><span class="tx">    <span class="t-c">// Step 9: Auto-recreate practice job if this was a practice inspection</span></span></div>
+<div class="cl" data-k="pi:208"><span class="no">208</span><span class="tx">    <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="pi:209"><span class="no">209</span><span class="tx">      <span class="t-k">const</span> isPractice = <span class="t-k">await</span> checkIsPracticeProperty(</span></div>
+<div class="cl" data-k="pi:210"><span class="no">210</span><span class="tx">        inspectionData.propertyId,</span></div>
+<div class="cl" data-k="pi:211"><span class="no">211</span><span class="tx">      );</span></div>
+<div class="cl" data-k="pi:212"><span class="no">212</span><span class="tx">      <span class="t-k">if</span> (isPractice) {</span></div>
+<div class="cl" data-k="pi:213"><span class="no">213</span><span class="tx">        <span class="t-k">await</span> createPracticeJob(inspectionData.inspectorId);</span></div>
+<div class="cl" data-k="pi:214"><span class="no">214</span><span class="tx">        console.log(</span></div>
+<div class="cl" data-k="pi:215"><span class="no">215</span><span class="tx">          <span class="t-s">`✅ Step 9: Auto-created new practice job for inspector ${inspectionData.inspectorId}`</span>,</span></div>
+<div class="cl" data-k="pi:216"><span class="no">216</span><span class="tx">        );</span></div>
+<div class="cl" data-k="pi:217"><span class="no">217</span><span class="tx">      }</span></div>
+<div class="cl" data-k="pi:218"><span class="no">218</span><span class="tx">    } <span class="t-k">catch</span> (practiceError) {</span></div>
+<div class="cl" data-k="pi:219"><span class="no">219</span><span class="tx">      <span class="t-c">// Non-fatal: inspection processing succeeded</span></span></div>
+<div class="cl" data-k="pi:220"><span class="no">220</span><span class="tx">      console.error(<span class="t-s">&quot;⚠️ Failed to recreate practice job:&quot;</span>, practiceError);</span></div>
+<div class="cl" data-k="pi:221"><span class="no">221</span><span class="tx">    }</span></div>
+<div class="cl" data-k="pi:222"><span class="no">222</span><span class="tx"> </span></div><div class="file">app/api/inspections/inspection-helpers.ts</div>
+<div class="cl" data-k="ih:159"><span class="no">159</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> ensureSupabaseInspection(</span></div>
+<div class="cl" data-k="ih:160"><span class="no">160</span><span class="tx">  mongoId: string,</span></div>
+<div class="cl" data-k="ih:161"><span class="no">161</span><span class="tx">  propertyId: string,</span></div>
+<div class="cl" data-k="ih:162"><span class="no">162</span><span class="tx">  inspectorId: string,</span></div>
+<div class="cl" data-k="ih:163"><span class="no">163</span><span class="tx">  jobId?: string,</span></div>
+<div class="cl" data-k="ih:164"><span class="no">164</span><span class="tx">): Promise&lt;SupabaseInspectionResult&gt; {</span></div>
+<div class="cl" data-k="ih:165"><span class="no">165</span><span class="tx">  <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="ih:166"><span class="no">166</span><span class="tx">    <span class="t-c">// Check for existing Supabase inspection</span></span></div>
+<div class="cl" data-k="ih:167"><span class="no">167</span><span class="tx">    <span class="t-k">const</span> { data: existing } = <span class="t-k">await</span> supabaseAdmin</span></div>
+<div class="cl" data-k="ih:168"><span class="no">168</span><span class="tx">      <span class="t-m">.from</span>(<span class="t-s">&quot;inspections&quot;</span>)</span></div>
+<div class="cl" data-k="ih:169"><span class="no">169</span><span class="tx">      <span class="t-m">.select</span>(<span class="t-s">&quot;id&quot;</span>)</span></div>
+<div class="cl" data-k="ih:170"><span class="no">170</span><span class="tx">      <span class="t-m">.eq</span>(<span class="t-s">&quot;inspection_id_mongo&quot;</span>, mongoId)</span></div>
+<div class="cl" data-k="ih:171"><span class="no">171</span><span class="tx">      <span class="t-m">.single</span>();</span></div>
+<div class="cl" data-k="ih:172"><span class="no">172</span><span class="tx"> </span></div>
+<div class="cl" data-k="ih:173"><span class="no">173</span><span class="tx">    <span class="t-k">if</span> (existing) {</span></div>
+<div class="cl" data-k="ih:174"><span class="no">174</span><span class="tx">      console.log(<span class="t-s">`Found existing Supabase inspection: ${existing.id}`</span>);</span></div>
+<div class="cl" data-k="ih:175"><span class="no">175</span><span class="tx"> </span></div>
+<div class="cl" data-k="ih:176"><span class="no">176</span><span class="tx">      <span class="t-c">// Cache the ID in MongoDB for future calls</span></span></div>
+<div class="cl" data-k="ih:177"><span class="no">177</span><span class="tx">      <span class="t-k">await</span> MongoInspection.findByIdAndUpdate(mongoId, {</span></div>
+<div class="cl" data-k="ih:178"><span class="no">178</span><span class="tx">        supabaseInspectionId: existing.id,</span></div>
+<div class="cl" data-k="ih:179"><span class="no">179</span><span class="tx">      });</span></div>
+<div class="cl" data-k="ih:180"><span class="no">180</span><span class="tx"> </span></div>
+<div class="cl" data-k="ih:181"><span class="no">181</span><span class="tx">      <span class="t-c">// Link to job if provided (link only — don&#x27;t mark completed)</span></span></div>
+<div class="cl" data-k="ih:182"><span class="no">182</span><span class="tx">      <span class="t-k">if</span> (jobId) {</span></div>
+<div class="cl" data-k="ih:183"><span class="no">183</span><span class="tx">        <span class="t-k">await</span> linkJobToInspection(jobId, existing.id);</span></div>
+<div class="cl" data-k="ih:184"><span class="no">184</span><span class="tx">      }</span></div>
+<div class="cl" data-k="ih:185"><span class="no">185</span><span class="tx"> </span></div>
+<div class="cl" data-k="ih:186"><span class="no">186</span><span class="tx">      <span class="t-k">return</span> { success: true, supabaseId: existing.id };</span></div>
+<div class="cl" data-k="ih:187"><span class="no">187</span><span class="tx">    }</span></div>
+<div class="cl" data-k="ih:188"><span class="no">188</span><span class="tx"> </span></div>
+<div class="cl" data-k="ih:189"><span class="no">189</span><span class="tx">    <span class="t-c">// Create new Supabase inspection</span></span></div>
+<div class="cl" data-k="ih:190"><span class="no">190</span><span class="tx">    console.log(<span class="t-s">`Creating Supabase inspection for MongoDB ID: ${mongoId}`</span>);</span></div>
+<div class="cl" data-k="ih:191"><span class="no">191</span><span class="tx">    <span class="t-k">const</span> { data: created, error } = <span class="t-k">await</span> supabaseAdmin</span></div>
+<div class="cl" data-k="ih:192"><span class="no">192</span><span class="tx">      <span class="t-m">.from</span>(<span class="t-s">&quot;inspections&quot;</span>)</span></div>
+<div class="cl" data-k="ih:193"><span class="no">193</span><span class="tx">      <span class="t-m">.insert</span>({</span></div>
+<div class="cl" data-k="ih:194"><span class="no">194</span><span class="tx">        property_id: propertyId,</span></div>
+<div class="cl" data-k="ih:195"><span class="no">195</span><span class="tx">        inspector_id: inspectorId,</span></div>
+<div class="cl" data-k="ih:196"><span class="no">196</span><span class="tx">        inspection_id_mongo: mongoId,</span></div>
+<div class="cl" data-k="ih:197"><span class="no">197</span><span class="tx">        completed: false,</span></div>
+<div class="cl" data-k="ih:198"><span class="no">198</span><span class="tx">      })</span></div>
+<div class="cl" data-k="ih:199"><span class="no">199</span><span class="tx">      <span class="t-m">.select</span>(<span class="t-s">&quot;id&quot;</span>)</span></div>
+<div class="cl" data-k="ih:200"><span class="no">200</span><span class="tx">      <span class="t-m">.single</span>();</span></div>
+<div class="cl" data-k="ih:201"><span class="no">201</span><span class="tx"> </span></div>
+<div class="cl" data-k="ih:202"><span class="no">202</span><span class="tx">    <span class="t-k">if</span> (error || !created) {</span></div>
+<div class="cl" data-k="ih:203"><span class="no">203</span><span class="tx">      console.error(<span class="t-s">&quot;Error creating Supabase inspection:&quot;</span>, error);</span></div>
+<div class="cl" data-k="ih:204"><span class="no">204</span><span class="tx">      <span class="t-k">return</span> {</span></div>
+<div class="cl" data-k="ih:205"><span class="no">205</span><span class="tx">        success: false,</span></div>
+<div class="cl" data-k="ih:206"><span class="no">206</span><span class="tx">        error: error?.message || <span class="t-s">&quot;Failed to create inspection&quot;</span>,</span></div>
+<div class="cl" data-k="ih:207"><span class="no">207</span><span class="tx">      };</span></div>
+<div class="cl" data-k="ih:208"><span class="no">208</span><span class="tx">    }</span></div>
+<div class="cl" data-k="ih:209"><span class="no">209</span><span class="tx"> </span></div>
+<div class="cl" data-k="ih:210"><span class="no">210</span><span class="tx">    console.log(<span class="t-s">`Created Supabase inspection: ${created.id}`</span>);</span></div>
+<div class="cl" data-k="ih:211"><span class="no">211</span><span class="tx"> </span></div>
+<div class="cl" data-k="ih:212"><span class="no">212</span><span class="tx">    <span class="t-c">// Cache the ID in MongoDB for future calls</span></span></div>
+<div class="cl" data-k="ih:213"><span class="no">213</span><span class="tx">    <span class="t-k">await</span> MongoInspection.findByIdAndUpdate(mongoId, {</span></div>
+<div class="cl" data-k="ih:214"><span class="no">214</span><span class="tx">      supabaseInspectionId: created.id,</span></div>
+<div class="cl" data-k="ih:215"><span class="no">215</span><span class="tx">    });</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="ih:256"><span class="no">256</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> updateJobInspectionLink(</span></div>
+<div class="cl" data-k="ih:257"><span class="no">257</span><span class="tx">  jobId: string,</span></div>
+<div class="cl" data-k="ih:258"><span class="no">258</span><span class="tx">  inspectionId: number,</span></div>
+<div class="cl" data-k="ih:259"><span class="no">259</span><span class="tx">): Promise&lt;void&gt; {</span></div>
+<div class="cl" data-k="ih:260"><span class="no">260</span><span class="tx">  <span class="t-k">const</span> { error } = <span class="t-k">await</span> supabaseAdmin</span></div>
+<div class="cl" data-k="ih:261"><span class="no">261</span><span class="tx">    <span class="t-m">.from</span>(<span class="t-s">&quot;jobs&quot;</span>)</span></div>
+<div class="cl" data-k="ih:262"><span class="no">262</span><span class="tx">    <span class="t-m">.update</span>({</span></div>
+<div class="cl" data-k="ih:263"><span class="no">263</span><span class="tx">      inspection_id: inspectionId,</span></div>
+<div class="cl" data-k="ih:264"><span class="no">264</span><span class="tx">      status: <span class="t-s">&quot;completed&quot;</span>,</span></div>
+<div class="cl" data-k="ih:265"><span class="no">265</span><span class="tx">      completed_at: <span class="t-k">new</span> Date().toISOString(),</span></div>
+<div class="cl" data-k="ih:266"><span class="no">266</span><span class="tx">    })</span></div>
+<div class="cl" data-k="ih:267"><span class="no">267</span><span class="tx">    <span class="t-m">.eq</span>(<span class="t-s">&quot;id&quot;</span>, jobId);</span></div>
+<div class="cl" data-k="ih:268"><span class="no">268</span><span class="tx"> </span></div>
+<div class="cl" data-k="ih:269"><span class="no">269</span><span class="tx">  <span class="t-k">if</span> (error) {</span></div>
+<div class="cl" data-k="ih:270"><span class="no">270</span><span class="tx">    console.error(<span class="t-s">&quot;Error linking job to inspection:&quot;</span>, error);</span></div>
+<div class="cl" data-k="ih:271"><span class="no">271</span><span class="tx">  } else {</span></div>
+<div class="cl" data-k="ih:272"><span class="no">272</span><span class="tx">    console.log(</span></div>
+<div class="cl" data-k="ih:273"><span class="no">273</span><span class="tx">      <span class="t-s">`✅ Linked job ${jobId} to inspection ${inspectionId} and marked job completed`</span>,</span></div>
+<div class="cl" data-k="ih:274"><span class="no">274</span><span class="tx">    );</span></div>
+<div class="cl" data-k="ih:275"><span class="no">275</span><span class="tx">  }</span></div>
+<div class="cl" data-k="ih:276"><span class="no">276</span><span class="tx">}</span></div>
+<div class="cl" data-k="ih:277"><span class="no">277</span><span class="tx"> </span></div>
+<div class="cl" data-k="ih:278"><span class="no">278</span><span class="tx">/**</span></div>
+<div class="cl" data-k="ih:279"><span class="no">279</span><span class="tx"> * Update Supabase inspection with certification status and badges</span></div>
+<div class="cl" data-k="ih:280"><span class="no">280</span><span class="tx"> * Called after scoring is complete</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="ih:286"><span class="no">286</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> updateSupabaseCertification(</span></div>
+<div class="cl" data-k="ih:287"><span class="no">287</span><span class="tx">  supabaseId: number,</span></div>
+<div class="cl" data-k="ih:288"><span class="no">288</span><span class="tx">  score: Score,</span></div>
+<div class="cl" data-k="ih:289"><span class="no">289</span><span class="tx">): Promise&lt;void&gt; {</span></div>
+<div class="cl" data-k="ih:290"><span class="no">290</span><span class="tx">  <span class="t-k">const</span> { error } = <span class="t-k">await</span> supabaseAdmin</span></div>
+<div class="cl" data-k="ih:291"><span class="no">291</span><span class="tx">    <span class="t-m">.from</span>(<span class="t-s">&quot;inspections&quot;</span>)</span></div>
+<div class="cl" data-k="ih:292"><span class="no">292</span><span class="tx">    <span class="t-m">.update</span>({</span></div>
+<div class="cl" data-k="ih:293"><span class="no">293</span><span class="tx">      certified: score.core || false,</span></div>
+<div class="cl" data-k="ih:294"><span class="no">294</span><span class="tx">      allstar_badge: score.allstar || false,</span></div>
+<div class="cl" data-k="ih:295"><span class="no">295</span><span class="tx">      accessibility_badge: score.accessibility || false,</span></div>
+<div class="cl" data-k="ih:296"><span class="no">296</span><span class="tx">      solo_traveler_badge: score.solo_traveler || false,</span></div>
+<div class="cl" data-k="ih:297"><span class="no">297</span><span class="tx">      pet_friendly_badge: score.pet_friendly || false,</span></div>
+<div class="cl" data-k="ih:298"><span class="no">298</span><span class="tx">      amenities_badge: score.amenities || false,</span></div>
+<div class="cl" data-k="ih:299"><span class="no">299</span><span class="tx">      total_score: Math.round(score.completionPercentage || <span class="t-n">0</span>),</span></div>
+<div class="cl" data-k="ih:300"><span class="no">300</span><span class="tx">      completed: true,</span></div>
+<div class="cl" data-k="ih:301"><span class="no">301</span><span class="tx">    })</span></div>
+<div class="cl" data-k="ih:302"><span class="no">302</span><span class="tx">    <span class="t-m">.eq</span>(<span class="t-s">&quot;id&quot;</span>, supabaseId);</span></div>
+<div class="cl" data-k="ih:303"><span class="no">303</span><span class="tx"> </span></div>
+<div class="cl" data-k="ih:304"><span class="no">304</span><span class="tx">  <span class="t-k">if</span> (error) {</span></div>
+<div class="cl" data-k="ih:305"><span class="no">305</span><span class="tx">    <span class="t-k">throw</span> <span class="t-k">new</span> Error(<span class="t-s">`Failed to update certification: ${error.message}`</span>);</span></div>
+<div class="cl" data-k="ih:306"><span class="no">306</span><span class="tx">  }</span></div>
+<div class="cl" data-k="ih:307"><span class="no">307</span><span class="tx"> </span></div>
+<div class="cl" data-k="ih:308"><span class="no">308</span><span class="tx">  <span class="t-k">if</span> (score.core) {</span></div>
+<div class="cl" data-k="ih:309"><span class="no">309</span><span class="tx">    <span class="t-k">await</span> onPropertyCertified(supabaseId, score);</span></div>
+<div class="cl" data-k="ih:310"><span class="no">310</span><span class="tx">  }</span></div>
+<div class="cl" data-k="ih:311"><span class="no">311</span><span class="tx"> </span></div>
+<div class="cl" data-k="ih:312"><span class="no">312</span><span class="tx">  console.log(</span></div>
+<div class="cl" data-k="ih:313"><span class="no">313</span><span class="tx">    `✅ Updated Supabase certification: ${</span></div>
+<div class="cl" data-k="ih:314"><span class="no">314</span><span class="tx">      score.core ? <span class="t-s">&quot;certified&quot;</span> : <span class="t-s">&quot;not certified&quot;</span></span></div>
+<div class="cl" data-k="ih:315"><span class="no">315</span><span class="tx">    }, marked as completed`,</span></div>
+<div class="cl" data-k="ih:316"><span class="no">316</span><span class="tx">  );</span></div>
+<div class="cl" data-k="ih:317"><span class="no">317</span><span class="tx">}</span></div>
+<div class="cl" data-k="ih:318"><span class="no">318</span><span class="tx"> </span></div>
+<div class="cl" data-k="ih:319"><span class="no">319</span><span class="tx">/**</span></div>
+<div class="cl" data-k="ih:320"><span class="no">320</span><span class="tx"> * Handles side effects when a property becomes certified:</span></div>
+<div class="cl" data-k="ih:321"><span class="no">321</span><span class="tx"> *  <span class="t-n">1</span>. Makes property visible in guest portal</span></div>
+<div class="cl" data-k="ih:322"><span class="no">322</span><span class="tx"> *  <span class="t-n">2</span>. Manages remediation host tasks</span></div>
+<div class="cl" data-k="ih:323"><span class="no">323</span><span class="tx"> */</span></div>
+<div class="cl" data-k="ih:324"><span class="no">324</span><span class="tx"><span class="t-k">async</span> <span class="t-k">function</span> onPropertyCertified(</span></div>
+<div class="cl" data-k="ih:325"><span class="no">325</span><span class="tx">  supabaseId: number,</span></div>
+<div class="cl" data-k="ih:326"><span class="no">326</span><span class="tx">  score: Score,</span></div>
+<div class="cl" data-k="ih:327"><span class="no">327</span><span class="tx">): Promise&lt;void&gt; {</span></div>
+<div class="cl" data-k="ih:328"><span class="no">328</span><span class="tx">  <span class="t-k">const</span> { data: inspection } = <span class="t-k">await</span> supabaseAdmin</span></div>
+<div class="cl" data-k="ih:329"><span class="no">329</span><span class="tx">    <span class="t-m">.from</span>(<span class="t-s">&quot;inspections&quot;</span>)</span></div>
+<div class="cl" data-k="ih:330"><span class="no">330</span><span class="tx">    <span class="t-m">.select</span>(<span class="t-s">&quot;property_id&quot;</span>)</span></div>
+<div class="cl" data-k="ih:331"><span class="no">331</span><span class="tx">    <span class="t-m">.eq</span>(<span class="t-s">&quot;id&quot;</span>, supabaseId)</span></div>
+<div class="cl" data-k="ih:332"><span class="no">332</span><span class="tx">    <span class="t-m">.single</span>();</span></div>
+<div class="cl" data-k="ih:333"><span class="no">333</span><span class="tx"> </span></div>
+<div class="cl" data-k="ih:334"><span class="no">334</span><span class="tx">  <span class="t-k">if</span> (!inspection?.property_id) <span class="t-k">return</span>;</span></div>
+<div class="cl" data-k="ih:335"><span class="no">335</span><span class="tx"> </span></div>
+<div class="cl" data-k="ih:336"><span class="no">336</span><span class="tx">  <span class="t-k">const</span> propertyId = inspection.property_id;</span></div>
+<div class="cl" data-k="ih:337"><span class="no">337</span><span class="tx"> </span></div>
+<div class="cl" data-k="ih:338"><span class="no">338</span><span class="tx">  <span class="t-c">// Make property visible in guest portal</span></span></div>
+<div class="cl" data-k="ih:339"><span class="no">339</span><span class="tx">  <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="ih:340"><span class="no">340</span><span class="tx">    <span class="t-k">await</span> supabaseAdmin</span></div>
+<div class="cl" data-k="ih:341"><span class="no">341</span><span class="tx">      <span class="t-m">.from</span>(<span class="t-s">&quot;properties&quot;</span>)</span></div>
+<div class="cl" data-k="ih:342"><span class="no">342</span><span class="tx">      <span class="t-m">.update</span>({ is_visible: true })</span></div>
+<div class="cl" data-k="ih:343"><span class="no">343</span><span class="tx">      <span class="t-m">.eq</span>(<span class="t-s">&quot;id&quot;</span>, propertyId);</span></div>
+<div class="cl" data-k="ih:344"><span class="no">344</span><span class="tx">    console.log(<span class="t-s">`✅ Auto-set is_visible=true for property ${propertyId}`</span>);</span></div>
+<div class="cl" data-k="ih:345"><span class="no">345</span><span class="tx">  } <span class="t-k">catch</span> (err) {</span></div>
+<div class="cl" data-k="ih:346"><span class="no">346</span><span class="tx">    console.error(<span class="t-s">&quot;⚠️ Failed to auto-set property visibility:&quot;</span>, err);</span></div>
+<div class="cl" data-k="ih:347"><span class="no">347</span><span class="tx">  }</span></div></div></div>
+    <div class="flowcol"><ol class="flow"><li class="step k-write">
+  <button type="button" class="box" data-hl="pi:53-63,ih:159-215">
+    <span class="tag">Supabase write</span>
+    <span class="q">Find or create the Supabase inspections row</span>
+    
+    <p class="note">The full answers live in <b>MongoDB</b>. Supabase keeps a row in <b>inspections</b> pointing at it (<b>inspection_id_mongo</b>) so jobs, remediations and the property view can join to it.</p>
+  </button>
+  
+</li>
+<li class="step k-write">
+  <button type="button" class="box" data-hl="pi:68-72,ih:256-275">
+    <span class="tag">Supabase write</span>
+    <span class="q">Mark the job completed</span>
+    <code class="sb">.update({ inspection_id, status: &quot;completed&quot;, completed_at: now }).eq(&quot;id&quot;, jobId)</code>
+    <p class="note"><b>completed_at</b> starts the payout waiting period.</p>
+  </button>
+  
+</li>
+<li class="step k-side">
+  <button type="button" class="box" data-hl="pi:74-98">
+    <span class="tag">MongoDB</span>
+    <span class="q">Score the inspection and save scores to MongoDB</span>
+    
+    <p class="note">Not Supabase. Every rule is opened up in <a href="../inspect/scoring.html">Scoring, badges and certification</a>. The report cache saved alongside is <a href="../inspect/report-cache.html">Report caches: badges and room-by-room</a>.</p>
+  </button>
+  
+</li>
+<li class="step k-write">
+  <button type="button" class="box" data-hl="pi:100-104,ih:286-317">
+    <span class="tag">Supabase write</span>
+    <span class="q">Save certified, badges and total score</span>
+    <code class="sb">from(&quot;inspections&quot;).update({ certified, allstar_badge, ..., total_score, completed: true })</code>
+    <p class="note"><b>properties_joined_view</b> reads these columns, which is how certification shows up in the guest search.</p>
+  </button>
+  
+</li>
+<li class="step k-write">
+  <button type="button" class="box" data-hl="ih:324-347">
+    <span class="tag">Supabase write</span>
+    <span class="q">If certified, make the property visible</span>
+    <code class="sb">from(&quot;properties&quot;).update({ is_visible: true })</code>
+    
+  </button>
+  
+</li>
+<li class="step k-write">
+  <button type="button" class="box" data-hl="pi:106-117">
+    <span class="tag">Supabase write</span>
+    <span class="q">Create remediation rows for failed items</span>
+    
+    <p class="note">One row per question with a remediation note, stamped with recommended products (<a href="../inspect/products.html">Product recommendations on a remediation</a>). Skips questions that already have a row.</p>
+  </button>
+  
+</li>
+<li class="step k-write">
+  <button type="button" class="box" data-hl="pi:119-151">
+    <span class="tag">Supabase write</span>
+    <span class="q">Score under 100%? Give the host a remediation task</span>
+    
+    
+  </button>
+  
+</li>
+<li class="step k-side">
+  <button type="button" class="box" data-hl="pi:158-205">
+    <span class="tag">Side effect</span>
+    <span class="q">Queue the certified or not-certified email</span>
+    
+    
+  </button>
+  
+</li>
+<li class="step k-write">
+  <button type="button" class="box" data-hl="pi:207-221">
+    <span class="tag">Supabase write</span>
+    <span class="q">Practice property? Create a fresh practice job</span>
+    
+    
+  </button>
+  
+</li></ol></div>
+  </div>
+</section>
+<p class="foot">Built from the guestguard-platform-next snapshot dated Sep 24, 2026, and updated Dec 14, 2026 to the master branch as of commit 6795955 (Dec 11, 2026). Line numbers match those files. Long stretches like the email-building code are collapsed (⋮).</p>
+</div>
+<div class="gg-rel"><h2 class="gg-rel-h">Inspection flows</h2><div class="gg-chips"><a class="gg-chip" href="../inspect/init.html">How the draft was created</a><a class="gg-chip" href="../inspect/autosave.html#submit">Submitting from the form</a><a class="gg-chip" href="../inspect/scoring.html">Scoring, badges and certification</a><a class="gg-chip" href="../inspect/report-cache.html">The report cache saved in step 3</a><a class="gg-chip" href="../inspect/products.html">Products stamped on each remediation</a></div></div><div class="gg-rel"><h2 class="gg-rel-h">Everything in the same area</h2><div class="gg-chips"><a class="gg-chip gg-chip-area" href="../index.html#area-inspections-and-remediations">Inspections and remediations</a></div></div>
+<nav class="gg-pager" aria-label="Previous and next"><a class="gg-prev" href="../flows/approveco.html"><small>Previous</small>Manager approves a join request</a><a class="gg-next" href="../flows/remsubmit.html"><small>Next</small>Host submits a remediation</a></nav>
+</main>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/flows.js"></script>
+</body>
+</html>

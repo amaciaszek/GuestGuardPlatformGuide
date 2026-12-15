@@ -1,0 +1,821 @@
+!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Admin disapproves a remediation · GuestGuard Inspections</title>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/flows.css"><link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="gg-p-flows">
+<div class="gg-shell">
+
+<aside class="gg-side" id="gg-side">
+<div class="gg-brand"><a href="../index.html"><span class="gg-brand-name">GuestGuard</span><span class="gg-brand-sub">Platform guide</span></a><button class="gg-menu-btn" type="button" id="gg-menu-btn" aria-expanded="false" aria-controls="gg-tree">Menu</button></div>
+<div class="gg-search gg-search-side"><label class="gg-sr" for="gg-q-side">Search the guide</label><input type="search" id="gg-q-side" data-gg-search="gg-res-side" placeholder="Search  ( / )" autocomplete="off"><div class="gg-results gg-results-pop" id="gg-res-side" hidden></div></div>
+<nav class="gg-tree" id="gg-tree" aria-label="Guide">
+<a class="gg-home" href="../index.html">Start here</a>
+<details class="gg-sec"><summary><span>Concepts</span><span class="gg-cnt">18 topics</span></summary>
+<a class="gg-ov" href="../concepts/index.html">Overview</a>
+<a class="gg-gl" href="../concepts/tanstack.html">TanStack</a>
+<ol>
+<li><a class="" href="../concepts/tanstack.html#where"><span>Where TanStack sits</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#sim"><span>Try the cache</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#pattern"><span>The use… hook pattern</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#card"><span>Host property card: &quot;Next inspection&quot;</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#types"><span>Job types and joins</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/access.html">Access</a>
+<ol>
+<li><a class="" href="../concepts/access.html#keys"><span>Keys and row-level security</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/stripe.html">Stripe</a>
+<ol>
+<li><a class="" href="../concepts/stripe.html#modes"><span>Test mode and live mode</span></a></li>
+<li><a class="" href="../concepts/stripe.html#prices"><span>Products, prices and discounts</span></a></li>
+<li><a class="" href="../concepts/stripe.html#money"><span>How money moves (Stripe Connect)</span></a></li>
+<li><a class="" href="../concepts/stripe.html#webhook"><span>The payment webhook, step by step</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/host-tasks.html">Host tasks</a>
+<ol>
+<li><a class="" href="../concepts/host-tasks.html#tasks"><span>A host task&#x27;s life</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-tanstack.html">Around TanStack</a>
+<ol>
+<li><a class="" href="../concepts/around-tanstack.html#auth"><span>Where user.id and the login token come from</span></a></li>
+<li><a class="" href="../concepts/around-tanstack.html#refresh"><span>What refreshes what</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-stripe.html">Around Stripe</a>
+<ol>
+<li><a class="" href="../concepts/around-stripe.html#connect"><span>How a company sets up payouts</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#holds"><span>Payout holds and issue reports</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#practice"><span>Jobs that skip payment</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/shared.html">Shared by both</a>
+<ol>
+<li><a class="" href="../concepts/shared.html#callers"><span>How outside callers prove who they are</span></a></li>
+<li><a class="" href="../concepts/shared.html#env"><span>The settings these pieces need</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Supabase flows</span><span class="gg-cnt">27 pages</span></summary>
+<a class="gg-ov" href="../flows/index.html">Overview</a>
+<a class="gg-gl" href="../flows/index.html#g-jobs">Jobs</a>
+<ol>
+<li><a class="" href="../flows/schedule.html"><span>Host schedules an inspection</span></a></li>
+<li><a class="" href="../flows/company.html"><span>How a job gets a company</span></a></li>
+<li><a class="" href="../flows/assign.html"><span>Manager assigns a job to an inspector</span></a></li>
+<li><a class="" href="../flows/accept.html"><span>Inspector accepts a job</span></a></li>
+<li><a class="" href="../flows/read.html"><span>Reading an inspector&#x27;s jobs</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-pay">Payments</a>
+<ol>
+<li><a class="" href="../flows/checkout.html"><span>Host pays for an inspection</span></a></li>
+<li><a class="" href="../flows/webhook.html"><span>Stripe confirms the payment</span></a></li>
+<li><a class="" href="../flows/payout.html"><span>Company gets paid out</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-promo">Promo codes</a>
+<ol>
+<li><a class="" href="../flows/promovalidate.html"><span>Host checks a promo code</span></a></li>
+<li><a class="" href="../flows/promocreate.html"><span>Admin creates a promo code</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-profiles">Profiles and sign-up</a>
+<ol>
+<li><a class="" href="../flows/signup.html"><span>New user signs up and gets a profile</span></a></li><li><a class="" href="../flows/signin.html"><span>Logging in, email confirmation and password reset</span></a></li>
+<li><a class="" href="../flows/finalize.html"><span>User confirms their name during onboarding</span></a></li>
+<li><a class="" href="../flows/profile.html"><span>Loading a user&#x27;s profile</span></a></li>
+<li><a class="" href="../flows/favorite.html"><span>Guest favorites a property</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-props">Properties</a>
+<ol>
+<li><a class="" href="../flows/addprop.html"><span>Host adds a property</span></a></li>
+<li><a class="" href="../flows/editprop.html"><span>Host edits a property</span></a></li>
+<li><a class="" href="../flows/visibility.html"><span>Host shows or hides a property</span></a></li>
+<li><a class="" href="../flows/search.html"><span>Guest portal property search</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-companies">Companies</a>
+<ol>
+<li><a class="" href="../flows/createco.html"><span>Inspector creates a company</span></a></li>
+<li><a class="" href="../flows/joinco.html"><span>Inspector asks to join a company</span></a></li>
+<li><a class="" href="../flows/approveco.html"><span>Manager approves a join request</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-insp">Inspections and remediations</a>
+<ol>
+<li><a class="" href="../flows/inspdone.html"><span>Inspector submits an inspection</span></a></li>
+<li><a class="" href="../flows/remsubmit.html"><span>Host submits a remediation</span></a></li>
+<li><a class="" href="../flows/remapprove.html"><span>Admin approves a remediation</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-msg">Messaging</a>
+<ol>
+<li><a class="" href="../flows/messages.html"><span>Starting a thread and sending messages</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-email">Emails</a>
+<ol>
+<li><a class="" href="../flows/emails.html"><span>How emails get sent</span></a></li>
+</ol>
+</details>
+<details class="gg-sec" open><summary><span>Inspections</span><span class="gg-cnt">12 pages</span></summary>
+<a class="gg-ov" href="../inspect/index.html">Overview</a>
+<a class="gg-gl" href="../inspect/index.html#g-run">Running an inspection</a>
+<ol>
+<li><a class="" href="../inspect/init.html"><span>Inspector starts a new inspection</span></a></li>
+<li><a class="" href="../inspect/autosave.html"><span>The inspection form and autosave</span></a></li>
+<li><a class="" href="../inspect/conditional.html"><span>Conditional questions</span></a></li>
+<li><a class="" href="../inspect/scoring.html"><span>Scoring, badges and certification</span></a></li>
+<li><a class="" href="../inspect/rubric.html"><span>Rubric versions</span></a></li>
+<li><a class="" href="../inspect/media.html"><span>Photo and video uploads</span></a></li>
+<li><a class="" href="../inspect/report-cache.html"><span>Report caches: badges and room-by-room</span></a></li>
+<li><a class="" href="../inspect/edit-requests.html"><span>Edit requests: correcting a submitted inspection</span></a></li>
+<li><a class="" href="../inspect/pages.html"><span>The other inspection pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../inspect/index.html#g-review">Review and remediation</a>
+<ol>
+<li><a class="" href="../inspect/review.html"><span>The review page and a single remediation</span></a></li>
+<li><a class="" href="../inspect/products.html"><span>Product recommendations on a remediation</span></a></li>
+<li><a class="on" href="../inspect/disapprove.html" aria-current="page"><span>Admin disapproves a remediation</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Portals and services</span><span class="gg-cnt">21 pages</span></summary>
+<a class="gg-ov" href="../platform/index.html">Overview</a>
+<a class="gg-gl" href="../platform/index.html#g-inspector">Inspector portal</a>
+<ol>
+<li><a class="" href="../platform/my-inspections.html"><span>My Inspections: the list, the dialog and the map</span></a></li>
+<li><a class="" href="../platform/management.html"><span>The Management page</span></a></li>
+<li><a class="" href="../platform/job-stages.html"><span>Job Stages and Company Roles</span></a></li>
+<li><a class="" href="../platform/admin-pages.html"><span>Admin screens: Create Job, Outstanding Remediations, Promo Codes</span></a></li>
+<li><a class="" href="../platform/legacy.html"><span>What&#x27;s left in inspector-portal/legacy</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-host">Host portal and properties</a>
+<ol>
+<li><a class="" href="../platform/host-portal.html"><span>The host portal page: sorting, paging and the task count</span></a></li>
+<li><a class="" href="../platform/property-form.html"><span>Adding and editing a property: the form and Google address lookup</span></a></li>
+<li><a class="" href="../platform/property-photos.html"><span>Uploading property photos</span></a></li>
+<li><a class="" href="../platform/service-area.html"><span>The service-area check</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-guest">Guest portal</a>
+<ol>
+<li><a class="" href="../platform/guest-search.html"><span>The guest search screen: filters and sorting</span></a></li>
+<li><a class="" href="../platform/guest-map.html"><span>The guest map, clustering and mapBounds</span></a></li>
+<li><a class="" href="../platform/link-search.html"><span>Searching by a pasted Airbnb or VRBO link</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-legal">Legal agreements</a>
+<ol>
+<li><a class="" href="../platform/agreements.html"><span>Agreement versions and the consent rules</span></a></li>
+<li><a class="" href="../platform/signing.html"><span>Signing an agreement</span></a></li>
+<li><a class="" href="../platform/legal-pages.html"><span>The agreements banner and the terms, privacy and confidentiality pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-email">Email</a>
+<ol>
+<li><a class="" href="../platform/email-templates.html"><span>What each email says, and how it reaches SES</span></a></li>
+<li><a class="" href="../platform/reminders.html"><span>Daily reminders and the test route</span></a></li>
+<li><a class="" href="../platform/unsubscribe.html"><span>The unsubscribe page and the referral bonus email</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-verify">ID verification and training sign-in</a>
+<ol>
+<li><a class="" href="../platform/verification.html"><span>Persona ID verification, start to finish</span></a></li>
+<li><a class="" href="../platform/training-signin.html"><span>Signing in to the training sites</span></a></li>
+<li><a class="" href="../platform/training-progress.html"><span>Training progress and completion routes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Data and foundations</span><span class="gg-cnt">18 pages</span></summary>
+<a class="gg-ov" href="../foundations/index.html">Overview</a>
+<a class="gg-gl" href="../foundations/index.html#g-stripe">Stripe extras</a>
+<ol>
+<li><a class="" href="../foundations/connect-status.html"><span>Stripe Connect status</span></a></li>
+<li><a class="" href="../foundations/old-checkouts.html"><span>The older checkouts: subscription, per-property, billing portal</span></a></li>
+<li><a class="" href="../foundations/pricing.html"><span>Where the inspection price comes from</span></a></li>
+<li><a class="" href="../foundations/referrals.html"><span>How referral bonuses work</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-admin">Admin API routes</a>
+<ol>
+<li><a class="" href="../foundations/admin-routes.html"><span>The admin API routes not shown elsewhere</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-db">Database (Supabase)</a>
+<ol>
+<li><a class="" href="../foundations/schema-map.html"><span>Schema map: the 29 tables and how they connect</span></a></li>
+<li><a class="" href="../foundations/views.html"><span>The three views and what they join</span></a></li>
+<li><a class="" href="../foundations/functions-triggers.html"><span>Database functions and triggers</span></a></li>
+<li><a class="" href="../foundations/rls.html"><span>Row-level security, table by table</span></a></li>
+<li><a class="" href="../foundations/buckets.html"><span>Storage buckets and who can read or write each</span></a></li>
+<li><a class="" href="../foundations/migrations.html"><span>Migrations: adding one, applying it, and what they leave out</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-mongo">MongoDB</a>
+<ol>
+<li><a class="" href="../foundations/mongo-connection.html"><span>The MongoDB connection</span></a></li>
+<li><a class="" href="../foundations/mongo-models.html"><span>The MongoDB data models</span></a></li>
+<li><a class="" href="../foundations/inspection-document.html"><span>What an inspection document looks like</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-shell">App shell and UI system</a>
+<ol>
+<li><a class="" href="../foundations/app-layout.html"><span>App-wide setup: providers, header, navigation, footer, 404</span></a></li>
+<li><a class="" href="../foundations/theming.html"><span>Look and feel: theming, CSS variables, shadcn/ui and the search dialog</span></a></li>
+<li><a class="" href="../foundations/shared-habits.html"><span>Shared habits: toasts, ConfirmDialog, tooltips, hooks and utils</span></a></li>
+<li><a class="" href="../foundations/types-constants.html"><span>Types and constants</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Async hooks</span><span class="gg-cnt">133</span></summary>
+<a class="gg-ov" href="../hooks/index.html">Overview: Every use… hook, searchable</a>
+<ol>
+<li><a class="" href="../hooks/companies.html"><span>Companies</span></a></li>
+<li><a class="" href="../hooks/inspections.html"><span>Inspections</span></a></li>
+<li><a class="" href="../hooks/jobs.html"><span>Jobs</span></a></li>
+<li><a class="" href="../hooks/messaging.html"><span>Messaging</span></a></li>
+<li><a class="" href="../hooks/products.html"><span>Products</span></a></li>
+<li><a class="" href="../hooks/profiles.html"><span>Profiles</span></a></li>
+<li><a class="" href="../hooks/properties.html"><span>Properties</span></a></li>
+<li><a class="" href="../hooks/remediations.html"><span>Remediations</span></a></li>
+<li><a class="" href="../hooks/tasks.html"><span>Host tasks</span></a></li>
+<li><a class="" href="../hooks/verification.html"><span>Verification</span></a></li>
+<li><a class="" href="../hooks/admin-promo-codes.html"><span>Promo codes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Cards</span><span class="gg-cnt">18 cards</span></summary>
+<a class="gg-ov" href="../cards/index.html">Overview</a>
+<span class="gg-gl">Guests and properties</span>
+<ol>
+<li><a class="" href="../cards/gcard.html"><span>Guest property card</span></a></li>
+<li><a class="" href="../cards/titlecard.html"><span>Property page title card</span></a></li>
+</ol>
+<span class="gg-gl">Inspector portal</span>
+<ol>
+<li><a class="" href="../cards/portal.html"><span>Inspector portal cards</span></a></li>
+<li><a class="" href="../cards/roadmap.html"><span>Qualification roadmap</span></a></li>
+<li><a class="" href="../cards/training.html"><span>Training card</span></a></li>
+</ol>
+<span class="gg-gl">Company page</span>
+<ol>
+<li><a class="" href="../cards/cotiers.html"><span>Info, contact and compliance</span></a></li>
+<li><a class="" href="../cards/licenses.html"><span>Licenses</span></a></li>
+<li><a class="" href="../cards/team.html"><span>Team members</span></a></li>
+<li><a class="" href="../cards/invites.html"><span>Invitation card</span></a></li>
+</ol>
+<span class="gg-gl">Inspections</span>
+<ol>
+<li><a class="" href="../cards/start.html"><span>Inspection start cards</span></a></li>
+<li><a class="" href="../cards/room.html"><span>Room inspection card</span></a></li>
+<li><a class="" href="../cards/status.html"><span>Inspection status card</span></a></li>
+</ol>
+<span class="gg-gl">Settings</span>
+<ol>
+<li><a class="" href="../cards/setname.html"><span>Name card</span></a></li>
+<li><a class="" href="../cards/photo.html"><span>Profile photo card</span></a></li>
+<li><a class="" href="../cards/verify.html"><span>Verification and companies</span></a></li>
+<li><a class="" href="../cards/legal.html"><span>Legal agreements card</span></a></li>
+</ol>
+<span class="gg-gl">Everything else</span>
+<ol>
+<li><a class="" href="../cards/product.html"><span>Store product card</span></a></li>
+<li><a class="" href="../cards/simple.html"><span>The rest of the cards</span></a></li>
+</ol>
+</details>
+</nav></aside>
+
+<main class="gg-main" id="main">
+
+<nav class="gg-crumbs" aria-label="Breadcrumb"><a href="../index.html">Guide</a><span class="gg-sep">/</span><a href="../inspect/index.html">Inspections</a><span class="gg-sep">/</span><a href="../inspect/index.html#g-review">Review and remediation</a><span class="gg-sep">/</span><span aria-current="page"><a href="disapprove.html">Admin disapproves a remediation</a></span></nav>
+
+<div class="wrap" id="top">
+
+<details class="gg-legend"><summary>Key: step types, status codes and the two databases</summary><div class="legend">
+    <div>
+      <h3>Step types</h3>
+      <div class="chips">
+        <span class="tag k-gate">Check</span>
+        <span class="tag k-read">Supabase read</span>
+        <span class="tag k-write">Supabase write</span>
+        <span class="tag k-side">MongoDB / side effect</span>
+        <span class="tag k-trig">Database trigger</span>
+        <span class="tag k-ask">Open question</span>
+        <span class="tag k-ui">Screen / TanStack / Result</span>
+      </div>
+    </div>
+    <div>
+      <h3>When a check fails, the route returns</h3>
+      <div class="codes">
+        <span>400</span><span>request is missing something or is in the wrong state</span>
+        <span>401</span><span>not logged in (or a bad signature)</span>
+        <span>403</span><span>logged in, but not allowed</span>
+        <span>404</span><span>the inspection, remediation or file doesn't exist</span>
+        <span>409</span><span>the job is already finished, or the version already exists</span>
+        <span>500</span><span>a database write failed</span>
+      </div>
+    </div>
+    <div>
+      <h3>Two databases, two IDs</h3>
+      <p class="note" style="margin:0">Answers, rooms, scores and the report cache live in <b>MongoDB</b> (the <b>inspections</b> collection, a 24-character ObjectId). Supabase keeps a thin <b>inspections</b> row (a number) that jobs, remediations, storage paths and the property views join to. <b>inspection_id_mongo</b> on the Supabase row and <b>supabaseInspectionId</b> on the Mongo document point at each other. URLs use one or the other, so check which one a page expects.</p>
+    </div>
+  </div></details>
+
+
+<section class="panel" id="disapprove">
+  <header class="ph">
+    <span class="num">Client form → server route · POST /api/inspections/remediations/disapprove</span>
+    <h3>Admin disapproves a remediation</h3>
+    <p class="lede">The other half of <a href="../flows/remapprove.html">Admin approves a remediation</a>. Each time a host submits, <b>remediation_submissions</b> gets a numbered round. Disapproving writes the admin's reason onto the latest round and sets the remediation to <b>disapproved</b>, which puts the host's steps back on screen.</p>
+    <div class="files"><span>Files</span><ul><li><code>app/review-inspection/_components/forms/inspector/ApprovalActions.tsx</code></li><li><code>app/review-inspection/_components/forms/inspector/DisapprovalForm.tsx</code></li><li><code>api-clientside/remediations/remediations.ts</code></li><li><code>app/api/inspections/remediations/disapprove/route.ts</code></li><li><code>app/api/inspections/remediations/submit/route.ts</code></li><li><code>app/review-inspection/remediation/_components/HostRemediationView.tsx</code></li></ul></div>
+    
+    <a class="totop" href="index.html#index">↑ Index</a>
+  </header>
+  <div class="split">
+    <div class="codecol"><div class="code" tabindex="0" aria-label="Source code for Admin disapproves a remediation"><div class="file">app/review-inspection/_components/forms/inspector/ApprovalActions.tsx</div>
+<div class="cl" data-k="aa:20"><span class="no">20</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> ApprovalActions({</span></div>
+<div class="cl" data-k="aa:21"><span class="no">21</span><span class="tx">  remediation,</span></div>
+<div class="cl" data-k="aa:22"><span class="no">22</span><span class="tx">  onSuccess,</span></div>
+<div class="cl" data-k="aa:23"><span class="no">23</span><span class="tx">}: ApprovalActionsProps) {</span></div>
+<div class="cl" data-k="aa:24"><span class="no">24</span><span class="tx">  <span class="t-k">const</span> [currentView, setCurrentView] = useState&lt;ActionView&gt;(<span class="t-s">&quot;buttons&quot;</span>);</span></div>
+<div class="cl" data-k="aa:25"><span class="no">25</span><span class="tx"> </span></div>
+<div class="cl" data-k="aa:26"><span class="no">26</span><span class="tx">  <span class="t-k">const</span> canApprove = remediation.status === <span class="t-s">&quot;submitted&quot;</span>;</span></div>
+<div class="cl" data-k="aa:27"><span class="no">27</span><span class="tx">  <span class="t-k">const</span> canDisapprove = remediation.status === <span class="t-s">&quot;submitted&quot;</span>;</span></div>
+<div class="cl" data-k="aa:28"><span class="no">28</span><span class="tx"> </span></div>
+<div class="cl" data-k="aa:29"><span class="no">29</span><span class="tx">  <span class="t-k">const</span> handleSuccess = () =&gt; {</span></div>
+<div class="cl" data-k="aa:30"><span class="no">30</span><span class="tx">    setCurrentView(<span class="t-s">&quot;buttons&quot;</span>); <span class="t-c">// Reset to buttons view</span></span></div>
+<div class="cl" data-k="aa:31"><span class="no">31</span><span class="tx">    onSuccess?.(); <span class="t-c">// Close dialog or trigger parent success</span></span></div>
+<div class="cl" data-k="aa:32"><span class="no">32</span><span class="tx">  };</span></div>
+<div class="cl" data-k="aa:33"><span class="no">33</span><span class="tx"> </span></div>
+<div class="cl" data-k="aa:34"><span class="no">34</span><span class="tx">  <span class="t-k">const</span> handleCancel = () =&gt; {</span></div>
+<div class="cl" data-k="aa:35"><span class="no">35</span><span class="tx">    setCurrentView(<span class="t-s">&quot;buttons&quot;</span>); <span class="t-c">// Return to buttons view</span></span></div>
+<div class="cl" data-k="aa:36"><span class="no">36</span><span class="tx">  };</span></div>
+<div class="cl" data-k="aa:37"><span class="no">37</span><span class="tx"> </span></div>
+<div class="cl" data-k="aa:38"><span class="no">38</span><span class="tx">  <span class="t-c">// Render the appropriate form based on current view</span></span></div>
+<div class="cl" data-k="aa:39"><span class="no">39</span><span class="tx">  <span class="t-k">if</span> (currentView === <span class="t-s">&quot;approve&quot;</span>) {</span></div>
+<div class="cl" data-k="aa:40"><span class="no">40</span><span class="tx">    <span class="t-k">return</span> (</span></div>
+<div class="cl" data-k="aa:41"><span class="no">41</span><span class="tx">      &lt;ApprovalForm</span></div>
+<div class="cl" data-k="aa:42"><span class="no">42</span><span class="tx">        remediation={remediation}</span></div>
+<div class="cl" data-k="aa:43"><span class="no">43</span><span class="tx">        onSuccess={handleSuccess}</span></div>
+<div class="cl" data-k="aa:44"><span class="no">44</span><span class="tx">        onCancel={handleCancel}</span></div>
+<div class="cl" data-k="aa:45"><span class="no">45</span><span class="tx">      /&gt;</span></div>
+<div class="cl" data-k="aa:46"><span class="no">46</span><span class="tx">    );</span></div>
+<div class="cl" data-k="aa:47"><span class="no">47</span><span class="tx">  }</span></div>
+<div class="cl" data-k="aa:48"><span class="no">48</span><span class="tx"> </span></div>
+<div class="cl" data-k="aa:49"><span class="no">49</span><span class="tx">  <span class="t-k">if</span> (currentView === <span class="t-s">&quot;disapprove&quot;</span>) {</span></div>
+<div class="cl" data-k="aa:50"><span class="no">50</span><span class="tx">    <span class="t-k">return</span> (</span></div>
+<div class="cl" data-k="aa:51"><span class="no">51</span><span class="tx">      &lt;DisapprovalForm</span></div>
+<div class="cl" data-k="aa:52"><span class="no">52</span><span class="tx">        remediation={remediation}</span></div>
+<div class="cl" data-k="aa:53"><span class="no">53</span><span class="tx">        onSuccess={handleSuccess}</span></div>
+<div class="cl" data-k="aa:54"><span class="no">54</span><span class="tx">        onCancel={handleCancel}</span></div>
+<div class="cl" data-k="aa:55"><span class="no">55</span><span class="tx">      /&gt;</span></div>
+<div class="cl" data-k="aa:56"><span class="no">56</span><span class="tx">    );</span></div>
+<div class="cl" data-k="aa:57"><span class="no">57</span><span class="tx">  }</span></div>
+<div class="cl" data-k="aa:58"><span class="no">58</span><span class="tx"> </span></div>
+<div class="cl" data-k="aa:59"><span class="no">59</span><span class="tx">  <span class="t-c">// Default view: Action buttons</span></span></div>
+<div class="cl" data-k="aa:60"><span class="no">60</span><span class="tx">  <span class="t-k">return</span> (</span></div>
+<div class="cl" data-k="aa:61"><span class="no">61</span><span class="tx">    &lt;div className=<span class="t-s">&quot;space-y-4 border-t pt-4 mt-4&quot;</span>&gt;</span></div>
+<div class="cl" data-k="aa:62"><span class="no">62</span><span class="tx">      &lt;div className=<span class="t-s">&quot;flex flex-col-reverse gap-2 sm:flex-row sm:justify-end&quot;</span>&gt;</span></div>
+<div class="cl" data-k="aa:63"><span class="no">63</span><span class="tx">        &lt;Button variant=<span class="t-s">&quot;outline&quot;</span> onClick={onSuccess}&gt;</span></div>
+<div class="cl" data-k="aa:64"><span class="no">64</span><span class="tx">          Close</span></div>
+<div class="cl" data-k="aa:65"><span class="no">65</span><span class="tx">        &lt;/Button&gt;</span></div>
+<div class="cl" data-k="aa:66"><span class="no">66</span><span class="tx"> </span></div>
+<div class="cl" data-k="aa:67"><span class="no">67</span><span class="tx">        &lt;Button</span></div>
+<div class="cl" data-k="aa:68"><span class="no">68</span><span class="tx">          onClick={() =&gt; setCurrentView(<span class="t-s">&quot;disapprove&quot;</span>)}</span></div>
+<div class="cl" data-k="aa:69"><span class="no">69</span><span class="tx">          disabled={!canDisapprove}</span></div>
+<div class="cl" data-k="aa:70"><span class="no">70</span><span class="tx">          variant=<span class="t-s">&quot;destructive&quot;</span></span></div>
+<div class="cl" data-k="aa:71"><span class="no">71</span><span class="tx">        &gt;</span></div>
+<div class="cl" data-k="aa:72"><span class="no">72</span><span class="tx">          &lt;XCircle className=<span class="t-s">&quot;mr-2 h-4 w-4&quot;</span> /&gt;</span></div>
+<div class="cl" data-k="aa:73"><span class="no">73</span><span class="tx">          Disapprove</span></div>
+<div class="cl" data-k="aa:74"><span class="no">74</span><span class="tx">        &lt;/Button&gt;</span></div>
+<div class="cl" data-k="aa:75"><span class="no">75</span><span class="tx"> </span></div>
+<div class="cl" data-k="aa:76"><span class="no">76</span><span class="tx">        &lt;Button</span></div>
+<div class="cl" data-k="aa:77"><span class="no">77</span><span class="tx">          onClick={() =&gt; setCurrentView(<span class="t-s">&quot;approve&quot;</span>)}</span></div>
+<div class="cl" data-k="aa:78"><span class="no">78</span><span class="tx">          disabled={!canApprove}</span></div>
+<div class="cl" data-k="aa:79"><span class="no">79</span><span class="tx">          className=<span class="t-s">&quot;bg-[var(--success-foreground)] hover:bg-[var(--success-foreground)]/90&quot;</span></span></div>
+<div class="cl" data-k="aa:80"><span class="no">80</span><span class="tx">        &gt;</span></div>
+<div class="cl" data-k="aa:81"><span class="no">81</span><span class="tx">          &lt;CheckCircle2 className=<span class="t-s">&quot;mr-2 h-4 w-4&quot;</span> /&gt;</span></div>
+<div class="cl" data-k="aa:82"><span class="no">82</span><span class="tx">          Approve Remediation</span></div>
+<div class="cl" data-k="aa:83"><span class="no">83</span><span class="tx">        &lt;/Button&gt;</span></div>
+<div class="cl" data-k="aa:84"><span class="no">84</span><span class="tx">      &lt;/div&gt;</span></div>
+<div class="cl" data-k="aa:85"><span class="no">85</span><span class="tx">    &lt;/div&gt;</span></div>
+<div class="cl" data-k="aa:86"><span class="no">86</span><span class="tx">  );</span></div>
+<div class="cl" data-k="aa:87"><span class="no">87</span><span class="tx">}</span></div>
+<div class="file">app/review-inspection/_components/forms/inspector/DisapprovalForm.tsx</div>
+<div class="cl" data-k="df:19"><span class="no">19</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> DisapprovalForm({</span></div>
+<div class="cl" data-k="df:20"><span class="no">20</span><span class="tx">  remediation,</span></div>
+<div class="cl" data-k="df:21"><span class="no">21</span><span class="tx">  onSuccess,</span></div>
+<div class="cl" data-k="df:22"><span class="no">22</span><span class="tx">  onCancel,</span></div>
+<div class="cl" data-k="df:23"><span class="no">23</span><span class="tx">}: DisapprovalFormProps) {</span></div>
+<div class="cl" data-k="df:24"><span class="no">24</span><span class="tx">  <span class="t-k">const</span> [disapprovalComment, setDisapprovalComment] = useState(<span class="t-s">&quot;&quot;</span>);</span></div>
+<div class="cl" data-k="df:25"><span class="no">25</span><span class="tx">  <span class="t-k">const</span> disapproveRemediationMutation = useDisapproveRemediation();</span></div>
+<div class="cl" data-k="df:26"><span class="no">26</span><span class="tx"> </span></div>
+<div class="cl" data-k="df:27"><span class="no">27</span><span class="tx">  <span class="t-k">const</span> handleSubmit = <span class="t-k">async</span> () =&gt; {</span></div>
+<div class="cl" data-k="df:28"><span class="no">28</span><span class="tx">    <span class="t-k">if</span> (!disapprovalComment.trim()) <span class="t-k">return</span>;</span></div>
+<div class="cl" data-k="df:29"><span class="no">29</span><span class="tx"> </span></div>
+<div class="cl" data-k="df:30"><span class="no">30</span><span class="tx">    <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="df:31"><span class="no">31</span><span class="tx">      <span class="t-k">await</span> disapproveRemediationMutation.mutateAsync({</span></div>
+<div class="cl" data-k="df:32"><span class="no">32</span><span class="tx">        remediationId: remediation.id,</span></div>
+<div class="cl" data-k="df:33"><span class="no">33</span><span class="tx">        inspectorComments: disapprovalComment,</span></div>
+<div class="cl" data-k="df:34"><span class="no">34</span><span class="tx">      });</span></div>
+<div class="cl" data-k="df:35"><span class="no">35</span><span class="tx">      setDisapprovalComment(<span class="t-s">&quot;&quot;</span>); <span class="t-c">// Clear form</span></span></div>
+<div class="cl" data-k="df:36"><span class="no">36</span><span class="tx">      onSuccess?.(); <span class="t-c">// Close dialog</span></span></div>
+<div class="cl" data-k="df:37"><span class="no">37</span><span class="tx">    } <span class="t-k">catch</span> (error) {</span></div>
+<div class="cl" data-k="df:38"><span class="no">38</span><span class="tx">      console.error(<span class="t-s">&quot;Failed to disapprove remediation:&quot;</span>, error);</span></div>
+<div class="cl" data-k="df:39"><span class="no">39</span><span class="tx">    }</span></div>
+<div class="cl" data-k="df:40"><span class="no">40</span><span class="tx">  };</span></div>
+<div class="cl" data-k="df:41"><span class="no">41</span><span class="tx"> </span></div>
+<div class="cl" data-k="df:42"><span class="no">42</span><span class="tx">  <span class="t-k">const</span> canSubmit =</span></div>
+<div class="cl" data-k="df:43"><span class="no">43</span><span class="tx">    remediation.status === <span class="t-s">&quot;submitted&quot;</span> &amp;&amp;</span></div>
+<div class="cl" data-k="df:44"><span class="no">44</span><span class="tx">    !disapproveRemediationMutation.isPending;</span></div>
+<div class="file">api-clientside/remediations/remediations.ts</div>
+<div class="cl" data-k="rm:170"><span class="no">170</span><span class="tx"><span class="t-k">async</span> <span class="t-k">function</span> disapproveRemediation(</span></div>
+<div class="cl" data-k="rm:171"><span class="no">171</span><span class="tx">  remediationId: string,</span></div>
+<div class="cl" data-k="rm:172"><span class="no">172</span><span class="tx">  inspectorComments: string,</span></div>
+<div class="cl" data-k="rm:173"><span class="no">173</span><span class="tx">): Promise&lt;<span class="t-k">void</span>&gt; {</span></div>
+<div class="cl" data-k="rm:174"><span class="no">174</span><span class="tx">  <span class="t-k">const</span> {</span></div>
+<div class="cl" data-k="rm:175"><span class="no">175</span><span class="tx">    data: { session },</span></div>
+<div class="cl" data-k="rm:176"><span class="no">176</span><span class="tx">  } = <span class="t-k">await</span> supabase.auth.getSession();</span></div>
+<div class="cl" data-k="rm:177"><span class="no">177</span><span class="tx"> </span></div>
+<div class="cl" data-k="rm:178"><span class="no">178</span><span class="tx">  <span class="t-k">if</span> (!session?.access_token) {</span></div>
+<div class="cl" data-k="rm:179"><span class="no">179</span><span class="tx">    <span class="t-k">throw</span> <span class="t-k">new</span> Error(<span class="t-s">&quot;No authentication token available&quot;</span>);</span></div>
+<div class="cl" data-k="rm:180"><span class="no">180</span><span class="tx">  }</span></div>
+<div class="cl" data-k="rm:181"><span class="no">181</span><span class="tx"> </span></div>
+<div class="cl" data-k="rm:182"><span class="no">182</span><span class="tx">  <span class="t-k">const</span> response = <span class="t-k">await</span> fetch(<span class="t-s">&quot;/api/inspections/remediations/disapprove&quot;</span>, {</span></div>
+<div class="cl" data-k="rm:183"><span class="no">183</span><span class="tx">    method: <span class="t-s">&quot;POST&quot;</span>,</span></div>
+<div class="cl" data-k="rm:184"><span class="no">184</span><span class="tx">    headers: {</span></div>
+<div class="cl" data-k="rm:185"><span class="no">185</span><span class="tx">      <span class="t-s">&quot;Content-Type&quot;</span>: <span class="t-s">&quot;application/json&quot;</span>,</span></div>
+<div class="cl" data-k="rm:186"><span class="no">186</span><span class="tx">      Authorization: <span class="t-s">`Bearer ${session.access_token}`</span>,</span></div>
+<div class="cl" data-k="rm:187"><span class="no">187</span><span class="tx">    },</span></div>
+<div class="cl" data-k="rm:188"><span class="no">188</span><span class="tx">    body: JSON.stringify({ remediationId, inspectorComments }),</span></div>
+<div class="cl" data-k="rm:189"><span class="no">189</span><span class="tx">  });</span></div>
+<div class="cl" data-k="rm:190"><span class="no">190</span><span class="tx"> </span></div>
+<div class="cl" data-k="rm:191"><span class="no">191</span><span class="tx">  <span class="t-k">if</span> (!response.ok) {</span></div>
+<div class="cl" data-k="rm:192"><span class="no">192</span><span class="tx">    <span class="t-k">const</span> errorData = <span class="t-k">await</span> response.json();</span></div>
+<div class="cl" data-k="rm:193"><span class="no">193</span><span class="tx">    <span class="t-k">throw</span> <span class="t-k">new</span> Error(errorData.error || <span class="t-s">&quot;Failed to disapprove remediation&quot;</span>);</span></div>
+<div class="cl" data-k="rm:194"><span class="no">194</span><span class="tx">  }</span></div>
+<div class="cl" data-k="rm:195"><span class="no">195</span><span class="tx">}</span></div>
+<div class="cl" data-k="rm:196"><span class="no">196</span><span class="tx"> </span></div>
+<div class="cl" data-k="rm:197"><span class="no">197</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> useDisapproveRemediation() {</span></div>
+<div class="cl" data-k="rm:198"><span class="no">198</span><span class="tx">  <span class="t-k">const</span> queryClient = useQueryClient();</span></div>
+<div class="cl" data-k="rm:199"><span class="no">199</span><span class="tx"> </span></div>
+<div class="cl" data-k="rm:200"><span class="no">200</span><span class="tx">  <span class="t-k">return</span> useMutation({</span></div>
+<div class="cl" data-k="rm:201"><span class="no">201</span><span class="tx">    mutationFn: ({</span></div>
+<div class="cl" data-k="rm:202"><span class="no">202</span><span class="tx">      remediationId,</span></div>
+<div class="cl" data-k="rm:203"><span class="no">203</span><span class="tx">      inspectorComments,</span></div>
+<div class="cl" data-k="rm:204"><span class="no">204</span><span class="tx">    }: {</span></div>
+<div class="cl" data-k="rm:205"><span class="no">205</span><span class="tx">      remediationId: string;</span></div>
+<div class="cl" data-k="rm:206"><span class="no">206</span><span class="tx">      inspectorComments: string;</span></div>
+<div class="cl" data-k="rm:207"><span class="no">207</span><span class="tx">    }) =&gt; disapproveRemediation(remediationId, inspectorComments),</span></div>
+<div class="cl" data-k="rm:208"><span class="no">208</span><span class="tx">    onSuccess: () =&gt; {</span></div>
+<div class="cl" data-k="rm:209"><span class="no">209</span><span class="tx">      queryClient.invalidateQueries({ queryKey: [<span class="t-s">&quot;remediations&quot;</span>] });</span></div>
+<div class="cl" data-k="rm:210"><span class="no">210</span><span class="tx">    },</span></div>
+<div class="cl" data-k="rm:211"><span class="no">211</span><span class="tx">  });</span></div>
+<div class="cl" data-k="rm:212"><span class="no">212</span><span class="tx">}</span></div>
+<div class="file">app/api/inspections/remediations/disapprove/route.ts</div>
+<div class="cl" data-k="dr:1"><span class="no">1</span><span class="tx">/**</span></div>
+<div class="cl" data-k="dr:2"><span class="no">2</span><span class="tx"> * DISAPPROVE REMEDIATION API ROUTE</span></div>
+<div class="cl" data-k="dr:3"><span class="no">3</span><span class="tx"> * Handles disapproval (rejection) of a remediation by a platform admin.</span></div>
+<div class="cl" data-k="dr:4"><span class="no">4</span><span class="tx"> * Sets status to &quot;disapproved&quot; and records the review in the</span></div>
+<div class="cl" data-k="dr:5"><span class="no">5</span><span class="tx"> * remediation_submissions history table so the host can see feedback</span></div>
+<div class="cl" data-k="dr:6"><span class="no">6</span><span class="tx"> * and resubmit.</span></div>
+<div class="cl" data-k="dr:7"><span class="no">7</span><span class="tx"> *</span></div>
+<div class="cl" data-k="dr:8"><span class="no">8</span><span class="tx"> * Uses supabaseAdmin to bypass the broken trigger that still references</span></div>
+<div class="cl" data-k="dr:9"><span class="no">9</span><span class="tx"> * the removed is_inspector column. Auth + role checks are done in code.</span></div>
+<div class="cl" data-k="dr:10"><span class="no">10</span><span class="tx"> */</span></div>
+<div class="cl" data-k="dr:11"><span class="no">11</span><span class="tx"> </span></div>
+<div class="cl" data-k="dr:12"><span class="no">12</span><span class="tx"><span class="t-k">import</span> { NextRequest, NextResponse } <span class="t-k">from</span> <span class="t-s">&quot;next/server&quot;</span>;</span></div>
+<div class="cl" data-k="dr:13"><span class="no">13</span><span class="tx"><span class="t-k">import</span> { supabaseAdmin } <span class="t-k">from</span> <span class="t-s">&quot;@/lib/utils/supabaseServer&quot;</span>;</span></div>
+<div class="cl" data-k="dr:14"><span class="no">14</span><span class="tx"><span class="t-k">import</span> { authenticateApiRequest } <span class="t-k">from</span> <span class="t-s">&quot;@/app/api/auth-utils&quot;</span>;</span></div>
+<div class="cl" data-k="dr:15"><span class="no">15</span><span class="tx"><span class="t-k">import</span> { isPlatformAdmin } <span class="t-k">from</span> <span class="t-s">&quot;@/lib/utils/userRoles.server&quot;</span>;</span></div>
+<div class="cl" data-k="dr:16"><span class="no">16</span><span class="tx"> </span></div>
+<div class="cl" data-k="dr:17"><span class="no">17</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> POST(request: NextRequest) {</span></div>
+<div class="cl" data-k="dr:18"><span class="no">18</span><span class="tx">  <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="dr:19"><span class="no">19</span><span class="tx">    <span class="t-c">// Authentication</span></span></div>
+<div class="cl" data-k="dr:20"><span class="no">20</span><span class="tx">    <span class="t-k">const</span> auth = <span class="t-k">await</span> authenticateApiRequest(request);</span></div>
+<div class="cl" data-k="dr:21"><span class="no">21</span><span class="tx">    <span class="t-k">if</span> (!auth.success) <span class="t-k">return</span> auth.response;</span></div>
+<div class="cl" data-k="dr:22"><span class="no">22</span><span class="tx"> </span></div>
+<div class="cl" data-k="dr:23"><span class="no">23</span><span class="tx">    <span class="t-c">// Verify user is a platform admin</span></span></div>
+<div class="cl" data-k="dr:24"><span class="no">24</span><span class="tx">    <span class="t-k">const</span> isAdmin = <span class="t-k">await</span> isPlatformAdmin(auth.user.id);</span></div>
+<div class="cl" data-k="dr:25"><span class="no">25</span><span class="tx"> </span></div>
+<div class="cl" data-k="dr:26"><span class="no">26</span><span class="tx">    <span class="t-k">if</span> (!isAdmin) {</span></div>
+<div class="cl" data-k="dr:27"><span class="no">27</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="dr:28"><span class="no">28</span><span class="tx">        {</span></div>
+<div class="cl" data-k="dr:29"><span class="no">29</span><span class="tx">          error: <span class="t-s">&quot;Only platform administrators can disapprove remediations&quot;</span>,</span></div>
+<div class="cl" data-k="dr:30"><span class="no">30</span><span class="tx">        },</span></div>
+<div class="cl" data-k="dr:31"><span class="no">31</span><span class="tx">        { status: <span class="t-n">403</span> },</span></div>
+<div class="cl" data-k="dr:32"><span class="no">32</span><span class="tx">      );</span></div>
+<div class="cl" data-k="dr:33"><span class="no">33</span><span class="tx">    }</span></div>
+<div class="cl" data-k="dr:34"><span class="no">34</span><span class="tx"> </span></div>
+<div class="cl" data-k="dr:35"><span class="no">35</span><span class="tx">    <span class="t-k">const</span> { remediationId, inspectorComments } = <span class="t-k">await</span> request.json();</span></div>
+<div class="cl" data-k="dr:36"><span class="no">36</span><span class="tx"> </span></div>
+<div class="cl" data-k="dr:37"><span class="no">37</span><span class="tx">    <span class="t-k">if</span> (!remediationId || !inspectorComments?.trim()) {</span></div>
+<div class="cl" data-k="dr:38"><span class="no">38</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="dr:39"><span class="no">39</span><span class="tx">        {</span></div>
+<div class="cl" data-k="dr:40"><span class="no">40</span><span class="tx">          error:</span></div>
+<div class="cl" data-k="dr:41"><span class="no">41</span><span class="tx">            <span class="t-s">&quot;Missing required fields: remediationId and inspectorComments are required&quot;</span>,</span></div>
+<div class="cl" data-k="dr:42"><span class="no">42</span><span class="tx">        },</span></div>
+<div class="cl" data-k="dr:43"><span class="no">43</span><span class="tx">        { status: <span class="t-n">400</span> },</span></div>
+<div class="cl" data-k="dr:44"><span class="no">44</span><span class="tx">      );</span></div>
+<div class="cl" data-k="dr:45"><span class="no">45</span><span class="tx">    }</span></div>
+<div class="cl" data-k="dr:46"><span class="no">46</span><span class="tx"> </span></div>
+<div class="cl" data-k="dr:47"><span class="no">47</span><span class="tx">    <span class="t-c">// Verify remediation exists and is in submitted state</span></span></div>
+<div class="cl" data-k="dr:48"><span class="no">48</span><span class="tx">    <span class="t-k">const</span> { data: remediation, error: fetchError } = <span class="t-k">await</span> supabaseAdmin</span></div>
+<div class="cl" data-k="dr:49"><span class="no">49</span><span class="tx">      <span class="t-m">.from</span>(<span class="t-s">&quot;remediations&quot;</span>)</span></div>
+<div class="cl" data-k="dr:50"><span class="no">50</span><span class="tx">      <span class="t-m">.select</span>(<span class="t-s">&quot;id, status&quot;</span>)</span></div>
+<div class="cl" data-k="dr:51"><span class="no">51</span><span class="tx">      <span class="t-m">.eq</span>(<span class="t-s">&quot;id&quot;</span>, remediationId)</span></div>
+<div class="cl" data-k="dr:52"><span class="no">52</span><span class="tx">      <span class="t-m">.single</span>();</span></div>
+<div class="cl" data-k="dr:53"><span class="no">53</span><span class="tx"> </span></div>
+<div class="cl" data-k="dr:54"><span class="no">54</span><span class="tx">    <span class="t-k">if</span> (fetchError || !remediation) {</span></div>
+<div class="cl" data-k="dr:55"><span class="no">55</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="dr:56"><span class="no">56</span><span class="tx">        { error: <span class="t-s">&quot;Remediation not found&quot;</span> },</span></div>
+<div class="cl" data-k="dr:57"><span class="no">57</span><span class="tx">        { status: <span class="t-n">404</span> },</span></div>
+<div class="cl" data-k="dr:58"><span class="no">58</span><span class="tx">      );</span></div>
+<div class="cl" data-k="dr:59"><span class="no">59</span><span class="tx">    }</span></div>
+<div class="cl" data-k="dr:60"><span class="no">60</span><span class="tx"> </span></div>
+<div class="cl" data-k="dr:61"><span class="no">61</span><span class="tx">    <span class="t-k">if</span> (remediation.status !== <span class="t-s">&quot;submitted&quot;</span>) {</span></div>
+<div class="cl" data-k="dr:62"><span class="no">62</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="dr:63"><span class="no">63</span><span class="tx">        {</span></div>
+<div class="cl" data-k="dr:64"><span class="no">64</span><span class="tx">          error: <span class="t-s">`Cannot disapprove a remediation with status &quot;${remediation.status}&quot;. Only submitted remediations can be disapproved.`</span>,</span></div>
+<div class="cl" data-k="dr:65"><span class="no">65</span><span class="tx">        },</span></div>
+<div class="cl" data-k="dr:66"><span class="no">66</span><span class="tx">        { status: <span class="t-n">400</span> },</span></div>
+<div class="cl" data-k="dr:67"><span class="no">67</span><span class="tx">      );</span></div>
+<div class="cl" data-k="dr:68"><span class="no">68</span><span class="tx">    }</span></div>
+<div class="cl" data-k="dr:69"><span class="no">69</span><span class="tx"> </span></div>
+<div class="cl" data-k="dr:70"><span class="no">70</span><span class="tx">    <span class="t-c">// Record the review on the latest submission round</span></span></div>
+<div class="cl" data-k="dr:71"><span class="no">71</span><span class="tx">    <span class="t-k">const</span> { data: latestSubmission, error: submissionFetchError } =</span></div>
+<div class="cl" data-k="dr:72"><span class="no">72</span><span class="tx">      <span class="t-k">await</span> supabaseAdmin</span></div>
+<div class="cl" data-k="dr:73"><span class="no">73</span><span class="tx">        <span class="t-m">.from</span>(<span class="t-s">&quot;remediation_submissions&quot;</span>)</span></div>
+<div class="cl" data-k="dr:74"><span class="no">74</span><span class="tx">        <span class="t-m">.select</span>(<span class="t-s">&quot;id&quot;</span>)</span></div>
+<div class="cl" data-k="dr:75"><span class="no">75</span><span class="tx">        <span class="t-m">.eq</span>(<span class="t-s">&quot;remediation_id&quot;</span>, remediationId)</span></div>
+<div class="cl" data-k="dr:76"><span class="no">76</span><span class="tx">        <span class="t-m">.order</span>(<span class="t-s">&quot;round&quot;</span>, { ascending: <span class="t-k">false</span> })</span></div>
+<div class="cl" data-k="dr:77"><span class="no">77</span><span class="tx">        <span class="t-m">.limit</span>(<span class="t-n">1</span>)</span></div>
+<div class="cl" data-k="dr:78"><span class="no">78</span><span class="tx">        <span class="t-m">.single</span>();</span></div>
+<div class="cl" data-k="dr:79"><span class="no">79</span><span class="tx"> </span></div>
+<div class="cl" data-k="dr:80"><span class="no">80</span><span class="tx">    <span class="t-k">if</span> (submissionFetchError || !latestSubmission) {</span></div>
+<div class="cl" data-k="dr:81"><span class="no">81</span><span class="tx">      console.error(</span></div>
+<div class="cl" data-k="dr:82"><span class="no">82</span><span class="tx">        <span class="t-s">&quot;❌ No submission record found for remediation:&quot;</span>,</span></div>
+<div class="cl" data-k="dr:83"><span class="no">83</span><span class="tx">        remediationId,</span></div>
+<div class="cl" data-k="dr:84"><span class="no">84</span><span class="tx">      );</span></div>
+<div class="cl" data-k="dr:85"><span class="no">85</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="dr:86"><span class="no">86</span><span class="tx">        { error: <span class="t-s">&quot;No submission record found for this remediation&quot;</span> },</span></div>
+<div class="cl" data-k="dr:87"><span class="no">87</span><span class="tx">        { status: <span class="t-n">404</span> },</span></div>
+<div class="cl" data-k="dr:88"><span class="no">88</span><span class="tx">      );</span></div>
+<div class="cl" data-k="dr:89"><span class="no">89</span><span class="tx">    }</span></div>
+<div class="cl" data-k="dr:90"><span class="no">90</span><span class="tx"> </span></div>
+<div class="cl" data-k="dr:91"><span class="no">91</span><span class="tx">    <span class="t-k">const</span> { error: submissionUpdateError } = <span class="t-k">await</span> supabaseAdmin</span></div>
+<div class="cl" data-k="dr:92"><span class="no">92</span><span class="tx">      <span class="t-m">.from</span>(<span class="t-s">&quot;remediation_submissions&quot;</span>)</span></div>
+<div class="cl" data-k="dr:93"><span class="no">93</span><span class="tx">      <span class="t-m">.update</span>({</span></div>
+<div class="cl" data-k="dr:94"><span class="no">94</span><span class="tx">        review_comment: inspectorComments.trim(),</span></div>
+<div class="cl" data-k="dr:95"><span class="no">95</span><span class="tx">        outcome: <span class="t-s">&quot;disapproved&quot;</span>,</span></div>
+<div class="cl" data-k="dr:96"><span class="no">96</span><span class="tx">        reviewed_at: <span class="t-k">new</span> Date().toISOString(),</span></div>
+<div class="cl" data-k="dr:97"><span class="no">97</span><span class="tx">      })</span></div>
+<div class="cl" data-k="dr:98"><span class="no">98</span><span class="tx">      <span class="t-m">.eq</span>(<span class="t-s">&quot;id&quot;</span>, latestSubmission.id);</span></div>
+<div class="cl" data-k="dr:99"><span class="no">99</span><span class="tx"> </span></div>
+<div class="cl" data-k="dr:100"><span class="no">100</span><span class="tx">    <span class="t-k">if</span> (submissionUpdateError) {</span></div>
+<div class="cl" data-k="dr:101"><span class="no">101</span><span class="tx">      console.error(</span></div>
+<div class="cl" data-k="dr:102"><span class="no">102</span><span class="tx">        <span class="t-s">&quot;❌ Error updating submission record:&quot;</span>,</span></div>
+<div class="cl" data-k="dr:103"><span class="no">103</span><span class="tx">        submissionUpdateError,</span></div>
+<div class="cl" data-k="dr:104"><span class="no">104</span><span class="tx">      );</span></div>
+<div class="cl" data-k="dr:105"><span class="no">105</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="dr:106"><span class="no">106</span><span class="tx">        { error: <span class="t-s">&quot;Failed to record disapproval feedback&quot;</span> },</span></div>
+<div class="cl" data-k="dr:107"><span class="no">107</span><span class="tx">        { status: <span class="t-n">500</span> },</span></div>
+<div class="cl" data-k="dr:108"><span class="no">108</span><span class="tx">      );</span></div>
+<div class="cl" data-k="dr:109"><span class="no">109</span><span class="tx">    }</span></div>
+<div class="cl" data-k="dr:110"><span class="no">110</span><span class="tx"> </span></div>
+<div class="cl" data-k="dr:111"><span class="no">111</span><span class="tx">    <span class="t-c">// Update remediation status to disapproved</span></span></div>
+<div class="cl" data-k="dr:112"><span class="no">112</span><span class="tx">    <span class="t-k">const</span> { error: updateError } = <span class="t-k">await</span> supabaseAdmin</span></div>
+<div class="cl" data-k="dr:113"><span class="no">113</span><span class="tx">      <span class="t-m">.from</span>(<span class="t-s">&quot;remediations&quot;</span>)</span></div>
+<div class="cl" data-k="dr:114"><span class="no">114</span><span class="tx">      <span class="t-m">.update</span>({ status: <span class="t-s">&quot;disapproved&quot;</span> })</span></div>
+<div class="cl" data-k="dr:115"><span class="no">115</span><span class="tx">      <span class="t-m">.eq</span>(<span class="t-s">&quot;id&quot;</span>, remediationId);</span></div>
+<div class="cl" data-k="dr:116"><span class="no">116</span><span class="tx"> </span></div>
+<div class="cl" data-k="dr:117"><span class="no">117</span><span class="tx">    <span class="t-k">if</span> (updateError) {</span></div>
+<div class="cl" data-k="dr:118"><span class="no">118</span><span class="tx">      console.error(<span class="t-s">&quot;❌ Error disapproving remediation:&quot;</span>, updateError);</span></div>
+<div class="cl" data-k="dr:119"><span class="no">119</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="dr:120"><span class="no">120</span><span class="tx">        { error: <span class="t-s">&quot;Failed to disapprove remediation&quot;</span> },</span></div>
+<div class="cl" data-k="dr:121"><span class="no">121</span><span class="tx">        { status: <span class="t-n">500</span> },</span></div>
+<div class="cl" data-k="dr:122"><span class="no">122</span><span class="tx">      );</span></div>
+<div class="cl" data-k="dr:123"><span class="no">123</span><span class="tx">    }</span></div>
+<div class="cl" data-k="dr:124"><span class="no">124</span><span class="tx"> </span></div>
+<div class="cl" data-k="dr:125"><span class="no">125</span><span class="tx">    console.log(<span class="t-s">`✅ Remediation ${remediationId} disapproved by inspector`</span>);</span></div>
+<div class="cl" data-k="dr:126"><span class="no">126</span><span class="tx"> </span></div>
+<div class="cl" data-k="dr:127"><span class="no">127</span><span class="tx">    <span class="t-k">return</span> NextResponse.json({</span></div>
+<div class="cl" data-k="dr:128"><span class="no">128</span><span class="tx">      success: <span class="t-k">true</span>,</span></div>
+<div class="cl" data-k="dr:129"><span class="no">129</span><span class="tx">      message: <span class="t-s">&quot;Remediation disapproved and returned to host&quot;</span>,</span></div>
+<div class="cl" data-k="dr:130"><span class="no">130</span><span class="tx">    });</span></div>
+<div class="cl" data-k="dr:131"><span class="no">131</span><span class="tx">  } <span class="t-k">catch</span> (error) {</span></div>
+<div class="cl" data-k="dr:132"><span class="no">132</span><span class="tx">    console.error(<span class="t-s">&quot;❌ Error disapproving remediation:&quot;</span>, error);</span></div>
+<div class="cl" data-k="dr:133"><span class="no">133</span><span class="tx">    <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="dr:134"><span class="no">134</span><span class="tx">      {</span></div>
+<div class="cl" data-k="dr:135"><span class="no">135</span><span class="tx">        error:</span></div>
+<div class="cl" data-k="dr:136"><span class="no">136</span><span class="tx">          error <span class="t-k">instanceof</span> Error</span></div>
+<div class="cl" data-k="dr:137"><span class="no">137</span><span class="tx">            ? error.message</span></div>
+<div class="cl" data-k="dr:138"><span class="no">138</span><span class="tx">            : <span class="t-s">&quot;Failed to disapprove remediation&quot;</span>,</span></div>
+<div class="cl" data-k="dr:139"><span class="no">139</span><span class="tx">      },</span></div>
+<div class="cl" data-k="dr:140"><span class="no">140</span><span class="tx">      { status: <span class="t-n">500</span> },</span></div>
+<div class="cl" data-k="dr:141"><span class="no">141</span><span class="tx">    );</span></div>
+<div class="cl" data-k="dr:142"><span class="no">142</span><span class="tx">  }</span></div>
+<div class="cl" data-k="dr:143"><span class="no">143</span><span class="tx">}</span></div>
+<div class="file">supabase/migrations/20260417000000_create_remediation_submissions.sql</div>
+<div class="cl" data-k="sm:5"><span class="no">5</span><span class="tx"><span class="t-k">CREATE</span> <span class="t-k">TABLE</span> <span class="t-s">&quot;public&quot;</span>.<span class="t-s">&quot;remediation_submissions&quot;</span> (</span></div>
+<div class="cl" data-k="sm:6"><span class="no">6</span><span class="tx">  <span class="t-s">&quot;id&quot;</span> uuid PRIMARY KEY DEFAULT gen_random_uuid(),</span></div>
+<div class="cl" data-k="sm:7"><span class="no">7</span><span class="tx">  <span class="t-s">&quot;remediation_id&quot;</span> bigint <span class="t-k">NOT</span> <span class="t-k">NULL</span> REFERENCES <span class="t-s">&quot;public&quot;</span>.<span class="t-s">&quot;remediations&quot;</span>(<span class="t-s">&quot;id&quot;</span>) <span class="t-k">ON</span> <span class="t-k">DELETE</span> CASCADE,</span></div>
+<div class="cl" data-k="sm:8"><span class="no">8</span><span class="tx">  <span class="t-s">&quot;round&quot;</span> integer <span class="t-k">NOT</span> <span class="t-k">NULL</span> DEFAULT <span class="t-n">1</span>,</span></div>
+<div class="cl" data-k="sm:9"><span class="no">9</span><span class="tx"> </span></div>
+<div class="cl" data-k="sm:10"><span class="no">10</span><span class="tx">  <span class="t-c">-- Host submission data</span></span></div>
+<div class="cl" data-k="sm:11"><span class="no">11</span><span class="tx">  <span class="t-s">&quot;host_comments&quot;</span> text <span class="t-k">NOT</span> <span class="t-k">NULL</span>,</span></div>
+<div class="cl" data-k="sm:12"><span class="no">12</span><span class="tx">  <span class="t-s">&quot;dependent_answers&quot;</span> jsonb,</span></div>
+<div class="cl" data-k="sm:13"><span class="no">13</span><span class="tx">  <span class="t-s">&quot;submitted_at&quot;</span> timestamptz <span class="t-k">NOT</span> <span class="t-k">NULL</span> DEFAULT now(),</span></div>
+<div class="cl" data-k="sm:14"><span class="no">14</span><span class="tx"> </span></div>
+<div class="cl" data-k="sm:15"><span class="no">15</span><span class="tx">  <span class="t-c">-- Inspector review (filled when reviewed)</span></span></div>
+<div class="cl" data-k="sm:16"><span class="no">16</span><span class="tx">  <span class="t-s">&quot;review_comment&quot;</span> text,</span></div>
+<div class="cl" data-k="sm:17"><span class="no">17</span><span class="tx">  <span class="t-s">&quot;reviewed_at&quot;</span> timestamptz,</span></div>
+<div class="cl" data-k="sm:18"><span class="no">18</span><span class="tx">  <span class="t-s">&quot;outcome&quot;</span> text <span class="t-k">CHECK</span> (<span class="t-s">&quot;outcome&quot;</span> IN (<span class="t-s">&#x27;approved&#x27;</span>, <span class="t-s">&#x27;disapproved&#x27;</span>)),</span></div>
+<div class="cl" data-k="sm:19"><span class="no">19</span><span class="tx"> </span></div>
+<div class="cl" data-k="sm:20"><span class="no">20</span><span class="tx">  CONSTRAINT <span class="t-s">&quot;unique_remediation_round&quot;</span> UNIQUE (<span class="t-s">&quot;remediation_id&quot;</span>, <span class="t-s">&quot;round&quot;</span>)</span></div>
+<div class="file">app/api/inspections/remediations/submit/route.ts</div>
+<div class="cl" data-k="sr:49"><span class="no">49</span><span class="tx">    <span class="t-k">if</span> (</span></div>
+<div class="cl" data-k="sr:50"><span class="no">50</span><span class="tx">      remediation.status !== <span class="t-s">&quot;in_progress&quot;</span> &amp;&amp;</span></div>
+<div class="cl" data-k="sr:51"><span class="no">51</span><span class="tx">      remediation.status !== <span class="t-s">&quot;disapproved&quot;</span></span></div>
+<div class="cl" data-k="sr:52"><span class="no">52</span><span class="tx">    ) {</span></div>
+<div class="cl" data-k="sr:53"><span class="no">53</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="sr:54"><span class="no">54</span><span class="tx">        { error: <span class="t-s">&quot;Remediation is not in a submittable state&quot;</span> },</span></div>
+<div class="cl" data-k="sr:55"><span class="no">55</span><span class="tx">        { status: <span class="t-n">400</span> },</span></div>
+<div class="cl" data-k="sr:56"><span class="no">56</span><span class="tx">      );</span></div>
+<div class="cl" data-k="sr:57"><span class="no">57</span><span class="tx">    }</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="sr:103"><span class="no">103</span><span class="tx">    <span class="t-c">// Determine next round number</span></span></div>
+<div class="cl" data-k="sr:104"><span class="no">104</span><span class="tx">    <span class="t-k">const</span> { data: existingSubmissions } = <span class="t-k">await</span> supabaseAdmin</span></div>
+<div class="cl" data-k="sr:105"><span class="no">105</span><span class="tx">      <span class="t-m">.from</span>(<span class="t-s">&quot;remediation_submissions&quot;</span>)</span></div>
+<div class="cl" data-k="sr:106"><span class="no">106</span><span class="tx">      <span class="t-m">.select</span>(<span class="t-s">&quot;round&quot;</span>)</span></div>
+<div class="cl" data-k="sr:107"><span class="no">107</span><span class="tx">      <span class="t-m">.eq</span>(<span class="t-s">&quot;remediation_id&quot;</span>, remediationId)</span></div>
+<div class="cl" data-k="sr:108"><span class="no">108</span><span class="tx">      <span class="t-m">.order</span>(<span class="t-s">&quot;round&quot;</span>, { ascending: <span class="t-k">false</span> })</span></div>
+<div class="cl" data-k="sr:109"><span class="no">109</span><span class="tx">      <span class="t-m">.limit</span>(<span class="t-n">1</span>);</span></div>
+<div class="cl" data-k="sr:110"><span class="no">110</span><span class="tx"> </span></div>
+<div class="cl" data-k="sr:111"><span class="no">111</span><span class="tx">    <span class="t-k">const</span> nextRound = (existingSubmissions?.[<span class="t-n">0</span>]?.round ?? <span class="t-n">0</span>) + <span class="t-n">1</span>;</span></div>
+<div class="cl" data-k="sr:112"><span class="no">112</span><span class="tx"> </span></div>
+<div class="cl" data-k="sr:113"><span class="no">113</span><span class="tx">    <span class="t-c">// Insert submission history record</span></span></div>
+<div class="cl" data-k="sr:114"><span class="no">114</span><span class="tx">    <span class="t-k">const</span> submissionData: Record&lt;string, unknown&gt; = {</span></div>
+<div class="cl" data-k="sr:115"><span class="no">115</span><span class="tx">      remediation_id: remediationId,</span></div>
+<div class="cl" data-k="sr:116"><span class="no">116</span><span class="tx">      round: nextRound,</span></div>
+<div class="cl" data-k="sr:117"><span class="no">117</span><span class="tx">      host_comments: hostComments || <span class="t-s">&quot;&quot;</span>,</span></div>
+<div class="cl" data-k="sr:118"><span class="no">118</span><span class="tx">    };</span></div>
+<div class="cl" data-k="sr:119"><span class="no">119</span><span class="tx"> </span></div>
+<div class="cl" data-k="sr:120"><span class="no">120</span><span class="tx">    <span class="t-k">if</span> (dependentAnswers &amp;&amp; Object.keys(dependentAnswers).length &gt; <span class="t-n">0</span>) {</span></div>
+<div class="file">app/review-inspection/remediation/_components/HostRemediationView.tsx</div>
+<div class="cl" data-k="hv:112"><span class="no">112</span><span class="tx">  <span class="t-k">const</span> isInProgress =</span></div>
+<div class="cl" data-k="hv:113"><span class="no">113</span><span class="tx">    remediation.status === <span class="t-s">&quot;in_progress&quot;</span> ||</span></div>
+<div class="cl" data-k="hv:114"><span class="no">114</span><span class="tx">    remediation.status === <span class="t-s">&quot;disapproved&quot;</span>;</span></div>
+<div class="cl" data-k="hv:115"><span class="no">115</span><span class="tx">  <span class="t-k">const</span> statusLabel = remediation.status.replace(<span class="t-s">&quot;_&quot;</span>, <span class="t-s">&quot; &quot;</span>);</span></div>
+<div class="cl" data-k="hv:116"><span class="no">116</span><span class="tx">  <span class="t-k">const</span> hasProducts = (remediation.product_ids?.length ?? <span class="t-n">0</span>) &gt; <span class="t-n">0</span>;</span></div>
+<div class="cl" data-k="hv:117"><span class="no">117</span><span class="tx">  <span class="t-k">const</span> isMultipleProducts = (remediation.product_ids?.length ?? <span class="t-n">0</span>) &gt; <span class="t-n">1</span>;</span></div>
+<div class="cl" data-k="hv:118"><span class="no">118</span><span class="tx">  <span class="t-k">const</span> productOffset = hasProducts ? <span class="t-n">1</span> : <span class="t-n">0</span>;</span></div>
+<div class="cl" data-k="hv:119"><span class="no">119</span><span class="tx"> </span></div>
+<div class="cl" data-k="hv:120"><span class="no">120</span><span class="tx">  <span class="t-k">const</span> { data: submissions } = useRemediationSubmissions(remediation.id);</span></div>
+<div class="cl" data-k="hv:121"><span class="no">121</span><span class="tx">  <span class="t-k">const</span> disapprovedSubmissions = (submissions ?? [])<span class="t-m">.filter</span>(</span></div>
+<div class="cl" data-k="hv:122"><span class="no">122</span><span class="tx">    (s) =&gt; s.outcome === <span class="t-s">&quot;disapproved&quot;</span>,</span></div>
+<div class="cl" data-k="hv:123"><span class="no">123</span><span class="tx">  );</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="hv:188"><span class="no">188</span><span class="tx">      {/* ─── Submission history (disapproval rounds) ─── */}</span></div>
+<div class="cl" data-k="hv:189"><span class="no">189</span><span class="tx">      {disapprovedSubmissions.length &gt; <span class="t-n">0</span> &amp;&amp; (</span></div>
+<div class="cl" data-k="hv:190"><span class="no">190</span><span class="tx">        &lt;div className=<span class="t-s">&quot;space-y-3&quot;</span>&gt;</span></div>
+<div class="cl" data-k="hv:191"><span class="no">191</span><span class="tx">          {disapprovedSubmissions.map((submission) =&gt; (</span></div>
+<div class="cl" data-k="hv:192"><span class="no">192</span><span class="tx">            &lt;div</span></div>
+<div class="cl" data-k="hv:193"><span class="no">193</span><span class="tx">              key={submission.id}</span></div>
+<div class="cl" data-k="hv:194"><span class="no">194</span><span class="tx">              className=<span class="t-s">&quot;rounded-lg border border-[var(--danger-border)] overflow-hidden&quot;</span></span></div>
+<div class="cl" data-k="hv:195"><span class="no">195</span><span class="tx">            &gt;</span></div>
+<div class="cl" data-k="hv:196"><span class="no">196</span><span class="tx">              {/* What the host submitted that round */}</span></div>
+<div class="cl" data-k="hv:197"><span class="no">197</span><span class="tx">              &lt;div className=<span class="t-s">&quot;flex gap-3 p-4 bg-muted/30 border-[var(--danger-border)] border-b&quot;</span>&gt;</span></div>
+<div class="cl" data-k="hv:198"><span class="no">198</span><span class="tx">                &lt;Send className=<span class="t-s">&quot;h-4 w-4 text-foreground flex-shrink-0 mt-0.5&quot;</span> /&gt;</span></div>
+<div class="cl" data-k="hv:199"><span class="no">199</span><span class="tx">                &lt;div&gt;</span></div>
+<div class="cl" data-k="hv:200"><span class="no">200</span><span class="tx">                  &lt;p className=<span class="t-s">&quot;text-sm font-medium text-foreground&quot;</span>&gt;</span></div>
+<div class="cl" data-k="hv:201"><span class="no">201</span><span class="tx">                    Your Submission (Round {submission.round})</span></div>
+<div class="cl" data-k="hv:202"><span class="no">202</span><span class="tx">                  &lt;/p&gt;</span></div>
+<div class="cl" data-k="hv:203"><span class="no">203</span><span class="tx">                  &lt;p className=<span class="t-s">&quot;mt-1 text-sm text-foreground leading-relaxed&quot;</span>&gt;</span></div>
+<div class="cl" data-k="hv:204"><span class="no">204</span><span class="tx">                    {submission.host_comments}</span></div>
+<div class="cl" data-k="hv:205"><span class="no">205</span><span class="tx">                  &lt;/p&gt;</span></div>
+<div class="cl" data-k="hv:206"><span class="no">206</span><span class="tx">                &lt;/div&gt;</span></div>
+<div class="cl" data-k="hv:207"><span class="no">207</span><span class="tx">              &lt;/div&gt;</span></div>
+<div class="cl" data-k="hv:208"><span class="no">208</span><span class="tx">              {/* Disapproval reason */}</span></div>
+<div class="cl" data-k="hv:209"><span class="no">209</span><span class="tx">              &lt;div className=<span class="t-s">&quot;flex gap-3 p-4 bg-[var(--danger-bg)]&quot;</span>&gt;</span></div>
+<div class="cl" data-k="hv:210"><span class="no">210</span><span class="tx">                &lt;XCircle className=<span class="t-s">&quot;h-5 w-5 text-[var(--danger-foreground)] flex-shrink-0 mt-0.5&quot;</span> /&gt;</span></div>
+<div class="cl" data-k="hv:211"><span class="no">211</span><span class="tx">                &lt;div&gt;</span></div>
+<div class="cl" data-k="hv:212"><span class="no">212</span><span class="tx">                  &lt;p className=<span class="t-s">&quot;text-sm font-medium text-[var(--danger-foreground)]&quot;</span>&gt;</span></div>
+<div class="cl" data-k="hv:213"><span class="no">213</span><span class="tx">                    Reason <span class="t-k">for</span> Disapproval</span></div>
+<div class="cl" data-k="hv:214"><span class="no">214</span><span class="tx">                    {disapprovedSubmissions.length &gt; <span class="t-n">1</span> &amp;&amp;</span></div>
+<div class="cl" data-k="hv:215"><span class="no">215</span><span class="tx">                      <span class="t-s">` (Round ${submission.round})`</span>}</span></div>
+<div class="cl" data-k="hv:216"><span class="no">216</span><span class="tx">                  &lt;/p&gt;</span></div>
+<div class="cl" data-k="hv:217"><span class="no">217</span><span class="tx">                  &lt;p className=<span class="t-s">&quot;mt-1 text-sm text-[var(--danger-foreground)]/80 leading-relaxed&quot;</span>&gt;</span></div>
+<div class="cl" data-k="hv:218"><span class="no">218</span><span class="tx">                    {submission.review_comment}</span></div>
+<div class="cl" data-k="hv:219"><span class="no">219</span><span class="tx">                  &lt;/p&gt;</span></div>
+<div class="cl" data-k="hv:220"><span class="no">220</span><span class="tx">                &lt;/div&gt;</span></div>
+<div class="cl" data-k="hv:221"><span class="no">221</span><span class="tx">              &lt;/div&gt;</span></div>
+<div class="cl" data-k="hv:222"><span class="no">222</span><span class="tx">            &lt;/div&gt;</span></div>
+<div class="cl" data-k="hv:223"><span class="no">223</span><span class="tx">          ))}</span></div>
+<div class="cl" data-k="hv:224"><span class="no">224</span><span class="tx">        &lt;/div&gt;</span></div>
+<div class="cl" data-k="hv:225"><span class="no">225</span><span class="tx">      )}</span></div></div></div>
+    <div class="flowcol"><ol class="flow"><li class="step k-ui">
+  <button type="button" class="box" data-hl="aa:20-87">
+    <span class="tag">Screen</span>
+    <span class="q">Disapprove is offered only on a submitted remediation</span>
+    <code class="sb">canDisapprove = remediation.status === &quot;submitted&quot;</code>
+    <p class="note">The buttons only render for platform admins (see Working on one remediation).</p>
+  </button>
+  
+</li><li class="step k-gate">
+  <button type="button" class="box" data-hl="df:19-44">
+    <span class="tag">Check</span>
+    <span class="q">A reason is required</span>
+    <code class="sb">if (!disapprovalComment.trim()) return;</code>
+    
+  </button>
+  
+</li><li class="step k-cache">
+  <button type="button" class="box" data-hl="rm:170-207">
+    <span class="tag">TanStack</span>
+    <span class="q">POST the remediation ID and the reason</span>
+    <code class="sb">useDisapproveRemediation().mutateAsync({ remediationId, inspectorComments })</code>
+    
+  </button>
+  
+</li><li class="step k-gate">
+  <button type="button" class="box" data-hl="dr:17-21">
+    <span class="tag">Check</span>
+    <span class="q">Is the request from a logged-in user?</span>
+    <code class="sb">authenticateApiRequest(request)</code>
+    
+  </button>
+  <div class="fail"><span class="st">401</span> not logged in</div>
+</li><li class="step k-gate">
+  <button type="button" class="box" data-hl="dr:23-33">
+    <span class="tag">Check</span>
+    <span class="q">Is the caller a platform admin?</span>
+    <code class="sb">isPlatformAdmin(auth.user.id)</code>
+    
+  </button>
+  <div class="fail"><span class="st">403</span> only platform administrators</div>
+</li><li class="step k-gate">
+  <button type="button" class="box" data-hl="dr:35-45">
+    <span class="tag">Check</span>
+    <span class="q">Body has a remediation ID and a non-empty reason?</span>
+    
+    
+  </button>
+  <div class="fail"><span class="st">400</span> missing fields</div>
+</li><li class="step k-read">
+  <button type="button" class="box" data-hl="dr:47-68">
+    <span class="tag">Supabase read</span>
+    <span class="q">Does the remediation exist, and is it submitted?</span>
+    <code class="sb">from(&quot;remediations&quot;).select(&quot;id, status&quot;).eq(&quot;id&quot;, remediationId).single()</code>
+    
+  </button>
+  <div class="fail"><span class="st">404 / 400</span> not found, or not in submitted state</div>
+</li><li class="step k-read">
+  <button type="button" class="box" data-hl="dr:70-89,sm:5-20">
+    <span class="tag">Supabase read</span>
+    <span class="q">Find the latest submission round</span>
+    <code class="sb">from(&quot;remediation_submissions&quot;).select(&quot;id&quot;).eq(&quot;remediation_id&quot;, …).order(&quot;round&quot;, { ascending: false }).limit(1)</code>
+    
+  </button>
+  <div class="fail"><span class="st">404</span> no submission record</div>
+</li><li class="step k-write">
+  <button type="button" class="box" data-hl="dr:91-109">
+    <span class="tag">Supabase write</span>
+    <span class="q">Write the reason and the outcome onto that round</span>
+    <code class="sb">update({ review_comment, outcome: &quot;disapproved&quot;, reviewed_at: now })</code>
+    
+  </button>
+  <div class="fail"><span class="st">500</span> failed to record feedback</div>
+</li><li class="step k-write">
+  <button type="button" class="box" data-hl="dr:111-130">
+    <span class="tag">Supabase write</span>
+    <span class="q">Set the remediation to disapproved</span>
+    <code class="sb">from(&quot;remediations&quot;).update({ status: &quot;disapproved&quot; })</code>
+    <p class="note">Nothing about the inspection, the score or certification changes.</p>
+  </button>
+  <div class="fail"><span class="st">500</span> failed to disapprove</div>
+</li><li class="step k-done">
+  <button type="button" class="box" data-hl="rm:197-212">
+    <span class="tag">Result</span>
+    <span class="q">Refresh every remediation query and go back to the list</span>
+    <code class="sb">invalidateQueries({ queryKey: [&quot;remediations&quot;] })</code>
+    
+  </button>
+  
+</li><li class="step k-ui">
+  <button type="button" class="box" data-hl="hv:112-123,hv:188-225">
+    <span class="tag">Host</span>
+    <span class="q">The host sees each rejected round with its reason, and the steps again</span>
+    
+    <p class="note"><b>disapproved</b> counts as in progress on the host's page and still appears under Required or Recommended on the list.</p>
+  </button>
+  
+</li><li class="step k-write">
+  <button type="button" class="box" data-hl="sr:49-57,sr:103-120">
+    <span class="tag">Host</span>
+    <span class="q">Resubmitting opens the next round</span>
+    <code class="sb">nextRound = (latest round ?? 0) + 1</code>
+    <p class="note">The submit route accepts <b>in_progress</b> or <b>disapproved</b> (<a href="../flows/remsubmit.html">Host submits a remediation</a>).</p>
+  </button>
+  
+</li></ol></div>
+  </div>
+  <div class="incode"><b>In the code</b>The reason is sent as <code>inspectorComments</code> but stored only as <code>remediation_submissions.review_comment</code>. <code>remediations.inspector_comments</code> (the inspector's original note) is left alone.</div><div class="incode"><b>In the code</b>The route's header says it uses <code>supabaseAdmin</code> to get around a trigger that still reads the removed <code>is_inspector</code> column. That trigger was rewritten to use <code>selected_roles</code> in <code>20260227000000_fix_remediation_trigger_selected_roles.sql</code>, and it only fires when <code>inspector_comments</code> changes or the status becomes approved, so it wouldn't fire here either way.</div><div class="incode"><b>In the code</b>The two writes aren't in a transaction. If the second fails, the round already says disapproved while the remediation is still submitted. Sending the same request again is safe and finishes the job.</div><div class="incode"><b>In the code</b>No email or host task goes out on disapproval. The host finds out by opening the page. Their earlier evidence photos stay in the folder, so the photo requirement is already met when they resubmit.</div>
+</section>
+
+<p class="foot">Built from the guestguard-platform-next snapshot dated Sep 24, 2026, the same one as the rest of the guide, and updated Dec 14, 2026 to the master branch as of commit 6795955 (Dec 11, 2026). Line numbers match those files. Notes marked <b>In the code</b> were worked out by reading the source. None of it was run against a live database.</p>
+</div>
+
+<div class="gg-rel"><h2 class="gg-rel-h">Related pages</h2><div class="gg-chips"><a class="gg-chip" href="../flows/remsubmit.html">Host submits a remediation</a><a class="gg-chip" href="../flows/remapprove.html">Admin approves a remediation</a><a class="gg-chip" href="review.html#detail">Working on one remediation</a><a class="gg-chip" href="../hooks/remediations.html#hook-useDisapproveRemediation">useDisapproveRemediation</a><a class="gg-chip" href="../hooks/remediations.html#hook-useRemediationSubmissions">useRemediationSubmissions</a></div></div>
+<div class="gg-rel"><h2 class="gg-rel-h">Everything in the same area</h2><div class="gg-chips"><a class="gg-chip gg-chip-area" href="../index.html#area-inspections-and-remediations">Inspections and remediations</a></div></div>
+<nav class="gg-pager" aria-label="Previous and next"><a class="gg-prev" href="../inspect/products.html"><small>Previous</small>Product recommendations on a remediation</a><a class="gg-next" href="../platform/index.html"><small>Next</small>Portals and services</a></nav>
+</main>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/flows.js"></script>
+</body>
+</html>

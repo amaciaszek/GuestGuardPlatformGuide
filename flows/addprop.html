@@ -1,0 +1,461 @@
+!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Host adds a property · GuestGuard Flows</title>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/flows.css"><link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="gg-p-flows">
+<div class="gg-shell">
+<aside class="gg-side" id="gg-side">
+<div class="gg-brand"><a href="../index.html"><span class="gg-brand-name">GuestGuard</span><span class="gg-brand-sub">Platform guide</span></a><button class="gg-menu-btn" type="button" id="gg-menu-btn" aria-expanded="false" aria-controls="gg-tree">Menu</button></div>
+<div class="gg-search gg-search-side"><label class="gg-sr" for="gg-q-side">Search the guide</label><input type="search" id="gg-q-side" data-gg-search="gg-res-side" placeholder="Search  ( / )" autocomplete="off"><div class="gg-results gg-results-pop" id="gg-res-side" hidden></div></div>
+<nav class="gg-tree" id="gg-tree" aria-label="Guide">
+<a class="gg-home" href="../index.html">Start here</a>
+<details class="gg-sec"><summary><span>Concepts</span><span class="gg-cnt">18 topics</span></summary>
+<a class="gg-ov" href="../concepts/index.html">Overview</a>
+<a class="gg-gl" href="../concepts/tanstack.html">TanStack</a>
+<ol>
+<li><a class="" href="../concepts/tanstack.html#where"><span>Where TanStack sits</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#sim"><span>Try the cache</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#pattern"><span>The use… hook pattern</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#card"><span>Host property card: &quot;Next inspection&quot;</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#types"><span>Job types and joins</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/access.html">Access</a>
+<ol>
+<li><a class="" href="../concepts/access.html#keys"><span>Keys and row-level security</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/stripe.html">Stripe</a>
+<ol>
+<li><a class="" href="../concepts/stripe.html#modes"><span>Test mode and live mode</span></a></li>
+<li><a class="" href="../concepts/stripe.html#prices"><span>Products, prices and discounts</span></a></li>
+<li><a class="" href="../concepts/stripe.html#money"><span>How money moves (Stripe Connect)</span></a></li>
+<li><a class="" href="../concepts/stripe.html#webhook"><span>The payment webhook, step by step</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/host-tasks.html">Host tasks</a>
+<ol>
+<li><a class="" href="../concepts/host-tasks.html#tasks"><span>A host task&#x27;s life</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-tanstack.html">Around TanStack</a>
+<ol>
+<li><a class="" href="../concepts/around-tanstack.html#auth"><span>Where user.id and the login token come from</span></a></li>
+<li><a class="" href="../concepts/around-tanstack.html#refresh"><span>What refreshes what</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-stripe.html">Around Stripe</a>
+<ol>
+<li><a class="" href="../concepts/around-stripe.html#connect"><span>How a company sets up payouts</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#holds"><span>Payout holds and issue reports</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#practice"><span>Jobs that skip payment</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/shared.html">Shared by both</a>
+<ol>
+<li><a class="" href="../concepts/shared.html#callers"><span>How outside callers prove who they are</span></a></li>
+<li><a class="" href="../concepts/shared.html#env"><span>The settings these pieces need</span></a></li>
+</ol>
+</details>
+<details class="gg-sec" open><summary><span>Supabase flows</span><span class="gg-cnt">27 pages</span></summary>
+<a class="gg-ov" href="../flows/index.html">Overview</a>
+<a class="gg-gl" href="../flows/index.html#g-jobs">Jobs</a>
+<ol>
+<li><a class="" href="../flows/schedule.html"><span>Host schedules an inspection</span></a></li>
+<li><a class="" href="../flows/company.html"><span>How a job gets a company</span></a></li>
+<li><a class="" href="../flows/assign.html"><span>Manager assigns a job to an inspector</span></a></li>
+<li><a class="" href="../flows/accept.html"><span>Inspector accepts a job</span></a></li>
+<li><a class="" href="../flows/read.html"><span>Reading an inspector&#x27;s jobs</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-pay">Payments</a>
+<ol>
+<li><a class="" href="../flows/checkout.html"><span>Host pays for an inspection</span></a></li>
+<li><a class="" href="../flows/webhook.html"><span>Stripe confirms the payment</span></a></li>
+<li><a class="" href="../flows/payout.html"><span>Company gets paid out</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-promo">Promo codes</a>
+<ol>
+<li><a class="" href="../flows/promovalidate.html"><span>Host checks a promo code</span></a></li>
+<li><a class="" href="../flows/promocreate.html"><span>Admin creates a promo code</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-profiles">Profiles and sign-up</a>
+<ol>
+<li><a class="" href="../flows/signup.html"><span>New user signs up and gets a profile</span></a></li><li><a class="" href="../flows/signin.html"><span>Logging in, email confirmation and password reset</span></a></li>
+<li><a class="" href="../flows/finalize.html"><span>User confirms their name during onboarding</span></a></li>
+<li><a class="" href="../flows/profile.html"><span>Loading a user&#x27;s profile</span></a></li>
+<li><a class="" href="../flows/favorite.html"><span>Guest favorites a property</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-props">Properties</a>
+<ol>
+<li><a class="on" href="../flows/addprop.html" aria-current="page"><span>Host adds a property</span></a></li>
+<li><a class="" href="../flows/editprop.html"><span>Host edits a property</span></a></li>
+<li><a class="" href="../flows/visibility.html"><span>Host shows or hides a property</span></a></li>
+<li><a class="" href="../flows/search.html"><span>Guest portal property search</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-companies">Companies</a>
+<ol>
+<li><a class="" href="../flows/createco.html"><span>Inspector creates a company</span></a></li>
+<li><a class="" href="../flows/joinco.html"><span>Inspector asks to join a company</span></a></li>
+<li><a class="" href="../flows/approveco.html"><span>Manager approves a join request</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-insp">Inspections and remediations</a>
+<ol>
+<li><a class="" href="../flows/inspdone.html"><span>Inspector submits an inspection</span></a></li>
+<li><a class="" href="../flows/remsubmit.html"><span>Host submits a remediation</span></a></li>
+<li><a class="" href="../flows/remapprove.html"><span>Admin approves a remediation</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-msg">Messaging</a>
+<ol>
+<li><a class="" href="../flows/messages.html"><span>Starting a thread and sending messages</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-email">Emails</a>
+<ol>
+<li><a class="" href="../flows/emails.html"><span>How emails get sent</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Inspections</span><span class="gg-cnt">12 pages</span></summary>
+<a class="gg-ov" href="../inspect/index.html">Overview</a>
+<a class="gg-gl" href="../inspect/index.html#g-run">Running an inspection</a>
+<ol>
+<li><a class="" href="../inspect/init.html"><span>Inspector starts a new inspection</span></a></li>
+<li><a class="" href="../inspect/autosave.html"><span>The inspection form and autosave</span></a></li>
+<li><a class="" href="../inspect/conditional.html"><span>Conditional questions</span></a></li>
+<li><a class="" href="../inspect/scoring.html"><span>Scoring, badges and certification</span></a></li>
+<li><a class="" href="../inspect/rubric.html"><span>Rubric versions</span></a></li>
+<li><a class="" href="../inspect/media.html"><span>Photo and video uploads</span></a></li>
+<li><a class="" href="../inspect/report-cache.html"><span>Report caches: badges and room-by-room</span></a></li>
+<li><a class="" href="../inspect/edit-requests.html"><span>Edit requests: correcting a submitted inspection</span></a></li>
+<li><a class="" href="../inspect/pages.html"><span>The other inspection pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../inspect/index.html#g-review">Review and remediation</a>
+<ol>
+<li><a class="" href="../inspect/review.html"><span>The review page and a single remediation</span></a></li>
+<li><a class="" href="../inspect/products.html"><span>Product recommendations on a remediation</span></a></li>
+<li><a class="" href="../inspect/disapprove.html"><span>Admin disapproves a remediation</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Portals and services</span><span class="gg-cnt">21 pages</span></summary>
+<a class="gg-ov" href="../platform/index.html">Overview</a>
+<a class="gg-gl" href="../platform/index.html#g-inspector">Inspector portal</a>
+<ol>
+<li><a class="" href="../platform/my-inspections.html"><span>My Inspections: the list, the dialog and the map</span></a></li>
+<li><a class="" href="../platform/management.html"><span>The Management page</span></a></li>
+<li><a class="" href="../platform/job-stages.html"><span>Job Stages and Company Roles</span></a></li>
+<li><a class="" href="../platform/admin-pages.html"><span>Admin screens: Create Job, Outstanding Remediations, Promo Codes</span></a></li>
+<li><a class="" href="../platform/legacy.html"><span>What&#x27;s left in inspector-portal/legacy</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-host">Host portal and properties</a>
+<ol>
+<li><a class="" href="../platform/host-portal.html"><span>The host portal page: sorting, paging and the task count</span></a></li>
+<li><a class="" href="../platform/property-form.html"><span>Adding and editing a property: the form and Google address lookup</span></a></li>
+<li><a class="" href="../platform/property-photos.html"><span>Uploading property photos</span></a></li>
+<li><a class="" href="../platform/service-area.html"><span>The service-area check</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-guest">Guest portal</a>
+<ol>
+<li><a class="" href="../platform/guest-search.html"><span>The guest search screen: filters and sorting</span></a></li>
+<li><a class="" href="../platform/guest-map.html"><span>The guest map, clustering and mapBounds</span></a></li>
+<li><a class="" href="../platform/link-search.html"><span>Searching by a pasted Airbnb or VRBO link</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-legal">Legal agreements</a>
+<ol>
+<li><a class="" href="../platform/agreements.html"><span>Agreement versions and the consent rules</span></a></li>
+<li><a class="" href="../platform/signing.html"><span>Signing an agreement</span></a></li>
+<li><a class="" href="../platform/legal-pages.html"><span>The agreements banner and the terms, privacy and confidentiality pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-email">Email</a>
+<ol>
+<li><a class="" href="../platform/email-templates.html"><span>What each email says, and how it reaches SES</span></a></li>
+<li><a class="" href="../platform/reminders.html"><span>Daily reminders and the test route</span></a></li>
+<li><a class="" href="../platform/unsubscribe.html"><span>The unsubscribe page and the referral bonus email</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-verify">ID verification and training sign-in</a>
+<ol>
+<li><a class="" href="../platform/verification.html"><span>Persona ID verification, start to finish</span></a></li>
+<li><a class="" href="../platform/training-signin.html"><span>Signing in to the training sites</span></a></li>
+<li><a class="" href="../platform/training-progress.html"><span>Training progress and completion routes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Data and foundations</span><span class="gg-cnt">18 pages</span></summary>
+<a class="gg-ov" href="../foundations/index.html">Overview</a>
+<a class="gg-gl" href="../foundations/index.html#g-stripe">Stripe extras</a>
+<ol>
+<li><a class="" href="../foundations/connect-status.html"><span>Stripe Connect status</span></a></li>
+<li><a class="" href="../foundations/old-checkouts.html"><span>The older checkouts: subscription, per-property, billing portal</span></a></li>
+<li><a class="" href="../foundations/pricing.html"><span>Where the inspection price comes from</span></a></li>
+<li><a class="" href="../foundations/referrals.html"><span>How referral bonuses work</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-admin">Admin API routes</a>
+<ol>
+<li><a class="" href="../foundations/admin-routes.html"><span>The admin API routes not shown elsewhere</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-db">Database (Supabase)</a>
+<ol>
+<li><a class="" href="../foundations/schema-map.html"><span>Schema map: the 29 tables and how they connect</span></a></li>
+<li><a class="" href="../foundations/views.html"><span>The three views and what they join</span></a></li>
+<li><a class="" href="../foundations/functions-triggers.html"><span>Database functions and triggers</span></a></li>
+<li><a class="" href="../foundations/rls.html"><span>Row-level security, table by table</span></a></li>
+<li><a class="" href="../foundations/buckets.html"><span>Storage buckets and who can read or write each</span></a></li>
+<li><a class="" href="../foundations/migrations.html"><span>Migrations: adding one, applying it, and what they leave out</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-mongo">MongoDB</a>
+<ol>
+<li><a class="" href="../foundations/mongo-connection.html"><span>The MongoDB connection</span></a></li>
+<li><a class="" href="../foundations/mongo-models.html"><span>The MongoDB data models</span></a></li>
+<li><a class="" href="../foundations/inspection-document.html"><span>What an inspection document looks like</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-shell">App shell and UI system</a>
+<ol>
+<li><a class="" href="../foundations/app-layout.html"><span>App-wide setup: providers, header, navigation, footer, 404</span></a></li>
+<li><a class="" href="../foundations/theming.html"><span>Look and feel: theming, CSS variables, shadcn/ui and the search dialog</span></a></li>
+<li><a class="" href="../foundations/shared-habits.html"><span>Shared habits: toasts, ConfirmDialog, tooltips, hooks and utils</span></a></li>
+<li><a class="" href="../foundations/types-constants.html"><span>Types and constants</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Async hooks</span><span class="gg-cnt">133</span></summary>
+<a class="gg-ov" href="../hooks/index.html">Overview: Every use… hook, searchable</a>
+<ol>
+<li><a class="" href="../hooks/companies.html"><span>Companies</span></a></li>
+<li><a class="" href="../hooks/inspections.html"><span>Inspections</span></a></li>
+<li><a class="" href="../hooks/jobs.html"><span>Jobs</span></a></li>
+<li><a class="" href="../hooks/messaging.html"><span>Messaging</span></a></li>
+<li><a class="" href="../hooks/products.html"><span>Products</span></a></li>
+<li><a class="" href="../hooks/profiles.html"><span>Profiles</span></a></li>
+<li><a class="" href="../hooks/properties.html"><span>Properties</span></a></li>
+<li><a class="" href="../hooks/remediations.html"><span>Remediations</span></a></li>
+<li><a class="" href="../hooks/tasks.html"><span>Host tasks</span></a></li>
+<li><a class="" href="../hooks/verification.html"><span>Verification</span></a></li>
+<li><a class="" href="../hooks/admin-promo-codes.html"><span>Promo codes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Cards</span><span class="gg-cnt">18 cards</span></summary>
+<a class="gg-ov" href="../cards/index.html">Overview</a>
+<span class="gg-gl">Guests and properties</span>
+<ol>
+<li><a class="" href="../cards/gcard.html"><span>Guest property card</span></a></li>
+<li><a class="" href="../cards/titlecard.html"><span>Property page title card</span></a></li>
+</ol>
+<span class="gg-gl">Inspector portal</span>
+<ol>
+<li><a class="" href="../cards/portal.html"><span>Inspector portal cards</span></a></li>
+<li><a class="" href="../cards/roadmap.html"><span>Qualification roadmap</span></a></li>
+<li><a class="" href="../cards/training.html"><span>Training card</span></a></li>
+</ol>
+<span class="gg-gl">Company page</span>
+<ol>
+<li><a class="" href="../cards/cotiers.html"><span>Info, contact and compliance</span></a></li>
+<li><a class="" href="../cards/licenses.html"><span>Licenses</span></a></li>
+<li><a class="" href="../cards/team.html"><span>Team members</span></a></li>
+<li><a class="" href="../cards/invites.html"><span>Invitation card</span></a></li>
+</ol>
+<span class="gg-gl">Inspections</span>
+<ol>
+<li><a class="" href="../cards/start.html"><span>Inspection start cards</span></a></li>
+<li><a class="" href="../cards/room.html"><span>Room inspection card</span></a></li>
+<li><a class="" href="../cards/status.html"><span>Inspection status card</span></a></li>
+</ol>
+<span class="gg-gl">Settings</span>
+<ol>
+<li><a class="" href="../cards/setname.html"><span>Name card</span></a></li>
+<li><a class="" href="../cards/photo.html"><span>Profile photo card</span></a></li>
+<li><a class="" href="../cards/verify.html"><span>Verification and companies</span></a></li>
+<li><a class="" href="../cards/legal.html"><span>Legal agreements card</span></a></li>
+</ol>
+<span class="gg-gl">Everything else</span>
+<ol>
+<li><a class="" href="../cards/product.html"><span>Store product card</span></a></li>
+<li><a class="" href="../cards/simple.html"><span>The rest of the cards</span></a></li>
+</ol>
+</details>
+</nav></aside>
+<main class="gg-main" id="main">
+<nav class="gg-crumbs" aria-label="Breadcrumb"><a href="../index.html">Guide</a><span class="gg-sep">/</span><a href="../flows/index.html">Supabase flows</a><span class="gg-sep">/</span><a href="../flows/index.html#g-props">Properties</a><span class="gg-sep">/</span><span aria-current="page"><a href="addprop.html">Host adds a property</a></span></nav>
+<div class="wrap" id="top">
+<details class="gg-legend"><summary>Key: step types, status codes and the two Supabase clients</summary><div class="legend">
+    <div>
+      <h3>Step types</h3>
+      <div class="chips">
+        <span class="tag k-gate">Check</span>
+        <span class="tag k-read">Supabase read</span>
+        <span class="tag k-write">Supabase write</span>
+        <span class="tag k-side">Side effect</span>
+        <span class="tag k-trig">Database trigger</span>
+        <span class="tag k-ask">Open question</span>
+        <span class="tag k-ui">Screen / TanStack / Result</span>
+      </div>
+    </div>
+    <div>
+      <h3>When a check fails, the route returns</h3>
+      <div class="codes">
+        <span>400</span><span>request is missing something, or job isn't paid</span>
+        <span>401</span><span>not logged in</span>
+        <span>403</span><span>logged in, but not allowed</span>
+        <span>404</span><span>job doesn't exist</span>
+        <span>409</span><span>job is in the wrong state</span>
+        <span>500</span><span>the database write failed</span>
+      </div>
+    </div>
+    <div>
+      <h3>Two Supabase clients</h3>
+      <p class="note" style="margin:0"><b>supabase</b> (client side) uses the anon key and the user's login, so row-level security applies. <b>supabaseAdmin</b> (server routes only) uses the secret key and skips row-level security, which is why every route checks the user itself.</p>
+    </div>
+  </div></details>
+<section class="panel" id="addprop">
+  <header class="ph">
+    <span class="num">Server route · POST /api/properties</span>
+    <h3>Host adds a property</h3>
+    <p class="lede">Checks ownership, validates, inserts, then creates the host&#x27;s first task.</p>
+    <div class="files"><span>Files</span><ul><li><code>app/api/properties/route.ts</code></li></ul></div>
+    
+    <a class="totop" href="index.html#index">↑ Index</a>
+  </header>
+  <div class="split">
+    <div class="codecol"><div class="code" tabindex="0" aria-label="Source code for Host adds a property"><div class="file">app/api/properties/route.ts</div>
+<div class="cl" data-k="ap:19"><span class="no">19</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> POST(request: NextRequest) {</span></div>
+<div class="cl" data-k="ap:20"><span class="no">20</span><span class="tx">  <span class="t-c">// Authenticate user</span></span></div>
+<div class="cl" data-k="ap:21"><span class="no">21</span><span class="tx">  <span class="t-k">const</span> auth = <span class="t-k">await</span> authenticateApiRequest(request);</span></div>
+<div class="cl" data-k="ap:22"><span class="no">22</span><span class="tx">  <span class="t-k">if</span> (!auth.success) <span class="t-k">return</span> auth.response;</span></div>
+<div class="cl" data-k="ap:23"><span class="no">23</span><span class="tx"> </span></div>
+<div class="cl" data-k="ap:24"><span class="no">24</span><span class="tx">  <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="ap:25"><span class="no">25</span><span class="tx">    <span class="t-k">const</span> body = (<span class="t-k">await</span> request.json()) as AddPropertyRequest;</span></div>
+<div class="cl" data-k="ap:26"><span class="no">26</span><span class="tx">    <span class="t-k">const</span> { data } = body;</span></div>
+<div class="cl" data-k="ap:27"><span class="no">27</span><span class="tx"> </span></div>
+<div class="cl" data-k="ap:28"><span class="no">28</span><span class="tx">    <span class="t-c">// Verify user owns the property they&#x27;re trying to create</span></span></div>
+<div class="cl" data-k="ap:29"><span class="no">29</span><span class="tx">    <span class="t-k">if</span> (data.host_id !== auth.user.id) {</span></div>
+<div class="cl" data-k="ap:30"><span class="no">30</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="ap:31"><span class="no">31</span><span class="tx">        { error: <span class="t-s">&quot;Unauthorized: Cannot create property for another user&quot;</span> },</span></div>
+<div class="cl" data-k="ap:32"><span class="no">32</span><span class="tx">        { status: <span class="t-n">403</span> },</span></div>
+<div class="cl" data-k="ap:33"><span class="no">33</span><span class="tx">      );</span></div>
+<div class="cl" data-k="ap:34"><span class="no">34</span><span class="tx">    }</span></div>
+<div class="cl" data-k="ap:35"><span class="no">35</span><span class="tx"> </span></div>
+<div class="cl" data-k="ap:36"><span class="no">36</span><span class="tx">    <span class="t-c">// Sanitize and validate input</span></span></div>
+<div class="cl" data-k="ap:37"><span class="no">37</span><span class="tx">    <span class="t-k">const</span> sanitizedData = sanitizePropertyData(data);</span></div>
+<div class="cl" data-k="ap:38"><span class="no">38</span><span class="tx">    <span class="t-k">const</span> validationErrors = validatePropertyInsert(sanitizedData);</span></div>
+<div class="cl" data-k="ap:39"><span class="no">39</span><span class="tx"> </span></div>
+<div class="cl" data-k="ap:40"><span class="no">40</span><span class="tx">    <span class="t-k">if</span> (validationErrors.length &gt; <span class="t-n">0</span>) {</span></div>
+<div class="cl" data-k="ap:41"><span class="no">41</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="ap:42"><span class="no">42</span><span class="tx">        {</span></div>
+<div class="cl" data-k="ap:43"><span class="no">43</span><span class="tx">          error: <span class="t-s">&quot;Validation failed&quot;</span>,</span></div>
+<div class="cl" data-k="ap:44"><span class="no">44</span><span class="tx">          details: validationErrors,</span></div>
+<div class="cl" data-k="ap:45"><span class="no">45</span><span class="tx">        },</span></div>
+<div class="cl" data-k="ap:46"><span class="no">46</span><span class="tx">        { status: <span class="t-n">400</span> },</span></div>
+<div class="cl" data-k="ap:47"><span class="no">47</span><span class="tx">      );</span></div>
+<div class="cl" data-k="ap:48"><span class="no">48</span><span class="tx">    }</span></div>
+<div class="cl" data-k="ap:49"><span class="no">49</span><span class="tx"> </span></div>
+<div class="cl" data-k="ap:50"><span class="no">50</span><span class="tx">    <span class="t-c">// Insert property using service role</span></span></div>
+<div class="cl" data-k="ap:51"><span class="no">51</span><span class="tx">    <span class="t-k">const</span> { data: newProperty, error: insertError } = <span class="t-k">await</span> supabaseAdmin</span></div>
+<div class="cl" data-k="ap:52"><span class="no">52</span><span class="tx">      <span class="t-m">.from</span>(<span class="t-s">&quot;properties&quot;</span>)</span></div>
+<div class="cl" data-k="ap:53"><span class="no">53</span><span class="tx">      <span class="t-m">.insert</span>([sanitizedData])</span></div>
+<div class="cl" data-k="ap:54"><span class="no">54</span><span class="tx">      <span class="t-m">.select</span>()</span></div>
+<div class="cl" data-k="ap:55"><span class="no">55</span><span class="tx">      <span class="t-m">.single</span>();</span></div>
+<div class="cl" data-k="ap:56"><span class="no">56</span><span class="tx"> </span></div>
+<div class="cl" data-k="ap:57"><span class="no">57</span><span class="tx">    <span class="t-k">if</span> (insertError) {</span></div>
+<div class="cl" data-k="ap:58"><span class="no">58</span><span class="tx">      console.error(<span class="t-s">&quot;Property insert error:&quot;</span>, insertError);</span></div>
+<div class="cl" data-k="ap:59"><span class="no">59</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="ap:60"><span class="no">60</span><span class="tx">        { error: <span class="t-s">&quot;Failed to create property&quot;</span>, details: insertError.message },</span></div>
+<div class="cl" data-k="ap:61"><span class="no">61</span><span class="tx">        { status: <span class="t-n">500</span> },</span></div>
+<div class="cl" data-k="ap:62"><span class="no">62</span><span class="tx">      );</span></div>
+<div class="cl" data-k="ap:63"><span class="no">63</span><span class="tx">    }</span></div>
+<div class="cl" data-k="ap:64"><span class="no">64</span><span class="tx"> </span></div>
+<div class="cl" data-k="ap:65"><span class="no">65</span><span class="tx">    <span class="t-c">// NOTE: Images are uploaded directly from the client to Supabase Storage.</span></span></div>
+<div class="cl" data-k="ap:66"><span class="no">66</span><span class="tx">    <span class="t-c">// Image metadata is saved via POST /api/properties/images.</span></span></div>
+<div class="cl" data-k="ap:67"><span class="no">67</span><span class="tx">    <span class="t-c">// This route only creates the property record.</span></span></div>
+<div class="cl" data-k="ap:68"><span class="no">68</span><span class="tx"> </span></div>
+<div class="cl" data-k="ap:69"><span class="no">69</span><span class="tx">    <span class="t-c">// Create host task to schedule inspection</span></span></div>
+<div class="cl" data-k="ap:70"><span class="no">70</span><span class="tx">    <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="ap:71"><span class="no">71</span><span class="tx">      <span class="t-k">const</span> dueDate = <span class="t-k">new</span> Date();</span></div>
+<div class="cl" data-k="ap:72"><span class="no">72</span><span class="tx">      dueDate.setDate(dueDate.getDate() + SCHEDULE_INSPECTION.dueDays);</span></div>
+<div class="cl" data-k="ap:73"><span class="no">73</span><span class="tx"> </span></div>
+<div class="cl" data-k="ap:74"><span class="no">74</span><span class="tx">      <span class="t-k">await</span> createHostTask({</span></div>
+<div class="cl" data-k="ap:75"><span class="no">75</span><span class="tx">        property_id: newProperty.id,</span></div>
+<div class="cl" data-k="ap:76"><span class="no">76</span><span class="tx">        title: SCHEDULE_INSPECTION.title,</span></div>
+<div class="cl" data-k="ap:77"><span class="no">77</span><span class="tx">        due_date: dueDate.toISOString(),</span></div>
+<div class="cl" data-k="ap:78"><span class="no">78</span><span class="tx">        message: SCHEDULE_INSPECTION.message,</span></div>
+<div class="cl" data-k="ap:79"><span class="no">79</span><span class="tx">        link: SCHEDULE_INSPECTION.link(newProperty.id),</span></div>
+<div class="cl" data-k="ap:80"><span class="no">80</span><span class="tx">      });</span></div>
+<div class="cl" data-k="ap:81"><span class="no">81</span><span class="tx">    } <span class="t-k">catch</span> (taskError) {</span></div>
+<div class="cl" data-k="ap:82"><span class="no">82</span><span class="tx">      <span class="t-c">// Log error but don&#x27;t fail the property creation</span></span></div>
+<div class="cl" data-k="ap:83"><span class="no">83</span><span class="tx">      console.error(<span class="t-s">&quot;Task creation error:&quot;</span>, taskError);</span></div>
+<div class="cl" data-k="ap:84"><span class="no">84</span><span class="tx">    }</span></div>
+<div class="cl" data-k="ap:85"><span class="no">85</span><span class="tx"> </span></div>
+<div class="cl" data-k="ap:86"><span class="no">86</span><span class="tx">    <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="ap:87"><span class="no">87</span><span class="tx">      {</span></div>
+<div class="cl" data-k="ap:88"><span class="no">88</span><span class="tx">        success: true,</span></div>
+<div class="cl" data-k="ap:89"><span class="no">89</span><span class="tx">        data: newProperty,</span></div>
+<div class="cl" data-k="ap:90"><span class="no">90</span><span class="tx">      },</span></div>
+<div class="cl" data-k="ap:91"><span class="no">91</span><span class="tx">      { status: <span class="t-n">201</span> },</span></div>
+<div class="cl" data-k="ap:92"><span class="no">92</span><span class="tx">    );</span></div></div></div>
+    <div class="flowcol"><ol class="flow"><li class="step k-gate">
+  <button type="button" class="box" data-hl="ap:20-22">
+    <span class="tag">Check</span>
+    <span class="q">Is the request from a logged-in user?</span>
+    
+    
+  </button>
+  <div class="fail"><span class="st">401</span> not logged in</div>
+</li>
+<li class="step k-gate">
+  <button type="button" class="box" data-hl="ap:28-34">
+    <span class="tag">Check</span>
+    <span class="q">Is the host_id on the new property the person logged in?</span>
+    
+    
+  </button>
+  <div class="fail"><span class="st">403</span> can&#x27;t create a property for someone else</div>
+</li>
+<li class="step k-gate">
+  <button type="button" class="box" data-hl="ap:36-48">
+    <span class="tag">Check</span>
+    <span class="q">Clean up the input, then validate it</span>
+    
+    <p class="note"><b>sanitizePropertyData</b> and <b>validatePropertyInsert</b> live in <b>app/api/properties/validation.ts</b>. Validation returns a list of problems. Any problem stops the insert.</p>
+  </button>
+  <div class="fail"><span class="st">400</span> validation failed, with details</div>
+</li>
+<li class="step k-write">
+  <button type="button" class="box" data-hl="ap:50-55">
+    <span class="tag">Supabase write</span>
+    <span class="q">Insert the property and get the new row back</span>
+    <code class="sb">supabaseAdmin.from(&quot;properties&quot;).insert([data]).select().single()</code>
+    <p class="note"><b>.insert()</b> takes an array of rows. <b>.select().single()</b> returns the created row, including the new <b>id</b> the database assigned.</p>
+  </button>
+  
+</li>
+<li class="step k-gate">
+  <button type="button" class="box" data-hl="ap:57-63">
+    <span class="tag">Check</span>
+    <span class="q">Did the insert fail?</span>
+    
+    
+  </button>
+  <div class="fail"><span class="st">500</span> failed to create property</div>
+</li>
+<li class="step k-write">
+  <button type="button" class="box" data-hl="ap:69-84">
+    <span class="tag">Supabase write</span>
+    <span class="q">Create a &quot;Schedule inspection&quot; task for the host</span>
+    
+    <p class="note">Writes a row to <b>host_tasks</b> using the new property ID. If this fails it's only logged. The property is already saved. Photos aren't uploaded here. The browser sends them straight to Supabase Storage.</p>
+  </button>
+  
+</li>
+<li class="step k-done">
+  <button type="button" class="box" data-hl="ap:86-92">
+    <span class="tag">Result</span>
+    <span class="q">Return 201 Created with the new property</span>
+    
+    
+  </button>
+  
+</li></ol></div>
+  </div>
+</section>
+<p class="foot">Built from the guestguard-platform-next snapshot dated Sep 24, 2026, and updated Dec 14, 2026 to the master branch as of commit 6795955 (Dec 11, 2026). Line numbers match those files. Long stretches like the email-building code are collapsed (⋮).</p>
+</div>
+<div class="gg-rel"><h2 class="gg-rel-h">Portal and service flows</h2><div class="gg-chips"><a class="gg-chip" href="../platform/property-form.html">The form that calls this</a><a class="gg-chip" href="../platform/property-photos.html">Photo uploads</a><a class="gg-chip" href="../platform/service-area.html">The service-area check</a></div></div><div class="gg-rel"><h2 class="gg-rel-h">Data and foundations</h2><div class="gg-chips"><a class="gg-chip" href="../foundations/buckets.html#public">Photo deletes and the browser client</a></div></div><div class="gg-rel"><h2 class="gg-rel-h">Everything in the same area</h2><div class="gg-chips"><a class="gg-chip gg-chip-area" href="../index.html#area-properties">Properties</a></div></div>
+<nav class="gg-pager" aria-label="Previous and next"><a class="gg-prev" href="../flows/favorite.html"><small>Previous</small>Guest favorites a property</a><a class="gg-next" href="../flows/editprop.html"><small>Next</small>Host edits a property</a></nav>
+</main>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/flows.js"></script>
+</body>
+</html>

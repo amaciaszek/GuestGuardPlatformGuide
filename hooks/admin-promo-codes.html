@@ -1,0 +1,404 @@
+!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Admin promo codes Hooks · GuestGuard Guide</title>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/guide.css"><link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="gg-p-hooks">
+<div class="gg-shell">
+<aside class="gg-side" id="gg-side">
+<div class="gg-brand"><a href="../index.html"><span class="gg-brand-name">GuestGuard</span><span class="gg-brand-sub">Platform guide</span></a><button class="gg-menu-btn" type="button" id="gg-menu-btn" aria-expanded="false" aria-controls="gg-tree">Menu</button></div>
+<div class="gg-search gg-search-side"><label class="gg-sr" for="gg-q-side">Search the guide</label><input type="search" id="gg-q-side" data-gg-search="gg-res-side" placeholder="Search  ( / )" autocomplete="off"><div class="gg-results gg-results-pop" id="gg-res-side" hidden></div></div>
+<nav class="gg-tree" id="gg-tree" aria-label="Guide">
+<a class="gg-home" href="../index.html">Start here</a>
+<details class="gg-sec"><summary><span>Concepts</span><span class="gg-cnt">18 topics</span></summary>
+<a class="gg-ov" href="../concepts/index.html">Overview</a>
+<a class="gg-gl" href="../concepts/tanstack.html">TanStack</a>
+<ol>
+<li><a class="" href="../concepts/tanstack.html#where"><span>Where TanStack sits</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#sim"><span>Try the cache</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#pattern"><span>The use… hook pattern</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#card"><span>Host property card: &quot;Next inspection&quot;</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#types"><span>Job types and joins</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/access.html">Access</a>
+<ol>
+<li><a class="" href="../concepts/access.html#keys"><span>Keys and row-level security</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/stripe.html">Stripe</a>
+<ol>
+<li><a class="" href="../concepts/stripe.html#modes"><span>Test mode and live mode</span></a></li>
+<li><a class="" href="../concepts/stripe.html#prices"><span>Products, prices and discounts</span></a></li>
+<li><a class="" href="../concepts/stripe.html#money"><span>How money moves (Stripe Connect)</span></a></li>
+<li><a class="" href="../concepts/stripe.html#webhook"><span>The payment webhook, step by step</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/host-tasks.html">Host tasks</a>
+<ol>
+<li><a class="" href="../concepts/host-tasks.html#tasks"><span>A host task&#x27;s life</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-tanstack.html">Around TanStack</a>
+<ol>
+<li><a class="" href="../concepts/around-tanstack.html#auth"><span>Where user.id and the login token come from</span></a></li>
+<li><a class="" href="../concepts/around-tanstack.html#refresh"><span>What refreshes what</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-stripe.html">Around Stripe</a>
+<ol>
+<li><a class="" href="../concepts/around-stripe.html#connect"><span>How a company sets up payouts</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#holds"><span>Payout holds and issue reports</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#practice"><span>Jobs that skip payment</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/shared.html">Shared by both</a>
+<ol>
+<li><a class="" href="../concepts/shared.html#callers"><span>How outside callers prove who they are</span></a></li>
+<li><a class="" href="../concepts/shared.html#env"><span>The settings these pieces need</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Supabase flows</span><span class="gg-cnt">27 pages</span></summary>
+<a class="gg-ov" href="../flows/index.html">Overview</a>
+<a class="gg-gl" href="../flows/index.html#g-jobs">Jobs</a>
+<ol>
+<li><a class="" href="../flows/schedule.html"><span>Host schedules an inspection</span></a></li>
+<li><a class="" href="../flows/company.html"><span>How a job gets a company</span></a></li>
+<li><a class="" href="../flows/assign.html"><span>Manager assigns a job to an inspector</span></a></li>
+<li><a class="" href="../flows/accept.html"><span>Inspector accepts a job</span></a></li>
+<li><a class="" href="../flows/read.html"><span>Reading an inspector&#x27;s jobs</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-pay">Payments</a>
+<ol>
+<li><a class="" href="../flows/checkout.html"><span>Host pays for an inspection</span></a></li>
+<li><a class="" href="../flows/webhook.html"><span>Stripe confirms the payment</span></a></li>
+<li><a class="" href="../flows/payout.html"><span>Company gets paid out</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-promo">Promo codes</a>
+<ol>
+<li><a class="" href="../flows/promovalidate.html"><span>Host checks a promo code</span></a></li>
+<li><a class="" href="../flows/promocreate.html"><span>Admin creates a promo code</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-profiles">Profiles and sign-up</a>
+<ol>
+<li><a class="" href="../flows/signup.html"><span>New user signs up and gets a profile</span></a></li><li><a class="" href="../flows/signin.html"><span>Logging in, email confirmation and password reset</span></a></li>
+<li><a class="" href="../flows/finalize.html"><span>User confirms their name during onboarding</span></a></li>
+<li><a class="" href="../flows/profile.html"><span>Loading a user&#x27;s profile</span></a></li>
+<li><a class="" href="../flows/favorite.html"><span>Guest favorites a property</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-props">Properties</a>
+<ol>
+<li><a class="" href="../flows/addprop.html"><span>Host adds a property</span></a></li>
+<li><a class="" href="../flows/editprop.html"><span>Host edits a property</span></a></li>
+<li><a class="" href="../flows/visibility.html"><span>Host shows or hides a property</span></a></li>
+<li><a class="" href="../flows/search.html"><span>Guest portal property search</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-companies">Companies</a>
+<ol>
+<li><a class="" href="../flows/createco.html"><span>Inspector creates a company</span></a></li>
+<li><a class="" href="../flows/joinco.html"><span>Inspector asks to join a company</span></a></li>
+<li><a class="" href="../flows/approveco.html"><span>Manager approves a join request</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-insp">Inspections and remediations</a>
+<ol>
+<li><a class="" href="../flows/inspdone.html"><span>Inspector submits an inspection</span></a></li>
+<li><a class="" href="../flows/remsubmit.html"><span>Host submits a remediation</span></a></li>
+<li><a class="" href="../flows/remapprove.html"><span>Admin approves a remediation</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-msg">Messaging</a>
+<ol>
+<li><a class="" href="../flows/messages.html"><span>Starting a thread and sending messages</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-email">Emails</a>
+<ol>
+<li><a class="" href="../flows/emails.html"><span>How emails get sent</span></a></li>
+</ol>
+</details>
+<details class="gg-sec" open><summary><span>Async hooks</span><span class="gg-cnt">133</span></summary>
+<a class="gg-ov" href="../hooks/index.html">Overview: Every use… hook, searchable</a>
+<ol>
+<li><a class="" href="../hooks/companies.html"><span>Companies</span></a></li>
+<li><a class="" href="../hooks/inspections.html"><span>Inspections</span></a></li>
+<li><a class="" href="../hooks/jobs.html"><span>Jobs</span></a></li>
+<li><a class="" href="../hooks/messaging.html"><span>Messaging</span></a></li>
+<li><a class="" href="../hooks/products.html"><span>Products</span></a></li>
+<li><a class="" href="../hooks/profiles.html"><span>Profiles</span></a></li>
+<li><a class="" href="../hooks/properties.html"><span>Properties</span></a></li>
+<li><a class="" href="../hooks/remediations.html"><span>Remediations</span></a></li>
+<li><a class="" href="../hooks/tasks.html"><span>Host tasks</span></a></li>
+<li><a class="" href="../hooks/verification.html"><span>Verification</span></a></li>
+<li><a class="on" href="../hooks/admin-promo-codes.html" aria-current="page"><span>Promo codes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Cards</span><span class="gg-cnt">18 cards</span></summary>
+<a class="gg-ov" href="../cards/index.html">Overview</a>
+<span class="gg-gl">Guests and properties</span>
+<ol>
+<li><a class="" href="../cards/gcard.html"><span>Guest property card</span></a></li>
+<li><a class="" href="../cards/titlecard.html"><span>Property page title card</span></a></li>
+</ol>
+<span class="gg-gl">Inspector portal</span>
+<ol>
+<li><a class="" href="../cards/portal.html"><span>Inspector portal cards</span></a></li>
+<li><a class="" href="../cards/roadmap.html"><span>Qualification roadmap</span></a></li>
+<li><a class="" href="../cards/training.html"><span>Training card</span></a></li>
+</ol>
+<span class="gg-gl">Company page</span>
+<ol>
+<li><a class="" href="../cards/cotiers.html"><span>Info, contact and compliance</span></a></li>
+<li><a class="" href="../cards/licenses.html"><span>Licenses</span></a></li>
+<li><a class="" href="../cards/team.html"><span>Team members</span></a></li>
+<li><a class="" href="../cards/invites.html"><span>Invitation card</span></a></li>
+</ol>
+<span class="gg-gl">Inspections</span>
+<ol>
+<li><a class="" href="../cards/start.html"><span>Inspection start cards</span></a></li>
+<li><a class="" href="../cards/room.html"><span>Room inspection card</span></a></li>
+<li><a class="" href="../cards/status.html"><span>Inspection status card</span></a></li>
+</ol>
+<span class="gg-gl">Settings</span>
+<ol>
+<li><a class="" href="../cards/setname.html"><span>Name card</span></a></li>
+<li><a class="" href="../cards/photo.html"><span>Profile photo card</span></a></li>
+<li><a class="" href="../cards/verify.html"><span>Verification and companies</span></a></li>
+<li><a class="" href="../cards/legal.html"><span>Legal agreements card</span></a></li>
+</ol>
+<span class="gg-gl">Everything else</span>
+<ol>
+<li><a class="" href="../cards/product.html"><span>Store product card</span></a></li>
+<li><a class="" href="../cards/simple.html"><span>The rest of the cards</span></a></li>
+</ol>
+</details>
+</nav></aside>
+<main class="gg-main" id="main">
+<nav class="gg-crumbs" aria-label="Breadcrumb"><a href="../index.html">Guide</a><span class="gg-sep">/</span><a href="../hooks/index.html">Async hooks</a><span class="gg-sep">/</span><span aria-current="page">Promo codes</span></nav>
+<div class="wrap" id="top">
+<section class="c gg-hookpage"><h1 class="gg-h1">Promo code hooks</h1>
+<p class="gg-note">Part of <a href="index.html">Async hooks</a>, every async pair. Open any row to see what it talks to, its cache key, what it refreshes, where it's used, and the real code of both halves.</p>
+<div class="cat-ctrl" role="search">
+      <label class="cat-search"><span class="sr">Search hooks</span><input type="search" id="cat-q" placeholder="Search by name, table, route or key…" autocomplete="off"></label>
+      <div class="cat-filters">
+      <div class="btns" role="group" aria-label="Kind">
+        <button class="btn on" type="button" data-kind="all">All</button>
+        <button class="btn" type="button" data-kind="query">Queries</button>
+        <button class="btn" type="button" data-kind="mutation">Mutations</button>
+      </div>
+      <div class="btns" role="group" aria-label="Talks to">
+        <button class="btn on" type="button" data-via="all">Anything</button>
+        <button class="btn" type="button" data-via="direct">Supabase directly</button>
+        <button class="btn" type="button" data-via="route">Server route</button>
+        <button class="btn" type="button" data-via="storage">Storage</button>
+        <button class="btn" type="button" data-via="edge">Edge Function</button>
+      </div>
+      <div class="btns" role="group" aria-label="Other filters">
+        <button class="btn" type="button" data-flag="used" aria-pressed="false">Hide unused</button>
+        <button class="btn" type="button" data-flag="bw" aria-pressed="false">Only browser writes</button>
+        <button class="btn ghost" type="button" id="cat-open">Expand all shown</button>
+      </div>
+      </div>
+      <p class="cat-count" id="cat-count" aria-live="polite"></p>
+    </div>
+<div class="cat-group" data-g="admin-promo-codes"><h4 class="cat-h">Admin promo codes <span class="muted">7</span></h4><p class="muted cat-gi">Lives in app/inspector-portal/admin-promo-codes/_components/api.ts, not api-clientside, but follows the same pattern.</p>
+<details class="hk" id="hook-useCodeUniqueness" data-kind="query" data-via="route" data-unused="0" data-bw="0" data-s="usecodeuniqueness admin form: is this promo code already taken? (checked as you type) app/inspector-portal/admin-promo-codes/_components/api.ts [&quot;promo-code-check&quot;, debouncedcode] /api/admin/promo-codes/check?code=[…] server route get">
+<summary><span class="hk-top"><code class="hk-name">useCodeUniqueness</code><span class="pill p-fetch">query</span></span><span class="hk-desc">Admin form: is this promo code already taken? (checked as you type)</span><span class="hk-via"><span class="vchip v-route" title="server route">GET /api/admin/promo-codes/check?code=[…]</span></span></summary>
+<div class="hk-body"><dl class="hk-dl"><dt>File</dt><dd><code>app/inspector-portal/admin-promo-codes/_components/api.ts</code></dd><dt>The two halves</dt><dd>Just <code>useCodeUniqueness</code>. The work is written inside the hook.</dd><dt>Cache key</dt><dd><code>[&quot;promo-code-check&quot;, debouncedCode]</code></dd><dt>Options</dt><dd><code>enabled: isPromoCodeLongEnough(debouncedCode)</code>, <code>staleTime: 10_000</code></dd><dt>Used in</dt><dd><code>app/inspector-portal/admin-promo-codes/_components/CreatePromoCodeForm.tsx</code></dd></dl>
+<div class="code cat-code"><div class="file">app/inspector-portal/admin-promo-codes/_components/api.ts</div>
+<div class="cl"><span class="mk0"></span><span class="no">17</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> useCodeUniqueness(debouncedCode: string) {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">18</span><span class="tx">  <span class="t-k">return</span> <span class="t-m">useQuery</span>({</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">19</span><span class="tx">    queryKey: [<span class="t-s">&quot;promo-code-check&quot;</span>, debouncedCode],</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">20</span><span class="tx">    queryFn: <span class="t-k">async</span> (): Promise&lt;{ exists: boolean }&gt; =&gt; {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">21</span><span class="tx">      <span class="t-k">const</span> token = <span class="t-k">await</span> getAuthToken();</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">22</span><span class="tx">      <span class="t-k">const</span> res = <span class="t-k">await</span> fetch(</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">23</span><span class="tx">        <span class="t-s">`/api/admin/promo-codes/check?code=${encodeURIComponent(debouncedCode)}`</span>,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">24</span><span class="tx">        { headers: { Authorization: <span class="t-s">`Bearer ${token}`</span> } },</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">25</span><span class="tx">      );</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">26</span><span class="tx">      <span class="t-k">if</span> (!res.ok) <span class="t-k">throw</span> <span class="t-k">new</span> Error(<span class="t-s">&quot;Uniqueness check failed&quot;</span>);</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">27</span><span class="tx">      <span class="t-k">return</span> res.json();</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">28</span><span class="tx">    },</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">29</span><span class="tx">    enabled: isPromoCodeLongEnough(debouncedCode),</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">30</span><span class="tx">    staleTime: 10_000,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">31</span><span class="tx">  });</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">32</span><span class="tx">}</span></div></div>
+</div></details>
+<details class="hk" id="hook-usePricingConfig" data-kind="query" data-via="route" data-unused="0" data-bw="0" data-s="usepricingconfig admin form: load the inspection price and payout amount to preview a discount. app/inspector-portal/admin-promo-codes/_components/api.ts [&quot;admin-pricing-config&quot;] /api/admin/pricing-config server route get">
+<summary><span class="hk-top"><code class="hk-name">usePricingConfig</code><span class="pill p-fetch">query</span></span><span class="hk-desc">Admin form: load the inspection price and payout amount to preview a discount.</span><span class="hk-via"><span class="vchip v-route" title="server route">GET /api/admin/pricing-config</span></span></summary>
+<div class="hk-body"><dl class="hk-dl"><dt>File</dt><dd><code>app/inspector-portal/admin-promo-codes/_components/api.ts</code></dd><dt>The two halves</dt><dd>Just <code>usePricingConfig</code>. The work is written inside the hook.</dd><dt>Cache key</dt><dd><code>[&quot;admin-pricing-config&quot;]</code></dd><dt>Options</dt><dd><code>staleTime: Infinity</code></dd><dt>Used in</dt><dd><code>app/inspector-portal/admin-promo-codes/_components/CreatePromoCodeForm.tsx</code><br><code>app/inspector-portal/admin-promo-codes/_components/PromoCodesTable.tsx</code></dd></dl>
+<div class="code cat-code"><div class="file">app/inspector-portal/admin-promo-codes/_components/api.ts</div>
+<div class="cl"><span class="mk0"></span><span class="no">34</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> usePricingConfig() {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">35</span><span class="tx">  <span class="t-k">return</span> <span class="t-m">useQuery</span>({</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">36</span><span class="tx">    queryKey: [<span class="t-s">&quot;admin-pricing-config&quot;</span>],</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">37</span><span class="tx">    queryFn: <span class="t-k">async</span> (): Promise&lt;PricingConfig&gt; =&gt; {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">38</span><span class="tx">      <span class="t-k">const</span> token = <span class="t-k">await</span> getAuthToken();</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">39</span><span class="tx">      <span class="t-k">const</span> res = <span class="t-k">await</span> fetch(<span class="t-s">&quot;/api/admin/pricing-config&quot;</span>, {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">40</span><span class="tx">        headers: { Authorization: <span class="t-s">`Bearer ${token}`</span> },</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">41</span><span class="tx">      });</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">42</span><span class="tx">      <span class="t-k">if</span> (!res.ok) <span class="t-k">throw</span> <span class="t-k">new</span> Error(<span class="t-s">&quot;Failed to fetch pricing config&quot;</span>);</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">43</span><span class="tx">      <span class="t-k">return</span> res.json();</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">44</span><span class="tx">    },</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">45</span><span class="tx">    staleTime: Infinity,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">46</span><span class="tx">  });</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">47</span><span class="tx">}</span></div></div>
+</div></details>
+<details class="hk" id="hook-usePromoCodes" data-kind="query" data-via="route" data-unused="0" data-bw="0" data-s="usepromocodes list every promo code for the admin table. app/inspector-portal/admin-promo-codes/_components/api.ts [&quot;admin-promo-codes&quot;] /api/admin/promo-codes server route get">
+<summary><span class="hk-top"><code class="hk-name">usePromoCodes</code><span class="pill p-fetch">query</span></span><span class="hk-desc">List every promo code for the admin table.</span><span class="hk-via"><span class="vchip v-route" title="server route">GET /api/admin/promo-codes</span></span></summary>
+<div class="hk-body"><dl class="hk-dl"><dt>File</dt><dd><code>app/inspector-portal/admin-promo-codes/_components/api.ts</code></dd><dt>The two halves</dt><dd>Just <code>usePromoCodes</code>. The work is written inside the hook.</dd><dt>Cache key</dt><dd><code>[&quot;admin-promo-codes&quot;]</code></dd><dt>Options</dt><dd><code>staleTime: 30_000</code></dd><dt>Used in</dt><dd><code>app/inspector-portal/admin-promo-codes/_components/PromoCodesTable.tsx</code></dd></dl>
+<div class="code cat-code"><div class="file">app/inspector-portal/admin-promo-codes/_components/api.ts</div>
+<div class="cl"><span class="mk0"></span><span class="no">49</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> usePromoCodes() {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">50</span><span class="tx">  <span class="t-k">return</span> <span class="t-m">useQuery</span>({</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">51</span><span class="tx">    queryKey: [<span class="t-s">&quot;admin-promo-codes&quot;</span>],</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">52</span><span class="tx">    queryFn: <span class="t-k">async</span> (): Promise&lt;PromoCode[]&gt; =&gt; {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">53</span><span class="tx">      <span class="t-k">const</span> token = <span class="t-k">await</span> getAuthToken();</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">54</span><span class="tx">      <span class="t-k">const</span> res = <span class="t-k">await</span> fetch(<span class="t-s">&quot;/api/admin/promo-codes&quot;</span>, {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">55</span><span class="tx">        headers: { Authorization: <span class="t-s">`Bearer ${token}`</span> },</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">56</span><span class="tx">      });</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">57</span><span class="tx">      <span class="t-k">if</span> (!res.ok)</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">58</span><span class="tx">        <span class="t-k">throw</span> <span class="t-k">new</span> Error((<span class="t-k">await</span> res.json()).error || <span class="t-s">&quot;Failed to fetch&quot;</span>);</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">59</span><span class="tx">      <span class="t-k">return</span> (<span class="t-k">await</span> res.json()).promoCodes;</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">60</span><span class="tx">    },</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">61</span><span class="tx">    staleTime: 30_000,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">62</span><span class="tx">  });</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">63</span><span class="tx">}</span></div></div>
+</div></details>
+<details class="hk" id="hook-useActiveCompanies" data-kind="query" data-via="route" data-unused="0" data-bw="0" data-s="useactivecompanies admin form: list active companies to route a code to. app/inspector-portal/admin-promo-codes/_components/api.ts [&quot;active-companies&quot;] /api/companies?status=active server route get">
+<summary><span class="hk-top"><code class="hk-name">useActiveCompanies</code><span class="pill p-fetch">query</span></span><span class="hk-desc">Admin form: list active companies to route a code to.</span><span class="hk-via"><span class="vchip v-route" title="server route">GET /api/companies?status=active</span></span></summary>
+<div class="hk-body"><dl class="hk-dl"><dt>File</dt><dd><code>app/inspector-portal/admin-promo-codes/_components/api.ts</code></dd><dt>The two halves</dt><dd>Just <code>useActiveCompanies</code>. The work is written inside the hook.</dd><dt>Cache key</dt><dd><code>[&quot;active-companies&quot;]</code></dd><dt>Options</dt><dd><code>staleTime: 60_000</code></dd><dt>Used in</dt><dd><code>app/inspector-portal/admin-promo-codes/_components/CreatePromoCodeForm.tsx</code></dd></dl>
+<div class="code cat-code"><div class="file">app/inspector-portal/admin-promo-codes/_components/api.ts</div>
+<div class="cl"><span class="mk0"></span><span class="no">65</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> useActiveCompanies() {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">66</span><span class="tx">  <span class="t-k">return</span> <span class="t-m">useQuery</span>({</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">67</span><span class="tx">    queryKey: [<span class="t-s">&quot;active-companies&quot;</span>],</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">68</span><span class="tx">    queryFn: <span class="t-k">async</span> (): Promise&lt;CompanySummary[]&gt; =&gt; {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">69</span><span class="tx">      <span class="t-k">const</span> res = <span class="t-k">await</span> fetch(<span class="t-s">&quot;/api/companies?status=active&quot;</span>);</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">70</span><span class="tx">      <span class="t-k">if</span> (!res.ok) <span class="t-k">throw</span> <span class="t-k">new</span> Error(<span class="t-s">&quot;Failed to fetch companies&quot;</span>);</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">71</span><span class="tx">      <span class="t-k">return</span> (<span class="t-k">await</span> res.json()).companies;</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">72</span><span class="tx">    },</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">73</span><span class="tx">    staleTime: 60_000,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">74</span><span class="tx">  });</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">75</span><span class="tx">}</span></div></div>
+</div></details>
+<details class="hk" id="hook-useActiveInspectors" data-kind="query" data-via="route" data-unused="0" data-bw="0" data-s="useactiveinspectors admin form: list inspectors who can be referrers. app/inspector-portal/admin-promo-codes/_components/api.ts [&quot;admin-active-inspectors&quot;] /api/admin/inspectors server route get">
+<summary><span class="hk-top"><code class="hk-name">useActiveInspectors</code><span class="pill p-fetch">query</span></span><span class="hk-desc">Admin form: list inspectors who can be referrers.</span><span class="hk-via"><span class="vchip v-route" title="server route">GET /api/admin/inspectors</span></span></summary>
+<div class="hk-body"><dl class="hk-dl"><dt>File</dt><dd><code>app/inspector-portal/admin-promo-codes/_components/api.ts</code></dd><dt>The two halves</dt><dd>Just <code>useActiveInspectors</code>. The work is written inside the hook.</dd><dt>Cache key</dt><dd><code>[&quot;admin-active-inspectors&quot;]</code></dd><dt>Options</dt><dd><code>staleTime: 60_000</code></dd><dt>Used in</dt><dd><code>app/inspector-portal/admin-promo-codes/_components/CreatePromoCodeForm.tsx</code></dd></dl>
+<div class="code cat-code"><div class="file">app/inspector-portal/admin-promo-codes/_components/api.ts</div>
+<div class="cl"><span class="mk0"></span><span class="no">77</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> useActiveInspectors() {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">78</span><span class="tx">  <span class="t-k">return</span> <span class="t-m">useQuery</span>({</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">79</span><span class="tx">    queryKey: [<span class="t-s">&quot;admin-active-inspectors&quot;</span>],</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">80</span><span class="tx">    queryFn: <span class="t-k">async</span> (): Promise&lt;InspectorSummary[]&gt; =&gt; {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">81</span><span class="tx">      <span class="t-k">const</span> token = <span class="t-k">await</span> getAuthToken();</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">82</span><span class="tx">      <span class="t-k">const</span> res = <span class="t-k">await</span> fetch(<span class="t-s">&quot;/api/admin/inspectors&quot;</span>, {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">83</span><span class="tx">        headers: { Authorization: <span class="t-s">`Bearer ${token}`</span> },</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">84</span><span class="tx">      });</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">85</span><span class="tx">      <span class="t-k">if</span> (!res.ok) <span class="t-k">throw</span> <span class="t-k">new</span> Error(<span class="t-s">&quot;Failed to fetch inspectors&quot;</span>);</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">86</span><span class="tx">      <span class="t-k">return</span> (<span class="t-k">await</span> res.json()).inspectors;</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">87</span><span class="tx">    },</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">88</span><span class="tx">    staleTime: 60_000,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">89</span><span class="tx">  });</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">90</span><span class="tx">}</span></div></div>
+</div></details>
+<details class="hk" id="hook-useCreatePromoCode" data-kind="mutation" data-via="route" data-unused="0" data-bw="0" data-s="usecreatepromocode create a promo code. app/inspector-portal/admin-promo-codes/_components/api.ts  /api/admin/promo-codes server route post [&quot;admin-promo-codes&quot;]">
+<summary><span class="hk-top"><code class="hk-name">useCreatePromoCode</code><span class="pill p-stale">mutation</span></span><span class="hk-desc">Create a promo code.</span><span class="hk-via"><span class="vchip v-route" title="server route">POST /api/admin/promo-codes</span></span></summary>
+<div class="hk-body"><dl class="hk-dl"><dt>File</dt><dd><code>app/inspector-portal/admin-promo-codes/_components/api.ts</code></dd><dt>The two halves</dt><dd>Just <code>useCreatePromoCode</code>. The work is written inside the hook.</dd><dt>Cache key</dt><dd>None. Mutations aren't cached.</dd><dt>Refreshes after</dt><dd><code>[&quot;admin-promo-codes&quot;]</code></dd><dt>Used in</dt><dd><code>app/inspector-portal/admin-promo-codes/_components/CreatePromoCodeForm.tsx</code></dd></dl>
+<div class="code cat-code"><div class="file">app/inspector-portal/admin-promo-codes/_components/api.ts</div>
+<div class="cl"><span class="mk0"></span><span class="no">94</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> useCreatePromoCode() {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">95</span><span class="tx">  <span class="t-k">const</span> queryClient = useQueryClient();</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">96</span><span class="tx">  <span class="t-k">return</span> <span class="t-m">useMutation</span>({</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">97</span><span class="tx">    mutationFn: <span class="t-k">async</span> (payload: CreatePromoCodePayload) =&gt; {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">98</span><span class="tx">      <span class="t-k">const</span> token = <span class="t-k">await</span> getAuthToken();</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">99</span><span class="tx">      <span class="t-k">const</span> res = <span class="t-k">await</span> fetch(<span class="t-s">&quot;/api/admin/promo-codes&quot;</span>, {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">100</span><span class="tx">        method: <span class="t-s">&quot;POST&quot;</span>,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">101</span><span class="tx">        headers: {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">102</span><span class="tx">          Authorization: <span class="t-s">`Bearer ${token}`</span>,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">103</span><span class="tx">          <span class="t-s">&quot;Content-Type&quot;</span>: <span class="t-s">&quot;application/json&quot;</span>,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">104</span><span class="tx">        },</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">105</span><span class="tx">        body: JSON.stringify(payload),</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">106</span><span class="tx">      });</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">107</span><span class="tx">      <span class="t-k">if</span> (!res.ok)</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">108</span><span class="tx">        <span class="t-k">throw</span> <span class="t-k">new</span> Error((<span class="t-k">await</span> res.json()).error || <span class="t-s">&quot;Failed to create&quot;</span>);</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">109</span><span class="tx">      <span class="t-k">return</span> (<span class="t-k">await</span> res.json()).promoCode;</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">110</span><span class="tx">    },</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">111</span><span class="tx">    onSuccess: () =&gt; {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">112</span><span class="tx">      queryClient.invalidateQueries({ queryKey: [<span class="t-s">&quot;admin-promo-codes&quot;</span>] });</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">113</span><span class="tx">      toast.success(<span class="t-s">&quot;Promo code created.&quot;</span>);</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">114</span><span class="tx">    },</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">115</span><span class="tx">    onError: (err: Error) =&gt; toast.error(err.message),</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">116</span><span class="tx">  });</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">117</span><span class="tx">}</span></div></div>
+</div></details>
+<details class="hk" id="hook-useTogglePromoCode" data-kind="mutation" data-via="route" data-unused="0" data-bw="0" data-s="usetogglepromocode switch a promo code on or off. app/inspector-portal/admin-promo-codes/_components/api.ts  /api/admin/promo-codes/[…] server route patch [&quot;admin-promo-codes&quot;]">
+<summary><span class="hk-top"><code class="hk-name">useTogglePromoCode</code><span class="pill p-stale">mutation</span></span><span class="hk-desc">Switch a promo code on or off.</span><span class="hk-via"><span class="vchip v-route" title="server route">PATCH /api/admin/promo-codes/[…]</span></span></summary>
+<div class="hk-body"><dl class="hk-dl"><dt>File</dt><dd><code>app/inspector-portal/admin-promo-codes/_components/api.ts</code></dd><dt>The two halves</dt><dd>Just <code>useTogglePromoCode</code>. The work is written inside the hook.</dd><dt>Cache key</dt><dd>None. Mutations aren't cached.</dd><dt>Refreshes after</dt><dd><code>[&quot;admin-promo-codes&quot;]</code></dd><dt>Used in</dt><dd><code>app/inspector-portal/admin-promo-codes/_components/PromoCodesTable.tsx</code></dd></dl>
+<div class="code cat-code"><div class="file">app/inspector-portal/admin-promo-codes/_components/api.ts</div>
+<div class="cl"><span class="mk0"></span><span class="no">119</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> useTogglePromoCode() {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">120</span><span class="tx">  <span class="t-k">const</span> queryClient = useQueryClient();</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">121</span><span class="tx">  <span class="t-k">return</span> <span class="t-m">useMutation</span>({</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">122</span><span class="tx">    mutationFn: <span class="t-k">async</span> ({</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">123</span><span class="tx">      id,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">124</span><span class="tx">      is_active,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">125</span><span class="tx">    }: {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">126</span><span class="tx">      id: string;</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">127</span><span class="tx">      is_active: boolean;</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">128</span><span class="tx">    }) =&gt; {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">129</span><span class="tx">      <span class="t-k">const</span> token = <span class="t-k">await</span> getAuthToken();</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">130</span><span class="tx">      <span class="t-k">const</span> res = <span class="t-k">await</span> fetch(<span class="t-s">`/api/admin/promo-codes/${id}`</span>, {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">131</span><span class="tx">        method: <span class="t-s">&quot;PATCH&quot;</span>,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">132</span><span class="tx">        headers: {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">133</span><span class="tx">          Authorization: <span class="t-s">`Bearer ${token}`</span>,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">134</span><span class="tx">          <span class="t-s">&quot;Content-Type&quot;</span>: <span class="t-s">&quot;application/json&quot;</span>,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">135</span><span class="tx">        },</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">136</span><span class="tx">        body: JSON.stringify({ is_active }),</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">137</span><span class="tx">      });</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">138</span><span class="tx">      <span class="t-k">if</span> (!res.ok)</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">139</span><span class="tx">        <span class="t-k">throw</span> <span class="t-k">new</span> Error((<span class="t-k">await</span> res.json()).error || <span class="t-s">&quot;Failed to update&quot;</span>);</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">140</span><span class="tx">    },</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">141</span><span class="tx">    onSuccess: () =&gt;</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">142</span><span class="tx">      queryClient.invalidateQueries({ queryKey: [<span class="t-s">&quot;admin-promo-codes&quot;</span>] }),</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">143</span><span class="tx">    onError: (err: Error) =&gt; toast.error(err.message),</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">144</span><span class="tx">  });</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">145</span><span class="tx">}</span></div></div>
+</div></details>
+</div>
+<div class="cat-group" data-g="inspector-promo-codes"><h4 class="cat-h">Inspector referral codes <span class="muted">1</span></h4><p class="muted cat-gi">Added on Oct 22, 2026 in api-clientside/promoCodes. Read-only: inspectors cannot create codes themselves. Since Nov 24, 2026 the server creates one per company when an inspector qualifies (see Automatic inspector referral codes on the referral bonuses page).</p>
+<details class="hk" id="hook-useInspectorPromoCodes" data-kind="query" data-via="route" data-unused="0" data-bw="0" data-s="useinspectorpromocodes inspector portal: load every referral code (active or not) where this inspector is the referrer. api-clientside/promocodes/promocodes.ts [&quot;promocodes&quot;, &quot;inspector&quot;, inspectorid] /api/promo-codes?inspectorid=[…] server route get">
+<summary><span class="hk-top"><code class="hk-name">useInspectorPromoCodes</code><span class="pill p-fetch">query</span></span><span class="hk-desc">Inspector portal: load every referral code (active or not) where this inspector is the referrer.</span><span class="hk-via"><span class="vchip v-route" title="server route">GET /api/promo-codes?inspectorId=[…]</span></span></summary>
+<div class="hk-body"><dl class="hk-dl"><dt>File</dt><dd><code>api-clientside/promoCodes/promoCodes.ts</code></dd><dt>The two halves</dt><dd><code>fetchInspectorPromoCodes()</code> wrapped by <code>useInspectorPromoCodes</code></dd><dt>Cache key</dt><dd><code>[&quot;promoCodes&quot;, &quot;inspector&quot;, inspectorId]</code></dd><dt>Options</dt><dd><code>enabled: !!inspectorId</code></dd><dt>Server side</dt><dd><code>app/api/promo-codes/route.ts</code> checks the login token. With no <code>inspectorId</code> it returns the caller&#x27;s own codes. Asking for someone else&#x27;s codes needs platform admin, otherwise 403. It reads <code>promo_codes</code> with the service-role client, filtered on <code>referrer_inspector_id</code>, newest first.</dd><dt>Used in</dt><dd><code>app/inspector-portal/_components/ReferralCodesCard.tsx</code></dd></dl>
+<div class="code cat-code"><div class="file">api-clientside/promoCodes/promoCodes.ts</div>
+<div class="cl"><span class="mk0"></span><span class="no">19</span><span class="tx"><span class="t-k">async</span> <span class="t-k">function</span> fetchInspectorPromoCodes(</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">20</span><span class="tx">  inspectorId: string,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">21</span><span class="tx">): Promise&lt;PromoCode[]&gt; {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">22</span><span class="tx">  <span class="t-k">const</span> token = <span class="t-k">await</span> getAuthToken();</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">23</span><span class="tx"> </span></div>
+<div class="cl"><span class="mk0"></span><span class="no">24</span><span class="tx">  <span class="t-k">const</span> response = <span class="t-k">await</span> fetch(</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">25</span><span class="tx">    <span class="t-s">`/api/promo-codes?inspectorId=${encodeURIComponent(inspectorId)}`</span>,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">26</span><span class="tx">    {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">27</span><span class="tx">      headers: {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">28</span><span class="tx">        Authorization: <span class="t-s">`Bearer ${token}`</span>,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">29</span><span class="tx">      },</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">30</span><span class="tx">    },</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">31</span><span class="tx">  );</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">32</span><span class="tx"> </span></div>
+<div class="cl"><span class="mk0"></span><span class="no">33</span><span class="tx">  <span class="t-k">if</span> (!response.ok) {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">34</span><span class="tx">    <span class="t-k">const</span> error = <span class="t-k">await</span> response.json();</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">35</span><span class="tx">    <span class="t-k">throw</span> <span class="t-k">new</span> Error(error.error || <span class="t-s">&quot;Failed to fetch promo codes&quot;</span>);</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">36</span><span class="tx">  }</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">37</span><span class="tx"> </span></div>
+<div class="cl"><span class="mk0"></span><span class="no">38</span><span class="tx">  <span class="t-k">const</span> data = <span class="t-k">await</span> response.json();</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">39</span><span class="tx">  <span class="t-k">return</span> data.promoCodes;</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">40</span><span class="tx">}</span></div>
+<div class="gap">⋮</div>
+<div class="cl"><span class="mk0"></span><span class="no">42</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> useInspectorPromoCodes(inspectorId: string) {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">43</span><span class="tx">  <span class="t-k">return</span> <span class="t-m">useQuery</span>&lt;PromoCode[], Error&gt;({</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">44</span><span class="tx">    queryKey: [<span class="t-s">&quot;promoCodes&quot;</span>, <span class="t-s">&quot;inspector&quot;</span>, inspectorId],</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">45</span><span class="tx">    queryFn: () =&gt; fetchInspectorPromoCodes(inspectorId),</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">46</span><span class="tx">    enabled: !!inspectorId,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">47</span><span class="tx">  });</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">48</span><span class="tx">}</span></div></div>
+</div></details>
+</div>
+<p class="muted" id="cat-empty" hidden>No hooks match. Try a shorter search or reset the filters.</p>
+<a class="top" href="#top">↑ Back to the top</a></section>
+</div>
+<div class="gg-rel"><h2 class="gg-rel-h">Portal and service flows</h2><div class="gg-chips"><a class="gg-chip" href="../platform/admin-pages.html#promo">The screen using these hooks</a></div></div><div class="gg-rel"><h2 class="gg-rel-h">Data and foundations</h2><div class="gg-chips"><a class="gg-chip" href="../foundations/admin-routes.html#promo">The routes behind these hooks</a></div></div><div class="gg-rel"><h2 class="gg-rel-h">Everything in the same area</h2><div class="gg-chips"><a class="gg-chip gg-chip-area" href="../index.html#area-promo-codes">Promo codes</a></div></div>
+<nav class="gg-pager" aria-label="Previous and next"><a class="gg-prev" href="../hooks/verification.html"><small>Previous</small>Verification hooks</a><a class="gg-next" href="../cards/index.html"><small>Next</small>Cards</a></nav>
+</main>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/guide.js"></script>
+</body>
+</html>

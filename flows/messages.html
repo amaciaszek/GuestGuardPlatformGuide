@@ -1,0 +1,539 @@
+!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Starting a thread and sending messages · GuestGuard Flows</title>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/flows.css"><link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="gg-p-flows">
+<div class="gg-shell">
+<aside class="gg-side" id="gg-side">
+<div class="gg-brand"><a href="../index.html"><span class="gg-brand-name">GuestGuard</span><span class="gg-brand-sub">Platform guide</span></a><button class="gg-menu-btn" type="button" id="gg-menu-btn" aria-expanded="false" aria-controls="gg-tree">Menu</button></div>
+<div class="gg-search gg-search-side"><label class="gg-sr" for="gg-q-side">Search the guide</label><input type="search" id="gg-q-side" data-gg-search="gg-res-side" placeholder="Search  ( / )" autocomplete="off"><div class="gg-results gg-results-pop" id="gg-res-side" hidden></div></div>
+<nav class="gg-tree" id="gg-tree" aria-label="Guide">
+<a class="gg-home" href="../index.html">Start here</a>
+<details class="gg-sec"><summary><span>Concepts</span><span class="gg-cnt">18 topics</span></summary>
+<a class="gg-ov" href="../concepts/index.html">Overview</a>
+<a class="gg-gl" href="../concepts/tanstack.html">TanStack</a>
+<ol>
+<li><a class="" href="../concepts/tanstack.html#where"><span>Where TanStack sits</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#sim"><span>Try the cache</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#pattern"><span>The use… hook pattern</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#card"><span>Host property card: &quot;Next inspection&quot;</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#types"><span>Job types and joins</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/access.html">Access</a>
+<ol>
+<li><a class="" href="../concepts/access.html#keys"><span>Keys and row-level security</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/stripe.html">Stripe</a>
+<ol>
+<li><a class="" href="../concepts/stripe.html#modes"><span>Test mode and live mode</span></a></li>
+<li><a class="" href="../concepts/stripe.html#prices"><span>Products, prices and discounts</span></a></li>
+<li><a class="" href="../concepts/stripe.html#money"><span>How money moves (Stripe Connect)</span></a></li>
+<li><a class="" href="../concepts/stripe.html#webhook"><span>The payment webhook, step by step</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/host-tasks.html">Host tasks</a>
+<ol>
+<li><a class="" href="../concepts/host-tasks.html#tasks"><span>A host task&#x27;s life</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-tanstack.html">Around TanStack</a>
+<ol>
+<li><a class="" href="../concepts/around-tanstack.html#auth"><span>Where user.id and the login token come from</span></a></li>
+<li><a class="" href="../concepts/around-tanstack.html#refresh"><span>What refreshes what</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-stripe.html">Around Stripe</a>
+<ol>
+<li><a class="" href="../concepts/around-stripe.html#connect"><span>How a company sets up payouts</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#holds"><span>Payout holds and issue reports</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#practice"><span>Jobs that skip payment</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/shared.html">Shared by both</a>
+<ol>
+<li><a class="" href="../concepts/shared.html#callers"><span>How outside callers prove who they are</span></a></li>
+<li><a class="" href="../concepts/shared.html#env"><span>The settings these pieces need</span></a></li>
+</ol>
+</details>
+<details class="gg-sec" open><summary><span>Supabase flows</span><span class="gg-cnt">27 pages</span></summary>
+<a class="gg-ov" href="../flows/index.html">Overview</a>
+<a class="gg-gl" href="../flows/index.html#g-jobs">Jobs</a>
+<ol>
+<li><a class="" href="../flows/schedule.html"><span>Host schedules an inspection</span></a></li>
+<li><a class="" href="../flows/company.html"><span>How a job gets a company</span></a></li>
+<li><a class="" href="../flows/assign.html"><span>Manager assigns a job to an inspector</span></a></li>
+<li><a class="" href="../flows/accept.html"><span>Inspector accepts a job</span></a></li>
+<li><a class="" href="../flows/read.html"><span>Reading an inspector&#x27;s jobs</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-pay">Payments</a>
+<ol>
+<li><a class="" href="../flows/checkout.html"><span>Host pays for an inspection</span></a></li>
+<li><a class="" href="../flows/webhook.html"><span>Stripe confirms the payment</span></a></li>
+<li><a class="" href="../flows/payout.html"><span>Company gets paid out</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-promo">Promo codes</a>
+<ol>
+<li><a class="" href="../flows/promovalidate.html"><span>Host checks a promo code</span></a></li>
+<li><a class="" href="../flows/promocreate.html"><span>Admin creates a promo code</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-profiles">Profiles and sign-up</a>
+<ol>
+<li><a class="" href="../flows/signup.html"><span>New user signs up and gets a profile</span></a></li><li><a class="" href="../flows/signin.html"><span>Logging in, email confirmation and password reset</span></a></li>
+<li><a class="" href="../flows/finalize.html"><span>User confirms their name during onboarding</span></a></li>
+<li><a class="" href="../flows/profile.html"><span>Loading a user&#x27;s profile</span></a></li>
+<li><a class="" href="../flows/favorite.html"><span>Guest favorites a property</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-props">Properties</a>
+<ol>
+<li><a class="" href="../flows/addprop.html"><span>Host adds a property</span></a></li>
+<li><a class="" href="../flows/editprop.html"><span>Host edits a property</span></a></li>
+<li><a class="" href="../flows/visibility.html"><span>Host shows or hides a property</span></a></li>
+<li><a class="" href="../flows/search.html"><span>Guest portal property search</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-companies">Companies</a>
+<ol>
+<li><a class="" href="../flows/createco.html"><span>Inspector creates a company</span></a></li>
+<li><a class="" href="../flows/joinco.html"><span>Inspector asks to join a company</span></a></li>
+<li><a class="" href="../flows/approveco.html"><span>Manager approves a join request</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-insp">Inspections and remediations</a>
+<ol>
+<li><a class="" href="../flows/inspdone.html"><span>Inspector submits an inspection</span></a></li>
+<li><a class="" href="../flows/remsubmit.html"><span>Host submits a remediation</span></a></li>
+<li><a class="" href="../flows/remapprove.html"><span>Admin approves a remediation</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-msg">Messaging</a>
+<ol>
+<li><a class="on" href="../flows/messages.html" aria-current="page"><span>Starting a thread and sending messages</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-email">Emails</a>
+<ol>
+<li><a class="" href="../flows/emails.html"><span>How emails get sent</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Inspections</span><span class="gg-cnt">12 pages</span></summary>
+<a class="gg-ov" href="../inspect/index.html">Overview</a>
+<a class="gg-gl" href="../inspect/index.html#g-run">Running an inspection</a>
+<ol>
+<li><a class="" href="../inspect/init.html"><span>Inspector starts a new inspection</span></a></li>
+<li><a class="" href="../inspect/autosave.html"><span>The inspection form and autosave</span></a></li>
+<li><a class="" href="../inspect/conditional.html"><span>Conditional questions</span></a></li>
+<li><a class="" href="../inspect/scoring.html"><span>Scoring, badges and certification</span></a></li>
+<li><a class="" href="../inspect/rubric.html"><span>Rubric versions</span></a></li>
+<li><a class="" href="../inspect/media.html"><span>Photo and video uploads</span></a></li>
+<li><a class="" href="../inspect/report-cache.html"><span>Report caches: badges and room-by-room</span></a></li>
+<li><a class="" href="../inspect/edit-requests.html"><span>Edit requests: correcting a submitted inspection</span></a></li>
+<li><a class="" href="../inspect/pages.html"><span>The other inspection pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../inspect/index.html#g-review">Review and remediation</a>
+<ol>
+<li><a class="" href="../inspect/review.html"><span>The review page and a single remediation</span></a></li>
+<li><a class="" href="../inspect/products.html"><span>Product recommendations on a remediation</span></a></li>
+<li><a class="" href="../inspect/disapprove.html"><span>Admin disapproves a remediation</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Portals and services</span><span class="gg-cnt">21 pages</span></summary>
+<a class="gg-ov" href="../platform/index.html">Overview</a>
+<a class="gg-gl" href="../platform/index.html#g-inspector">Inspector portal</a>
+<ol>
+<li><a class="" href="../platform/my-inspections.html"><span>My Inspections: the list, the dialog and the map</span></a></li>
+<li><a class="" href="../platform/management.html"><span>The Management page</span></a></li>
+<li><a class="" href="../platform/job-stages.html"><span>Job Stages and Company Roles</span></a></li>
+<li><a class="" href="../platform/admin-pages.html"><span>Admin screens: Create Job, Outstanding Remediations, Promo Codes</span></a></li>
+<li><a class="" href="../platform/legacy.html"><span>What&#x27;s left in inspector-portal/legacy</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-host">Host portal and properties</a>
+<ol>
+<li><a class="" href="../platform/host-portal.html"><span>The host portal page: sorting, paging and the task count</span></a></li>
+<li><a class="" href="../platform/property-form.html"><span>Adding and editing a property: the form and Google address lookup</span></a></li>
+<li><a class="" href="../platform/property-photos.html"><span>Uploading property photos</span></a></li>
+<li><a class="" href="../platform/service-area.html"><span>The service-area check</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-guest">Guest portal</a>
+<ol>
+<li><a class="" href="../platform/guest-search.html"><span>The guest search screen: filters and sorting</span></a></li>
+<li><a class="" href="../platform/guest-map.html"><span>The guest map, clustering and mapBounds</span></a></li>
+<li><a class="" href="../platform/link-search.html"><span>Searching by a pasted Airbnb or VRBO link</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-legal">Legal agreements</a>
+<ol>
+<li><a class="" href="../platform/agreements.html"><span>Agreement versions and the consent rules</span></a></li>
+<li><a class="" href="../platform/signing.html"><span>Signing an agreement</span></a></li>
+<li><a class="" href="../platform/legal-pages.html"><span>The agreements banner and the terms, privacy and confidentiality pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-email">Email</a>
+<ol>
+<li><a class="" href="../platform/email-templates.html"><span>What each email says, and how it reaches SES</span></a></li>
+<li><a class="" href="../platform/reminders.html"><span>Daily reminders and the test route</span></a></li>
+<li><a class="" href="../platform/unsubscribe.html"><span>The unsubscribe page and the referral bonus email</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-verify">ID verification and training sign-in</a>
+<ol>
+<li><a class="" href="../platform/verification.html"><span>Persona ID verification, start to finish</span></a></li>
+<li><a class="" href="../platform/training-signin.html"><span>Signing in to the training sites</span></a></li>
+<li><a class="" href="../platform/training-progress.html"><span>Training progress and completion routes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Data and foundations</span><span class="gg-cnt">18 pages</span></summary>
+<a class="gg-ov" href="../foundations/index.html">Overview</a>
+<a class="gg-gl" href="../foundations/index.html#g-stripe">Stripe extras</a>
+<ol>
+<li><a class="" href="../foundations/connect-status.html"><span>Stripe Connect status</span></a></li>
+<li><a class="" href="../foundations/old-checkouts.html"><span>The older checkouts: subscription, per-property, billing portal</span></a></li>
+<li><a class="" href="../foundations/pricing.html"><span>Where the inspection price comes from</span></a></li>
+<li><a class="" href="../foundations/referrals.html"><span>How referral bonuses work</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-admin">Admin API routes</a>
+<ol>
+<li><a class="" href="../foundations/admin-routes.html"><span>The admin API routes not shown elsewhere</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-db">Database (Supabase)</a>
+<ol>
+<li><a class="" href="../foundations/schema-map.html"><span>Schema map: the 29 tables and how they connect</span></a></li>
+<li><a class="" href="../foundations/views.html"><span>The three views and what they join</span></a></li>
+<li><a class="" href="../foundations/functions-triggers.html"><span>Database functions and triggers</span></a></li>
+<li><a class="" href="../foundations/rls.html"><span>Row-level security, table by table</span></a></li>
+<li><a class="" href="../foundations/buckets.html"><span>Storage buckets and who can read or write each</span></a></li>
+<li><a class="" href="../foundations/migrations.html"><span>Migrations: adding one, applying it, and what they leave out</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-mongo">MongoDB</a>
+<ol>
+<li><a class="" href="../foundations/mongo-connection.html"><span>The MongoDB connection</span></a></li>
+<li><a class="" href="../foundations/mongo-models.html"><span>The MongoDB data models</span></a></li>
+<li><a class="" href="../foundations/inspection-document.html"><span>What an inspection document looks like</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-shell">App shell and UI system</a>
+<ol>
+<li><a class="" href="../foundations/app-layout.html"><span>App-wide setup: providers, header, navigation, footer, 404</span></a></li>
+<li><a class="" href="../foundations/theming.html"><span>Look and feel: theming, CSS variables, shadcn/ui and the search dialog</span></a></li>
+<li><a class="" href="../foundations/shared-habits.html"><span>Shared habits: toasts, ConfirmDialog, tooltips, hooks and utils</span></a></li>
+<li><a class="" href="../foundations/types-constants.html"><span>Types and constants</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Async hooks</span><span class="gg-cnt">133</span></summary>
+<a class="gg-ov" href="../hooks/index.html">Overview: Every use… hook, searchable</a>
+<ol>
+<li><a class="" href="../hooks/companies.html"><span>Companies</span></a></li>
+<li><a class="" href="../hooks/inspections.html"><span>Inspections</span></a></li>
+<li><a class="" href="../hooks/jobs.html"><span>Jobs</span></a></li>
+<li><a class="" href="../hooks/messaging.html"><span>Messaging</span></a></li>
+<li><a class="" href="../hooks/products.html"><span>Products</span></a></li>
+<li><a class="" href="../hooks/profiles.html"><span>Profiles</span></a></li>
+<li><a class="" href="../hooks/properties.html"><span>Properties</span></a></li>
+<li><a class="" href="../hooks/remediations.html"><span>Remediations</span></a></li>
+<li><a class="" href="../hooks/tasks.html"><span>Host tasks</span></a></li>
+<li><a class="" href="../hooks/verification.html"><span>Verification</span></a></li>
+<li><a class="" href="../hooks/admin-promo-codes.html"><span>Promo codes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Cards</span><span class="gg-cnt">18 cards</span></summary>
+<a class="gg-ov" href="../cards/index.html">Overview</a>
+<span class="gg-gl">Guests and properties</span>
+<ol>
+<li><a class="" href="../cards/gcard.html"><span>Guest property card</span></a></li>
+<li><a class="" href="../cards/titlecard.html"><span>Property page title card</span></a></li>
+</ol>
+<span class="gg-gl">Inspector portal</span>
+<ol>
+<li><a class="" href="../cards/portal.html"><span>Inspector portal cards</span></a></li>
+<li><a class="" href="../cards/roadmap.html"><span>Qualification roadmap</span></a></li>
+<li><a class="" href="../cards/training.html"><span>Training card</span></a></li>
+</ol>
+<span class="gg-gl">Company page</span>
+<ol>
+<li><a class="" href="../cards/cotiers.html"><span>Info, contact and compliance</span></a></li>
+<li><a class="" href="../cards/licenses.html"><span>Licenses</span></a></li>
+<li><a class="" href="../cards/team.html"><span>Team members</span></a></li>
+<li><a class="" href="../cards/invites.html"><span>Invitation card</span></a></li>
+</ol>
+<span class="gg-gl">Inspections</span>
+<ol>
+<li><a class="" href="../cards/start.html"><span>Inspection start cards</span></a></li>
+<li><a class="" href="../cards/room.html"><span>Room inspection card</span></a></li>
+<li><a class="" href="../cards/status.html"><span>Inspection status card</span></a></li>
+</ol>
+<span class="gg-gl">Settings</span>
+<ol>
+<li><a class="" href="../cards/setname.html"><span>Name card</span></a></li>
+<li><a class="" href="../cards/photo.html"><span>Profile photo card</span></a></li>
+<li><a class="" href="../cards/verify.html"><span>Verification and companies</span></a></li>
+<li><a class="" href="../cards/legal.html"><span>Legal agreements card</span></a></li>
+</ol>
+<span class="gg-gl">Everything else</span>
+<ol>
+<li><a class="" href="../cards/product.html"><span>Store product card</span></a></li>
+<li><a class="" href="../cards/simple.html"><span>The rest of the cards</span></a></li>
+</ol>
+</details>
+</nav></aside>
+<main class="gg-main" id="main">
+<nav class="gg-crumbs" aria-label="Breadcrumb"><a href="../index.html">Guide</a><span class="gg-sep">/</span><a href="../flows/index.html">Supabase flows</a><span class="gg-sep">/</span><a href="../flows/index.html#g-msg">Messaging</a><span class="gg-sep">/</span><span aria-current="page"><a href="messages.html">Starting a thread and sending messages</a></span></nav>
+<div class="wrap" id="top">
+<details class="gg-legend"><summary>Key: step types, status codes and the two Supabase clients</summary><div class="legend">
+    <div>
+      <h3>Step types</h3>
+      <div class="chips">
+        <span class="tag k-gate">Check</span>
+        <span class="tag k-read">Supabase read</span>
+        <span class="tag k-write">Supabase write</span>
+        <span class="tag k-side">Side effect</span>
+        <span class="tag k-trig">Database trigger</span>
+        <span class="tag k-ask">Open question</span>
+        <span class="tag k-ui">Screen / TanStack / Result</span>
+      </div>
+    </div>
+    <div>
+      <h3>When a check fails, the route returns</h3>
+      <div class="codes">
+        <span>400</span><span>request is missing something, or job isn't paid</span>
+        <span>401</span><span>not logged in</span>
+        <span>403</span><span>logged in, but not allowed</span>
+        <span>404</span><span>job doesn't exist</span>
+        <span>409</span><span>job is in the wrong state</span>
+        <span>500</span><span>the database write failed</span>
+      </div>
+    </div>
+    <div>
+      <h3>Two Supabase clients</h3>
+      <p class="note" style="margin:0"><b>supabase</b> (client side) uses the anon key and the user's login, so row-level security applies. <b>supabaseAdmin</b> (server routes only) uses the secret key and skips row-level security, which is why every route checks the user itself.</p>
+    </div>
+  </div></details>
+<section class="panel" id="messages">
+  <header class="ph">
+    <span class="num">Client writes · useCreateThread(), useSendMessage()</span>
+    <h3>Starting a thread and sending messages</h3>
+    <p class="lede">The one area that writes straight from the browser, so the database policies do the protecting.</p>
+    <div class="files"><span>Files</span><ul><li><code>api-clientside/messaging/threads.ts</code></li><li><code>api-clientside/messaging/messages.ts</code></li><li><code>supabase/migrations/20260102000000_initial_schema.sql</code></li></ul></div>
+    
+    <a class="totop" href="index.html#index">↑ Index</a>
+  </header>
+  <div class="split">
+    <div class="codecol"><div class="code" tabindex="0" aria-label="Source code for Starting a thread and sending messages"><div class="file">api-clientside/messaging/threads.ts</div>
+<div class="cl" data-k="ms:117"><span class="no">117</span><span class="tx"><span class="t-k">async</span> <span class="t-k">function</span> getExistingThread(</span></div>
+<div class="cl" data-k="ms:118"><span class="no">118</span><span class="tx">  sender: string,</span></div>
+<div class="cl" data-k="ms:119"><span class="no">119</span><span class="tx">  recipient: string,</span></div>
+<div class="cl" data-k="ms:120"><span class="no">120</span><span class="tx">  subject: string,</span></div>
+<div class="cl" data-k="ms:121"><span class="no">121</span><span class="tx">  property_id?: string | null</span></div>
+<div class="cl" data-k="ms:122"><span class="no">122</span><span class="tx">): Promise&lt;number | null&gt; {</span></div>
+<div class="cl" data-k="ms:123"><span class="no">123</span><span class="tx">  <span class="t-c">// Check if a thread already exists between the sender and recipient with the same subject</span></span></div>
+<div class="cl" data-k="ms:124"><span class="no">124</span><span class="tx">  <span class="t-c">// and property_id (if provided). If it exists, return the thread ID.</span></span></div>
+<div class="cl" data-k="ms:125"><span class="no">125</span><span class="tx">  <span class="t-k">const</span> { data, error } = <span class="t-k">await</span> supabase</span></div>
+<div class="cl" data-k="ms:126"><span class="no">126</span><span class="tx">    <span class="t-m">.from</span>(<span class="t-s">&quot;threads&quot;</span>)</span></div>
+<div class="cl" data-k="ms:127"><span class="no">127</span><span class="tx">    <span class="t-m">.select</span>(<span class="t-s">&quot;id&quot;</span>)</span></div>
+<div class="cl" data-k="ms:128"><span class="no">128</span><span class="tx">    .or(</span></div>
+<div class="cl" data-k="ms:129"><span class="no">129</span><span class="tx">      <span class="t-s">`and(sender.eq.${sender},recipient.eq.${recipient}),and(sender.eq.${recipient},recipient.eq.${sender})`</span></span></div>
+<div class="cl" data-k="ms:130"><span class="no">130</span><span class="tx">    )</span></div>
+<div class="cl" data-k="ms:131"><span class="no">131</span><span class="tx">    <span class="t-m">.eq</span>(<span class="t-s">&quot;property_id&quot;</span>, property_id)</span></div>
+<div class="cl" data-k="ms:132"><span class="no">132</span><span class="tx">    <span class="t-m">.eq</span>(<span class="t-s">&quot;subject&quot;</span>, subject)</span></div>
+<div class="cl" data-k="ms:133"><span class="no">133</span><span class="tx">    <span class="t-m">.maybeSingle</span>();</span></div>
+<div class="cl" data-k="ms:134"><span class="no">134</span><span class="tx"> </span></div>
+<div class="cl" data-k="ms:135"><span class="no">135</span><span class="tx">  <span class="t-k">if</span> (error) {</span></div>
+<div class="cl" data-k="ms:136"><span class="no">136</span><span class="tx">    <span class="t-k">throw</span> <span class="t-k">new</span> Error(error.message);</span></div>
+<div class="cl" data-k="ms:137"><span class="no">137</span><span class="tx">  }</span></div>
+<div class="cl" data-k="ms:138"><span class="no">138</span><span class="tx"> </span></div>
+<div class="cl" data-k="ms:139"><span class="no">139</span><span class="tx">  <span class="t-k">if</span> (data) {</span></div>
+<div class="cl" data-k="ms:140"><span class="no">140</span><span class="tx">    <span class="t-k">return</span> data.id; <span class="t-c">// Return the existing thread ID</span></span></div>
+<div class="cl" data-k="ms:141"><span class="no">141</span><span class="tx">  }</span></div>
+<div class="cl" data-k="ms:142"><span class="no">142</span><span class="tx">  <span class="t-k">return</span> null; <span class="t-c">// No existing thread found</span></span></div>
+<div class="cl" data-k="ms:143"><span class="no">143</span><span class="tx">}</span></div>
+<div class="cl" data-k="ms:144"><span class="no">144</span><span class="tx"> </span></div>
+<div class="cl" data-k="ms:145"><span class="no">145</span><span class="tx"><span class="t-k">async</span> <span class="t-k">function</span> createThread(</span></div>
+<div class="cl" data-k="ms:146"><span class="no">146</span><span class="tx">  subject: string,</span></div>
+<div class="cl" data-k="ms:147"><span class="no">147</span><span class="tx">  sender: string,</span></div>
+<div class="cl" data-k="ms:148"><span class="no">148</span><span class="tx">  recipient: string,</span></div>
+<div class="cl" data-k="ms:149"><span class="no">149</span><span class="tx">  property_id?: string | null</span></div>
+<div class="cl" data-k="ms:150"><span class="no">150</span><span class="tx">): Promise&lt;ThreadWithReadStatus&gt; {</span></div>
+<div class="cl" data-k="ms:151"><span class="no">151</span><span class="tx">  <span class="t-c">// Check for an existing thread first</span></span></div>
+<div class="cl" data-k="ms:152"><span class="no">152</span><span class="tx">  <span class="t-k">const</span> existingThreadId = <span class="t-k">await</span> getExistingThread(</span></div>
+<div class="cl" data-k="ms:153"><span class="no">153</span><span class="tx">    sender,</span></div>
+<div class="cl" data-k="ms:154"><span class="no">154</span><span class="tx">    recipient,</span></div>
+<div class="cl" data-k="ms:155"><span class="no">155</span><span class="tx">    subject,</span></div>
+<div class="cl" data-k="ms:156"><span class="no">156</span><span class="tx">    property_id</span></div>
+<div class="cl" data-k="ms:157"><span class="no">157</span><span class="tx">  );</span></div>
+<div class="cl" data-k="ms:158"><span class="no">158</span><span class="tx"> </span></div>
+<div class="cl" data-k="ms:159"><span class="no">159</span><span class="tx">  <span class="t-c">// If an existing thread is found, fetch it with read status</span></span></div>
+<div class="cl" data-k="ms:160"><span class="no">160</span><span class="tx">  <span class="t-k">if</span> (existingThreadId) {</span></div>
+<div class="cl" data-k="ms:161"><span class="no">161</span><span class="tx">    <span class="t-k">return</span> fetchThreadWithReadStatus(sender, existingThreadId);</span></div>
+<div class="cl" data-k="ms:162"><span class="no">162</span><span class="tx">  }</span></div>
+<div class="cl" data-k="ms:163"><span class="no">163</span><span class="tx"> </span></div>
+<div class="cl" data-k="ms:164"><span class="no">164</span><span class="tx">  <span class="t-c">// If no existing thread, create a new one</span></span></div>
+<div class="cl" data-k="ms:165"><span class="no">165</span><span class="tx">  <span class="t-k">const</span> { data, error } = <span class="t-k">await</span> supabase</span></div>
+<div class="cl" data-k="ms:166"><span class="no">166</span><span class="tx">    <span class="t-m">.from</span>(<span class="t-s">&quot;threads&quot;</span>)</span></div>
+<div class="cl" data-k="ms:167"><span class="no">167</span><span class="tx">    <span class="t-m">.insert</span>([</span></div>
+<div class="cl" data-k="ms:168"><span class="no">168</span><span class="tx">      {</span></div>
+<div class="cl" data-k="ms:169"><span class="no">169</span><span class="tx">        subject,</span></div>
+<div class="cl" data-k="ms:170"><span class="no">170</span><span class="tx">        sender,</span></div>
+<div class="cl" data-k="ms:171"><span class="no">171</span><span class="tx">        recipient,</span></div>
+<div class="cl" data-k="ms:172"><span class="no">172</span><span class="tx">        property_id,</span></div>
+<div class="cl" data-k="ms:173"><span class="no">173</span><span class="tx">      },</span></div>
+<div class="cl" data-k="ms:174"><span class="no">174</span><span class="tx">    ])</span></div>
+<div class="cl" data-k="ms:175"><span class="no">175</span><span class="tx">    <span class="t-m">.select</span>(<span class="t-s">&quot;id&quot;</span>)</span></div>
+<div class="cl" data-k="ms:176"><span class="no">176</span><span class="tx">    <span class="t-m">.single</span>();</span></div>
+<div class="cl" data-k="ms:177"><span class="no">177</span><span class="tx"> </span></div>
+<div class="cl" data-k="ms:178"><span class="no">178</span><span class="tx">  <span class="t-k">if</span> (error) {</span></div>
+<div class="cl" data-k="ms:179"><span class="no">179</span><span class="tx">    <span class="t-k">throw</span> <span class="t-k">new</span> Error(error.message);</span></div>
+<div class="cl" data-k="ms:180"><span class="no">180</span><span class="tx">  }</span></div>
+<div class="cl" data-k="ms:181"><span class="no">181</span><span class="tx">  <span class="t-c">// Fetch the newly created thread with read status</span></span></div>
+<div class="cl" data-k="ms:182"><span class="no">182</span><span class="tx">  <span class="t-k">return</span> fetchThreadWithReadStatus(sender, data.id);</span></div>
+<div class="cl" data-k="ms:183"><span class="no">183</span><span class="tx">}</span></div>
+<div class="cl" data-k="ms:184"><span class="no">184</span><span class="tx"> </span></div>
+<div class="cl" data-k="ms:185"><span class="no">185</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> useCreateThread() {</span></div>
+<div class="cl" data-k="ms:186"><span class="no">186</span><span class="tx">  <span class="t-k">return</span> useMutation({</span></div>
+<div class="cl" data-k="ms:187"><span class="no">187</span><span class="tx">    mutationFn: ({</span></div>
+<div class="cl" data-k="ms:188"><span class="no">188</span><span class="tx">      subject,</span></div>
+<div class="cl" data-k="ms:189"><span class="no">189</span><span class="tx">      sender,</span></div>
+<div class="cl" data-k="ms:190"><span class="no">190</span><span class="tx">      recipient,</span></div>
+<div class="cl" data-k="ms:191"><span class="no">191</span><span class="tx">      property_id,</span></div>
+<div class="cl" data-k="ms:192"><span class="no">192</span><span class="tx">    }: {</span></div>
+<div class="cl" data-k="ms:193"><span class="no">193</span><span class="tx">      subject: string;</span></div>
+<div class="cl" data-k="ms:194"><span class="no">194</span><span class="tx">      sender: string;</span></div>
+<div class="cl" data-k="ms:195"><span class="no">195</span><span class="tx">      recipient: string;</span></div>
+<div class="cl" data-k="ms:196"><span class="no">196</span><span class="tx">      property_id?: string | null;</span></div>
+<div class="cl" data-k="ms:197"><span class="no">197</span><span class="tx">    }) =&gt; createThread(subject, sender, recipient, property_id),</span></div>
+<div class="cl" data-k="ms:198"><span class="no">198</span><span class="tx">  });</span></div><div class="file">api-clientside/messaging/messages.ts</div>
+<div class="cl" data-k="mg:32"><span class="no">32</span><span class="tx"><span class="t-k">async</span> <span class="t-k">function</span> sendMessage({</span></div>
+<div class="cl" data-k="mg:33"><span class="no">33</span><span class="tx">  recipient,</span></div>
+<div class="cl" data-k="mg:34"><span class="no">34</span><span class="tx">  sender,</span></div>
+<div class="cl" data-k="mg:35"><span class="no">35</span><span class="tx">  content,</span></div>
+<div class="cl" data-k="mg:36"><span class="no">36</span><span class="tx">  thread_id,</span></div>
+<div class="cl" data-k="mg:37"><span class="no">37</span><span class="tx">}: SendMessageArgs): Promise&lt;void&gt; {</span></div>
+<div class="cl" data-k="mg:38"><span class="no">38</span><span class="tx">  <span class="t-k">const</span> { error } = <span class="t-k">await</span> supabase<span class="t-m">.from</span>(<span class="t-s">&quot;messages&quot;</span>)<span class="t-m">.insert</span>({</span></div>
+<div class="cl" data-k="mg:39"><span class="no">39</span><span class="tx">    recipient,</span></div>
+<div class="cl" data-k="mg:40"><span class="no">40</span><span class="tx">    sender,</span></div>
+<div class="cl" data-k="mg:41"><span class="no">41</span><span class="tx">    content,</span></div>
+<div class="cl" data-k="mg:42"><span class="no">42</span><span class="tx">    thread_id,</span></div>
+<div class="cl" data-k="mg:43"><span class="no">43</span><span class="tx">    is_read: false,</span></div>
+<div class="cl" data-k="mg:44"><span class="no">44</span><span class="tx">  });</span></div>
+<div class="cl" data-k="mg:45"><span class="no">45</span><span class="tx"> </span></div>
+<div class="cl" data-k="mg:46"><span class="no">46</span><span class="tx">  <span class="t-k">if</span> (error) {</span></div>
+<div class="cl" data-k="mg:47"><span class="no">47</span><span class="tx">    <span class="t-k">throw</span> <span class="t-k">new</span> Error(error.message);</span></div>
+<div class="cl" data-k="mg:48"><span class="no">48</span><span class="tx">  }</span></div>
+<div class="cl" data-k="mg:49"><span class="no">49</span><span class="tx">}</span></div>
+<div class="cl" data-k="mg:50"><span class="no">50</span><span class="tx"> </span></div>
+<div class="cl" data-k="mg:51"><span class="no">51</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> useSendMessage() {</span></div>
+<div class="cl" data-k="mg:52"><span class="no">52</span><span class="tx">  <span class="t-k">return</span> useMutation({</span></div>
+<div class="cl" data-k="mg:53"><span class="no">53</span><span class="tx">    mutationFn: sendMessage,</span></div>
+<div class="cl" data-k="mg:54"><span class="no">54</span><span class="tx">  });</span></div>
+<div class="cl" data-k="mg:55"><span class="no">55</span><span class="tx">}</span></div>
+<div class="cl" data-k="mg:56"><span class="no">56</span><span class="tx"> </span></div>
+<div class="cl" data-k="mg:57"><span class="no">57</span><span class="tx"><span class="t-k">async</span> <span class="t-k">function</span> markMessageAsRead({</span></div>
+<div class="cl" data-k="mg:58"><span class="no">58</span><span class="tx">  userId,</span></div>
+<div class="cl" data-k="mg:59"><span class="no">59</span><span class="tx">  threadId,</span></div>
+<div class="cl" data-k="mg:60"><span class="no">60</span><span class="tx">}: MarkMessageAsReadArgs): Promise&lt;void&gt; {</span></div>
+<div class="cl" data-k="mg:61"><span class="no">61</span><span class="tx">  <span class="t-k">const</span> { error } = <span class="t-k">await</span> supabase</span></div>
+<div class="cl" data-k="mg:62"><span class="no">62</span><span class="tx">    <span class="t-m">.from</span>(<span class="t-s">&quot;messages&quot;</span>)</span></div>
+<div class="cl" data-k="mg:63"><span class="no">63</span><span class="tx">    <span class="t-m">.update</span>({ is_read: true })</span></div>
+<div class="cl" data-k="mg:64"><span class="no">64</span><span class="tx">    <span class="t-m">.eq</span>(<span class="t-s">&quot;recipient&quot;</span>, userId)</span></div>
+<div class="cl" data-k="mg:65"><span class="no">65</span><span class="tx">    <span class="t-m">.eq</span>(<span class="t-s">&quot;thread_id&quot;</span>, threadId);</span></div>
+<div class="cl" data-k="mg:66"><span class="no">66</span><span class="tx"> </span></div>
+<div class="cl" data-k="mg:67"><span class="no">67</span><span class="tx">  <span class="t-k">if</span> (error) {</span></div>
+<div class="cl" data-k="mg:68"><span class="no">68</span><span class="tx">    <span class="t-k">throw</span> <span class="t-k">new</span> Error(error.message);</span></div>
+<div class="cl" data-k="mg:69"><span class="no">69</span><span class="tx">  }</span></div>
+<div class="cl" data-k="mg:70"><span class="no">70</span><span class="tx">}</span></div>
+<div class="cl" data-k="mg:71"><span class="no">71</span><span class="tx"> </span></div>
+<div class="cl" data-k="mg:72"><span class="no">72</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> useMarkMessageAsRead() {</span></div>
+<div class="cl" data-k="mg:73"><span class="no">73</span><span class="tx">  <span class="t-k">return</span> useMutation({</span></div>
+<div class="cl" data-k="mg:74"><span class="no">74</span><span class="tx">    mutationFn: markMessageAsRead,</span></div>
+<div class="cl" data-k="mg:75"><span class="no">75</span><span class="tx">  });</span></div>
+<div class="cl" data-k="mg:76"><span class="no">76</span><span class="tx">}</span></div><div class="file">supabase/migrations/20260102000000_initial_schema.sql</div>
+<div class="cl" data-k="pol:3085"><span class="no">3085</span><span class="tx">  create policy &quot;Enable insert for authenticated users only&quot;</span></div>
+<div class="cl" data-k="pol:3086"><span class="no">3086</span><span class="tx">  on &quot;public&quot;.&quot;messages&quot;</span></div>
+<div class="cl" data-k="pol:3087"><span class="no">3087</span><span class="tx">  as permissive</span></div>
+<div class="cl" data-k="pol:3088"><span class="no">3088</span><span class="tx">  for insert</span></div>
+<div class="cl" data-k="pol:3089"><span class="no">3089</span><span class="tx">  to authenticated</span></div>
+<div class="cl" data-k="pol:3090"><span class="no">3090</span><span class="tx">with check (true);</span></div>
+<div class="cl" data-k="pol:3091"><span class="no">3091</span><span class="tx"> </span></div>
+<div class="cl" data-k="pol:3092"><span class="no">3092</span><span class="tx"> </span></div>
+<div class="cl" data-k="pol:3093"><span class="no">3093</span><span class="tx"> </span></div>
+<div class="cl" data-k="pol:3094"><span class="no">3094</span><span class="tx">  create policy &quot;Enable read access for recipient or sender&quot;</span></div>
+<div class="cl" data-k="pol:3095"><span class="no">3095</span><span class="tx">  on &quot;public&quot;.&quot;messages&quot;</span></div>
+<div class="cl" data-k="pol:3096"><span class="no">3096</span><span class="tx">  as permissive</span></div>
+<div class="cl" data-k="pol:3097"><span class="no">3097</span><span class="tx">  for select</span></div>
+<div class="cl" data-k="pol:3098"><span class="no">3098</span><span class="tx">  to authenticated</span></div>
+<div class="cl" data-k="pol:3099"><span class="no">3099</span><span class="tx">using (((sender = auth.uid()) <span class="t-k">OR</span> (recipient = auth.uid())));</span></div>
+<div class="cl" data-k="pol:3100"><span class="no">3100</span><span class="tx"> </span></div>
+<div class="cl" data-k="pol:3101"><span class="no">3101</span><span class="tx"> </span></div>
+<div class="cl" data-k="pol:3102"><span class="no">3102</span><span class="tx"> </span></div>
+<div class="cl" data-k="pol:3103"><span class="no">3103</span><span class="tx">  create policy &quot;Recipient can mark as read&quot;</span></div>
+<div class="cl" data-k="pol:3104"><span class="no">3104</span><span class="tx">  on &quot;public&quot;.&quot;messages&quot;</span></div>
+<div class="cl" data-k="pol:3105"><span class="no">3105</span><span class="tx">  as permissive</span></div>
+<div class="cl" data-k="pol:3106"><span class="no">3106</span><span class="tx">  for update</span></div>
+<div class="cl" data-k="pol:3107"><span class="no">3107</span><span class="tx">  to authenticated</span></div>
+<div class="cl" data-k="pol:3108"><span class="no">3108</span><span class="tx">using ((auth.uid() = recipient))</span></div>
+<div class="cl" data-k="pol:3109"><span class="no">3109</span><span class="tx">with check (((auth.uid() = recipient) <span class="t-k">AND</span> (is_read = true)));</span></div></div></div>
+    <div class="flowcol"><ol class="flow"><li class="step k-read">
+  <button type="button" class="box" data-hl="ms:117-143">
+    <span class="tag">Supabase read</span>
+    <span class="q">Is there already a thread between these two people?</span>
+    <code class="sb">.or(&quot;and(sender.eq.A,recipient.eq.B),and(sender.eq.B,recipient.eq.A)&quot;)</code>
+    <p class="note"><b>.or()</b> takes a filter string. This matches the thread in either direction, with the same subject and property.</p>
+  </button>
+  
+</li>
+<li class="step k-gate">
+  <button type="button" class="box" data-hl="ms:151-162">
+    <span class="tag">Check</span>
+    <span class="q">Found one? Use it</span>
+    
+    
+  </button>
+  
+</li>
+<li class="step k-write">
+  <button type="button" class="box" data-hl="ms:164-183">
+    <span class="tag">Supabase write</span>
+    <span class="q">Otherwise insert a new thread</span>
+    
+    <p class="note">Straight from the browser. No server route.</p>
+  </button>
+  
+</li>
+<li class="step k-write">
+  <button type="button" class="box" data-hl="mg:32-55">
+    <span class="tag">Supabase write</span>
+    <span class="q">Send a message</span>
+    <code class="sb">supabase.from(&quot;messages&quot;).insert({ recipient, sender, content, thread_id, is_read: false })</code>
+    
+  </button>
+  
+</li>
+<li class="step k-gate">
+  <button type="button" class="box" data-hl="pol:3085-3109">
+    <span class="tag">Row-level security</span>
+    <span class="q">What protects these writes: database policies</span>
+    
+    <p class="note">With no server route, the policies are the only check. Read: only the sender or recipient. Update: only the recipient, and only to mark as read.</p>
+  </button>
+  
+</li>
+<li class="step k-ask">
+  <button type="button" class="box" data-hl="pol:3085-3090">
+    <span class="tag">Open question</span>
+    <span class="q">Should inserts check the sender?</span>
+    
+    <p class="note">The insert policy is <b>with check (true)</b>, so any logged-in user can insert a message with any sender. <b>sender = auth.uid()</b> would close that.</p>
+  </button>
+  
+</li>
+<li class="step k-write">
+  <button type="button" class="box" data-hl="mg:57-76">
+    <span class="tag">Supabase write</span>
+    <span class="q">Mark a thread&#x27;s messages as read</span>
+    <code class="sb">.update({ is_read: true }).eq(&quot;recipient&quot;, userId).eq(&quot;thread_id&quot;, threadId)</code>
+    
+  </button>
+  
+</li></ol></div>
+  </div>
+</section>
+<p class="foot">Built from the guestguard-platform-next snapshot dated Sep 24, 2026, and updated Dec 14, 2026 to the master branch as of commit 6795955 (Dec 11, 2026). Line numbers match those files. Long stretches like the email-building code are collapsed (⋮).</p>
+</div>
+<div class="gg-rel"><h2 class="gg-rel-h">Hooks on this page</h2><div class="gg-chips"><a class="gg-chip" href="../hooks/messaging.html#hook-useCreateThread"><code>useCreateThread</code></a><a class="gg-chip" href="../hooks/messaging.html#hook-useSendMessage"><code>useSendMessage</code></a><a class="gg-chip" href="../hooks/messaging.html#hook-useMarkMessageAsRead"><code>useMarkMessageAsRead</code></a></div></div><div class="gg-rel"><h2 class="gg-rel-h">Data and foundations</h2><div class="gg-chips"><a class="gg-chip" href="../foundations/rls.html#loose">The messages and threads insert policies</a></div></div><div class="gg-rel"><h2 class="gg-rel-h">Everything in the same area</h2><div class="gg-chips"><a class="gg-chip gg-chip-area" href="../index.html#area-messaging-and-email">Messaging and email</a></div></div>
+<nav class="gg-pager" aria-label="Previous and next"><a class="gg-prev" href="../flows/remapprove.html"><small>Previous</small>Admin approves a remediation</a><a class="gg-next" href="../flows/emails.html"><small>Next</small>How emails get sent</a></nav>
+</main>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/flows.js"></script>
+</body>
+</html>

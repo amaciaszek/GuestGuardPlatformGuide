@@ -1,0 +1,562 @@
+!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guest property card · GuestGuard Cards</title>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/guide.css"><link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="gg-p-cards">
+<div class="gg-shell">
+<aside class="gg-side" id="gg-side">
+<div class="gg-brand"><a href="../index.html"><span class="gg-brand-name">GuestGuard</span><span class="gg-brand-sub">Platform guide</span></a><button class="gg-menu-btn" type="button" id="gg-menu-btn" aria-expanded="false" aria-controls="gg-tree">Menu</button></div>
+<div class="gg-search gg-search-side"><label class="gg-sr" for="gg-q-side">Search the guide</label><input type="search" id="gg-q-side" data-gg-search="gg-res-side" placeholder="Search  ( / )" autocomplete="off"><div class="gg-results gg-results-pop" id="gg-res-side" hidden></div></div>
+<nav class="gg-tree" id="gg-tree" aria-label="Guide">
+<a class="gg-home" href="../index.html">Start here</a>
+<details class="gg-sec"><summary><span>Concepts</span><span class="gg-cnt">18 topics</span></summary>
+<a class="gg-ov" href="../concepts/index.html">Overview</a>
+<a class="gg-gl" href="../concepts/tanstack.html">TanStack</a>
+<ol>
+<li><a class="" href="../concepts/tanstack.html#where"><span>Where TanStack sits</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#sim"><span>Try the cache</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#pattern"><span>The use… hook pattern</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#card"><span>Host property card: &quot;Next inspection&quot;</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#types"><span>Job types and joins</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/access.html">Access</a>
+<ol>
+<li><a class="" href="../concepts/access.html#keys"><span>Keys and row-level security</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/stripe.html">Stripe</a>
+<ol>
+<li><a class="" href="../concepts/stripe.html#modes"><span>Test mode and live mode</span></a></li>
+<li><a class="" href="../concepts/stripe.html#prices"><span>Products, prices and discounts</span></a></li>
+<li><a class="" href="../concepts/stripe.html#money"><span>How money moves (Stripe Connect)</span></a></li>
+<li><a class="" href="../concepts/stripe.html#webhook"><span>The payment webhook, step by step</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/host-tasks.html">Host tasks</a>
+<ol>
+<li><a class="" href="../concepts/host-tasks.html#tasks"><span>A host task&#x27;s life</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-tanstack.html">Around TanStack</a>
+<ol>
+<li><a class="" href="../concepts/around-tanstack.html#auth"><span>Where user.id and the login token come from</span></a></li>
+<li><a class="" href="../concepts/around-tanstack.html#refresh"><span>What refreshes what</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-stripe.html">Around Stripe</a>
+<ol>
+<li><a class="" href="../concepts/around-stripe.html#connect"><span>How a company sets up payouts</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#holds"><span>Payout holds and issue reports</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#practice"><span>Jobs that skip payment</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/shared.html">Shared by both</a>
+<ol>
+<li><a class="" href="../concepts/shared.html#callers"><span>How outside callers prove who they are</span></a></li>
+<li><a class="" href="../concepts/shared.html#env"><span>The settings these pieces need</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Supabase flows</span><span class="gg-cnt">27 pages</span></summary>
+<a class="gg-ov" href="../flows/index.html">Overview</a>
+<a class="gg-gl" href="../flows/index.html#g-jobs">Jobs</a>
+<ol>
+<li><a class="" href="../flows/schedule.html"><span>Host schedules an inspection</span></a></li>
+<li><a class="" href="../flows/company.html"><span>How a job gets a company</span></a></li>
+<li><a class="" href="../flows/assign.html"><span>Manager assigns a job to an inspector</span></a></li>
+<li><a class="" href="../flows/accept.html"><span>Inspector accepts a job</span></a></li>
+<li><a class="" href="../flows/read.html"><span>Reading an inspector&#x27;s jobs</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-pay">Payments</a>
+<ol>
+<li><a class="" href="../flows/checkout.html"><span>Host pays for an inspection</span></a></li>
+<li><a class="" href="../flows/webhook.html"><span>Stripe confirms the payment</span></a></li>
+<li><a class="" href="../flows/payout.html"><span>Company gets paid out</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-promo">Promo codes</a>
+<ol>
+<li><a class="" href="../flows/promovalidate.html"><span>Host checks a promo code</span></a></li>
+<li><a class="" href="../flows/promocreate.html"><span>Admin creates a promo code</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-profiles">Profiles and sign-up</a>
+<ol>
+<li><a class="" href="../flows/signup.html"><span>New user signs up and gets a profile</span></a></li><li><a class="" href="../flows/signin.html"><span>Logging in, email confirmation and password reset</span></a></li>
+<li><a class="" href="../flows/finalize.html"><span>User confirms their name during onboarding</span></a></li>
+<li><a class="" href="../flows/profile.html"><span>Loading a user&#x27;s profile</span></a></li>
+<li><a class="" href="../flows/favorite.html"><span>Guest favorites a property</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-props">Properties</a>
+<ol>
+<li><a class="" href="../flows/addprop.html"><span>Host adds a property</span></a></li>
+<li><a class="" href="../flows/editprop.html"><span>Host edits a property</span></a></li>
+<li><a class="" href="../flows/visibility.html"><span>Host shows or hides a property</span></a></li>
+<li><a class="" href="../flows/search.html"><span>Guest portal property search</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-companies">Companies</a>
+<ol>
+<li><a class="" href="../flows/createco.html"><span>Inspector creates a company</span></a></li>
+<li><a class="" href="../flows/joinco.html"><span>Inspector asks to join a company</span></a></li>
+<li><a class="" href="../flows/approveco.html"><span>Manager approves a join request</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-insp">Inspections and remediations</a>
+<ol>
+<li><a class="" href="../flows/inspdone.html"><span>Inspector submits an inspection</span></a></li>
+<li><a class="" href="../flows/remsubmit.html"><span>Host submits a remediation</span></a></li>
+<li><a class="" href="../flows/remapprove.html"><span>Admin approves a remediation</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-msg">Messaging</a>
+<ol>
+<li><a class="" href="../flows/messages.html"><span>Starting a thread and sending messages</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-email">Emails</a>
+<ol>
+<li><a class="" href="../flows/emails.html"><span>How emails get sent</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Inspections</span><span class="gg-cnt">12 pages</span></summary>
+<a class="gg-ov" href="../inspect/index.html">Overview</a>
+<a class="gg-gl" href="../inspect/index.html#g-run">Running an inspection</a>
+<ol>
+<li><a class="" href="../inspect/init.html"><span>Inspector starts a new inspection</span></a></li>
+<li><a class="" href="../inspect/autosave.html"><span>The inspection form and autosave</span></a></li>
+<li><a class="" href="../inspect/conditional.html"><span>Conditional questions</span></a></li>
+<li><a class="" href="../inspect/scoring.html"><span>Scoring, badges and certification</span></a></li>
+<li><a class="" href="../inspect/rubric.html"><span>Rubric versions</span></a></li>
+<li><a class="" href="../inspect/media.html"><span>Photo and video uploads</span></a></li>
+<li><a class="" href="../inspect/report-cache.html"><span>Report caches: badges and room-by-room</span></a></li>
+<li><a class="" href="../inspect/edit-requests.html"><span>Edit requests: correcting a submitted inspection</span></a></li>
+<li><a class="" href="../inspect/pages.html"><span>The other inspection pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../inspect/index.html#g-review">Review and remediation</a>
+<ol>
+<li><a class="" href="../inspect/review.html"><span>The review page and a single remediation</span></a></li>
+<li><a class="" href="../inspect/products.html"><span>Product recommendations on a remediation</span></a></li>
+<li><a class="" href="../inspect/disapprove.html"><span>Admin disapproves a remediation</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Portals and services</span><span class="gg-cnt">21 pages</span></summary>
+<a class="gg-ov" href="../platform/index.html">Overview</a>
+<a class="gg-gl" href="../platform/index.html#g-inspector">Inspector portal</a>
+<ol>
+<li><a class="" href="../platform/my-inspections.html"><span>My Inspections: the list, the dialog and the map</span></a></li>
+<li><a class="" href="../platform/management.html"><span>The Management page</span></a></li>
+<li><a class="" href="../platform/job-stages.html"><span>Job Stages and Company Roles</span></a></li>
+<li><a class="" href="../platform/admin-pages.html"><span>Admin screens: Create Job, Outstanding Remediations, Promo Codes</span></a></li>
+<li><a class="" href="../platform/legacy.html"><span>What&#x27;s left in inspector-portal/legacy</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-host">Host portal and properties</a>
+<ol>
+<li><a class="" href="../platform/host-portal.html"><span>The host portal page: sorting, paging and the task count</span></a></li>
+<li><a class="" href="../platform/property-form.html"><span>Adding and editing a property: the form and Google address lookup</span></a></li>
+<li><a class="" href="../platform/property-photos.html"><span>Uploading property photos</span></a></li>
+<li><a class="" href="../platform/service-area.html"><span>The service-area check</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-guest">Guest portal</a>
+<ol>
+<li><a class="" href="../platform/guest-search.html"><span>The guest search screen: filters and sorting</span></a></li>
+<li><a class="" href="../platform/guest-map.html"><span>The guest map, clustering and mapBounds</span></a></li>
+<li><a class="" href="../platform/link-search.html"><span>Searching by a pasted Airbnb or VRBO link</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-legal">Legal agreements</a>
+<ol>
+<li><a class="" href="../platform/agreements.html"><span>Agreement versions and the consent rules</span></a></li>
+<li><a class="" href="../platform/signing.html"><span>Signing an agreement</span></a></li>
+<li><a class="" href="../platform/legal-pages.html"><span>The agreements banner and the terms, privacy and confidentiality pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-email">Email</a>
+<ol>
+<li><a class="" href="../platform/email-templates.html"><span>What each email says, and how it reaches SES</span></a></li>
+<li><a class="" href="../platform/reminders.html"><span>Daily reminders and the test route</span></a></li>
+<li><a class="" href="../platform/unsubscribe.html"><span>The unsubscribe page and the referral bonus email</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-verify">ID verification and training sign-in</a>
+<ol>
+<li><a class="" href="../platform/verification.html"><span>Persona ID verification, start to finish</span></a></li>
+<li><a class="" href="../platform/training-signin.html"><span>Signing in to the training sites</span></a></li>
+<li><a class="" href="../platform/training-progress.html"><span>Training progress and completion routes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Data and foundations</span><span class="gg-cnt">18 pages</span></summary>
+<a class="gg-ov" href="../foundations/index.html">Overview</a>
+<a class="gg-gl" href="../foundations/index.html#g-stripe">Stripe extras</a>
+<ol>
+<li><a class="" href="../foundations/connect-status.html"><span>Stripe Connect status</span></a></li>
+<li><a class="" href="../foundations/old-checkouts.html"><span>The older checkouts: subscription, per-property, billing portal</span></a></li>
+<li><a class="" href="../foundations/pricing.html"><span>Where the inspection price comes from</span></a></li>
+<li><a class="" href="../foundations/referrals.html"><span>How referral bonuses work</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-admin">Admin API routes</a>
+<ol>
+<li><a class="" href="../foundations/admin-routes.html"><span>The admin API routes not shown elsewhere</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-db">Database (Supabase)</a>
+<ol>
+<li><a class="" href="../foundations/schema-map.html"><span>Schema map: the 29 tables and how they connect</span></a></li>
+<li><a class="" href="../foundations/views.html"><span>The three views and what they join</span></a></li>
+<li><a class="" href="../foundations/functions-triggers.html"><span>Database functions and triggers</span></a></li>
+<li><a class="" href="../foundations/rls.html"><span>Row-level security, table by table</span></a></li>
+<li><a class="" href="../foundations/buckets.html"><span>Storage buckets and who can read or write each</span></a></li>
+<li><a class="" href="../foundations/migrations.html"><span>Migrations: adding one, applying it, and what they leave out</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-mongo">MongoDB</a>
+<ol>
+<li><a class="" href="../foundations/mongo-connection.html"><span>The MongoDB connection</span></a></li>
+<li><a class="" href="../foundations/mongo-models.html"><span>The MongoDB data models</span></a></li>
+<li><a class="" href="../foundations/inspection-document.html"><span>What an inspection document looks like</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-shell">App shell and UI system</a>
+<ol>
+<li><a class="" href="../foundations/app-layout.html"><span>App-wide setup: providers, header, navigation, footer, 404</span></a></li>
+<li><a class="" href="../foundations/theming.html"><span>Look and feel: theming, CSS variables, shadcn/ui and the search dialog</span></a></li>
+<li><a class="" href="../foundations/shared-habits.html"><span>Shared habits: toasts, ConfirmDialog, tooltips, hooks and utils</span></a></li>
+<li><a class="" href="../foundations/types-constants.html"><span>Types and constants</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Async hooks</span><span class="gg-cnt">133</span></summary>
+<a class="gg-ov" href="../hooks/index.html">Overview: Every use… hook, searchable</a>
+<ol>
+<li><a class="" href="../hooks/companies.html"><span>Companies</span></a></li>
+<li><a class="" href="../hooks/inspections.html"><span>Inspections</span></a></li>
+<li><a class="" href="../hooks/jobs.html"><span>Jobs</span></a></li>
+<li><a class="" href="../hooks/messaging.html"><span>Messaging</span></a></li>
+<li><a class="" href="../hooks/products.html"><span>Products</span></a></li>
+<li><a class="" href="../hooks/profiles.html"><span>Profiles</span></a></li>
+<li><a class="" href="../hooks/properties.html"><span>Properties</span></a></li>
+<li><a class="" href="../hooks/remediations.html"><span>Remediations</span></a></li>
+<li><a class="" href="../hooks/tasks.html"><span>Host tasks</span></a></li>
+<li><a class="" href="../hooks/verification.html"><span>Verification</span></a></li>
+<li><a class="" href="../hooks/admin-promo-codes.html"><span>Promo codes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec" open><summary><span>Cards</span><span class="gg-cnt">18 cards</span></summary>
+<a class="gg-ov" href="../cards/index.html">Overview</a>
+<span class="gg-gl">Guests and properties</span>
+<ol>
+<li><a class="on" href="../cards/gcard.html" aria-current="page"><span>Guest property card</span></a></li>
+<li><a class="" href="../cards/titlecard.html"><span>Property page title card</span></a></li>
+</ol>
+<span class="gg-gl">Inspector portal</span>
+<ol>
+<li><a class="" href="../cards/portal.html"><span>Inspector portal cards</span></a></li>
+<li><a class="" href="../cards/roadmap.html"><span>Qualification roadmap</span></a></li>
+<li><a class="" href="../cards/training.html"><span>Training card</span></a></li>
+</ol>
+<span class="gg-gl">Company page</span>
+<ol>
+<li><a class="" href="../cards/cotiers.html"><span>Info, contact and compliance</span></a></li>
+<li><a class="" href="../cards/licenses.html"><span>Licenses</span></a></li>
+<li><a class="" href="../cards/team.html"><span>Team members</span></a></li>
+<li><a class="" href="../cards/invites.html"><span>Invitation card</span></a></li>
+</ol>
+<span class="gg-gl">Inspections</span>
+<ol>
+<li><a class="" href="../cards/start.html"><span>Inspection start cards</span></a></li>
+<li><a class="" href="../cards/room.html"><span>Room inspection card</span></a></li>
+<li><a class="" href="../cards/status.html"><span>Inspection status card</span></a></li>
+</ol>
+<span class="gg-gl">Settings</span>
+<ol>
+<li><a class="" href="../cards/setname.html"><span>Name card</span></a></li>
+<li><a class="" href="../cards/photo.html"><span>Profile photo card</span></a></li>
+<li><a class="" href="../cards/verify.html"><span>Verification and companies</span></a></li>
+<li><a class="" href="../cards/legal.html"><span>Legal agreements card</span></a></li>
+</ol>
+<span class="gg-gl">Everything else</span>
+<ol>
+<li><a class="" href="../cards/product.html"><span>Store product card</span></a></li>
+<li><a class="" href="../cards/simple.html"><span>The rest of the cards</span></a></li>
+</ol>
+</details>
+</nav></aside>
+<main class="gg-main" id="main">
+<nav class="gg-crumbs" aria-label="Breadcrumb"><a href="../index.html">Guide</a><span class="gg-sep">/</span><a href="../cards/index.html">Cards</a><span class="gg-sep">/</span><span aria-current="page">Guests and properties</span><span class="gg-sep">/</span><span aria-current="page">Guest property card</span></nav>
+<div class="wrap" id="top">
+<section class="c" id="gcard">
+    <h3>Guest property card</h3>
+    <p>The cards in the guest portal search. Unlike the host card, this one runs almost no queries of its own: the page runs one big query and hands each card its row. The card only fetches its own photos.</p>
+    <div class="files"><b>Files</b> <code class="i">app/guest-portal/_components/PropertiesContext.tsx</code> <code class="i">app/guest-portal/_components/properties/PropertyCard.tsx</code> <code class="i">app/guest-portal/_components/properties/PropertyCardInfo.tsx</code> <code class="i">app/guest-portal/_components/properties/FavoriteButton.tsx</code> <code class="i">app/guest-portal/_components/map/MapInfoCard.tsx</code> <code class="i">components/property/PropertyCarousel.tsx</code></div>
+    <div class="dia"><div class="cardgrid"><div class="mockcol"><div class="dl">On screen</div><div class="mock"><div class="mk-photo">photos<span class="mk-heart">♥</span></div>
+      <div class="t1">3 Bedroom in Austin, TX <span class="mk-shield">🛡</span></div>
+      <div class="muted">House - Sleeps 6</div><div class="muted">Last Inspected 3/14/2026</div>
+      <div class="lnk">Key Safety Information</div>
+      <div class="mk-badges"><span></span><span></span><span></span></div>
+      <div class="mk-row"><span class="mk-chip">Matches your link</span><b>$180 / night</b></div></div></div><div class="flowcol"><div class="dl">Where the data comes from</div><div class="hooks auto"><div class="node n-db">useProperties<small>key <code>["properties", offset, …11 filters]</code><br>reads <code>properties_joined_view</code>. One query for the whole page of cards.</small></div><div class="node n-db">useGetImages<small>key <code>["property-images", id, "thumbnail"]</code><br><code>property_images</code> rows + Storage links. One per card, only once it scrolls near the screen.</small></div><div class="node n-db">useFavoriteProperties<small>key <code>["favoriteProperties", userID]</code><br>the <code>favorite_properties</code> column on <code>profiles</code></small></div></div><div class="dl">What it decides</div><div class="decide auto"><div class="node n-gate"><span class="q">Selected?</span>Gold ring around the card</div><div class="node n-gate"><span class="q">Certified?</span>Shield icon in the corner</div><div class="node n-gate"><span class="q">Has a score?</span>Certification badges</div><div class="node n-gate"><span class="q">Matches a pasted link?</span>"Matches your link" badge</div></div><div class="dl">What you can do</div><div class="hooks auto"><div class="node n-ui">Click the card<small>selects it on the map too</small></div><div class="node n-srv">Heart button<small>POST <code>/api/profiles/favorites/add</code> or <code>/remove</code></small></div><div class="node n-ui">Key Safety Information<small>opens the property page (see <a class="gg-xref" href="../cards/titlecard.html">Property page title card</a>) in a new tab</small></div></div></div></div></div><h4 class="cnh">Where every card's data comes from: PropertiesContext</h4><div class="cn"><div class="codestack"><div class="code"><div class="file">app/guest-portal/_components/PropertiesContext.tsx</div>
+<div class="cl" data-sid="ga" data-n="98"><span class="mk" data-m="1">1</span><span class="no">98</span><span class="tx">  <span class="t-c">// tracks which property is selected (clicked on either in list or map)</span></span></div>
+<div class="cl" data-sid="ga" data-n="99"><span class="mk0"></span><span class="no">99</span><span class="tx">  <span class="t-k">const</span> [selectedProperty, setSelectedProperty] = useState&lt;string | null&gt;(null);</span></div>
+<div class="cl" data-sid="ga" data-n="100"><span class="mk0"></span><span class="no">100</span><span class="tx"> </span></div>
+<div class="cl" data-sid="ga" data-n="101"><span class="mk" data-m="2">2</span><span class="no">101</span><span class="tx">  <span class="t-c">// loading favorite properties if there is a user</span></span></div>
+<div class="cl" data-sid="ga" data-n="102"><span class="mk0"></span><span class="no">102</span><span class="tx">  <span class="t-k">const</span> { user } = useAuth();</span></div>
+<div class="cl" data-sid="ga" data-n="103"><span class="mk0"></span><span class="no">103</span><span class="tx">  <span class="t-k">const</span> { data: favoritePropertiesData } = useFavoriteProperties(</span></div>
+<div class="cl" data-sid="ga" data-n="104"><span class="mk0"></span><span class="no">104</span><span class="tx">    user?.id || <span class="t-s">&quot;&quot;</span>,</span></div>
+<div class="cl" data-sid="ga" data-n="105"><span class="mk0"></span><span class="no">105</span><span class="tx">  );</span></div>
+<div class="cl" data-sid="ga" data-n="106"><span class="mk0"></span><span class="no">106</span><span class="tx"> </span></div>
+<div class="cl" data-sid="ga" data-n="107"><span class="mk" data-m="3">3</span><span class="no">107</span><span class="tx">  useEffect(() =&gt; {</span></div>
+<div class="cl" data-sid="ga" data-n="108"><span class="mk0"></span><span class="no">108</span><span class="tx">    <span class="t-k">if</span> (favoritePropertiesData) {</span></div>
+<div class="cl" data-sid="ga" data-n="109"><span class="mk0"></span><span class="no">109</span><span class="tx">      setFavoriteProperties(favoritePropertiesData);</span></div>
+<div class="cl" data-sid="ga" data-n="110"><span class="mk0"></span><span class="no">110</span><span class="tx">    }</span></div>
+<div class="cl" data-sid="ga" data-n="111"><span class="mk0"></span><span class="no">111</span><span class="tx">  }, [favoritePropertiesData]);</span></div>
+<div class="cl" data-sid="ga" data-n="112"><span class="mk0"></span><span class="no">112</span><span class="tx"> </span></div>
+<div class="cl" data-sid="ga" data-n="113"><span class="mk0"></span><span class="no">113</span><span class="tx">  <span class="t-k">const</span> [favoriteProperties, setFavoriteProperties] = useState&lt;string[]&gt;(</span></div>
+<div class="cl" data-sid="ga" data-n="114"><span class="mk0"></span><span class="no">114</span><span class="tx">    favoritePropertiesData || [],</span></div>
+<div class="cl" data-sid="ga" data-n="115"><span class="mk0"></span><span class="no">115</span><span class="tx">  );</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-sid="ga" data-n="146"><span class="mk" data-m="4">4</span><span class="no">146</span><span class="tx">  <span class="t-c">// fetching the properties from the API</span></span></div>
+<div class="cl" data-sid="ga" data-n="147"><span class="mk0"></span><span class="no">147</span><span class="tx">  <span class="t-k">const</span> { data, isLoading } = useProperties(</span></div>
+<div class="cl" data-sid="ga" data-n="148"><span class="mk0"></span><span class="no">148</span><span class="tx">    offset,</span></div>
+<div class="cl" data-sid="ga" data-n="149"><span class="mk0"></span><span class="no">149</span><span class="tx">    itemsPerPage,</span></div>
+<div class="cl" data-sid="ga" data-n="150"><span class="mk0"></span><span class="no">150</span><span class="tx">    orderBy,</span></div>
+<div class="cl" data-sid="ga" data-n="151"><span class="mk0"></span><span class="no">151</span><span class="tx">    accending,</span></div>
+<div class="cl" data-sid="ga" data-n="152"><span class="mk0"></span><span class="no">152</span><span class="tx">    selectedBadges,</span></div>
+<div class="cl" data-sid="ga" data-n="153"><span class="mk0"></span><span class="no">153</span><span class="tx">    numberOfGuests,</span></div>
+<div class="cl" data-sid="ga" data-n="154"><span class="mk0"></span><span class="no">154</span><span class="tx">    lastInspectionDate,</span></div>
+<div class="cl" data-sid="ga" data-n="155"><span class="mk0"></span><span class="no">155</span><span class="tx">    mapBounds,</span></div>
+<div class="cl" data-sid="ga" data-n="156"><span class="mk0"></span><span class="no">156</span><span class="tx">    favoriteProperties,</span></div>
+<div class="cl" data-sid="ga" data-n="157"><span class="mk0"></span><span class="no">157</span><span class="tx">    filterOnlyFavoriteProperties,</span></div>
+<div class="cl" data-sid="ga" data-n="158"><span class="mk0"></span><span class="no">158</span><span class="tx">    specificPropertyIds,</span></div>
+<div class="cl" data-sid="ga" data-n="159"><span class="mk0"></span><span class="no">159</span><span class="tx">  );</span></div>
+<div class="cl" data-sid="ga" data-n="160"><span class="mk0"></span><span class="no">160</span><span class="tx"> </span></div>
+<div class="cl" data-sid="ga" data-n="161"><span class="mk" data-m="5">5</span><span class="no">161</span><span class="tx">  <span class="t-c">// storing the results of the query in state</span></span></div>
+<div class="cl" data-sid="ga" data-n="162"><span class="mk0"></span><span class="no">162</span><span class="tx">  <span class="t-k">const</span> [properties, setProperties] = useState&lt;</span></div>
+<div class="cl" data-sid="ga" data-n="163"><span class="mk0"></span><span class="no">163</span><span class="tx">    PropertyJoinedView[] | undefined</span></div>
+<div class="cl" data-sid="ga" data-n="164"><span class="mk0"></span><span class="no">164</span><span class="tx">  &gt;(data?.data || undefined);</span></div>
+<div class="cl" data-sid="ga" data-n="165"><span class="mk0"></span><span class="no">165</span><span class="tx">  <span class="t-k">const</span> [count, setCount] = useState(data?.count || <span class="t-n">0</span>);</span></div>
+<div class="cl" data-sid="ga" data-n="166"><span class="mk0"></span><span class="no">166</span><span class="tx">  <span class="t-k">const</span> [maxPage, setMaxPage] = useState(<span class="t-n">0</span>);</span></div>
+<div class="cl" data-sid="ga" data-n="167"><span class="mk0"></span><span class="no">167</span><span class="tx"> </span></div>
+<div class="cl" data-sid="ga" data-n="168"><span class="mk0"></span><span class="no">168</span><span class="tx">  useEffect(() =&gt; {</span></div>
+<div class="cl" data-sid="ga" data-n="169"><span class="mk0"></span><span class="no">169</span><span class="tx">    <span class="t-k">if</span> (data) {</span></div>
+<div class="cl" data-sid="ga" data-n="170"><span class="mk0"></span><span class="no">170</span><span class="tx">      setProperties(data.data || undefined);</span></div>
+<div class="cl" data-sid="ga" data-n="171"><span class="mk0"></span><span class="no">171</span><span class="tx">      setCount(data.count!);</span></div>
+<div class="cl" data-sid="ga" data-n="172"><span class="mk0"></span><span class="no">172</span><span class="tx">      setMaxPage(Math.ceil(data.count! / itemsPerPage));</span></div>
+<div class="cl" data-sid="ga" data-n="173"><span class="mk0"></span><span class="no">173</span><span class="tx">    }</span></div>
+<div class="cl" data-sid="ga" data-n="174"><span class="mk0"></span><span class="no">174</span><span class="tx">  }, [data]);</span></div>
+<div class="cl" data-sid="ga" data-n="175"><span class="mk0"></span><span class="no">175</span><span class="tx"> </span></div>
+<div class="cl" data-sid="ga" data-n="176"><span class="mk" data-m="6">6</span><span class="no">176</span><span class="tx">  <span class="t-k">const</span> { data: subscriptionInfo } = useUserSubscriptionInfo(user?.id || <span class="t-s">&quot;&quot;</span>);</span></div></div></div><ol class="notes"><li><button type="button" class="note-btn" data-sid="ga" data-lines="98-99"><span class="mk">1</span><span><b>The selected property</b><span class="nt">Stored in the context, not the card, so the list and the map share it. Clicking a card or a map pin highlights the same property in both.</span></span></button></li><li><button type="button" class="note-btn" data-sid="ga" data-lines="101-105"><span class="mk">2</span><span><b>The guest&#x27;s favorites</b><span class="nt"><b>useFavoriteProperties</b> reads one column from the guest's <b>profiles</b> row. Logged-out visitors pass an empty ID. The fetch function returns an empty list without calling Supabase.</span></span></button></li><li><button type="button" class="note-btn" data-sid="ga" data-lines="107-115"><span class="mk">3</span><span><b>Copied into state</b><span class="nt">The favorites are copied into <b>useState</b> so the context can hand out <b>setFavoriteProperties</b>. The state line comes after the effect that sets it. That works because effects run after the render.</span></span></button></li><li><button type="button" class="note-btn" data-sid="ga" data-lines="146-159"><span class="mk">4</span><span><b>One query for every card</b><span class="nt">All eleven arguments end up in the query key. Change any filter, the sort or the page and it's a new key, so a new request. Going back to a page you already saw is instant because that key is still cached.</span></span></button></li><li><button type="button" class="note-btn" data-sid="ga" data-lines="161-174"><span class="mk">5</span><span><b>Results copied into state</b><span class="nt">While a new filter loads, <b>data</b> is briefly undefined. Because the effect only copies when data exists, the old cards stay on screen until the new ones arrive instead of flashing empty.</span></span></button></li><li><button type="button" class="note-btn" data-sid="ga" data-lines="176"><span class="mk">6</span><span><b>Subscription info</b><span class="nt">Still loaded, but the code that used it to blur some cards is commented out (see the card below).</span></span></button></li></ol></div><h4 class="cnh">The card and its info panel</h4><div class="cn"><div class="codestack"><div class="code"><div class="file">app/guest-portal/_components/properties/PropertyCard.tsx</div>
+<div class="cl" data-sid="gb" data-n="12"><span class="mk0"></span><span class="no">12</span><span class="tx"><span class="t-k">export</span> default <span class="t-k">function</span> PropertyCard({ property }: PropertyCardProps) {</span></div>
+<div class="cl" data-sid="gb" data-n="13"><span class="mk" data-m="7">7</span><span class="no">13</span><span class="tx">  <span class="t-k">const</span> { selectedProperty, setSelectedProperty } = usePropertiesContext();</span></div>
+<div class="cl" data-sid="gb" data-n="14"><span class="mk0"></span><span class="no">14</span><span class="tx"> </span></div>
+<div class="cl" data-sid="gb" data-n="15"><span class="mk" data-m="11">11</span><span class="no">15</span><span class="tx">  /*   <span class="t-k">const</span> propertyViewable =</span></div>
+<div class="cl" data-sid="gb" data-n="16"><span class="mk0"></span><span class="no">16</span><span class="tx">    subscriptionInfo?.viewable_properties?.includes(property.id.toString()) ||</span></div>
+<div class="cl" data-sid="gb" data-n="17"><span class="mk0"></span><span class="no">17</span><span class="tx">    false; */</span></div>
+<div class="cl" data-sid="gb" data-n="18"><span class="mk0"></span><span class="no">18</span><span class="tx"> </span></div>
+<div class="cl" data-sid="gb" data-n="19"><span class="mk0"></span><span class="no">19</span><span class="tx">  <span class="t-c">//const isSubscribed = subscriptionInfo?.is_subscribed || false;</span></span></div>
+<div class="cl" data-sid="gb" data-n="20"><span class="mk0"></span><span class="no">20</span><span class="tx"> </span></div>
+<div class="cl" data-sid="gb" data-n="21"><span class="mk0"></span><span class="no">21</span><span class="tx">  <span class="t-k">return</span> (</span></div>
+<div class="cl" data-sid="gb" data-n="22"><span class="mk" data-m="8">8</span><span class="no">22</span><span class="tx">    &lt;Card</span></div>
+<div class="cl" data-sid="gb" data-n="23"><span class="mk0"></span><span class="no">23</span><span class="tx">      className={`w-full shadow-md grid grid-row-<span class="t-n">1</span> md:grid-cols-<span class="t-n">2</span> gap-<span class="t-n">4</span> relative ${</span></div>
+<div class="cl" data-sid="gb" data-n="24"><span class="mk0"></span><span class="no">24</span><span class="tx">        selectedProperty === property.id ? <span class="t-s">&quot;ring-4 ring-[var(--gggold)]&quot;</span> : <span class="t-s">&quot;&quot;</span></span></div>
+<div class="cl" data-sid="gb" data-n="25"><span class="mk0"></span><span class="no">25</span><span class="tx">      }`}</span></div>
+<div class="cl" data-sid="gb" data-n="26"><span class="mk0"></span><span class="no">26</span><span class="tx">      onClick={() =&gt; {</span></div>
+<div class="cl" data-sid="gb" data-n="27"><span class="mk0"></span><span class="no">27</span><span class="tx">        <span class="t-k">if</span> (selectedProperty !== property.id) {</span></div>
+<div class="cl" data-sid="gb" data-n="28"><span class="mk0"></span><span class="no">28</span><span class="tx">          setSelectedProperty(property.id);</span></div>
+<div class="cl" data-sid="gb" data-n="29"><span class="mk0"></span><span class="no">29</span><span class="tx">        }</span></div>
+<div class="cl" data-sid="gb" data-n="30"><span class="mk0"></span><span class="no">30</span><span class="tx">      }}</span></div>
+<div class="cl" data-sid="gb" data-n="31"><span class="mk0"></span><span class="no">31</span><span class="tx">    &gt;</span></div>
+<div class="cl" data-sid="gb" data-n="32"><span class="mk" data-m="9">9</span><span class="no">32</span><span class="tx">      &lt;PropertyCarousel</span></div>
+<div class="cl" data-sid="gb" data-n="33"><span class="mk0"></span><span class="no">33</span><span class="tx">        propertyId={property.id}</span></div>
+<div class="cl" data-sid="gb" data-n="34"><span class="mk0"></span><span class="no">34</span><span class="tx">        safety_tier={property.safety_tier}</span></div>
+<div class="cl" data-sid="gb" data-n="35"><span class="mk0"></span><span class="no">35</span><span class="tx">        <span class="t-c">//viewable={propertyViewable || isSubscribed}</span></span></div>
+<div class="cl" data-sid="gb" data-n="36"><span class="mk" data-m="10">10</span><span class="no">36</span><span class="tx">        topRightContent={&lt;FavoriteButton propertyID={property.id} /&gt;}</span></div>
+<div class="cl" data-sid="gb" data-n="37"><span class="mk0"></span><span class="no">37</span><span class="tx">        enableLazyLoad={true}</span></div>
+<div class="cl" data-sid="gb" data-n="38"><span class="mk0"></span><span class="no">38</span><span class="tx">        imageSize=<span class="t-s">&quot;thumbnail&quot;</span></span></div>
+<div class="cl" data-sid="gb" data-n="39"><span class="mk0"></span><span class="no">39</span><span class="tx">      /&gt;</span></div>
+<div class="cl" data-sid="gb" data-n="40"><span class="mk0"></span><span class="no">40</span><span class="tx"> </span></div>
+<div class="cl" data-sid="gb" data-n="41"><span class="mk0"></span><span class="no">41</span><span class="tx">      &lt;div&gt;</span></div>
+<div class="cl" data-sid="gb" data-n="42"><span class="mk0"></span><span class="no">42</span><span class="tx">        &lt;CardHeader className=<span class="t-s">&quot;p-0&quot;</span>&gt;&lt;/CardHeader&gt;</span></div>
+<div class="cl" data-sid="gb" data-n="43"><span class="mk0"></span><span class="no">43</span><span class="tx">        &lt;PropertyCardInfo property={property} /&gt;{<span class="t-s">&quot; &quot;</span>}</span></div>
+<div class="cl" data-sid="gb" data-n="44"><span class="mk0"></span><span class="no">44</span><span class="tx">      &lt;/div&gt;</span></div>
+<div class="cl" data-sid="gb" data-n="45"><span class="mk0"></span><span class="no">45</span><span class="tx">    &lt;/Card&gt;</span></div>
+<div class="cl" data-sid="gb" data-n="46"><span class="mk0"></span><span class="no">46</span><span class="tx">  );</span></div></div><div class="code"><div class="file">app/guest-portal/_components/properties/PropertyCardInfo.tsx</div>
+<div class="cl" data-sid="gc" data-n="12"><span class="mk0"></span><span class="no">12</span><span class="tx"><span class="t-k">export</span> default <span class="t-k">function</span> PropertyCardInfo({ property }: PropertyCardInfoProps) {</span></div>
+<div class="cl" data-sid="gc" data-n="13"><span class="mk0"></span><span class="no">13</span><span class="tx">  <span class="t-k">const</span> { specificPropertyIds } = usePropertiesContext();</span></div>
+<div class="cl" data-sid="gc" data-n="14"><span class="mk" data-m="12">12</span><span class="no">14</span><span class="tx">  <span class="t-k">const</span> displayTitle = property.property_name</span></div>
+<div class="cl" data-sid="gc" data-n="15"><span class="mk0"></span><span class="no">15</span><span class="tx">    ? property.property_name</span></div>
+<div class="cl" data-sid="gc" data-n="16"><span class="mk0"></span><span class="no">16</span><span class="tx">    : <span class="t-s">`${property.bedrooms} Bedroom in ${property.city}, ${property.state}`</span>;</span></div>
+<div class="cl" data-sid="gc" data-n="17"><span class="mk" data-m="13">13</span><span class="no">17</span><span class="tx">  <span class="t-k">const</span> numericPropertyId = Number(property.id);</span></div>
+<div class="cl" data-sid="gc" data-n="18"><span class="mk0"></span><span class="no">18</span><span class="tx">  <span class="t-k">const</span> isLinkSearchMatch = !!specificPropertyIds?.includes(numericPropertyId);</span></div>
+<div class="cl" data-sid="gc" data-n="19"><span class="mk0"></span><span class="no">19</span><span class="tx"> </span></div>
+<div class="cl" data-sid="gc" data-n="20"><span class="mk0"></span><span class="no">20</span><span class="tx">  <span class="t-k">return</span> (</span></div>
+<div class="cl" data-sid="gc" data-n="21"><span class="mk0"></span><span class="no">21</span><span class="tx">    &lt;CardContent className=<span class="t-s">&quot;relative p-4 &quot;</span>&gt;</span></div>
+<div class="cl" data-sid="gc" data-n="22"><span class="mk" data-m="14">14</span><span class="no">22</span><span class="tx">      {property.certified &amp;&amp; (</span></div>
+<div class="cl" data-sid="gc" data-n="23"><span class="mk0"></span><span class="no">23</span><span class="tx">        &lt;ShieldCheck className=<span class="t-s">&quot;absolute top-3 right-3 h-7 w-7 text-[var(--ggSecondary)] z-10&quot;</span> /&gt;</span></div>
+<div class="cl" data-sid="gc" data-n="24"><span class="mk0"></span><span class="no">24</span><span class="tx">      )}</span></div>
+<div class="cl" data-sid="gc" data-n="25"><span class="mk0"></span><span class="no">25</span><span class="tx">      &lt;CardTitle className=<span class="t-s">&quot;text-2xl font-bold&quot;</span>&gt;{displayTitle}&lt;/CardTitle&gt;</span></div>
+<div class="cl" data-sid="gc" data-n="26"><span class="mk0"></span><span class="no">26</span><span class="tx">      {/* this would show the standard title of the property in a small line under the custom name */}</span></div>
+<div class="cl" data-sid="gc" data-n="27"><span class="mk0"></span><span class="no">27</span><span class="tx">      {/*      {property.property_name &amp;&amp; (</span></div>
+<div class="cl" data-sid="gc" data-n="28"><span class="mk0"></span><span class="no">28</span><span class="tx">        &lt;p className=<span class="t-s">&quot;text-sm text-[var(--text-secondary)]&quot;</span>&gt;</span></div>
+<div class="cl" data-sid="gc" data-n="29"><span class="mk0"></span><span class="no">29</span><span class="tx">          {property.bedrooms} Bedroom in {property.city}, {property.state}</span></div>
+<div class="cl" data-sid="gc" data-n="30"><span class="mk0"></span><span class="no">30</span><span class="tx">        &lt;/p&gt;</span></div>
+<div class="cl" data-sid="gc" data-n="31"><span class="mk0"></span><span class="no">31</span><span class="tx">      )} */}</span></div>
+<div class="cl" data-sid="gc" data-n="32"><span class="mk" data-m="15">15</span><span class="no">32</span><span class="tx">      &lt;p className=<span class="t-s">&quot;mt-2 text-sm text-[var(--text-content)]&quot;</span>&gt;</span></div>
+<div class="cl" data-sid="gc" data-n="33"><span class="mk0"></span><span class="no">33</span><span class="tx">        {property.property_type} - Sleeps {property.max_guests}</span></div>
+<div class="cl" data-sid="gc" data-n="34"><span class="mk0"></span><span class="no">34</span><span class="tx">      &lt;/p&gt;</span></div>
+<div class="cl" data-sid="gc" data-n="35"><span class="mk0"></span><span class="no">35</span><span class="tx">      {property.inspection_created_at &amp;&amp; (</span></div>
+<div class="cl" data-sid="gc" data-n="36"><span class="mk0"></span><span class="no">36</span><span class="tx">        &lt;p className=<span class="t-s">&quot;text-sm text-[var(--text-content)]&quot;</span>&gt;</span></div>
+<div class="cl" data-sid="gc" data-n="37"><span class="mk0"></span><span class="no">37</span><span class="tx">          Last Inspected{<span class="t-s">&quot; &quot;</span>}</span></div>
+<div class="cl" data-sid="gc" data-n="38"><span class="mk0"></span><span class="no">38</span><span class="tx">          {<span class="t-k">new</span> Date(property.inspection_created_at).toLocaleDateString()}</span></div>
+<div class="cl" data-sid="gc" data-n="39"><span class="mk0"></span><span class="no">39</span><span class="tx">        &lt;/p&gt;</span></div>
+<div class="cl" data-sid="gc" data-n="40"><span class="mk0"></span><span class="no">40</span><span class="tx">      )}</span></div>
+<div class="cl" data-sid="gc" data-n="41"><span class="mk0"></span><span class="no">41</span><span class="tx">      {/*  &lt;p className=<span class="t-s">&quot;text-2xl font-semibold mt-2&quot;</span>&gt;</span></div>
+<div class="cl" data-sid="gc" data-n="42"><span class="mk0"></span><span class="no">42</span><span class="tx">        Safety Score: {property.total_score}%</span></div>
+<div class="cl" data-sid="gc" data-n="43"><span class="mk0"></span><span class="no">43</span><span class="tx">      &lt;/p&gt;</span></div>
+<div class="cl" data-sid="gc" data-n="44"><span class="mk0"></span><span class="no">44</span><span class="tx"> */}</span></div>
+<div class="cl" data-sid="gc" data-n="45"><span class="mk" data-m="16">16</span><span class="no">45</span><span class="tx">      &lt;Link</span></div>
+<div class="cl" data-sid="gc" data-n="46"><span class="mk0"></span><span class="no">46</span><span class="tx">        href={<span class="t-s">`/properties/${property.id}`</span>}</span></div>
+<div class="cl" data-sid="gc" data-n="47"><span class="mk0"></span><span class="no">47</span><span class="tx">        target=<span class="t-s">&quot;_blank&quot;</span></span></div>
+<div class="cl" data-sid="gc" data-n="48"><span class="mk0"></span><span class="no">48</span><span class="tx">        rel=<span class="t-s">&quot;noopener noreferrer&quot;</span></span></div>
+<div class="cl" data-sid="gc" data-n="49"><span class="mk0"></span><span class="no">49</span><span class="tx">        className=<span class="t-s">&quot;text-[var(--ggSecondary)] font-bold text-lg underline hover:text-[var(--ggPrimary)]&quot;</span></span></div>
+<div class="cl" data-sid="gc" data-n="50"><span class="mk0"></span><span class="no">50</span><span class="tx">      &gt;</span></div>
+<div class="cl" data-sid="gc" data-n="51"><span class="mk0"></span><span class="no">51</span><span class="tx">        Key Safety Information</span></div>
+<div class="cl" data-sid="gc" data-n="52"><span class="mk0"></span><span class="no">52</span><span class="tx">      &lt;/Link&gt;</span></div>
+<div class="cl" data-sid="gc" data-n="53"><span class="mk0"></span><span class="no">53</span><span class="tx"> </span></div>
+<div class="cl" data-sid="gc" data-n="54"><span class="mk" data-m="17">17</span><span class="no">54</span><span class="tx">      &lt;div className=<span class="t-s">&quot;mt-2&quot;</span>&gt;</span></div>
+<div class="cl" data-sid="gc" data-n="55"><span class="mk0"></span><span class="no">55</span><span class="tx">        {property.total_score &amp;&amp; (</span></div>
+<div class="cl" data-sid="gc" data-n="56"><span class="mk0"></span><span class="no">56</span><span class="tx">          &lt;CertificationBadges</span></div>
+<div class="cl" data-sid="gc" data-n="57"><span class="mk0"></span><span class="no">57</span><span class="tx">            allstar_badge={property.allstar_badge}</span></div>
+<div class="cl" data-sid="gc" data-n="58"><span class="mk0"></span><span class="no">58</span><span class="tx">            accessibility_badge={property.accessibility_badge}</span></div>
+<div class="cl" data-sid="gc" data-n="59"><span class="mk0"></span><span class="no">59</span><span class="tx">            solo_traveler_badge={property.solo_traveler_badge}</span></div>
+<div class="cl" data-sid="gc" data-n="60"><span class="mk0"></span><span class="no">60</span><span class="tx">            pet_friendly_badge={property.pet_friendly_badge}</span></div>
+<div class="cl" data-sid="gc" data-n="61"><span class="mk0"></span><span class="no">61</span><span class="tx">            amenities_badge={property.amenities_badge}</span></div>
+<div class="cl" data-sid="gc" data-n="62"><span class="mk0"></span><span class="no">62</span><span class="tx">            size=<span class="t-s">&quot;sm&quot;</span></span></div>
+<div class="cl" data-sid="gc" data-n="63"><span class="mk0"></span><span class="no">63</span><span class="tx">          /&gt;</span></div>
+<div class="cl" data-sid="gc" data-n="64"><span class="mk0"></span><span class="no">64</span><span class="tx">        )}</span></div>
+<div class="cl" data-sid="gc" data-n="65"><span class="mk0"></span><span class="no">65</span><span class="tx">      &lt;/div&gt;</span></div>
+<div class="cl" data-sid="gc" data-n="66"><span class="mk0"></span><span class="no">66</span><span class="tx"> </span></div>
+<div class="cl" data-sid="gc" data-n="67"><span class="mk" data-m="18">18</span><span class="no">67</span><span class="tx">      &lt;div className=<span class="t-s">&quot;mt-3 flex items-end justify-between gap-2&quot;</span>&gt;</span></div>
+<div class="cl" data-sid="gc" data-n="68"><span class="mk0"></span><span class="no">68</span><span class="tx">        &lt;PropertyLinkMatchBadge show={isLinkSearchMatch} /&gt;</span></div>
+<div class="cl" data-sid="gc" data-n="69"><span class="mk0"></span><span class="no">69</span><span class="tx"> </span></div>
+<div class="cl" data-sid="gc" data-n="70"><span class="mk0"></span><span class="no">70</span><span class="tx">        &lt;div className=<span class="t-s">&quot;ml-auto text-xl text-right&quot;</span>&gt;</span></div>
+<div class="cl" data-sid="gc" data-n="71"><span class="mk0"></span><span class="no">71</span><span class="tx">          &lt;span className=<span class="t-s">&quot;font-semibold&quot;</span>&gt;${property.price}&lt;/span&gt;</span></div>
+<div class="cl" data-sid="gc" data-n="72"><span class="mk0"></span><span class="no">72</span><span class="tx">          &lt;span className=<span class="t-s">&quot;text-sm&quot;</span>&gt; / night&lt;/span&gt;</span></div>
+<div class="cl" data-sid="gc" data-n="73"><span class="mk0"></span><span class="no">73</span><span class="tx">        &lt;/div&gt;</span></div>
+<div class="cl" data-sid="gc" data-n="74"><span class="mk0"></span><span class="no">74</span><span class="tx">      &lt;/div&gt;</span></div>
+<div class="cl" data-sid="gc" data-n="75"><span class="mk0"></span><span class="no">75</span><span class="tx">    &lt;/CardContent&gt;</span></div>
+<div class="cl" data-sid="gc" data-n="76"><span class="mk0"></span><span class="no">76</span><span class="tx">  );</span></div>
+<div class="cl" data-sid="gc" data-n="77"><span class="mk0"></span><span class="no">77</span><span class="tx">}</span></div></div></div><ol class="notes"><li><button type="button" class="note-btn" data-sid="gb" data-lines="13"><span class="mk">7</span><span><b>The card reads the context</b><span class="nt">No props for selection. <b>usePropertiesContext()</b> gives every card the same shared values.</span></span></button></li><li><button type="button" class="note-btn" data-sid="gb" data-lines="22-30"><span class="mk">8</span><span><b>Ring and click</b><span class="nt">A gold ring when this card's ID matches the selected one. Clicking selects it, and only if it isn't already selected.</span></span></button></li><li><button type="button" class="note-btn" data-sid="gb" data-lines="32-39"><span class="mk">9</span><span><b>Photos load lazily</b><span class="nt"><b>PropertyCarousel</b> waits until the card is within 200px of the screen, then turns on <b>useGetImages</b> with <b>enabled: true</b>. Until then it shows a grey placeholder and makes no request. <b>thumbnail</b> asks Supabase's image service for a lighter, compressed copy.</span></span></button></li><li><button type="button" class="note-btn" data-sid="gb" data-lines="36"><span class="mk">10</span><span><b>The heart sits on the photo</b><span class="nt"><b>FavoriteButton</b> is passed in as <b>topRightContent</b>, so the carousel decides where it goes.</span></span></button></li><li><button type="button" class="note-btn" data-sid="gb" data-lines="15-19,35"><span class="mk">11</span><span><b>Commented-out gating</b><span class="nt">Leftovers from a subscription model where non-subscribers saw blurred photos. Safe to ignore.</span></span></button></li><li><button type="button" class="note-btn" data-sid="gc" data-lines="14-16"><span class="mk">12</span><span><b>The title</b><span class="nt">The host's custom <b>property_name</b>, or "<b>N</b> Bedroom in <b>City</b>, <b>State</b>" if there isn't one.</span></span></button></li><li><button type="button" class="note-btn" data-sid="gc" data-lines="17-18"><span class="mk">13</span><span><b>Pasted-link matches</b><span class="nt">When a guest pastes an Airbnb or VRBO link into search, the matching property IDs land in <b>specificPropertyIds</b>. Cards in that list show a badge (line 68).</span></span></button></li><li><button type="button" class="note-btn" data-sid="gc" data-lines="22-24"><span class="mk">14</span><span><b>Certified shield</b><span class="nt">Reads <b>certified</b> straight from the joined view.</span></span></button></li><li><button type="button" class="note-btn" data-sid="gc" data-lines="32-40"><span class="mk">15</span><span><b>Type, guests, last inspected</b><span class="nt"><b>inspection_created_at</b> comes from the view's join to the latest inspection. It's hidden if there isn't one.</span></span></button></li><li><button type="button" class="note-btn" data-sid="gc" data-lines="45-52"><span class="mk">16</span><span><b>Key Safety Information</b><span class="nt">A plain link to <b>/properties/[id]</b> with <b>target="_blank"</b>, which is the property page in Property page title card.</span></span></button></li><li><button type="button" class="note-btn" data-sid="gc" data-lines="54-65"><span class="mk">17</span><span><b>Badges need a score</b><span class="nt">Each badge is a true/false column on the view. The check <b>property.total_score &amp;&amp;</b> hides them when there's no score.</span></span></button></li><li><button type="button" class="note-btn" data-sid="gc" data-lines="67-74"><span class="mk">18</span><span><b>Badge and price</b><span class="nt">The link-match badge on the left, the nightly price on the right.</span></span></button></li></ol></div><h4 class="cnh">The heart button</h4><div class="cn"><div class="codestack"><div class="code"><div class="file">app/guest-portal/_components/properties/FavoriteButton.tsx</div>
+<div class="cl" data-sid="gd" data-n="19"><span class="mk0"></span><span class="no">19</span><span class="tx"><span class="t-k">function</span> FavoriteButton({ propertyID }: FavoriteButtonProps) {</span></div>
+<div class="cl" data-sid="gd" data-n="20"><span class="mk" data-m="19">19</span><span class="no">20</span><span class="tx">  <span class="t-k">const</span> queryClient = useQueryClient();</span></div>
+<div class="cl" data-sid="gd" data-n="21"><span class="mk0"></span><span class="no">21</span><span class="tx">  <span class="t-k">const</span> { favoriteProperties } = usePropertiesContext();</span></div>
+<div class="cl" data-sid="gd" data-n="22"><span class="mk0"></span><span class="no">22</span><span class="tx">  <span class="t-k">const</span> { user } = useAuth();</span></div>
+<div class="cl" data-sid="gd" data-n="23"><span class="mk0"></span><span class="no">23</span><span class="tx">  <span class="t-k">const</span> { mutate: addFavoriteProperty } = useAddFavoriteProperty();</span></div>
+<div class="cl" data-sid="gd" data-n="24"><span class="mk0"></span><span class="no">24</span><span class="tx">  <span class="t-k">const</span> { mutate: removeFavoriteProperty } = useRemoveFavoriteProperty();</span></div>
+<div class="cl" data-sid="gd" data-n="25"><span class="mk0"></span><span class="no">25</span><span class="tx"> </span></div>
+<div class="cl" data-sid="gd" data-n="26"><span class="mk" data-m="20">20</span><span class="no">26</span><span class="tx">  <span class="t-k">const</span> [favorited, setFavorited] = useState(</span></div>
+<div class="cl" data-sid="gd" data-n="27"><span class="mk0"></span><span class="no">27</span><span class="tx">    favoriteProperties?.includes(propertyID.toString()) || false</span></div>
+<div class="cl" data-sid="gd" data-n="28"><span class="mk0"></span><span class="no">28</span><span class="tx">  );</span></div>
+<div class="cl" data-sid="gd" data-n="29"><span class="mk0"></span><span class="no">29</span><span class="tx"> </span></div>
+<div class="cl" data-sid="gd" data-n="30"><span class="mk0"></span><span class="no">30</span><span class="tx">  useEffect(() =&gt; {</span></div>
+<div class="cl" data-sid="gd" data-n="31"><span class="mk0"></span><span class="no">31</span><span class="tx">    setFavorited(favoriteProperties?.includes(propertyID.toString()) || false);</span></div>
+<div class="cl" data-sid="gd" data-n="32"><span class="mk0"></span><span class="no">32</span><span class="tx">  }, [favoriteProperties, propertyID]);</span></div>
+<div class="cl" data-sid="gd" data-n="33"><span class="mk0"></span><span class="no">33</span><span class="tx"> </span></div>
+<div class="cl" data-sid="gd" data-n="34"><span class="mk" data-m="21">21</span><span class="no">34</span><span class="tx">  <span class="t-k">const</span> handleAddToFavorites = () =&gt; {</span></div>
+<div class="cl" data-sid="gd" data-n="35"><span class="mk0"></span><span class="no">35</span><span class="tx">    <span class="t-k">if</span> (user) {</span></div>
+<div class="cl" data-sid="gd" data-n="36"><span class="mk0"></span><span class="no">36</span><span class="tx">      setFavorited(true);</span></div>
+<div class="cl" data-sid="gd" data-n="37"><span class="mk0"></span><span class="no">37</span><span class="tx">      addFavoriteProperty(</span></div>
+<div class="cl" data-sid="gd" data-n="38"><span class="mk0"></span><span class="no">38</span><span class="tx">        {</span></div>
+<div class="cl" data-sid="gd" data-n="39"><span class="mk0"></span><span class="no">39</span><span class="tx">          propertyID: propertyID,</span></div>
+<div class="cl" data-sid="gd" data-n="40"><span class="mk0"></span><span class="no">40</span><span class="tx">          userID: user.id,</span></div>
+<div class="cl" data-sid="gd" data-n="41"><span class="mk0"></span><span class="no">41</span><span class="tx">        },</span></div>
+<div class="cl" data-sid="gd" data-n="42"><span class="mk0"></span><span class="no">42</span><span class="tx">        {</span></div>
+<div class="cl" data-sid="gd" data-n="43"><span class="mk0"></span><span class="no">43</span><span class="tx">          onSuccess: () =&gt; {</span></div>
+<div class="cl" data-sid="gd" data-n="44"><span class="mk0"></span><span class="no">44</span><span class="tx">            queryClient.invalidateQueries({</span></div>
+<div class="cl" data-sid="gd" data-n="45"><span class="mk0"></span><span class="no">45</span><span class="tx">              queryKey: [<span class="t-s">&quot;favoriteProperties&quot;</span>, user.id],</span></div>
+<div class="cl" data-sid="gd" data-n="46"><span class="mk0"></span><span class="no">46</span><span class="tx">            });</span></div>
+<div class="cl" data-sid="gd" data-n="47"><span class="mk0"></span><span class="no">47</span><span class="tx">          },</span></div>
+<div class="cl" data-sid="gd" data-n="48"><span class="mk0"></span><span class="no">48</span><span class="tx">          onError: () =&gt; {</span></div>
+<div class="cl" data-sid="gd" data-n="49"><span class="mk0"></span><span class="no">49</span><span class="tx">            <span class="t-c">// Revert the state if the mutation fails</span></span></div>
+<div class="cl" data-sid="gd" data-n="50"><span class="mk0"></span><span class="no">50</span><span class="tx">            setFavorited(false);</span></div>
+<div class="cl" data-sid="gd" data-n="51"><span class="mk0"></span><span class="no">51</span><span class="tx">          },</span></div>
+<div class="cl" data-sid="gd" data-n="52"><span class="mk0"></span><span class="no">52</span><span class="tx">        }</span></div>
+<div class="cl" data-sid="gd" data-n="53"><span class="mk0"></span><span class="no">53</span><span class="tx">      );</span></div>
+<div class="cl" data-sid="gd" data-n="54"><span class="mk0"></span><span class="no">54</span><span class="tx">    } else {</span></div>
+<div class="cl" data-sid="gd" data-n="55"><span class="mk0"></span><span class="no">55</span><span class="tx">      toast.warning(<span class="t-s">&quot;You must be logged in to save your favorite properties.&quot;</span>);</span></div>
+<div class="cl" data-sid="gd" data-n="56"><span class="mk0"></span><span class="no">56</span><span class="tx">    }</span></div>
+<div class="cl" data-sid="gd" data-n="57"><span class="mk0"></span><span class="no">57</span><span class="tx">  };</span></div>
+<div class="cl" data-sid="gd" data-n="58"><span class="mk0"></span><span class="no">58</span><span class="tx"> </span></div>
+<div class="cl" data-sid="gd" data-n="59"><span class="mk" data-m="22">22</span><span class="no">59</span><span class="tx">  <span class="t-k">const</span> handleRemoveFromFavorites = () =&gt; {</span></div>
+<div class="cl" data-sid="gd" data-n="60"><span class="mk0"></span><span class="no">60</span><span class="tx">    setFavorited(false);</span></div>
+<div class="cl" data-sid="gd" data-n="61"><span class="mk0"></span><span class="no">61</span><span class="tx">    <span class="t-k">if</span> (user) {</span></div>
+<div class="cl" data-sid="gd" data-n="62"><span class="mk0"></span><span class="no">62</span><span class="tx">      removeFavoriteProperty(</span></div>
+<div class="cl" data-sid="gd" data-n="63"><span class="mk0"></span><span class="no">63</span><span class="tx">        {</span></div>
+<div class="cl" data-sid="gd" data-n="64"><span class="mk0"></span><span class="no">64</span><span class="tx">          propertyID: propertyID,</span></div>
+<div class="cl" data-sid="gd" data-n="65"><span class="mk0"></span><span class="no">65</span><span class="tx">          userID: user.id,</span></div>
+<div class="cl" data-sid="gd" data-n="66"><span class="mk0"></span><span class="no">66</span><span class="tx">        },</span></div>
+<div class="cl" data-sid="gd" data-n="67"><span class="mk0"></span><span class="no">67</span><span class="tx">        {</span></div>
+<div class="cl" data-sid="gd" data-n="68"><span class="mk0"></span><span class="no">68</span><span class="tx">          onSuccess: () =&gt; {</span></div>
+<div class="cl" data-sid="gd" data-n="69"><span class="mk0"></span><span class="no">69</span><span class="tx">            queryClient.invalidateQueries({</span></div>
+<div class="cl" data-sid="gd" data-n="70"><span class="mk0"></span><span class="no">70</span><span class="tx">              queryKey: [<span class="t-s">&quot;favoriteProperties&quot;</span>, user.id],</span></div>
+<div class="cl" data-sid="gd" data-n="71"><span class="mk0"></span><span class="no">71</span><span class="tx">            });</span></div>
+<div class="cl" data-sid="gd" data-n="72"><span class="mk0"></span><span class="no">72</span><span class="tx">          },</span></div>
+<div class="cl" data-sid="gd" data-n="73"><span class="mk0"></span><span class="no">73</span><span class="tx">          onError: () =&gt; {</span></div>
+<div class="cl" data-sid="gd" data-n="74"><span class="mk0"></span><span class="no">74</span><span class="tx">            <span class="t-c">// Revert the state if the mutation fails</span></span></div>
+<div class="cl" data-sid="gd" data-n="75"><span class="mk0"></span><span class="no">75</span><span class="tx">            setFavorited(true);</span></div>
+<div class="cl" data-sid="gd" data-n="76"><span class="mk0"></span><span class="no">76</span><span class="tx">          },</span></div>
+<div class="cl" data-sid="gd" data-n="77"><span class="mk0"></span><span class="no">77</span><span class="tx">        }</span></div>
+<div class="cl" data-sid="gd" data-n="78"><span class="mk0"></span><span class="no">78</span><span class="tx">      );</span></div>
+<div class="cl" data-sid="gd" data-n="79"><span class="mk0"></span><span class="no">79</span><span class="tx">    }</span></div>
+<div class="cl" data-sid="gd" data-n="80"><span class="mk0"></span><span class="no">80</span><span class="tx">  };</span></div>
+<div class="cl" data-sid="gd" data-n="81"><span class="mk0"></span><span class="no">81</span><span class="tx"> </span></div>
+<div class="cl" data-sid="gd" data-n="82"><span class="mk0"></span><span class="no">82</span><span class="tx">  <span class="t-k">return</span> (</span></div>
+<div class="cl" data-sid="gd" data-n="83"><span class="mk" data-m="23">23</span><span class="no">83</span><span class="tx">    &lt;Button</span></div>
+<div class="cl" data-sid="gd" data-n="84"><span class="mk0"></span><span class="no">84</span><span class="tx">      className={cn(</span></div>
+<div class="cl" data-sid="gd" data-n="85"><span class="mk0"></span><span class="no">85</span><span class="tx">        <span class="t-s">`${favorited ? &quot;opacity-100&quot; : &quot;opacity-50&quot;}`</span>,</span></div>
+<div class="cl" data-sid="gd" data-n="86"><span class="mk0"></span><span class="no">86</span><span class="tx">        <span class="t-s">&quot;text-white bg-[var(--ggSecondary)] p-2 rounded-full z-9 border-2 border-[var(--border)] cursor-pointer hover:bg-[var(--ggSecondary)] hover:opacity-100 transition-opacity duration-300&quot;</span></span></div>
+<div class="cl" data-sid="gd" data-n="87"><span class="mk0"></span><span class="no">87</span><span class="tx">      )}</span></div>
+<div class="cl" data-sid="gd" data-n="88"><span class="mk0"></span><span class="no">88</span><span class="tx">      onClick={favorited ? handleRemoveFromFavorites : handleAddToFavorites}</span></div>
+<div class="cl" data-sid="gd" data-n="89"><span class="mk0"></span><span class="no">89</span><span class="tx">    &gt;</span></div>
+<div class="cl" data-sid="gd" data-n="90"><span class="mk0"></span><span class="no">90</span><span class="tx">      &lt;Heart size={<span class="t-n">24</span>} color=<span class="t-s">&quot;white&quot;</span> /&gt;</span></div>
+<div class="cl" data-sid="gd" data-n="91"><span class="mk0"></span><span class="no">91</span><span class="tx">    &lt;/Button&gt;</span></div>
+<div class="cl" data-sid="gd" data-n="92"><span class="mk0"></span><span class="no">92</span><span class="tx">  );</span></div>
+<div class="cl" data-sid="gd" data-n="93"><span class="mk0"></span><span class="no">93</span><span class="tx">}</span></div></div></div><ol class="notes"><li><button type="button" class="note-btn" data-sid="gd" data-lines="20-24"><span class="mk">19</span><span><b>Two mutations and the query client</b><span class="nt">Add and remove each POST to their own server route. <b>useQueryClient()</b> is needed to invalidate the favorites afterwards.</span></span></button></li><li><button type="button" class="note-btn" data-sid="gd" data-lines="26-32"><span class="mk">20</span><span><b>Local heart state</b><span class="nt">Starts from the context's favorites and resyncs whenever they change.</span></span></button></li><li><button type="button" class="note-btn" data-sid="gd" data-lines="34-57"><span class="mk">21</span><span><b>Optimistic add</b><span class="nt">The heart fills <b>before</b> the server answers. On success it invalidates <b>["favoriteProperties", user.id]</b> so the real list reloads. On error it puts the heart back. Logged-out visitors get a toast instead.</span></span></button></li><li><button type="button" class="note-btn" data-sid="gd" data-lines="59-80"><span class="mk">22</span><span><b>Optimistic remove</b><span class="nt">The same in reverse.</span></span></button></li><li><button type="button" class="note-btn" data-sid="gd" data-lines="83-91"><span class="mk">23</span><span><b>Faded or solid</b><span class="nt">Half opacity when not a favorite. One click handler that switches between add and remove.</span></span></button></li></ol></div><h4 class="cnh">The map pop-up card (phones)</h4><div class="cn"><div class="codestack"><div class="code"><div class="file">app/guest-portal/_components/map/MapInfoCard.tsx</div>
+<div class="cl" data-sid="ge" data-n="12"><span class="mk0"></span><span class="no">12</span><span class="tx"><span class="t-k">export</span> default <span class="t-k">function</span> MapInfoCard({ property }: MapInfoCardProps) {</span></div>
+<div class="cl" data-sid="ge" data-n="13"><span class="mk0"></span><span class="no">13</span><span class="tx">  <span class="t-k">const</span> { setSelectedProperty } = usePropertiesContext();</span></div>
+<div class="cl" data-sid="ge" data-n="14"><span class="mk0"></span><span class="no">14</span><span class="tx"> </span></div>
+<div class="cl" data-sid="ge" data-n="15"><span class="mk0"></span><span class="no">15</span><span class="tx">  /*  <span class="t-k">const</span> propertyViewable =</span></div>
+<div class="cl" data-sid="ge" data-n="16"><span class="mk0"></span><span class="no">16</span><span class="tx">    subscriptionInfo?.viewable_properties?.includes(property.id.toString()) ||</span></div>
+<div class="cl" data-sid="ge" data-n="17"><span class="mk0"></span><span class="no">17</span><span class="tx">    false; */</span></div>
+<div class="cl" data-sid="ge" data-n="18"><span class="mk0"></span><span class="no">18</span><span class="tx"> </span></div>
+<div class="cl" data-sid="ge" data-n="19"><span class="mk0"></span><span class="no">19</span><span class="tx">  <span class="t-c">//const isSubscribed = subscriptionInfo?.is_subscribed || false;</span></span></div>
+<div class="cl" data-sid="ge" data-n="20"><span class="mk0"></span><span class="no">20</span><span class="tx"> </span></div>
+<div class="cl" data-sid="ge" data-n="21"><span class="mk" data-m="24">24</span><span class="no">21</span><span class="tx">  <span class="t-c">//not visible for large screens</span></span></div>
+<div class="cl" data-sid="ge" data-n="22"><span class="mk0"></span><span class="no">22</span><span class="tx">  <span class="t-k">return</span> (</span></div>
+<div class="cl" data-sid="ge" data-n="23"><span class="mk0"></span><span class="no">23</span><span class="tx">    &lt;Card className=<span class="t-s">&quot;lg:hidden absolute left-1/2 top-0 -translate-x-1/2 -translate-y-full w-80 shadow-lg z-[49]&quot;</span>&gt;</span></div>
+<div class="cl" data-sid="ge" data-n="24"><span class="mk0"></span><span class="no">24</span><span class="tx">      &lt;CardContent className=<span class="t-s">&quot;relative p-4&quot;</span>&gt;</span></div>
+<div class="cl" data-sid="ge" data-n="25"><span class="mk" data-m="25">25</span><span class="no">25</span><span class="tx">        &lt;button</span></div>
+<div class="cl" data-sid="ge" data-n="26"><span class="mk0"></span><span class="no">26</span><span class="tx">          className=<span class="t-s">&quot;absolute h-5 w-5 top-2 right-2 z-50 text-xl&quot;</span></span></div>
+<div class="cl" data-sid="ge" data-n="27"><span class="mk0"></span><span class="no">27</span><span class="tx">          onClick={(e) =&gt; {</span></div>
+<div class="cl" data-sid="ge" data-n="28"><span class="mk0"></span><span class="no">28</span><span class="tx">            e.stopPropagation();</span></div>
+<div class="cl" data-sid="ge" data-n="29"><span class="mk0"></span><span class="no">29</span><span class="tx">            setSelectedProperty(null);</span></div>
+<div class="cl" data-sid="ge" data-n="30"><span class="mk0"></span><span class="no">30</span><span class="tx">          }}</span></div>
+<div class="cl" data-sid="ge" data-n="31"><span class="mk0"></span><span class="no">31</span><span class="tx">          aria-label=<span class="t-s">&quot;Close&quot;</span></span></div>
+<div class="cl" data-sid="ge" data-n="32"><span class="mk0"></span><span class="no">32</span><span class="tx">          tabIndex={<span class="t-n">0</span>}</span></div>
+<div class="cl" data-sid="ge" data-n="33"><span class="mk0"></span><span class="no">33</span><span class="tx">        &gt;</span></div>
+<div class="cl" data-sid="ge" data-n="34"><span class="mk0"></span><span class="no">34</span><span class="tx">          &amp;times;</span></div>
+<div class="cl" data-sid="ge" data-n="35"><span class="mk0"></span><span class="no">35</span><span class="tx">        &lt;/button&gt;</span></div>
+<div class="cl" data-sid="ge" data-n="36"><span class="mk" data-m="26">26</span><span class="no">36</span><span class="tx">        &lt;CardTitle className=<span class="t-s">&quot;text-lg font-bold pr-6&quot;</span>&gt;</span></div>
+<div class="cl" data-sid="ge" data-n="37"><span class="mk0"></span><span class="no">37</span><span class="tx">          {property.bedrooms} Bedroom in {property.city}, {property.state}</span></div>
+<div class="cl" data-sid="ge" data-n="38"><span class="mk0"></span><span class="no">38</span><span class="tx">        &lt;/CardTitle&gt;</span></div>
+<div class="cl" data-sid="ge" data-n="39"><span class="mk0"></span><span class="no">39</span><span class="tx">        {/*isSubscribed || propertyViewable &amp;&amp; */}</span></div>
+<div class="cl" data-sid="ge" data-n="40"><span class="mk0"></span><span class="no">40</span><span class="tx">        &lt;&gt;</span></div>
+<div class="cl" data-sid="ge" data-n="41"><span class="mk0"></span><span class="no">41</span><span class="tx">          &lt;div className=<span class="t-s">&quot;flex items-center gap-2 mt-2&quot;</span>&gt;</span></div>
+<div class="cl" data-sid="ge" data-n="42"><span class="mk" data-m="27">27</span><span class="no">42</span><span class="tx">            &lt;Link</span></div>
+<div class="cl" data-sid="ge" data-n="43"><span class="mk0"></span><span class="no">43</span><span class="tx">              href={<span class="t-s">`/properties/${property.id}`</span>}</span></div>
+<div class="cl" data-sid="ge" data-n="44"><span class="mk0"></span><span class="no">44</span><span class="tx">              target=<span class="t-s">&quot;_blank&quot;</span></span></div>
+<div class="cl" data-sid="ge" data-n="45"><span class="mk0"></span><span class="no">45</span><span class="tx">              rel=<span class="t-s">&quot;noopener noreferrer&quot;</span></span></div>
+<div class="cl" data-sid="ge" data-n="46"><span class="mk0"></span><span class="no">46</span><span class="tx">              className=<span class="t-s">&quot;text-[var(--ggSecondary)] font-bold text-sm underline hover:text-[var(--ggPrimary)] inline-block&quot;</span></span></div>
+<div class="cl" data-sid="ge" data-n="47"><span class="mk0"></span><span class="no">47</span><span class="tx">              onClick={(e) =&gt; e.stopPropagation()}</span></div>
+<div class="cl" data-sid="ge" data-n="48"><span class="mk0"></span><span class="no">48</span><span class="tx">            &gt;</span></div>
+<div class="cl" data-sid="ge" data-n="49"><span class="mk0"></span><span class="no">49</span><span class="tx">              Safety Information</span></div>
+<div class="cl" data-sid="ge" data-n="50"><span class="mk0"></span><span class="no">50</span><span class="tx">            &lt;/Link&gt;</span></div>
+<div class="cl" data-sid="ge" data-n="51"><span class="mk0"></span><span class="no">51</span><span class="tx">            {property.certified &amp;&amp; (</span></div>
+<div class="cl" data-sid="ge" data-n="52"><span class="mk0"></span><span class="no">52</span><span class="tx">              &lt;ShieldCheck className=<span class="t-s">&quot;h-5 w-5 text-[var(--ggSecondary)] flex-shrink-0&quot;</span> /&gt;</span></div>
+<div class="cl" data-sid="ge" data-n="53"><span class="mk0"></span><span class="no">53</span><span class="tx">            )}</span></div>
+<div class="cl" data-sid="ge" data-n="54"><span class="mk0"></span><span class="no">54</span><span class="tx">          &lt;/div&gt;</span></div></div></div><ol class="notes"><li><button type="button" class="note-btn" data-sid="ge" data-lines="21-23"><span class="mk">24</span><span><b>Phones only</b><span class="nt">On large screens the list sits beside the map, so this card is hidden with <b>lg:hidden</b> (line 23). On phones it pops up above the tapped pin.</span></span></button></li><li><button type="button" class="note-btn" data-sid="ge" data-lines="25-35"><span class="mk">25</span><span><b>Close button</b><span class="nt">Sets the selected property back to <b>null</b>. <b>stopPropagation</b> stops the tap from reaching the pin underneath and selecting it again.</span></span></button></li><li><button type="button" class="note-btn" data-sid="ge" data-lines="36-38"><span class="mk">26</span><span><b>A different title rule</b><span class="nt">Always "N Bedroom in City, State", even when the host set a custom name. The list card uses the custom name.</span></span></button></li><li><button type="button" class="note-btn" data-sid="ge" data-lines="42-50"><span class="mk">27</span><span><b>Link to the property page</b><span class="nt">Same destination as the list card's link, labelled <b>Safety Information</b>.</span></span></button></li></ol></div><div class="tipbox"><b>Good to know</b><b>{0 &amp;&amp; …}</b> in React prints a <b>0</b>. Line 55 of the info panel uses <b>property.total_score &amp;&amp;</b>, so a property with a score of exactly 0 would show a stray "0". Writing <b>total_score &gt; 0 &amp;&amp;</b> avoids it. Worth knowing for any number check in JSX.</div>
+    <a class="top" href="#top">↑ Back to the top</a>
+  </section>
+</div>
+<div class="gg-rel"><h2 class="gg-rel-h">Hooks on this page</h2><div class="gg-chips"><a class="gg-chip" href="../hooks/properties.html#hook-useProperties"><code>useProperties</code></a><a class="gg-chip" href="../hooks/properties.html#hook-useGetImages"><code>useGetImages</code></a><a class="gg-chip" href="../hooks/profiles.html#hook-useFavoriteProperties"><code>useFavoriteProperties</code></a><a class="gg-chip" href="../hooks/profiles.html#hook-useUserSubscriptionInfo"><code>useUserSubscriptionInfo</code></a><a class="gg-chip" href="../hooks/profiles.html#hook-useAddFavoriteProperty"><code>useAddFavoriteProperty</code></a><a class="gg-chip" href="../hooks/profiles.html#hook-useRemoveFavoriteProperty"><code>useRemoveFavoriteProperty</code></a></div></div><div class="gg-rel"><h2 class="gg-rel-h">Portal and service flows</h2><div class="gg-chips"><a class="gg-chip" href="../platform/guest-search.html">The search screen</a><a class="gg-chip" href="../platform/guest-map.html">The map</a><a class="gg-chip" href="../platform/link-search.html">Search by link</a></div></div><div class="gg-rel"><h2 class="gg-rel-h">Everything in the same area</h2><div class="gg-chips"><a class="gg-chip gg-chip-area" href="../index.html#area-properties">Properties</a></div></div>
+<nav class="gg-pager" aria-label="Previous and next"><a class="gg-prev" href="../cards/index.html"><small>Previous</small>Cards</a><a class="gg-next" href="../cards/titlecard.html"><small>Next</small>21. Property page title card</a></nav>
+</main>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/guide.js"></script>
+</body>
+</html>

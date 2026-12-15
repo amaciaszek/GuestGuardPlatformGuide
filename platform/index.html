@@ -1,0 +1,347 @@
+!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portals and services · GuestGuard Guide</title>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/flows.css"><link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="gg-p-flows">
+<div class="gg-shell">
+
+<aside class="gg-side" id="gg-side">
+<div class="gg-brand"><a href="../index.html"><span class="gg-brand-name">GuestGuard</span><span class="gg-brand-sub">Platform guide</span></a><button class="gg-menu-btn" type="button" id="gg-menu-btn" aria-expanded="false" aria-controls="gg-tree">Menu</button></div>
+<div class="gg-search gg-search-side"><label class="gg-sr" for="gg-q-side">Search the guide</label><input type="search" id="gg-q-side" data-gg-search="gg-res-side" placeholder="Search  ( / )" autocomplete="off"><div class="gg-results gg-results-pop" id="gg-res-side" hidden></div></div>
+<nav class="gg-tree" id="gg-tree" aria-label="Guide">
+<a class="gg-home" href="../index.html">Start here</a>
+<details class="gg-sec"><summary><span>Concepts</span><span class="gg-cnt">18 topics</span></summary>
+<a class="gg-ov" href="../concepts/index.html">Overview</a>
+<a class="gg-gl" href="../concepts/tanstack.html">TanStack</a>
+<ol>
+<li><a class="" href="../concepts/tanstack.html#where"><span>Where TanStack sits</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#sim"><span>Try the cache</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#pattern"><span>The use… hook pattern</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#card"><span>Host property card: &quot;Next inspection&quot;</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#types"><span>Job types and joins</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/access.html">Access</a>
+<ol>
+<li><a class="" href="../concepts/access.html#keys"><span>Keys and row-level security</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/stripe.html">Stripe</a>
+<ol>
+<li><a class="" href="../concepts/stripe.html#modes"><span>Test mode and live mode</span></a></li>
+<li><a class="" href="../concepts/stripe.html#prices"><span>Products, prices and discounts</span></a></li>
+<li><a class="" href="../concepts/stripe.html#money"><span>How money moves (Stripe Connect)</span></a></li>
+<li><a class="" href="../concepts/stripe.html#webhook"><span>The payment webhook, step by step</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/host-tasks.html">Host tasks</a>
+<ol>
+<li><a class="" href="../concepts/host-tasks.html#tasks"><span>A host task&#x27;s life</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-tanstack.html">Around TanStack</a>
+<ol>
+<li><a class="" href="../concepts/around-tanstack.html#auth"><span>Where user.id and the login token come from</span></a></li>
+<li><a class="" href="../concepts/around-tanstack.html#refresh"><span>What refreshes what</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-stripe.html">Around Stripe</a>
+<ol>
+<li><a class="" href="../concepts/around-stripe.html#connect"><span>How a company sets up payouts</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#holds"><span>Payout holds and issue reports</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#practice"><span>Jobs that skip payment</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/shared.html">Shared by both</a>
+<ol>
+<li><a class="" href="../concepts/shared.html#callers"><span>How outside callers prove who they are</span></a></li>
+<li><a class="" href="../concepts/shared.html#env"><span>The settings these pieces need</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Supabase flows</span><span class="gg-cnt">27 pages</span></summary>
+<a class="gg-ov" href="../flows/index.html">Overview</a>
+<a class="gg-gl" href="../flows/index.html#g-jobs">Jobs</a>
+<ol>
+<li><a class="" href="../flows/schedule.html"><span>Host schedules an inspection</span></a></li>
+<li><a class="" href="../flows/company.html"><span>How a job gets a company</span></a></li>
+<li><a class="" href="../flows/assign.html"><span>Manager assigns a job to an inspector</span></a></li>
+<li><a class="" href="../flows/accept.html"><span>Inspector accepts a job</span></a></li>
+<li><a class="" href="../flows/read.html"><span>Reading an inspector&#x27;s jobs</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-pay">Payments</a>
+<ol>
+<li><a class="" href="../flows/checkout.html"><span>Host pays for an inspection</span></a></li>
+<li><a class="" href="../flows/webhook.html"><span>Stripe confirms the payment</span></a></li>
+<li><a class="" href="../flows/payout.html"><span>Company gets paid out</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-promo">Promo codes</a>
+<ol>
+<li><a class="" href="../flows/promovalidate.html"><span>Host checks a promo code</span></a></li>
+<li><a class="" href="../flows/promocreate.html"><span>Admin creates a promo code</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-profiles">Profiles and sign-up</a>
+<ol>
+<li><a class="" href="../flows/signup.html"><span>New user signs up and gets a profile</span></a></li><li><a class="" href="../flows/signin.html"><span>Logging in, email confirmation and password reset</span></a></li>
+<li><a class="" href="../flows/finalize.html"><span>User confirms their name during onboarding</span></a></li>
+<li><a class="" href="../flows/profile.html"><span>Loading a user&#x27;s profile</span></a></li>
+<li><a class="" href="../flows/favorite.html"><span>Guest favorites a property</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-props">Properties</a>
+<ol>
+<li><a class="" href="../flows/addprop.html"><span>Host adds a property</span></a></li>
+<li><a class="" href="../flows/editprop.html"><span>Host edits a property</span></a></li>
+<li><a class="" href="../flows/visibility.html"><span>Host shows or hides a property</span></a></li>
+<li><a class="" href="../flows/search.html"><span>Guest portal property search</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-companies">Companies</a>
+<ol>
+<li><a class="" href="../flows/createco.html"><span>Inspector creates a company</span></a></li>
+<li><a class="" href="../flows/joinco.html"><span>Inspector asks to join a company</span></a></li>
+<li><a class="" href="../flows/approveco.html"><span>Manager approves a join request</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-insp">Inspections and remediations</a>
+<ol>
+<li><a class="" href="../flows/inspdone.html"><span>Inspector submits an inspection</span></a></li>
+<li><a class="" href="../flows/remsubmit.html"><span>Host submits a remediation</span></a></li>
+<li><a class="" href="../flows/remapprove.html"><span>Admin approves a remediation</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-msg">Messaging</a>
+<ol>
+<li><a class="" href="../flows/messages.html"><span>Starting a thread and sending messages</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-email">Emails</a>
+<ol>
+<li><a class="" href="../flows/emails.html"><span>How emails get sent</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Inspections</span><span class="gg-cnt">12 pages</span></summary>
+<a class="gg-ov" href="../inspect/index.html">Overview</a>
+<a class="gg-gl" href="../inspect/index.html#g-run">Running an inspection</a>
+<ol>
+<li><a class="" href="../inspect/init.html"><span>Inspector starts a new inspection</span></a></li>
+<li><a class="" href="../inspect/autosave.html"><span>The inspection form and autosave</span></a></li>
+<li><a class="" href="../inspect/conditional.html"><span>Conditional questions</span></a></li>
+<li><a class="" href="../inspect/scoring.html"><span>Scoring, badges and certification</span></a></li>
+<li><a class="" href="../inspect/rubric.html"><span>Rubric versions</span></a></li>
+<li><a class="" href="../inspect/media.html"><span>Photo and video uploads</span></a></li>
+<li><a class="" href="../inspect/report-cache.html"><span>Report caches: badges and room-by-room</span></a></li>
+<li><a class="" href="../inspect/edit-requests.html"><span>Edit requests: correcting a submitted inspection</span></a></li>
+<li><a class="" href="../inspect/pages.html"><span>The other inspection pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../inspect/index.html#g-review">Review and remediation</a>
+<ol>
+<li><a class="" href="../inspect/review.html"><span>The review page and a single remediation</span></a></li>
+<li><a class="" href="../inspect/products.html"><span>Product recommendations on a remediation</span></a></li>
+<li><a class="" href="../inspect/disapprove.html"><span>Admin disapproves a remediation</span></a></li>
+</ol>
+</details>
+<details class="gg-sec" open><summary><span>Portals and services</span><span class="gg-cnt">21 pages</span></summary>
+<a class="gg-ov on" href="../platform/index.html" aria-current="page">Overview</a>
+<a class="gg-gl" href="../platform/index.html#g-inspector">Inspector portal</a>
+<ol>
+<li><a class="" href="../platform/my-inspections.html"><span>My Inspections: the list, the dialog and the map</span></a></li>
+<li><a class="" href="../platform/management.html"><span>The Management page</span></a></li>
+<li><a class="" href="../platform/job-stages.html"><span>Job Stages and Company Roles</span></a></li>
+<li><a class="" href="../platform/admin-pages.html"><span>Admin screens: Create Job, Outstanding Remediations, Promo Codes</span></a></li>
+<li><a class="" href="../platform/legacy.html"><span>What&#x27;s left in inspector-portal/legacy</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-host">Host portal and properties</a>
+<ol>
+<li><a class="" href="../platform/host-portal.html"><span>The host portal page: sorting, paging and the task count</span></a></li>
+<li><a class="" href="../platform/property-form.html"><span>Adding and editing a property: the form and Google address lookup</span></a></li>
+<li><a class="" href="../platform/property-photos.html"><span>Uploading property photos</span></a></li>
+<li><a class="" href="../platform/service-area.html"><span>The service-area check</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-guest">Guest portal</a>
+<ol>
+<li><a class="" href="../platform/guest-search.html"><span>The guest search screen: filters and sorting</span></a></li>
+<li><a class="" href="../platform/guest-map.html"><span>The guest map, clustering and mapBounds</span></a></li>
+<li><a class="" href="../platform/link-search.html"><span>Searching by a pasted Airbnb or VRBO link</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-legal">Legal agreements</a>
+<ol>
+<li><a class="" href="../platform/agreements.html"><span>Agreement versions and the consent rules</span></a></li>
+<li><a class="" href="../platform/signing.html"><span>Signing an agreement</span></a></li>
+<li><a class="" href="../platform/legal-pages.html"><span>The agreements banner and the terms, privacy and confidentiality pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-email">Email</a>
+<ol>
+<li><a class="" href="../platform/email-templates.html"><span>What each email says, and how it reaches SES</span></a></li>
+<li><a class="" href="../platform/reminders.html"><span>Daily reminders and the test route</span></a></li>
+<li><a class="" href="../platform/unsubscribe.html"><span>The unsubscribe page and the referral bonus email</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-verify">ID verification and training sign-in</a>
+<ol>
+<li><a class="" href="../platform/verification.html"><span>Persona ID verification, start to finish</span></a></li>
+<li><a class="" href="../platform/training-signin.html"><span>Signing in to the training sites</span></a></li>
+<li><a class="" href="../platform/training-progress.html"><span>Training progress and completion routes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Data and foundations</span><span class="gg-cnt">18 pages</span></summary>
+<a class="gg-ov" href="../foundations/index.html">Overview</a>
+<a class="gg-gl" href="../foundations/index.html#g-stripe">Stripe extras</a>
+<ol>
+<li><a class="" href="../foundations/connect-status.html"><span>Stripe Connect status</span></a></li>
+<li><a class="" href="../foundations/old-checkouts.html"><span>The older checkouts: subscription, per-property, billing portal</span></a></li>
+<li><a class="" href="../foundations/pricing.html"><span>Where the inspection price comes from</span></a></li>
+<li><a class="" href="../foundations/referrals.html"><span>How referral bonuses work</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-admin">Admin API routes</a>
+<ol>
+<li><a class="" href="../foundations/admin-routes.html"><span>The admin API routes not shown elsewhere</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-db">Database (Supabase)</a>
+<ol>
+<li><a class="" href="../foundations/schema-map.html"><span>Schema map: the 29 tables and how they connect</span></a></li>
+<li><a class="" href="../foundations/views.html"><span>The three views and what they join</span></a></li>
+<li><a class="" href="../foundations/functions-triggers.html"><span>Database functions and triggers</span></a></li>
+<li><a class="" href="../foundations/rls.html"><span>Row-level security, table by table</span></a></li>
+<li><a class="" href="../foundations/buckets.html"><span>Storage buckets and who can read or write each</span></a></li>
+<li><a class="" href="../foundations/migrations.html"><span>Migrations: adding one, applying it, and what they leave out</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-mongo">MongoDB</a>
+<ol>
+<li><a class="" href="../foundations/mongo-connection.html"><span>The MongoDB connection</span></a></li>
+<li><a class="" href="../foundations/mongo-models.html"><span>The MongoDB data models</span></a></li>
+<li><a class="" href="../foundations/inspection-document.html"><span>What an inspection document looks like</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-shell">App shell and UI system</a>
+<ol>
+<li><a class="" href="../foundations/app-layout.html"><span>App-wide setup: providers, header, navigation, footer, 404</span></a></li>
+<li><a class="" href="../foundations/theming.html"><span>Look and feel: theming, CSS variables, shadcn/ui and the search dialog</span></a></li>
+<li><a class="" href="../foundations/shared-habits.html"><span>Shared habits: toasts, ConfirmDialog, tooltips, hooks and utils</span></a></li>
+<li><a class="" href="../foundations/types-constants.html"><span>Types and constants</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Async hooks</span><span class="gg-cnt">133</span></summary>
+<a class="gg-ov" href="../hooks/index.html">Overview: Every use… hook, searchable</a>
+<ol>
+<li><a class="" href="../hooks/companies.html"><span>Companies</span></a></li>
+<li><a class="" href="../hooks/inspections.html"><span>Inspections</span></a></li>
+<li><a class="" href="../hooks/jobs.html"><span>Jobs</span></a></li>
+<li><a class="" href="../hooks/messaging.html"><span>Messaging</span></a></li>
+<li><a class="" href="../hooks/products.html"><span>Products</span></a></li>
+<li><a class="" href="../hooks/profiles.html"><span>Profiles</span></a></li>
+<li><a class="" href="../hooks/properties.html"><span>Properties</span></a></li>
+<li><a class="" href="../hooks/remediations.html"><span>Remediations</span></a></li>
+<li><a class="" href="../hooks/tasks.html"><span>Host tasks</span></a></li>
+<li><a class="" href="../hooks/verification.html"><span>Verification</span></a></li>
+<li><a class="" href="../hooks/admin-promo-codes.html"><span>Promo codes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Cards</span><span class="gg-cnt">18 cards</span></summary>
+<a class="gg-ov" href="../cards/index.html">Overview</a>
+<span class="gg-gl">Guests and properties</span>
+<ol>
+<li><a class="" href="../cards/gcard.html"><span>Guest property card</span></a></li>
+<li><a class="" href="../cards/titlecard.html"><span>Property page title card</span></a></li>
+</ol>
+<span class="gg-gl">Inspector portal</span>
+<ol>
+<li><a class="" href="../cards/portal.html"><span>Inspector portal cards</span></a></li>
+<li><a class="" href="../cards/roadmap.html"><span>Qualification roadmap</span></a></li>
+<li><a class="" href="../cards/training.html"><span>Training card</span></a></li>
+</ol>
+<span class="gg-gl">Company page</span>
+<ol>
+<li><a class="" href="../cards/cotiers.html"><span>Info, contact and compliance</span></a></li>
+<li><a class="" href="../cards/licenses.html"><span>Licenses</span></a></li>
+<li><a class="" href="../cards/team.html"><span>Team members</span></a></li>
+<li><a class="" href="../cards/invites.html"><span>Invitation card</span></a></li>
+</ol>
+<span class="gg-gl">Inspections</span>
+<ol>
+<li><a class="" href="../cards/start.html"><span>Inspection start cards</span></a></li>
+<li><a class="" href="../cards/room.html"><span>Room inspection card</span></a></li>
+<li><a class="" href="../cards/status.html"><span>Inspection status card</span></a></li>
+</ol>
+<span class="gg-gl">Settings</span>
+<ol>
+<li><a class="" href="../cards/setname.html"><span>Name card</span></a></li>
+<li><a class="" href="../cards/photo.html"><span>Profile photo card</span></a></li>
+<li><a class="" href="../cards/verify.html"><span>Verification and companies</span></a></li>
+<li><a class="" href="../cards/legal.html"><span>Legal agreements card</span></a></li>
+</ol>
+<span class="gg-gl">Everything else</span>
+<ol>
+<li><a class="" href="../cards/product.html"><span>Store product card</span></a></li>
+<li><a class="" href="../cards/simple.html"><span>The rest of the cards</span></a></li>
+</ol>
+</details>
+</nav></aside>
+
+<main class="gg-main" id="main">
+
+<nav class="gg-crumbs" aria-label="Breadcrumb"><a href="../index.html">Guide</a><span class="gg-sep">/</span><span aria-current="page">Portals and services</span></nav>
+
+<div class="wrap" id="top">
+<div class="top">
+
+    <h1>GuestGuard Portals and services</h1>
+    <p>The pages each kind of user lands on, and the services behind them that the rest of the guide only touches from inside a card: the inspector portal (My Inspections, Management, the admin screens and the dead <code>legacy/</code> folder), the host portal and the property form, the guest search and map, legal agreements, every email template, Persona ID checks and the training sites' sign-in. Same layout as the other flows: <b>hover a line of code</b> to highlight its explanation, <b>click a step</b> to jump to its code. Pages that are mostly a component tree list every file in the folder and say which ones aren't used.</p>
+
+<div id="index"><h2 class="ixhead">Index</h2>
+<nav class="index" aria-label="Index of portals and services flows">
+<section class="ixg" id="g-inspector"><h3><a href="#g-inspector">Inspector portal</a></h3><ol><li><a href="my-inspections.html"><span class="ixt">My Inspections: the list, the dialog and the map</span></a>
+      <span class="ixe">Page · /inspector-portal/my-inspections · browser reads, no server route of its own</span><span class="ixf"><code>app/inspector-portal/my-inspections/_components/MyInspectionsContent.tsx</code><code>components/inspector-portal/JobDetailDialog.tsx</code><code>components/inspector-portal/PortalMap.tsx</code><code>components/inspector-portal/SelectedJobContext.tsx</code></span></li><li><a href="management.html"><span class="ixt">The Management page</span></a>
+      <span class="ixe">Page · /inspector-portal/management · ManagementPortalContext + POST /api/jobs/assign</span><span class="ixf"><code>app/inspector-portal/management/page.tsx</code><code>components/inspector-portal/ManagementPortalContext.tsx</code><code>app/inspector-portal/management/_components/</code></span></li><li><a href="job-stages.html"><span class="ixt">Job Stages and Company Roles</span></a>
+      <span class="ixe">Static reference pages · /inspector-portal/job-stages · /inspector-portal/company-roles</span><span class="ixf"><code>app/inspector-portal/job-stages/page.tsx</code><code>app/inspector-portal/company-roles/page.tsx</code></span></li><li><a href="admin-pages.html"><span class="ixt">Admin screens: Create Job, Outstanding Remediations, Promo Codes</span></a>
+      <span class="ixe">Pages · /inspector-portal/admin-create-job · admin-remediations · admin-promo-codes</span><span class="ixf"><code>app/inspector-portal/admin-create-job/page.tsx</code><code>app/api/admin/create-job/route.ts</code><code>app/api/admin/outstanding-remediations/route.ts</code><code>app/inspector-portal/admin-promo-codes/</code></span></li><li><a href="legacy.html"><span class="ixt">What&#x27;s left in inspector-portal/legacy</span></a>
+      <span class="ixe">Dead code · app/inspector-portal/legacy/_components (11 files, 1,481 lines)</span><span class="ixf"><code>app/inspector-portal/legacy/_components/</code><code>api-clientside/jobs/jobs.ts</code></span></li></ol></section><section class="ixg" id="g-host"><h3><a href="#g-host">Host portal and properties</a></h3><ol><li><a href="host-portal.html"><span class="ixt">The host portal page: sorting, paging and the task count</span></a>
+      <span class="ixe">Page · /host-portal · browser reads of properties_joined_view and host_tasks</span><span class="ixf"><code>app/host-portal/page.tsx</code><code>app/host-portal/_components/PropertiesDisplay/HostPropertiesContext.tsx</code><code>app/host-portal/_components/OutstandingTasksBar.tsx</code><code>api-clientside/properties/queries.ts</code></span></li><li><a href="property-form.html"><span class="ixt">Adding and editing a property: the form and Google address lookup</span></a>
+      <span class="ixe">Pages + server actions · /properties/add · /properties/edit/[id] · components/forms/GoogleAddress</span><span class="ixf"><code>app/properties/(form)/_components/hooks/usePropertyForm.ts</code><code>app/properties/(form)/propertyFormSchema.ts</code><code>app/properties/(form)/_components/PropertyForm.tsx</code><code>components/forms/GoogleAddress/actions.ts</code><code>components/forms/GoogleAddress/AddressLookup.tsx</code></span></li><li><a href="property-photos.html"><span class="ixt">Uploading property photos</span></a>
+      <span class="ixe">Browser → Storage, then server route · property_photos bucket → POST /api/properties/images</span><span class="ixf"><code>app/properties/(form)/_components/ImageUploadArea.tsx</code><code>api-clientside/properties/imageUpload.ts</code><code>app/api/properties/images/route.ts</code><code>supabase/migrations/20260228000000_property_photos_rls.sql</code></span></li><li><a href="service-area.html"><span class="ixt">The service-area check</span></a>
+      <span class="ixe">Server route · GET /api/check-service-coverage · hasCompanyInRange</span><span class="ixf"><code>app/api/check-service-coverage/route.ts</code><code>lib/utils/assignCompany.ts</code><code>lib/constants/USStates.ts</code></span></li></ol></section><section class="ixg" id="g-guest"><h3><a href="#g-guest">Guest portal</a></h3><ol><li><a href="guest-search.html"><span class="ixt">The guest search screen: filters and sorting</span></a>
+      <span class="ixe">Page · /guest-portal · PropertiesContext → useProperties</span><span class="ixf"><code>app/guest-portal/page.tsx</code><code>app/guest-portal/_components/PropertiesContext.tsx</code><code>app/guest-portal/_components/search/SearchCriteria.tsx</code><code>app/guest-portal/_components/properties/PropertiesFilterButtons.tsx</code></span></li><li><a href="guest-map.html"><span class="ixt">The guest map, clustering and mapBounds</span></a>
+      <span class="ixe">Component · GuestMap (@vis.gl/react-google-maps) · hand-written clustering · mapBounds filter</span><span class="ixf"><code>app/guest-portal/_components/map/GuestMap.tsx</code><code>app/guest-portal/_components/map/markers/clusterUtils.ts</code><code>app/guest-portal/_components/map/markers/MapMarkers.tsx</code><code>api-clientside/properties/queries.ts</code></span></li><li><a href="link-search.html"><span class="ixt">Searching by a pasted Airbnb or VRBO link</span></a>
+      <span class="ixe">Component → browser read · VRMSearch → property_links → specificPropertyIds</span><span class="ixf"><code>app/guest-portal/_components/search/VRMSearch.tsx</code><code>api-clientside/properties/links.ts</code><code>lib/types/propertyLinks.ts</code><code>supabase/migrations/20260224200000_create_property_links.sql</code></span></li></ol></section><section class="ixg" id="g-legal"><h3><a href="#g-legal">Legal agreements</a></h3><ol><li><a href="agreements.html"><span class="ixt">Agreement versions and the consent rules</span></a>
+      <span class="ixe">Config + pure functions · lib/legal/agreements.ts · lib/legal/consent.ts</span><span class="ixf"><code>lib/legal/agreements.ts</code><code>lib/legal/consent.ts</code><code>supabase/migrations/20260601000000_create_user_consents_table.sql</code></span></li><li><a href="signing.html"><span class="ixt">Signing an agreement</span></a>
+      <span class="ixe">Page → server route · /legal/sign-inspector-msa → POST /api/legal/sign/[agreementKey]</span><span class="ixf"><code>app/legal/sign-inspector-msa/page.tsx</code><code>components/legal/AgreementSigner.tsx</code><code>app/api/legal/sign/[agreementKey]/route.ts</code><code>lib/utils/requestMetadata.server.ts</code></span></li><li><a href="legal-pages.html"><span class="ixt">The agreements banner and the terms, privacy and confidentiality pages</span></a>
+      <span class="ixe">Component + static pages · LegalAgreementsBanner · /legal/terms · /legal/privacy · /legal/confidentiality</span><span class="ixf"><code>components/legal/LegalAgreementsBanner.tsx</code><code>app/legal/terms/page.tsx</code><code>app/legal/privacy/page.tsx</code><code>app/legal/confidentiality/page.tsx</code></span></li></ol></section><section class="ixg" id="g-email"><h3><a href="#g-email">Email</a></h3><ol><li><a href="email-templates.html"><span class="ixt">What each email says, and how it reaches SES</span></a>
+      <span class="ixe">Templates + SES client · lib/email/templates · ses-client.ts · send-email.ts</span><span class="ixf"><code>lib/email/templates/index.ts</code><code>lib/email/templates/base-layout.ts</code><code>lib/email/ses-client.ts</code><code>lib/email/send-email.ts</code></span></li><li><a href="reminders.html"><span class="ixt">Daily reminders and the test route</span></a>
+      <span class="ixe">Cron route + dev route · POST /api/email/send-reminders · GET /api/email/test</span><span class="ixf"><code>app/api/email/send-reminders/route.ts</code><code>app/api/email/test/route.ts</code></span></li><li><a href="unsubscribe.html"><span class="ixt">The unsubscribe page and the referral bonus email</span></a>
+      <span class="ixe">Page → Supabase Edge Functions · /unsubscribe · and lib/email/referral-bonus-paid.server.ts</span><span class="ixf"><code>app/unsubscribe/page.tsx</code><code>api-clientside/products/interestList.ts</code><code>lib/email/referral-bonus-paid.server.ts</code><code>lib/utils/inspectionPayout.server.ts</code></span></li></ol></section><section class="ixg" id="g-verify"><h3><a href="#g-verify">ID verification and training sign-in</a></h3><ol><li><a href="verification.html"><span class="ixt">Persona ID verification, start to finish</span></a>
+      <span class="ixe">Page → server routes → Persona → webhook · /onboarding/verify-identity</span><span class="ixf"><code>app/onboarding/verify-identity/page.tsx</code><code>app/api/verification/persona/create-inquiry/route.ts</code><code>app/api/verification/persona/webhook/route.ts</code><code>app/api/verification/status/route.ts</code><code>lib/hooks/useVerificationCheck.ts</code></span></li><li><a href="training-signin.html"><span class="ixt">Signing in to the training sites</span></a>
+      <span class="ixe">Form POST → server route → redirect → cross-site GET · generate-token → exchange-token</span><span class="ixf"><code>components/TrainingPlatformLinkSecure.tsx</code><code>app/api/auth/training/generate-token/route.ts</code><code>app/api/auth/training/exchange-token/route.ts</code><code>app/api/cors-config.ts</code></span></li><li><a href="training-progress.html"><span class="ixt">Training progress and completion routes</span></a>
+      <span class="ixe">Server routes called by the training sites · training-progress/{inspector,host} · {inspector,host}-status</span><span class="ixf"><code>app/api/profiles/training-progress/training-progress-helpers.ts</code><code>app/api/profiles/status-helpers.ts</code><code>app/api/profiles/inspector-status/route.ts</code><code>app/api/profiles/host-status/route.ts</code><code>app/api/auth-utils.ts</code></span></li></ol></section>
+</nav></div>
+</div>
+
+<details class="gg-legend"><summary>Key: step types and status codes</summary><div class="legend">
+    <div>
+      <h3>Step types</h3>
+      <div class="chips">
+        <span class="tag k-gate">Check</span>
+        <span class="tag k-read">Supabase read</span>
+        <span class="tag k-write">Supabase write</span>
+        <span class="tag k-side">Outside service / side effect</span>
+        <span class="tag k-trig">Database trigger</span>
+        <span class="tag k-ask">Open question</span>
+        <span class="tag k-ui">Screen / TanStack / Result</span>
+      </div>
+    </div>
+    <div>
+      <h3>When a check fails, the route returns</h3>
+      <div class="codes">
+        <span>400</span><span>request is missing something or is in the wrong state</span>
+        <span>401</span><span>not logged in, bad secret or bad signature</span>
+        <span>403</span><span>logged in, but not allowed</span>
+        <span>404</span><span>the thing asked for doesn't exist</span>
+        <span>500</span><span>a database write failed, or a setting is missing</span>
+      </div>
+    </div>
+    <div>
+      <h3>Outside services</h3>
+      <p class="note" style="margin:0">This section talks to services outside Supabase: <b>Google Maps / Places</b> (maps, address lookup), <b>Persona</b> (ID checks), <b>Amazon SES</b> (email) and the two <b>training sites</b> on Cloudflare Workers. Their steps are tagged as side effects. Nothing here was run against them.</p>
+    </div>
+  </div></details>
+
+<p class="foot">Built from the guestguard-platform-next snapshot dated Sep 24, 2026, the same one as the rest of the guide, and updated Dec 14, 2026 to the master branch as of commit 6795955 (Dec 11, 2026). Line numbers match those files. Notes marked <b>In the code</b> were worked out by reading the source. None of it was run against a live database.</p>
+</div>
+
+<nav class="gg-pager" aria-label="Previous and next"><a class="gg-prev" href="../inspect/disapprove.html"><small>Previous</small>Admin disapproves a remediation</a><a class="gg-next" href="../platform/my-inspections.html"><small>Next</small>My Inspections: the list, the dialog and the map</a></nav>
+</main>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/flows.js"></script>
+</body>
+</html>

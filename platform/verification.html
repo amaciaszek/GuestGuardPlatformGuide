@@ -1,0 +1,1640 @@
+!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Persona ID verification, start to finish · GuestGuard Portals and services</title>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/flows.css"><link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="gg-p-flows">
+<div class="gg-shell">
+
+<aside class="gg-side" id="gg-side">
+<div class="gg-brand"><a href="../index.html"><span class="gg-brand-name">GuestGuard</span><span class="gg-brand-sub">Platform guide</span></a><button class="gg-menu-btn" type="button" id="gg-menu-btn" aria-expanded="false" aria-controls="gg-tree">Menu</button></div>
+<div class="gg-search gg-search-side"><label class="gg-sr" for="gg-q-side">Search the guide</label><input type="search" id="gg-q-side" data-gg-search="gg-res-side" placeholder="Search  ( / )" autocomplete="off"><div class="gg-results gg-results-pop" id="gg-res-side" hidden></div></div>
+<nav class="gg-tree" id="gg-tree" aria-label="Guide">
+<a class="gg-home" href="../index.html">Start here</a>
+<details class="gg-sec"><summary><span>Concepts</span><span class="gg-cnt">18 topics</span></summary>
+<a class="gg-ov" href="../concepts/index.html">Overview</a>
+<a class="gg-gl" href="../concepts/tanstack.html">TanStack</a>
+<ol>
+<li><a class="" href="../concepts/tanstack.html#where"><span>Where TanStack sits</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#sim"><span>Try the cache</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#pattern"><span>The use… hook pattern</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#card"><span>Host property card: &quot;Next inspection&quot;</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#types"><span>Job types and joins</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/access.html">Access</a>
+<ol>
+<li><a class="" href="../concepts/access.html#keys"><span>Keys and row-level security</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/stripe.html">Stripe</a>
+<ol>
+<li><a class="" href="../concepts/stripe.html#modes"><span>Test mode and live mode</span></a></li>
+<li><a class="" href="../concepts/stripe.html#prices"><span>Products, prices and discounts</span></a></li>
+<li><a class="" href="../concepts/stripe.html#money"><span>How money moves (Stripe Connect)</span></a></li>
+<li><a class="" href="../concepts/stripe.html#webhook"><span>The payment webhook, step by step</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/host-tasks.html">Host tasks</a>
+<ol>
+<li><a class="" href="../concepts/host-tasks.html#tasks"><span>A host task&#x27;s life</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-tanstack.html">Around TanStack</a>
+<ol>
+<li><a class="" href="../concepts/around-tanstack.html#auth"><span>Where user.id and the login token come from</span></a></li>
+<li><a class="" href="../concepts/around-tanstack.html#refresh"><span>What refreshes what</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-stripe.html">Around Stripe</a>
+<ol>
+<li><a class="" href="../concepts/around-stripe.html#connect"><span>How a company sets up payouts</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#holds"><span>Payout holds and issue reports</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#practice"><span>Jobs that skip payment</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/shared.html">Shared by both</a>
+<ol>
+<li><a class="" href="../concepts/shared.html#callers"><span>How outside callers prove who they are</span></a></li>
+<li><a class="" href="../concepts/shared.html#env"><span>The settings these pieces need</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Supabase flows</span><span class="gg-cnt">27 pages</span></summary>
+<a class="gg-ov" href="../flows/index.html">Overview</a>
+<a class="gg-gl" href="../flows/index.html#g-jobs">Jobs</a>
+<ol>
+<li><a class="" href="../flows/schedule.html"><span>Host schedules an inspection</span></a></li>
+<li><a class="" href="../flows/company.html"><span>How a job gets a company</span></a></li>
+<li><a class="" href="../flows/assign.html"><span>Manager assigns a job to an inspector</span></a></li>
+<li><a class="" href="../flows/accept.html"><span>Inspector accepts a job</span></a></li>
+<li><a class="" href="../flows/read.html"><span>Reading an inspector&#x27;s jobs</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-pay">Payments</a>
+<ol>
+<li><a class="" href="../flows/checkout.html"><span>Host pays for an inspection</span></a></li>
+<li><a class="" href="../flows/webhook.html"><span>Stripe confirms the payment</span></a></li>
+<li><a class="" href="../flows/payout.html"><span>Company gets paid out</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-promo">Promo codes</a>
+<ol>
+<li><a class="" href="../flows/promovalidate.html"><span>Host checks a promo code</span></a></li>
+<li><a class="" href="../flows/promocreate.html"><span>Admin creates a promo code</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-profiles">Profiles and sign-up</a>
+<ol>
+<li><a class="" href="../flows/signup.html"><span>New user signs up and gets a profile</span></a></li><li><a class="" href="../flows/signin.html"><span>Logging in, email confirmation and password reset</span></a></li>
+<li><a class="" href="../flows/finalize.html"><span>User confirms their name during onboarding</span></a></li>
+<li><a class="" href="../flows/profile.html"><span>Loading a user&#x27;s profile</span></a></li>
+<li><a class="" href="../flows/favorite.html"><span>Guest favorites a property</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-props">Properties</a>
+<ol>
+<li><a class="" href="../flows/addprop.html"><span>Host adds a property</span></a></li>
+<li><a class="" href="../flows/editprop.html"><span>Host edits a property</span></a></li>
+<li><a class="" href="../flows/visibility.html"><span>Host shows or hides a property</span></a></li>
+<li><a class="" href="../flows/search.html"><span>Guest portal property search</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-companies">Companies</a>
+<ol>
+<li><a class="" href="../flows/createco.html"><span>Inspector creates a company</span></a></li>
+<li><a class="" href="../flows/joinco.html"><span>Inspector asks to join a company</span></a></li>
+<li><a class="" href="../flows/approveco.html"><span>Manager approves a join request</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-insp">Inspections and remediations</a>
+<ol>
+<li><a class="" href="../flows/inspdone.html"><span>Inspector submits an inspection</span></a></li>
+<li><a class="" href="../flows/remsubmit.html"><span>Host submits a remediation</span></a></li>
+<li><a class="" href="../flows/remapprove.html"><span>Admin approves a remediation</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-msg">Messaging</a>
+<ol>
+<li><a class="" href="../flows/messages.html"><span>Starting a thread and sending messages</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-email">Emails</a>
+<ol>
+<li><a class="" href="../flows/emails.html"><span>How emails get sent</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Inspections</span><span class="gg-cnt">12 pages</span></summary>
+<a class="gg-ov" href="../inspect/index.html">Overview</a>
+<a class="gg-gl" href="../inspect/index.html#g-run">Running an inspection</a>
+<ol>
+<li><a class="" href="../inspect/init.html"><span>Inspector starts a new inspection</span></a></li>
+<li><a class="" href="../inspect/autosave.html"><span>The inspection form and autosave</span></a></li>
+<li><a class="" href="../inspect/conditional.html"><span>Conditional questions</span></a></li>
+<li><a class="" href="../inspect/scoring.html"><span>Scoring, badges and certification</span></a></li>
+<li><a class="" href="../inspect/rubric.html"><span>Rubric versions</span></a></li>
+<li><a class="" href="../inspect/media.html"><span>Photo and video uploads</span></a></li>
+<li><a class="" href="../inspect/report-cache.html"><span>Report caches: badges and room-by-room</span></a></li>
+<li><a class="" href="../inspect/edit-requests.html"><span>Edit requests: correcting a submitted inspection</span></a></li>
+<li><a class="" href="../inspect/pages.html"><span>The other inspection pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../inspect/index.html#g-review">Review and remediation</a>
+<ol>
+<li><a class="" href="../inspect/review.html"><span>The review page and a single remediation</span></a></li>
+<li><a class="" href="../inspect/products.html"><span>Product recommendations on a remediation</span></a></li>
+<li><a class="" href="../inspect/disapprove.html"><span>Admin disapproves a remediation</span></a></li>
+</ol>
+</details>
+<details class="gg-sec" open><summary><span>Portals and services</span><span class="gg-cnt">21 pages</span></summary>
+<a class="gg-ov" href="../platform/index.html">Overview</a>
+<a class="gg-gl" href="../platform/index.html#g-inspector">Inspector portal</a>
+<ol>
+<li><a class="" href="../platform/my-inspections.html"><span>My Inspections: the list, the dialog and the map</span></a></li>
+<li><a class="" href="../platform/management.html"><span>The Management page</span></a></li>
+<li><a class="" href="../platform/job-stages.html"><span>Job Stages and Company Roles</span></a></li>
+<li><a class="" href="../platform/admin-pages.html"><span>Admin screens: Create Job, Outstanding Remediations, Promo Codes</span></a></li>
+<li><a class="" href="../platform/legacy.html"><span>What&#x27;s left in inspector-portal/legacy</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-host">Host portal and properties</a>
+<ol>
+<li><a class="" href="../platform/host-portal.html"><span>The host portal page: sorting, paging and the task count</span></a></li>
+<li><a class="" href="../platform/property-form.html"><span>Adding and editing a property: the form and Google address lookup</span></a></li>
+<li><a class="" href="../platform/property-photos.html"><span>Uploading property photos</span></a></li>
+<li><a class="" href="../platform/service-area.html"><span>The service-area check</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-guest">Guest portal</a>
+<ol>
+<li><a class="" href="../platform/guest-search.html"><span>The guest search screen: filters and sorting</span></a></li>
+<li><a class="" href="../platform/guest-map.html"><span>The guest map, clustering and mapBounds</span></a></li>
+<li><a class="" href="../platform/link-search.html"><span>Searching by a pasted Airbnb or VRBO link</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-legal">Legal agreements</a>
+<ol>
+<li><a class="" href="../platform/agreements.html"><span>Agreement versions and the consent rules</span></a></li>
+<li><a class="" href="../platform/signing.html"><span>Signing an agreement</span></a></li>
+<li><a class="" href="../platform/legal-pages.html"><span>The agreements banner and the terms, privacy and confidentiality pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-email">Email</a>
+<ol>
+<li><a class="" href="../platform/email-templates.html"><span>What each email says, and how it reaches SES</span></a></li>
+<li><a class="" href="../platform/reminders.html"><span>Daily reminders and the test route</span></a></li>
+<li><a class="" href="../platform/unsubscribe.html"><span>The unsubscribe page and the referral bonus email</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-verify">ID verification and training sign-in</a>
+<ol>
+<li><a class="on" href="../platform/verification.html" aria-current="page"><span>Persona ID verification, start to finish</span></a></li>
+<li><a class="" href="../platform/training-signin.html"><span>Signing in to the training sites</span></a></li>
+<li><a class="" href="../platform/training-progress.html"><span>Training progress and completion routes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Data and foundations</span><span class="gg-cnt">18 pages</span></summary>
+<a class="gg-ov" href="../foundations/index.html">Overview</a>
+<a class="gg-gl" href="../foundations/index.html#g-stripe">Stripe extras</a>
+<ol>
+<li><a class="" href="../foundations/connect-status.html"><span>Stripe Connect status</span></a></li>
+<li><a class="" href="../foundations/old-checkouts.html"><span>The older checkouts: subscription, per-property, billing portal</span></a></li>
+<li><a class="" href="../foundations/pricing.html"><span>Where the inspection price comes from</span></a></li>
+<li><a class="" href="../foundations/referrals.html"><span>How referral bonuses work</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-admin">Admin API routes</a>
+<ol>
+<li><a class="" href="../foundations/admin-routes.html"><span>The admin API routes not shown elsewhere</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-db">Database (Supabase)</a>
+<ol>
+<li><a class="" href="../foundations/schema-map.html"><span>Schema map: the 29 tables and how they connect</span></a></li>
+<li><a class="" href="../foundations/views.html"><span>The three views and what they join</span></a></li>
+<li><a class="" href="../foundations/functions-triggers.html"><span>Database functions and triggers</span></a></li>
+<li><a class="" href="../foundations/rls.html"><span>Row-level security, table by table</span></a></li>
+<li><a class="" href="../foundations/buckets.html"><span>Storage buckets and who can read or write each</span></a></li>
+<li><a class="" href="../foundations/migrations.html"><span>Migrations: adding one, applying it, and what they leave out</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-mongo">MongoDB</a>
+<ol>
+<li><a class="" href="../foundations/mongo-connection.html"><span>The MongoDB connection</span></a></li>
+<li><a class="" href="../foundations/mongo-models.html"><span>The MongoDB data models</span></a></li>
+<li><a class="" href="../foundations/inspection-document.html"><span>What an inspection document looks like</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-shell">App shell and UI system</a>
+<ol>
+<li><a class="" href="../foundations/app-layout.html"><span>App-wide setup: providers, header, navigation, footer, 404</span></a></li>
+<li><a class="" href="../foundations/theming.html"><span>Look and feel: theming, CSS variables, shadcn/ui and the search dialog</span></a></li>
+<li><a class="" href="../foundations/shared-habits.html"><span>Shared habits: toasts, ConfirmDialog, tooltips, hooks and utils</span></a></li>
+<li><a class="" href="../foundations/types-constants.html"><span>Types and constants</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Async hooks</span><span class="gg-cnt">133</span></summary>
+<a class="gg-ov" href="../hooks/index.html">Overview: Every use… hook, searchable</a>
+<ol>
+<li><a class="" href="../hooks/companies.html"><span>Companies</span></a></li>
+<li><a class="" href="../hooks/inspections.html"><span>Inspections</span></a></li>
+<li><a class="" href="../hooks/jobs.html"><span>Jobs</span></a></li>
+<li><a class="" href="../hooks/messaging.html"><span>Messaging</span></a></li>
+<li><a class="" href="../hooks/products.html"><span>Products</span></a></li>
+<li><a class="" href="../hooks/profiles.html"><span>Profiles</span></a></li>
+<li><a class="" href="../hooks/properties.html"><span>Properties</span></a></li>
+<li><a class="" href="../hooks/remediations.html"><span>Remediations</span></a></li>
+<li><a class="" href="../hooks/tasks.html"><span>Host tasks</span></a></li>
+<li><a class="" href="../hooks/verification.html"><span>Verification</span></a></li>
+<li><a class="" href="../hooks/admin-promo-codes.html"><span>Promo codes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Cards</span><span class="gg-cnt">18 cards</span></summary>
+<a class="gg-ov" href="../cards/index.html">Overview</a>
+<span class="gg-gl">Guests and properties</span>
+<ol>
+<li><a class="" href="../cards/gcard.html"><span>Guest property card</span></a></li>
+<li><a class="" href="../cards/titlecard.html"><span>Property page title card</span></a></li>
+</ol>
+<span class="gg-gl">Inspector portal</span>
+<ol>
+<li><a class="" href="../cards/portal.html"><span>Inspector portal cards</span></a></li>
+<li><a class="" href="../cards/roadmap.html"><span>Qualification roadmap</span></a></li>
+<li><a class="" href="../cards/training.html"><span>Training card</span></a></li>
+</ol>
+<span class="gg-gl">Company page</span>
+<ol>
+<li><a class="" href="../cards/cotiers.html"><span>Info, contact and compliance</span></a></li>
+<li><a class="" href="../cards/licenses.html"><span>Licenses</span></a></li>
+<li><a class="" href="../cards/team.html"><span>Team members</span></a></li>
+<li><a class="" href="../cards/invites.html"><span>Invitation card</span></a></li>
+</ol>
+<span class="gg-gl">Inspections</span>
+<ol>
+<li><a class="" href="../cards/start.html"><span>Inspection start cards</span></a></li>
+<li><a class="" href="../cards/room.html"><span>Room inspection card</span></a></li>
+<li><a class="" href="../cards/status.html"><span>Inspection status card</span></a></li>
+</ol>
+<span class="gg-gl">Settings</span>
+<ol>
+<li><a class="" href="../cards/setname.html"><span>Name card</span></a></li>
+<li><a class="" href="../cards/photo.html"><span>Profile photo card</span></a></li>
+<li><a class="" href="../cards/verify.html"><span>Verification and companies</span></a></li>
+<li><a class="" href="../cards/legal.html"><span>Legal agreements card</span></a></li>
+</ol>
+<span class="gg-gl">Everything else</span>
+<ol>
+<li><a class="" href="../cards/product.html"><span>Store product card</span></a></li>
+<li><a class="" href="../cards/simple.html"><span>The rest of the cards</span></a></li>
+</ol>
+</details>
+</nav></aside>
+
+<main class="gg-main" id="main">
+
+<nav class="gg-crumbs" aria-label="Breadcrumb"><a href="../index.html">Guide</a><span class="gg-sep">/</span><a href="../platform/index.html">Portals and services</a><span class="gg-sep">/</span><a href="../platform/index.html#g-verify">ID verification and training sign-in</a><span class="gg-sep">/</span><span aria-current="page"><a href="verification.html">Persona ID verification, start to finish</a></span></nav>
+
+<div class="wrap" id="top">
+
+<details class="gg-legend"><summary>Key: step types and status codes</summary><div class="legend">
+    <div>
+      <h3>Step types</h3>
+      <div class="chips">
+        <span class="tag k-gate">Check</span>
+        <span class="tag k-read">Supabase read</span>
+        <span class="tag k-write">Supabase write</span>
+        <span class="tag k-side">Outside service / side effect</span>
+        <span class="tag k-trig">Database trigger</span>
+        <span class="tag k-ask">Open question</span>
+        <span class="tag k-ui">Screen / TanStack / Result</span>
+      </div>
+    </div>
+    <div>
+      <h3>When a check fails, the route returns</h3>
+      <div class="codes">
+        <span>400</span><span>request is missing something or is in the wrong state</span>
+        <span>401</span><span>not logged in, bad secret or bad signature</span>
+        <span>403</span><span>logged in, but not allowed</span>
+        <span>404</span><span>the thing asked for doesn't exist</span>
+        <span>500</span><span>a database write failed, or a setting is missing</span>
+      </div>
+    </div>
+    <div>
+      <h3>Outside services</h3>
+      <p class="note" style="margin:0">This section talks to services outside Supabase: <b>Google Maps / Places</b> (maps, address lookup), <b>Persona</b> (ID checks), <b>Amazon SES</b> (email) and the two <b>training sites</b> on Cloudflare Workers. Their steps are tagged as side effects. Nothing here was run against them.</p>
+    </div>
+  </div></details>
+
+
+<section class="panel" id="start">
+  <header class="ph">
+    <span class="num">Page → server route → Persona · POST /api/verification/persona/create-inquiry</span>
+    <h3>Starting: create or resume an inquiry, open the popup</h3>
+    <p class="lede">The page asks the server for a Persona link. The server reuses the user's pending inquiry if Persona still has it open, otherwise creates one with the user's ID as <b>reference-id</b> and “resumes” it to get a one-time hosted link. The page opens that link in a popup and starts polling.</p>
+    <div class="files"><span>Files</span><ul><li><code>app/onboarding/verify-identity/page.tsx</code></li><li><code>api-clientside/verification/verification.ts</code></li><li><code>app/api/verification/persona/create-inquiry/route.ts</code></li></ul></div>
+    
+    <a class="totop" href="index.html#index">↑ Index</a>
+  </header>
+  <div class="split">
+    <div class="codecol"><div class="code" tabindex="0" aria-label="Source code for Starting: create or resume an inquiry, open the popup"><div class="file">app/onboarding/verify-identity/page.tsx</div>
+<div class="cl" data-k="vi:25"><span class="no">25</span><span class="tx"><span class="t-k">export</span> default <span class="t-k">function</span> VerifyIdentityPage() {</span></div>
+<div class="cl" data-k="vi:26"><span class="no">26</span><span class="tx">  <span class="t-k">const</span> router = useRouter();</span></div>
+<div class="cl" data-k="vi:27"><span class="no">27</span><span class="tx">  <span class="t-k">const</span> { user } = useAuth();</span></div>
+<div class="cl" data-k="vi:28"><span class="no">28</span><span class="tx">  <span class="t-k">const</span> [status, setStatus] = useState&lt;</span></div>
+<div class="cl" data-k="vi:29"><span class="no">29</span><span class="tx">    <span class="t-s">&quot;idle&quot;</span> | <span class="t-s">&quot;creating&quot;</span> | <span class="t-s">&quot;verifying&quot;</span> | <span class="t-s">&quot;completed&quot;</span> | <span class="t-s">&quot;failed&quot;</span></span></div>
+<div class="cl" data-k="vi:30"><span class="no">30</span><span class="tx">  &gt;(<span class="t-s">&quot;idle&quot;</span>);</span></div>
+<div class="cl" data-k="vi:31"><span class="no">31</span><span class="tx">  <span class="t-k">const</span> [verificationUrl, setVerificationUrl] = useState&lt;string | <span class="t-k">null</span>&gt;(<span class="t-k">null</span>);</span></div>
+<div class="cl" data-k="vi:32"><span class="no">32</span><span class="tx">  <span class="t-k">const</span> popupMonitor = useRef&lt;ReturnType&lt;<span class="t-k">typeof</span> setInterval&gt; | <span class="t-k">null</span>&gt;(<span class="t-k">null</span>);</span></div>
+<div class="cl" data-k="vi:33"><span class="no">33</span><span class="tx"> </span></div>
+<div class="cl" data-k="vi:34"><span class="no">34</span><span class="tx">  useEffect(() =&gt; {</span></div>
+<div class="cl" data-k="vi:35"><span class="no">35</span><span class="tx">    <span class="t-k">return</span> () =&gt; {</span></div>
+<div class="cl" data-k="vi:36"><span class="no">36</span><span class="tx">      <span class="t-k">if</span> (popupMonitor.current !== <span class="t-k">null</span>) {</span></div>
+<div class="cl" data-k="vi:37"><span class="no">37</span><span class="tx">        clearInterval(popupMonitor.current);</span></div>
+<div class="cl" data-k="vi:38"><span class="no">38</span><span class="tx">      }</span></div>
+<div class="cl" data-k="vi:39"><span class="no">39</span><span class="tx">    };</span></div>
+<div class="cl" data-k="vi:40"><span class="no">40</span><span class="tx">  }, []);</span></div>
+<div class="cl" data-k="vi:41"><span class="no">41</span><span class="tx"> </span></div>
+<div class="cl" data-k="vi:42"><span class="no">42</span><span class="tx">  <span class="t-k">const</span> createInquiryMutation = useCreatePersonaInquiry();</span></div>
+<div class="cl" data-k="vi:43"><span class="no">43</span><span class="tx">  <span class="t-k">const</span> { data: profile, isLoading: isLoadingProfile } = useUserProfile(</span></div>
+<div class="cl" data-k="vi:44"><span class="no">44</span><span class="tx">    user?.id || <span class="t-s">&quot;&quot;</span>,</span></div>
+<div class="cl" data-k="vi:45"><span class="no">45</span><span class="tx">  );</span></div>
+<div class="cl" data-k="vi:46"><span class="no">46</span><span class="tx"> </span></div>
+<div class="cl" data-k="vi:47"><span class="no">47</span><span class="tx">  <span class="t-c">// Poll verification status when in verifying state</span></span></div>
+<div class="cl" data-k="vi:48"><span class="no">48</span><span class="tx">  <span class="t-k">const</span> { data: verificationData } = useVerificationStatus({</span></div>
+<div class="cl" data-k="vi:49"><span class="no">49</span><span class="tx">    enabled: status === <span class="t-s">&quot;verifying&quot;</span>,</span></div>
+<div class="cl" data-k="vi:50"><span class="no">50</span><span class="tx">    refetchInterval: status === <span class="t-s">&quot;verifying&quot;</span> ? <span class="t-n">3000</span> : <span class="t-k">undefined</span>,</span></div>
+<div class="cl" data-k="vi:51"><span class="no">51</span><span class="tx">  });</span></div>
+<div class="cl" data-k="vi:52"><span class="no">52</span><span class="tx"> </span></div>
+<div class="cl" data-k="vi:53"><span class="no">53</span><span class="tx">  <span class="t-c">// Redirect already-verified users</span></span></div>
+<div class="cl" data-k="vi:54"><span class="no">54</span><span class="tx">  useEffect(() =&gt; {</span></div>
+<div class="cl" data-k="vi:55"><span class="no">55</span><span class="tx">    <span class="t-k">if</span> (!user) {</span></div>
+<div class="cl" data-k="vi:56"><span class="no">56</span><span class="tx">      router.push(<span class="t-s">&quot;/login&quot;</span>);</span></div>
+<div class="cl" data-k="vi:57"><span class="no">57</span><span class="tx">      <span class="t-k">return</span>;</span></div>
+<div class="cl" data-k="vi:58"><span class="no">58</span><span class="tx">    }</span></div>
+<div class="cl" data-k="vi:59"><span class="no">59</span><span class="tx"> </span></div>
+<div class="cl" data-k="vi:60"><span class="no">60</span><span class="tx">    <span class="t-k">if</span> (!profile || isLoadingProfile) <span class="t-k">return</span>;</span></div>
+<div class="cl" data-k="vi:61"><span class="no">61</span><span class="tx"> </span></div>
+<div class="cl" data-k="vi:62"><span class="no">62</span><span class="tx">    <span class="t-k">if</span> (profile.id_verification_status === <span class="t-s">&quot;completed&quot;</span>) {</span></div>
+<div class="cl" data-k="vi:63"><span class="no">63</span><span class="tx">      toast.success(<span class="t-s">&quot;You&#x27;re already verified!&quot;</span>);</span></div>
+<div class="cl" data-k="vi:64"><span class="no">64</span><span class="tx">      router.push(<span class="t-s">&quot;/onboarding/confirm-name&quot;</span>);</span></div>
+<div class="cl" data-k="vi:65"><span class="no">65</span><span class="tx">    }</span></div>
+<div class="cl" data-k="vi:66"><span class="no">66</span><span class="tx">  }, [user, profile, isLoadingProfile, router]);</span></div>
+<div class="cl" data-k="vi:67"><span class="no">67</span><span class="tx"> </span></div>
+<div class="cl" data-k="vi:68"><span class="no">68</span><span class="tx">  <span class="t-c">// Handle verification status changes from polling</span></span></div>
+<div class="cl" data-k="vi:69"><span class="no">69</span><span class="tx">  useEffect(() =&gt; {</span></div>
+<div class="cl" data-k="vi:70"><span class="no">70</span><span class="tx">    <span class="t-k">if</span> (!verificationData || status !== <span class="t-s">&quot;verifying&quot;</span>) <span class="t-k">return</span>;</span></div>
+<div class="cl" data-k="vi:71"><span class="no">71</span><span class="tx"> </span></div>
+<div class="cl" data-k="vi:72"><span class="no">72</span><span class="tx">    <span class="t-k">if</span> (verificationData.status === <span class="t-s">&quot;completed&quot;</span>) {</span></div>
+<div class="cl" data-k="vi:73"><span class="no">73</span><span class="tx">      setStatus(<span class="t-s">&quot;completed&quot;</span>);</span></div>
+<div class="cl" data-k="vi:74"><span class="no">74</span><span class="tx">      toast.success(<span class="t-s">&quot;🎉 Identity verified successfully!&quot;</span>);</span></div>
+<div class="cl" data-k="vi:75"><span class="no">75</span><span class="tx"> </span></div>
+<div class="cl" data-k="vi:76"><span class="no">76</span><span class="tx">    } <span class="t-k">else</span> <span class="t-k">if</span> (verificationData.status === <span class="t-s">&quot;failed&quot;</span>) {</span></div>
+<div class="cl" data-k="vi:77"><span class="no">77</span><span class="tx">      setStatus(<span class="t-s">&quot;failed&quot;</span>);</span></div>
+<div class="cl" data-k="vi:78"><span class="no">78</span><span class="tx">      toast.error(<span class="t-s">&quot;Verification failed. Please try again.&quot;</span>);</span></div>
+<div class="cl" data-k="vi:79"><span class="no">79</span><span class="tx">    }</span></div>
+<div class="cl" data-k="vi:80"><span class="no">80</span><span class="tx">  }, [verificationData, status, router]);</span></div>
+<div class="cl" data-k="vi:81"><span class="no">81</span><span class="tx"> </span></div>
+<div class="cl" data-k="vi:82"><span class="no">82</span><span class="tx">  useEffect(() =&gt; {</span></div>
+<div class="cl" data-k="vi:83"><span class="no">83</span><span class="tx">    <span class="t-k">if</span> (status !== <span class="t-s">&quot;completed&quot;</span>) <span class="t-k">return</span>;</span></div>
+<div class="cl" data-k="vi:84"><span class="no">84</span><span class="tx">    <span class="t-k">const</span> timer = setTimeout(() =&gt; {</span></div>
+<div class="cl" data-k="vi:85"><span class="no">85</span><span class="tx">      router.push(<span class="t-s">&quot;/onboarding/confirm-name&quot;</span>);</span></div>
+<div class="cl" data-k="vi:86"><span class="no">86</span><span class="tx">    }, <span class="t-n">2000</span>);</span></div>
+<div class="cl" data-k="vi:87"><span class="no">87</span><span class="tx">    <span class="t-k">return</span> () =&gt; clearTimeout(timer);</span></div>
+<div class="cl" data-k="vi:88"><span class="no">88</span><span class="tx">  }, [status, router]);</span></div>
+<div class="cl" data-k="vi:89"><span class="no">89</span><span class="tx"> </span></div>
+<div class="cl" data-k="vi:90"><span class="no">90</span><span class="tx">  <span class="t-k">const</span> startVerification = <span class="t-k">async</span> () =&gt; {</span></div>
+<div class="cl" data-k="vi:91"><span class="no">91</span><span class="tx">    setStatus(<span class="t-s">&quot;creating&quot;</span>);</span></div>
+<div class="cl" data-k="vi:92"><span class="no">92</span><span class="tx"> </span></div>
+<div class="cl" data-k="vi:93"><span class="no">93</span><span class="tx">    <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="vi:94"><span class="no">94</span><span class="tx">      <span class="t-k">const</span> result = <span class="t-k">await</span> createInquiryMutation.mutateAsync();</span></div>
+<div class="cl" data-k="vi:95"><span class="no">95</span><span class="tx">      console.log(<span class="t-s">&quot;[VERIFY_IDENTITY] Inquiry created:&quot;</span>, result);</span></div>
+<div class="cl" data-k="vi:96"><span class="no">96</span><span class="tx"> </span></div>
+<div class="cl" data-k="vi:97"><span class="no">97</span><span class="tx">      <span class="t-k">if</span> (!result?.oneTimeLink) {</span></div>
+<div class="cl" data-k="vi:98"><span class="no">98</span><span class="tx">        console.error(<span class="t-s">&quot;[VERIFY_IDENTITY] No oneTimeLink in response:&quot;</span>, result);</span></div>
+<div class="cl" data-k="vi:99"><span class="no">99</span><span class="tx">        toast.error(<span class="t-s">&quot;Failed to get verification link&quot;</span>);</span></div>
+<div class="cl" data-k="vi:100"><span class="no">100</span><span class="tx">        setStatus(<span class="t-s">&quot;failed&quot;</span>);</span></div>
+<div class="cl" data-k="vi:101"><span class="no">101</span><span class="tx">        <span class="t-k">return</span>;</span></div>
+<div class="cl" data-k="vi:102"><span class="no">102</span><span class="tx">      }</span></div>
+<div class="cl" data-k="vi:103"><span class="no">103</span><span class="tx"> </span></div>
+<div class="cl" data-k="vi:104"><span class="no">104</span><span class="tx">      <span class="t-k">const</span> { oneTimeLink } = result;</span></div>
+<div class="cl" data-k="vi:105"><span class="no">105</span><span class="tx">      setVerificationUrl(oneTimeLink);</span></div>
+<div class="cl" data-k="vi:106"><span class="no">106</span><span class="tx"> </span></div>
+<div class="cl" data-k="vi:107"><span class="no">107</span><span class="tx">      <span class="t-c">// Open Persona verification in new window</span></span></div>
+<div class="cl" data-k="vi:108"><span class="no">108</span><span class="tx">      <span class="t-k">const</span> width = <span class="t-n">500</span>;</span></div>
+<div class="cl" data-k="vi:109"><span class="no">109</span><span class="tx">      <span class="t-k">const</span> height = <span class="t-n">800</span>;</span></div>
+<div class="cl" data-k="vi:110"><span class="no">110</span><span class="tx">      <span class="t-k">const</span> left = window.screen.width / <span class="t-n">2</span> - width / <span class="t-n">2</span>;</span></div>
+<div class="cl" data-k="vi:111"><span class="no">111</span><span class="tx">      <span class="t-k">const</span> top = window.screen.height / <span class="t-n">2</span> - height / <span class="t-n">2</span>;</span></div>
+<div class="cl" data-k="vi:112"><span class="no">112</span><span class="tx"> </span></div>
+<div class="cl" data-k="vi:113"><span class="no">113</span><span class="tx">      <span class="t-k">const</span> verificationWindow = window.open(</span></div>
+<div class="cl" data-k="vi:114"><span class="no">114</span><span class="tx">        oneTimeLink,</span></div>
+<div class="cl" data-k="vi:115"><span class="no">115</span><span class="tx">        <span class="t-s">&quot;PersonaVerification&quot;</span>,</span></div>
+<div class="cl" data-k="vi:116"><span class="no">116</span><span class="tx">        <span class="t-s">`width=${width},height=${height},left=${left},top=${top},scrollbars=yes,resizable=yes`</span>,</span></div>
+<div class="cl" data-k="vi:117"><span class="no">117</span><span class="tx">      );</span></div>
+<div class="cl" data-k="vi:118"><span class="no">118</span><span class="tx"> </span></div>
+<div class="cl" data-k="vi:119"><span class="no">119</span><span class="tx">      <span class="t-k">if</span> (!verificationWindow) {</span></div>
+<div class="cl" data-k="vi:120"><span class="no">120</span><span class="tx">        toast.error(<span class="t-s">&quot;Please enable popups to complete verification&quot;</span>);</span></div>
+<div class="cl" data-k="vi:121"><span class="no">121</span><span class="tx">        setVerificationUrl(oneTimeLink);</span></div>
+<div class="cl" data-k="vi:122"><span class="no">122</span><span class="tx">        setStatus(<span class="t-s">&quot;idle&quot;</span>);</span></div>
+<div class="cl" data-k="vi:123"><span class="no">123</span><span class="tx">        <span class="t-k">return</span>;</span></div>
+<div class="cl" data-k="vi:124"><span class="no">124</span><span class="tx">      }</span></div>
+<div class="cl" data-k="vi:125"><span class="no">125</span><span class="tx"> </span></div>
+<div class="cl" data-k="vi:126"><span class="no">126</span><span class="tx">      <span class="t-c">// Start polling for completion</span></span></div>
+<div class="cl" data-k="vi:127"><span class="no">127</span><span class="tx">      setStatus(<span class="t-s">&quot;verifying&quot;</span>);</span></div>
+<div class="cl" data-k="vi:128"><span class="no">128</span><span class="tx">      toast.info(<span class="t-s">&quot;Complete verification in the popup window...&quot;</span>);</span></div>
+<div class="cl" data-k="vi:129"><span class="no">129</span><span class="tx"> </span></div>
+<div class="cl" data-k="vi:130"><span class="no">130</span><span class="tx">      <span class="t-c">// Monitor window closure</span></span></div>
+<div class="cl" data-k="vi:131"><span class="no">131</span><span class="tx">      <span class="t-k">const</span> checkWindowClosed = setInterval(() =&gt; {</span></div>
+<div class="cl" data-k="vi:132"><span class="no">132</span><span class="tx">        <span class="t-k">if</span> (verificationWindow.closed) {</span></div>
+<div class="cl" data-k="vi:133"><span class="no">133</span><span class="tx">          clearInterval(checkWindowClosed);</span></div>
+<div class="cl" data-k="vi:134"><span class="no">134</span><span class="tx">          <span class="t-k">if</span> (status === <span class="t-s">&quot;creating&quot;</span>) {</span></div>
+<div class="cl" data-k="vi:135"><span class="no">135</span><span class="tx">            toast.info(<span class="t-s">&quot;Checking verification status...&quot;</span>);</span></div>
+<div class="cl" data-k="vi:136"><span class="no">136</span><span class="tx">            setStatus(<span class="t-s">&quot;verifying&quot;</span>);</span></div>
+<div class="cl" data-k="vi:137"><span class="no">137</span><span class="tx">          }</span></div>
+<div class="cl" data-k="vi:138"><span class="no">138</span><span class="tx">        }</span></div>
+<div class="cl" data-k="vi:139"><span class="no">139</span><span class="tx">      }, <span class="t-n">1000</span>);</span></div>
+<div class="cl" data-k="vi:140"><span class="no">140</span><span class="tx">      popupMonitor.current = checkWindowClosed;</span></div>
+<div class="cl" data-k="vi:141"><span class="no">141</span><span class="tx">    } <span class="t-k">catch</span> (error) {</span></div>
+<div class="cl" data-k="vi:142"><span class="no">142</span><span class="tx">      console.error(<span class="t-s">&quot;[VERIFY_IDENTITY] Error:&quot;</span>, error);</span></div>
+<div class="cl" data-k="vi:143"><span class="no">143</span><span class="tx">      toast.error(</span></div>
+<div class="cl" data-k="vi:144"><span class="no">144</span><span class="tx">        error <span class="t-k">instanceof</span> Error ? error.message : <span class="t-s">&quot;Failed to start verification&quot;</span>,</span></div>
+<div class="cl" data-k="vi:145"><span class="no">145</span><span class="tx">      );</span></div>
+<div class="cl" data-k="vi:146"><span class="no">146</span><span class="tx">      setStatus(<span class="t-s">&quot;failed&quot;</span>);</span></div>
+<div class="cl" data-k="vi:147"><span class="no">147</span><span class="tx">    }</span></div>
+<div class="cl" data-k="vi:148"><span class="no">148</span><span class="tx">  };</span></div>
+<div class="cl" data-k="vi:149"><span class="no">149</span><span class="tx"> </span></div>
+<div class="cl" data-k="vi:150"><span class="no">150</span><span class="tx">  <span class="t-k">const</span> openVerificationManually = () =&gt; {</span></div>
+<div class="cl" data-k="vi:151"><span class="no">151</span><span class="tx">    <span class="t-k">if</span> (verificationUrl) {</span></div>
+<div class="cl" data-k="vi:152"><span class="no">152</span><span class="tx">      window.open(verificationUrl, <span class="t-s">&quot;_blank&quot;</span>);</span></div>
+<div class="cl" data-k="vi:153"><span class="no">153</span><span class="tx">      setStatus(<span class="t-s">&quot;verifying&quot;</span>);</span></div>
+<div class="cl" data-k="vi:154"><span class="no">154</span><span class="tx">    }</span></div>
+<div class="cl" data-k="vi:155"><span class="no">155</span><span class="tx">  };</span></div>
+<div class="cl" data-k="vi:156"><span class="no">156</span><span class="tx"> </span></div>
+<div class="cl" data-k="vi:157"><span class="no">157</span><span class="tx">  <span class="t-k">const</span> handleSkipForNow = () =&gt; {</span></div>
+<div class="cl" data-k="vi:158"><span class="no">158</span><span class="tx">    toast.info(<span class="t-s">&quot;You can complete verification anytime from Settings&quot;</span>);</span></div>
+<div class="cl" data-k="vi:159"><span class="no">159</span><span class="tx">    router.push(<span class="t-s">&quot;/&quot;</span>);</span></div>
+<div class="cl" data-k="vi:160"><span class="no">160</span><span class="tx">  };</span></div>
+<div class="file">api-clientside/verification/verification.ts</div>
+<div class="cl" data-k="vc:41"><span class="no">41</span><span class="tx"><span class="t-k">async</span> <span class="t-k">function</span> fetchVerificationStatus(): Promise&lt;VerificationStatusResponse&gt; {</span></div>
+<div class="cl" data-k="vc:42"><span class="no">42</span><span class="tx">  <span class="t-k">const</span> {</span></div>
+<div class="cl" data-k="vc:43"><span class="no">43</span><span class="tx">    data: { session },</span></div>
+<div class="cl" data-k="vc:44"><span class="no">44</span><span class="tx">  } = <span class="t-k">await</span> supabase.auth.getSession();</span></div>
+<div class="cl" data-k="vc:45"><span class="no">45</span><span class="tx"> </span></div>
+<div class="cl" data-k="vc:46"><span class="no">46</span><span class="tx">  <span class="t-k">if</span> (!session?.access_token) {</span></div>
+<div class="cl" data-k="vc:47"><span class="no">47</span><span class="tx">    <span class="t-k">throw</span> <span class="t-k">new</span> Error(<span class="t-s">&quot;No authentication token available&quot;</span>);</span></div>
+<div class="cl" data-k="vc:48"><span class="no">48</span><span class="tx">  }</span></div>
+<div class="cl" data-k="vc:49"><span class="no">49</span><span class="tx"> </span></div>
+<div class="cl" data-k="vc:50"><span class="no">50</span><span class="tx">  <span class="t-k">const</span> response = <span class="t-k">await</span> fetch(<span class="t-s">&quot;/api/verification/status&quot;</span>, {</span></div>
+<div class="cl" data-k="vc:51"><span class="no">51</span><span class="tx">    headers: {</span></div>
+<div class="cl" data-k="vc:52"><span class="no">52</span><span class="tx">      Authorization: <span class="t-s">`Bearer ${session.access_token}`</span>,</span></div>
+<div class="cl" data-k="vc:53"><span class="no">53</span><span class="tx">    },</span></div>
+<div class="cl" data-k="vc:54"><span class="no">54</span><span class="tx">  });</span></div>
+<div class="cl" data-k="vc:55"><span class="no">55</span><span class="tx"> </span></div>
+<div class="cl" data-k="vc:56"><span class="no">56</span><span class="tx">  <span class="t-k">if</span> (!response.ok) {</span></div>
+<div class="cl" data-k="vc:57"><span class="no">57</span><span class="tx">    <span class="t-k">const</span> errorData = <span class="t-k">await</span> response.json();</span></div>
+<div class="cl" data-k="vc:58"><span class="no">58</span><span class="tx">    <span class="t-k">throw</span> <span class="t-k">new</span> Error(errorData.error || <span class="t-s">&quot;Failed to fetch verification status&quot;</span>);</span></div>
+<div class="cl" data-k="vc:59"><span class="no">59</span><span class="tx">  }</span></div>
+<div class="cl" data-k="vc:60"><span class="no">60</span><span class="tx"> </span></div>
+<div class="cl" data-k="vc:61"><span class="no">61</span><span class="tx">  <span class="t-k">return</span> response.json();</span></div>
+<div class="cl" data-k="vc:62"><span class="no">62</span><span class="tx">}</span></div>
+<div class="cl" data-k="vc:63"><span class="no">63</span><span class="tx"> </span></div>
+<div class="cl" data-k="vc:64"><span class="no">64</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> useVerificationStatus(options?: {</span></div>
+<div class="cl" data-k="vc:65"><span class="no">65</span><span class="tx">  enabled?: boolean;</span></div>
+<div class="cl" data-k="vc:66"><span class="no">66</span><span class="tx">  refetchInterval?: number;</span></div>
+<div class="cl" data-k="vc:67"><span class="no">67</span><span class="tx">}) {</span></div>
+<div class="cl" data-k="vc:68"><span class="no">68</span><span class="tx">  <span class="t-k">return</span> useQuery&lt;VerificationStatusResponse, Error&gt;({</span></div>
+<div class="cl" data-k="vc:69"><span class="no">69</span><span class="tx">    queryKey: [<span class="t-s">&quot;verificationStatus&quot;</span>],</span></div>
+<div class="cl" data-k="vc:70"><span class="no">70</span><span class="tx">    queryFn: fetchVerificationStatus,</span></div>
+<div class="cl" data-k="vc:71"><span class="no">71</span><span class="tx">    enabled: options?.enabled,</span></div>
+<div class="cl" data-k="vc:72"><span class="no">72</span><span class="tx">    refetchInterval: options?.refetchInterval,</span></div>
+<div class="cl" data-k="vc:73"><span class="no">73</span><span class="tx">  });</span></div>
+<div class="cl" data-k="vc:74"><span class="no">74</span><span class="tx">}</span></div>
+<div class="cl" data-k="vc:75"><span class="no">75</span><span class="tx"> </span></div>
+<div class="cl" data-k="vc:76"><span class="no">76</span><span class="tx"><span class="t-c">// ============================================================================</span></span></div>
+<div class="cl" data-k="vc:77"><span class="no">77</span><span class="tx"><span class="t-c">// Create Persona Inquiry</span></span></div>
+<div class="cl" data-k="vc:78"><span class="no">78</span><span class="tx"><span class="t-c">// ============================================================================</span></span></div>
+<div class="cl" data-k="vc:79"><span class="no">79</span><span class="tx"> </span></div>
+<div class="cl" data-k="vc:80"><span class="no">80</span><span class="tx"><span class="t-k">async</span> <span class="t-k">function</span> createPersonaInquiry(): Promise&lt;CreateInquiryResponse&gt; {</span></div>
+<div class="cl" data-k="vc:81"><span class="no">81</span><span class="tx">  <span class="t-k">const</span> {</span></div>
+<div class="cl" data-k="vc:82"><span class="no">82</span><span class="tx">    data: { session },</span></div>
+<div class="cl" data-k="vc:83"><span class="no">83</span><span class="tx">  } = <span class="t-k">await</span> supabase.auth.getSession();</span></div>
+<div class="cl" data-k="vc:84"><span class="no">84</span><span class="tx"> </span></div>
+<div class="cl" data-k="vc:85"><span class="no">85</span><span class="tx">  <span class="t-k">if</span> (!session?.access_token) {</span></div>
+<div class="cl" data-k="vc:86"><span class="no">86</span><span class="tx">    <span class="t-k">throw</span> <span class="t-k">new</span> Error(<span class="t-s">&quot;No authentication token available&quot;</span>);</span></div>
+<div class="cl" data-k="vc:87"><span class="no">87</span><span class="tx">  }</span></div>
+<div class="cl" data-k="vc:88"><span class="no">88</span><span class="tx"> </span></div>
+<div class="cl" data-k="vc:89"><span class="no">89</span><span class="tx">  <span class="t-k">const</span> response = <span class="t-k">await</span> fetch(<span class="t-s">&quot;/api/verification/persona/create-inquiry&quot;</span>, {</span></div>
+<div class="cl" data-k="vc:90"><span class="no">90</span><span class="tx">    method: <span class="t-s">&quot;POST&quot;</span>,</span></div>
+<div class="cl" data-k="vc:91"><span class="no">91</span><span class="tx">    headers: {</span></div>
+<div class="cl" data-k="vc:92"><span class="no">92</span><span class="tx">      <span class="t-s">&quot;Content-Type&quot;</span>: <span class="t-s">&quot;application/json&quot;</span>,</span></div>
+<div class="cl" data-k="vc:93"><span class="no">93</span><span class="tx">      Authorization: <span class="t-s">`Bearer ${session.access_token}`</span>,</span></div>
+<div class="cl" data-k="vc:94"><span class="no">94</span><span class="tx">    },</span></div>
+<div class="cl" data-k="vc:95"><span class="no">95</span><span class="tx">  });</span></div>
+<div class="cl" data-k="vc:96"><span class="no">96</span><span class="tx"> </span></div>
+<div class="cl" data-k="vc:97"><span class="no">97</span><span class="tx">  <span class="t-k">if</span> (!response.ok) {</span></div>
+<div class="cl" data-k="vc:98"><span class="no">98</span><span class="tx">    <span class="t-k">const</span> errorData = <span class="t-k">await</span> response.json();</span></div>
+<div class="cl" data-k="vc:99"><span class="no">99</span><span class="tx">    <span class="t-k">throw</span> <span class="t-k">new</span> Error(errorData.error || <span class="t-s">&quot;Failed to create verification inquiry&quot;</span>);</span></div>
+<div class="cl" data-k="vc:100"><span class="no">100</span><span class="tx">  }</span></div>
+<div class="cl" data-k="vc:101"><span class="no">101</span><span class="tx"> </span></div>
+<div class="cl" data-k="vc:102"><span class="no">102</span><span class="tx">  <span class="t-k">return</span> response.json();</span></div>
+<div class="cl" data-k="vc:103"><span class="no">103</span><span class="tx">}</span></div>
+<div class="cl" data-k="vc:104"><span class="no">104</span><span class="tx"> </span></div>
+<div class="cl" data-k="vc:105"><span class="no">105</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> useCreatePersonaInquiry() {</span></div>
+<div class="cl" data-k="vc:106"><span class="no">106</span><span class="tx">  <span class="t-k">const</span> queryClient = useQueryClient();</span></div>
+<div class="cl" data-k="vc:107"><span class="no">107</span><span class="tx"> </span></div>
+<div class="cl" data-k="vc:108"><span class="no">108</span><span class="tx">  <span class="t-k">return</span> useMutation&lt;CreateInquiryResponse, Error&gt;({</span></div>
+<div class="cl" data-k="vc:109"><span class="no">109</span><span class="tx">    mutationFn: createPersonaInquiry,</span></div>
+<div class="cl" data-k="vc:110"><span class="no">110</span><span class="tx">    onSuccess: () =&gt; {</span></div>
+<div class="cl" data-k="vc:111"><span class="no">111</span><span class="tx">      <span class="t-c">// Invalidate verification status to refetch</span></span></div>
+<div class="cl" data-k="vc:112"><span class="no">112</span><span class="tx">      queryClient.invalidateQueries({ queryKey: [<span class="t-s">&quot;verificationStatus&quot;</span>] });</span></div>
+<div class="cl" data-k="vc:113"><span class="no">113</span><span class="tx">    },</span></div>
+<div class="cl" data-k="vc:114"><span class="no">114</span><span class="tx">  });</span></div>
+<div class="cl" data-k="vc:115"><span class="no">115</span><span class="tx">}</span></div>
+<div class="file">app/api/verification/persona/create-inquiry/route.ts</div>
+<div class="cl" data-k="ci:47"><span class="no">47</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> POST(request: NextRequest) {</span></div>
+<div class="cl" data-k="ci:48"><span class="no">48</span><span class="tx">  <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="ci:49"><span class="no">49</span><span class="tx">    <span class="t-c">// Authenticate request</span></span></div>
+<div class="cl" data-k="ci:50"><span class="no">50</span><span class="tx">    <span class="t-k">const</span> auth = <span class="t-k">await</span> authenticateApiRequest(request);</span></div>
+<div class="cl" data-k="ci:51"><span class="no">51</span><span class="tx">    <span class="t-k">if</span> (!auth.success) <span class="t-k">return</span> auth.response;</span></div>
+<div class="cl" data-k="ci:52"><span class="no">52</span><span class="tx"> </span></div>
+<div class="cl" data-k="ci:53"><span class="no">53</span><span class="tx">    <span class="t-k">const</span> { user } = auth;</span></div>
+<div class="cl" data-k="ci:54"><span class="no">54</span><span class="tx"> </span></div>
+<div class="cl" data-k="ci:55"><span class="no">55</span><span class="tx">    <span class="t-c">// Check if Persona credentials are configured</span></span></div>
+<div class="cl" data-k="ci:56"><span class="no">56</span><span class="tx">    <span class="t-k">const</span> apiKey = process.env.PERSONA_API_KEY;</span></div>
+<div class="cl" data-k="ci:57"><span class="no">57</span><span class="tx">    <span class="t-k">const</span> templateId = process.env.PERSONA_TEMPLATE_ID;</span></div>
+<div class="cl" data-k="ci:58"><span class="no">58</span><span class="tx"> </span></div>
+<div class="cl" data-k="ci:59"><span class="no">59</span><span class="tx">    <span class="t-k">if</span> (!apiKey || !templateId) {</span></div>
+<div class="cl" data-k="ci:60"><span class="no">60</span><span class="tx">      console.error(<span class="t-s">&quot;[PERSONA_CREATE] Missing Persona configuration&quot;</span>);</span></div>
+<div class="cl" data-k="ci:61"><span class="no">61</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="ci:62"><span class="no">62</span><span class="tx">        { error: <span class="t-s">&quot;Identity verification not configured&quot;</span> },</span></div>
+<div class="cl" data-k="ci:63"><span class="no">63</span><span class="tx">        { status: <span class="t-n">500</span> },</span></div>
+<div class="cl" data-k="ci:64"><span class="no">64</span><span class="tx">      );</span></div>
+<div class="cl" data-k="ci:65"><span class="no">65</span><span class="tx">    }</span></div>
+<div class="cl" data-k="ci:66"><span class="no">66</span><span class="tx"> </span></div>
+<div class="cl" data-k="ci:67"><span class="no">67</span><span class="tx">    <span class="t-c">// Get user&#x27;s current profile to check existing inquiry</span></span></div>
+<div class="cl" data-k="ci:68"><span class="no">68</span><span class="tx">    <span class="t-k">const</span> { data: profile, error: profileError } = <span class="t-k">await</span> supabaseAdmin</span></div>
+<div class="cl" data-k="ci:69"><span class="no">69</span><span class="tx">      <span class="t-m">.from</span>(<span class="t-s">&quot;profiles&quot;</span>)</span></div>
+<div class="cl" data-k="ci:70"><span class="no">70</span><span class="tx">      <span class="t-m">.select</span>(</span></div>
+<div class="cl" data-k="ci:71"><span class="no">71</span><span class="tx">        <span class="t-s">&quot;persona_inquiry_id, id_verification_status, verification_attempts, first_name, last_name, email&quot;</span>,</span></div>
+<div class="cl" data-k="ci:72"><span class="no">72</span><span class="tx">      )</span></div>
+<div class="cl" data-k="ci:73"><span class="no">73</span><span class="tx">      <span class="t-m">.eq</span>(<span class="t-s">&quot;id&quot;</span>, user.id)</span></div>
+<div class="cl" data-k="ci:74"><span class="no">74</span><span class="tx">      <span class="t-m">.single</span>();</span></div>
+<div class="cl" data-k="ci:75"><span class="no">75</span><span class="tx"> </span></div>
+<div class="cl" data-k="ci:76"><span class="no">76</span><span class="tx">    <span class="t-k">if</span> (profileError) {</span></div>
+<div class="cl" data-k="ci:77"><span class="no">77</span><span class="tx">      console.error(<span class="t-s">&quot;[PERSONA_CREATE] Error fetching profile:&quot;</span>, profileError);</span></div>
+<div class="cl" data-k="ci:78"><span class="no">78</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="ci:79"><span class="no">79</span><span class="tx">        { error: <span class="t-s">&quot;Failed to fetch profile&quot;</span> },</span></div>
+<div class="cl" data-k="ci:80"><span class="no">80</span><span class="tx">        { status: <span class="t-n">500</span> },</span></div>
+<div class="cl" data-k="ci:81"><span class="no">81</span><span class="tx">      );</span></div>
+<div class="cl" data-k="ci:82"><span class="no">82</span><span class="tx">    }</span></div>
+<div class="cl" data-k="ci:83"><span class="no">83</span><span class="tx"> </span></div>
+<div class="cl" data-k="ci:84"><span class="no">84</span><span class="tx">    <span class="t-c">// If user already has a completed verification, don&#x27;t create new inquiry</span></span></div>
+<div class="cl" data-k="ci:85"><span class="no">85</span><span class="tx">    <span class="t-k">if</span> (profile.id_verification_status === <span class="t-s">&quot;completed&quot;</span>) {</span></div>
+<div class="cl" data-k="ci:86"><span class="no">86</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="ci:87"><span class="no">87</span><span class="tx">        { error: <span class="t-s">&quot;User already verified&quot;</span> },</span></div>
+<div class="cl" data-k="ci:88"><span class="no">88</span><span class="tx">        { status: <span class="t-n">400</span> },</span></div>
+<div class="cl" data-k="ci:89"><span class="no">89</span><span class="tx">      );</span></div>
+<div class="cl" data-k="ci:90"><span class="no">90</span><span class="tx">    }</span></div>
+<div class="cl" data-k="ci:91"><span class="no">91</span><span class="tx"> </span></div>
+<div class="cl" data-k="ci:92"><span class="no">92</span><span class="tx">    <span class="t-c">// Check if user has exceeded maximum verification attempts (3)</span></span></div>
+<div class="cl" data-k="ci:93"><span class="no">93</span><span class="tx">    <span class="t-k">const</span> maxAttempts = <span class="t-n">3</span>;</span></div>
+<div class="cl" data-k="ci:94"><span class="no">94</span><span class="tx">    <span class="t-k">const</span> currentAttempts = profile.verification_attempts || <span class="t-n">0</span>;</span></div>
+<div class="cl" data-k="ci:95"><span class="no">95</span><span class="tx"> </span></div>
+<div class="cl" data-k="ci:96"><span class="no">96</span><span class="tx">    <span class="t-k">if</span> (currentAttempts &gt;= maxAttempts) {</span></div>
+<div class="cl" data-k="ci:97"><span class="no">97</span><span class="tx">      console.log(</span></div>
+<div class="cl" data-k="ci:98"><span class="no">98</span><span class="tx">        <span class="t-s">`[PERSONA_CREATE] User has exceeded max attempts: ${currentAttempts}/${maxAttempts}`</span>,</span></div>
+<div class="cl" data-k="ci:99"><span class="no">99</span><span class="tx">      );</span></div>
+<div class="cl" data-k="ci:100"><span class="no">100</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="ci:101"><span class="no">101</span><span class="tx">        {</span></div>
+<div class="cl" data-k="ci:102"><span class="no">102</span><span class="tx">          error:</span></div>
+<div class="cl" data-k="ci:103"><span class="no">103</span><span class="tx">            <span class="t-s">&quot;Maximum verification attempts exceeded. Please contact support at support@guestguard.com&quot;</span>,</span></div>
+<div class="cl" data-k="ci:104"><span class="no">104</span><span class="tx">          maxAttemptsExceeded: <span class="t-k">true</span>,</span></div>
+<div class="cl" data-k="ci:105"><span class="no">105</span><span class="tx">        },</span></div>
+<div class="cl" data-k="ci:106"><span class="no">106</span><span class="tx">        { status: <span class="t-n">403</span> },</span></div>
+<div class="cl" data-k="ci:107"><span class="no">107</span><span class="tx">      );</span></div>
+<div class="cl" data-k="ci:108"><span class="no">108</span><span class="tx">    }</span></div>
+<div class="cl" data-k="ci:109"><span class="no">109</span><span class="tx"> </span></div>
+<div class="cl" data-k="ci:110"><span class="no">110</span><span class="tx">    <span class="t-c">// If user has a pending inquiry, check its status instead of creating new one</span></span></div>
+<div class="cl" data-k="ci:111"><span class="no">111</span><span class="tx">    <span class="t-k">if</span> (</span></div>
+<div class="cl" data-k="ci:112"><span class="no">112</span><span class="tx">      profile.persona_inquiry_id &amp;&amp;</span></div>
+<div class="cl" data-k="ci:113"><span class="no">113</span><span class="tx">      profile.id_verification_status === <span class="t-s">&quot;pending&quot;</span></span></div>
+<div class="cl" data-k="ci:114"><span class="no">114</span><span class="tx">    ) {</span></div>
+<div class="cl" data-k="ci:115"><span class="no">115</span><span class="tx">      console.log(</span></div>
+<div class="cl" data-k="ci:116"><span class="no">116</span><span class="tx">        <span class="t-s">&quot;[PERSONA_CREATE] User has pending inquiry:&quot;</span>,</span></div>
+<div class="cl" data-k="ci:117"><span class="no">117</span><span class="tx">        profile.persona_inquiry_id,</span></div>
+<div class="cl" data-k="ci:118"><span class="no">118</span><span class="tx">      );</span></div>
+<div class="cl" data-k="ci:119"><span class="no">119</span><span class="tx"> </span></div>
+<div class="cl" data-k="ci:120"><span class="no">120</span><span class="tx">      <span class="t-c">// Fetch existing inquiry from Persona</span></span></div>
+<div class="cl" data-k="ci:121"><span class="no">121</span><span class="tx">      <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="ci:122"><span class="no">122</span><span class="tx">        <span class="t-k">const</span> inquiryResponse = <span class="t-k">await</span> fetch(</span></div>
+<div class="cl" data-k="ci:123"><span class="no">123</span><span class="tx">          <span class="t-s">`https://api.withpersona.com/api/v1/inquiries/${profile.persona_inquiry_id}`</span>,</span></div>
+<div class="cl" data-k="ci:124"><span class="no">124</span><span class="tx">          {</span></div>
+<div class="cl" data-k="ci:125"><span class="no">125</span><span class="tx">            headers: {</span></div>
+<div class="cl" data-k="ci:126"><span class="no">126</span><span class="tx">              Authorization: <span class="t-s">`Bearer ${apiKey}`</span>,</span></div>
+<div class="cl" data-k="ci:127"><span class="no">127</span><span class="tx">              <span class="t-s">&quot;Persona-Version&quot;</span>: <span class="t-s">&quot;2023-01-05&quot;</span>,</span></div>
+<div class="cl" data-k="ci:128"><span class="no">128</span><span class="tx">            },</span></div>
+<div class="cl" data-k="ci:129"><span class="no">129</span><span class="tx">          },</span></div>
+<div class="cl" data-k="ci:130"><span class="no">130</span><span class="tx">        );</span></div>
+<div class="cl" data-k="ci:131"><span class="no">131</span><span class="tx"> </span></div>
+<div class="cl" data-k="ci:132"><span class="no">132</span><span class="tx">        <span class="t-k">if</span> (inquiryResponse.ok) {</span></div>
+<div class="cl" data-k="ci:133"><span class="no">133</span><span class="tx">          <span class="t-k">const</span> existingInquiry: PersonaInquiryResponse =</span></div>
+<div class="cl" data-k="ci:134"><span class="no">134</span><span class="tx">            <span class="t-k">await</span> inquiryResponse.json();</span></div>
+<div class="cl" data-k="ci:135"><span class="no">135</span><span class="tx"> </span></div>
+<div class="cl" data-k="ci:136"><span class="no">136</span><span class="tx">          <span class="t-c">// If inquiry is still pending/started, return existing session</span></span></div>
+<div class="cl" data-k="ci:137"><span class="no">137</span><span class="tx">          <span class="t-k">if</span> (</span></div>
+<div class="cl" data-k="ci:138"><span class="no">138</span><span class="tx">            existingInquiry.data.attributes.status === <span class="t-s">&quot;pending&quot;</span> ||</span></div>
+<div class="cl" data-k="ci:139"><span class="no">139</span><span class="tx">            existingInquiry.data.attributes.status === <span class="t-s">&quot;started&quot;</span></span></div>
+<div class="cl" data-k="ci:140"><span class="no">140</span><span class="tx">          ) {</span></div>
+<div class="cl" data-k="ci:141"><span class="no">141</span><span class="tx">            <span class="t-k">return</span> NextResponse.json({</span></div>
+<div class="cl" data-k="ci:142"><span class="no">142</span><span class="tx">              inquiryId: existingInquiry.data.id,</span></div>
+<div class="cl" data-k="ci:143"><span class="no">143</span><span class="tx">              sessionToken: existingInquiry.meta[<span class="t-s">&quot;session-token&quot;</span>],</span></div>
+<div class="cl" data-k="ci:144"><span class="no">144</span><span class="tx">              oneTimeLink: existingInquiry.meta[<span class="t-s">&quot;one-time-link&quot;</span>],</span></div>
+<div class="cl" data-k="ci:145"><span class="no">145</span><span class="tx">              existing: <span class="t-k">true</span>,</span></div>
+<div class="cl" data-k="ci:146"><span class="no">146</span><span class="tx">            });</span></div>
+<div class="cl" data-k="ci:147"><span class="no">147</span><span class="tx">          }</span></div>
+<div class="cl" data-k="ci:148"><span class="no">148</span><span class="tx">        }</span></div>
+<div class="cl" data-k="ci:149"><span class="no">149</span><span class="tx">      } <span class="t-k">catch</span> (error) {</span></div>
+<div class="cl" data-k="ci:150"><span class="no">150</span><span class="tx">        console.warn(</span></div>
+<div class="cl" data-k="ci:151"><span class="no">151</span><span class="tx">          <span class="t-s">&quot;[PERSONA_CREATE] Failed to fetch existing inquiry:&quot;</span>,</span></div>
+<div class="cl" data-k="ci:152"><span class="no">152</span><span class="tx">          error,</span></div>
+<div class="cl" data-k="ci:153"><span class="no">153</span><span class="tx">        );</span></div>
+<div class="cl" data-k="ci:154"><span class="no">154</span><span class="tx">        <span class="t-c">// Continue to create new inquiry</span></span></div>
+<div class="cl" data-k="ci:155"><span class="no">155</span><span class="tx">      }</span></div>
+<div class="cl" data-k="ci:156"><span class="no">156</span><span class="tx">    }</span></div>
+<div class="cl" data-k="ci:157"><span class="no">157</span><span class="tx"> </span></div>
+<div class="cl" data-k="ci:158"><span class="no">158</span><span class="tx">    <span class="t-c">// Create new Persona inquiry</span></span></div>
+<div class="cl" data-k="ci:159"><span class="no">159</span><span class="tx">    console.log(<span class="t-s">&quot;[PERSONA_CREATE] Creating new inquiry for user:&quot;</span>, user.id);</span></div>
+<div class="cl" data-k="ci:160"><span class="no">160</span><span class="tx"> </span></div>
+<div class="cl" data-k="ci:161"><span class="no">161</span><span class="tx">    <span class="t-k">const</span> createInquiryResponse = <span class="t-k">await</span> fetch(</span></div>
+<div class="cl" data-k="ci:162"><span class="no">162</span><span class="tx">      <span class="t-s">&quot;https://api.withpersona.com/api/v1/inquiries&quot;</span>,</span></div>
+<div class="cl" data-k="ci:163"><span class="no">163</span><span class="tx">      {</span></div>
+<div class="cl" data-k="ci:164"><span class="no">164</span><span class="tx">        method: <span class="t-s">&quot;POST&quot;</span>,</span></div>
+<div class="cl" data-k="ci:165"><span class="no">165</span><span class="tx">        headers: {</span></div>
+<div class="cl" data-k="ci:166"><span class="no">166</span><span class="tx">          Authorization: <span class="t-s">`Bearer ${apiKey}`</span>,</span></div>
+<div class="cl" data-k="ci:167"><span class="no">167</span><span class="tx">          <span class="t-s">&quot;Content-Type&quot;</span>: <span class="t-s">&quot;application/json&quot;</span>,</span></div>
+<div class="cl" data-k="ci:168"><span class="no">168</span><span class="tx">          <span class="t-s">&quot;Persona-Version&quot;</span>: <span class="t-s">&quot;2023-01-05&quot;</span>,</span></div>
+<div class="cl" data-k="ci:169"><span class="no">169</span><span class="tx">        },</span></div>
+<div class="cl" data-k="ci:170"><span class="no">170</span><span class="tx">        body: JSON.stringify({</span></div>
+<div class="cl" data-k="ci:171"><span class="no">171</span><span class="tx">          data: {</span></div>
+<div class="cl" data-k="ci:172"><span class="no">172</span><span class="tx">            attributes: {</span></div>
+<div class="cl" data-k="ci:173"><span class="no">173</span><span class="tx">              <span class="t-s">&quot;inquiry-template-id&quot;</span>: templateId,</span></div>
+<div class="cl" data-k="ci:174"><span class="no">174</span><span class="tx">              <span class="t-s">&quot;reference-id&quot;</span>: user.id, <span class="t-c">// Store our user ID for webhook correlation</span></span></div>
+<div class="cl" data-k="ci:175"><span class="no">175</span><span class="tx">            },</span></div>
+<div class="cl" data-k="ci:176"><span class="no">176</span><span class="tx">          },</span></div>
+<div class="cl" data-k="ci:177"><span class="no">177</span><span class="tx">        }),</span></div>
+<div class="cl" data-k="ci:178"><span class="no">178</span><span class="tx">      },</span></div>
+<div class="cl" data-k="ci:179"><span class="no">179</span><span class="tx">    );</span></div>
+<div class="cl" data-k="ci:180"><span class="no">180</span><span class="tx"> </span></div>
+<div class="cl" data-k="ci:181"><span class="no">181</span><span class="tx">    <span class="t-k">if</span> (!createInquiryResponse.ok) {</span></div>
+<div class="cl" data-k="ci:182"><span class="no">182</span><span class="tx">      <span class="t-k">const</span> errorText = <span class="t-k">await</span> createInquiryResponse.text();</span></div>
+<div class="cl" data-k="ci:183"><span class="no">183</span><span class="tx">      console.error(<span class="t-s">&quot;[PERSONA_CREATE] Persona API error:&quot;</span>, errorText);</span></div>
+<div class="cl" data-k="ci:184"><span class="no">184</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="ci:185"><span class="no">185</span><span class="tx">        { error: <span class="t-s">&quot;Failed to create verification inquiry&quot;</span> },</span></div>
+<div class="cl" data-k="ci:186"><span class="no">186</span><span class="tx">        { status: createInquiryResponse.status },</span></div>
+<div class="cl" data-k="ci:187"><span class="no">187</span><span class="tx">      );</span></div>
+<div class="cl" data-k="ci:188"><span class="no">188</span><span class="tx">    }</span></div>
+<div class="cl" data-k="ci:189"><span class="no">189</span><span class="tx"> </span></div>
+<div class="cl" data-k="ci:190"><span class="no">190</span><span class="tx">    <span class="t-k">const</span> inquiryData: PersonaInquiryResponse =</span></div>
+<div class="cl" data-k="ci:191"><span class="no">191</span><span class="tx">      <span class="t-k">await</span> createInquiryResponse.json();</span></div>
+<div class="cl" data-k="ci:192"><span class="no">192</span><span class="tx">    <span class="t-k">const</span> inquiryId = inquiryData.data.id;</span></div>
+<div class="cl" data-k="ci:193"><span class="no">193</span><span class="tx"> </span></div>
+<div class="cl" data-k="ci:194"><span class="no">194</span><span class="tx">    console.log(<span class="t-s">&quot;[PERSONA_CREATE] Created inquiry:&quot;</span>, inquiryId);</span></div>
+<div class="cl" data-k="ci:195"><span class="no">195</span><span class="tx"> </span></div>
+<div class="cl" data-k="ci:196"><span class="no">196</span><span class="tx">    <span class="t-c">// Resume the inquiry to generate session token and one-time link</span></span></div>
+<div class="cl" data-k="ci:197"><span class="no">197</span><span class="tx">    <span class="t-c">// This is required for hosted flow - Persona doesn&#x27;t return these on creation</span></span></div>
+<div class="cl" data-k="ci:198"><span class="no">198</span><span class="tx">    console.log(<span class="t-s">&quot;[PERSONA_CREATE] Resuming inquiry to get hosted flow link...&quot;</span>);</span></div>
+<div class="cl" data-k="ci:199"><span class="no">199</span><span class="tx"> </span></div>
+<div class="cl" data-k="ci:200"><span class="no">200</span><span class="tx">    <span class="t-k">const</span> resumeResponse = <span class="t-k">await</span> fetch(</span></div>
+<div class="cl" data-k="ci:201"><span class="no">201</span><span class="tx">      <span class="t-s">`https://api.withpersona.com/api/v1/inquiries/${inquiryId}/resume`</span>,</span></div>
+<div class="cl" data-k="ci:202"><span class="no">202</span><span class="tx">      {</span></div>
+<div class="cl" data-k="ci:203"><span class="no">203</span><span class="tx">        method: <span class="t-s">&quot;POST&quot;</span>,</span></div>
+<div class="cl" data-k="ci:204"><span class="no">204</span><span class="tx">        headers: {</span></div>
+<div class="cl" data-k="ci:205"><span class="no">205</span><span class="tx">          Authorization: <span class="t-s">`Bearer ${apiKey}`</span>,</span></div>
+<div class="cl" data-k="ci:206"><span class="no">206</span><span class="tx">          <span class="t-s">&quot;Persona-Version&quot;</span>: <span class="t-s">&quot;2023-01-05&quot;</span>,</span></div>
+<div class="cl" data-k="ci:207"><span class="no">207</span><span class="tx">        },</span></div>
+<div class="cl" data-k="ci:208"><span class="no">208</span><span class="tx">      },</span></div>
+<div class="cl" data-k="ci:209"><span class="no">209</span><span class="tx">    );</span></div>
+<div class="cl" data-k="ci:210"><span class="no">210</span><span class="tx"> </span></div>
+<div class="cl" data-k="ci:211"><span class="no">211</span><span class="tx">    <span class="t-k">if</span> (!resumeResponse.ok) {</span></div>
+<div class="cl" data-k="ci:212"><span class="no">212</span><span class="tx">      <span class="t-k">const</span> errorText = <span class="t-k">await</span> resumeResponse.text();</span></div>
+<div class="cl" data-k="ci:213"><span class="no">213</span><span class="tx">      console.error(<span class="t-s">&quot;[PERSONA_CREATE] Failed to resume inquiry:&quot;</span>, errorText);</span></div>
+<div class="cl" data-k="ci:214"><span class="no">214</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="ci:215"><span class="no">215</span><span class="tx">        { error: <span class="t-s">&quot;Failed to generate verification link&quot;</span> },</span></div>
+<div class="cl" data-k="ci:216"><span class="no">216</span><span class="tx">        { status: resumeResponse.status },</span></div>
+<div class="cl" data-k="ci:217"><span class="no">217</span><span class="tx">      );</span></div>
+<div class="cl" data-k="ci:218"><span class="no">218</span><span class="tx">    }</span></div>
+<div class="cl" data-k="ci:219"><span class="no">219</span><span class="tx"> </span></div>
+<div class="cl" data-k="ci:220"><span class="no">220</span><span class="tx">    <span class="t-k">const</span> resumeData: PersonaInquiryResponse = <span class="t-k">await</span> resumeResponse.json();</span></div>
+<div class="cl" data-k="ci:221"><span class="no">221</span><span class="tx">    console.log(</span></div>
+<div class="cl" data-k="ci:222"><span class="no">222</span><span class="tx">      <span class="t-s">&quot;[PERSONA_CREATE] Resume response meta:&quot;</span>,</span></div>
+<div class="cl" data-k="ci:223"><span class="no">223</span><span class="tx">      JSON.stringify(resumeData.meta, <span class="t-k">null</span>, <span class="t-n">2</span>),</span></div>
+<div class="cl" data-k="ci:224"><span class="no">224</span><span class="tx">    );</span></div>
+<div class="cl" data-k="ci:225"><span class="no">225</span><span class="tx"> </span></div>
+<div class="cl" data-k="ci:226"><span class="no">226</span><span class="tx">    <span class="t-k">const</span> sessionToken = resumeData.meta[<span class="t-s">&quot;session-token&quot;</span>];</span></div>
+<div class="cl" data-k="ci:227"><span class="no">227</span><span class="tx">    <span class="t-k">const</span> oneTimeLink = resumeData.meta[<span class="t-s">&quot;one-time-link&quot;</span>];</span></div>
+<div class="cl" data-k="ci:228"><span class="no">228</span><span class="tx"> </span></div>
+<div class="cl" data-k="ci:229"><span class="no">229</span><span class="tx">    <span class="t-c">// If resume doesn&#x27;t provide one-time-link, construct it manually using the inquiry ID</span></span></div>
+<div class="cl" data-k="ci:230"><span class="no">230</span><span class="tx">    <span class="t-c">// Format: https://withpersona.com/verify?inquiry-id=&lt;inquiry_id&gt;</span></span></div>
+<div class="cl" data-k="ci:231"><span class="no">231</span><span class="tx">    <span class="t-k">const</span> verificationLink =</span></div>
+<div class="cl" data-k="ci:232"><span class="no">232</span><span class="tx">      oneTimeLink || <span class="t-s">`https://withpersona.com/verify?inquiry-id=${inquiryId}`</span>;</span></div>
+<div class="cl" data-k="ci:233"><span class="no">233</span><span class="tx"> </span></div>
+<div class="cl" data-k="ci:234"><span class="no">234</span><span class="tx">    console.log(<span class="t-s">&quot;[PERSONA_CREATE] Using verification link:&quot;</span>, verificationLink);</span></div>
+<div class="cl" data-k="ci:235"><span class="no">235</span><span class="tx"> </span></div>
+<div class="cl" data-k="ci:236"><span class="no">236</span><span class="tx">    <span class="t-c">// Update profile with inquiry ID and set status to pending</span></span></div>
+<div class="cl" data-k="ci:237"><span class="no">237</span><span class="tx">    <span class="t-k">const</span> { error: updateError } = <span class="t-k">await</span> supabaseAdmin</span></div>
+<div class="cl" data-k="ci:238"><span class="no">238</span><span class="tx">      <span class="t-m">.from</span>(<span class="t-s">&quot;profiles&quot;</span>)</span></div>
+<div class="cl" data-k="ci:239"><span class="no">239</span><span class="tx">      <span class="t-m">.update</span>({</span></div>
+<div class="cl" data-k="ci:240"><span class="no">240</span><span class="tx">        persona_inquiry_id: inquiryId,</span></div>
+<div class="cl" data-k="ci:241"><span class="no">241</span><span class="tx">        id_verification_status: <span class="t-s">&quot;pending&quot;</span>,</span></div>
+<div class="cl" data-k="ci:242"><span class="no">242</span><span class="tx">        verification_failure_reason: <span class="t-k">null</span>, <span class="t-c">// Clear any previous failure reason</span></span></div>
+<div class="cl" data-k="ci:243"><span class="no">243</span><span class="tx">      })</span></div>
+<div class="cl" data-k="ci:244"><span class="no">244</span><span class="tx">      <span class="t-m">.eq</span>(<span class="t-s">&quot;id&quot;</span>, user.id);</span></div>
+<div class="cl" data-k="ci:245"><span class="no">245</span><span class="tx"> </span></div>
+<div class="cl" data-k="ci:246"><span class="no">246</span><span class="tx">    <span class="t-k">if</span> (updateError) {</span></div>
+<div class="cl" data-k="ci:247"><span class="no">247</span><span class="tx">      console.error(<span class="t-s">&quot;[PERSONA_CREATE] Error updating profile:&quot;</span>, updateError);</span></div>
+<div class="cl" data-k="ci:248"><span class="no">248</span><span class="tx">      <span class="t-c">// Don&#x27;t fail the request - inquiry was created successfully</span></span></div>
+<div class="cl" data-k="ci:249"><span class="no">249</span><span class="tx">    }</span></div>
+<div class="cl" data-k="ci:250"><span class="no">250</span><span class="tx"> </span></div>
+<div class="cl" data-k="ci:251"><span class="no">251</span><span class="tx">    <span class="t-c">// Reflect in-progress verification in HubSpot (non-fatal)</span></span></div>
+<div class="cl" data-k="ci:252"><span class="no">252</span><span class="tx">    <span class="t-k">if</span> (user.email) {</span></div>
+<div class="cl" data-k="ci:253"><span class="no">253</span><span class="tx">      <span class="t-k">await</span> updateHubspotAccountCreationStatus(</span></div>
+<div class="cl" data-k="ci:254"><span class="no">254</span><span class="tx">        user.email,</span></div>
+<div class="cl" data-k="ci:255"><span class="no">255</span><span class="tx">        <span class="t-s">&quot;Pending Verification&quot;</span>,</span></div>
+<div class="cl" data-k="ci:256"><span class="no">256</span><span class="tx">      );</span></div>
+<div class="cl" data-k="ci:257"><span class="no">257</span><span class="tx">    }</span></div>
+<div class="cl" data-k="ci:258"><span class="no">258</span><span class="tx"> </span></div>
+<div class="cl" data-k="ci:259"><span class="no">259</span><span class="tx">    <span class="t-k">return</span> NextResponse.json({</span></div>
+<div class="cl" data-k="ci:260"><span class="no">260</span><span class="tx">      inquiryId,</span></div>
+<div class="cl" data-k="ci:261"><span class="no">261</span><span class="tx">      sessionToken,</span></div>
+<div class="cl" data-k="ci:262"><span class="no">262</span><span class="tx">      oneTimeLink: verificationLink,</span></div>
+<div class="cl" data-k="ci:263"><span class="no">263</span><span class="tx">      existing: <span class="t-k">false</span>,</span></div>
+<div class="cl" data-k="ci:264"><span class="no">264</span><span class="tx">    });</span></div>
+<div class="cl" data-k="ci:265"><span class="no">265</span><span class="tx">  } <span class="t-k">catch</span> (error) {</span></div>
+<div class="cl" data-k="ci:266"><span class="no">266</span><span class="tx">    console.error(<span class="t-s">&quot;[PERSONA_CREATE] Unexpected error:&quot;</span>, error);</span></div>
+<div class="cl" data-k="ci:267"><span class="no">267</span><span class="tx">    <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="ci:268"><span class="no">268</span><span class="tx">      { error: <span class="t-s">&quot;Internal server error&quot;</span> },</span></div>
+<div class="cl" data-k="ci:269"><span class="no">269</span><span class="tx">      { status: <span class="t-n">500</span> },</span></div>
+<div class="cl" data-k="ci:270"><span class="no">270</span><span class="tx">    );</span></div>
+<div class="cl" data-k="ci:271"><span class="no">271</span><span class="tx">  }</span></div>
+<div class="cl" data-k="ci:272"><span class="no">272</span><span class="tx">}</span></div></div></div>
+    <div class="flowcol"><ol class="flow"><li class="step k-gate">
+  <button type="button" class="box" data-hl="vi:25-66">
+    <span class="tag">Screen</span>
+    <span class="q">Already verified? Go to confirm-name</span>
+    
+    
+  </button>
+  
+</li><li class="step k-cache">
+  <button type="button" class="box" data-hl="vi:90-106,vc:80-115">
+    <span class="tag">TanStack</span>
+    <span class="q">Start Verification → ask the server for an inquiry</span>
+    <code class="sb">useCreatePersonaInquiry().mutateAsync()  →  POST /api/verification/persona/create-inquiry</code>
+    
+  </button>
+  
+</li><li class="step k-gate">
+  <button type="button" class="box" data-hl="ci:47-65">
+    <span class="tag">Check</span>
+    <span class="q">Logged in, and Persona configured?</span>
+    
+    
+  </button>
+  <div class="fail"><span class="st">401 / 500</span> not logged in, or PERSONA_API_KEY / TEMPLATE_ID missing</div>
+</li><li class="step k-read">
+  <button type="button" class="box" data-hl="ci:67-108">
+    <span class="tag">Supabase read</span>
+    <span class="q">Already verified, or out of attempts?</span>
+    <code class="sb">id_verification_status === &quot;completed&quot; → 400  ·  verification_attempts &gt;= 3 → 403</code>
+    
+  </button>
+  <div class="fail"><span class="st">400 / 403</span> already verified, or 3 failed attempts</div>
+</li><li class="step k-side">
+  <button type="button" class="box" data-hl="ci:110-156">
+    <span class="tag">Persona</span>
+    <span class="q">A pending inquiry on file that Persona still shows as pending or started? Hand it back</span>
+    <code class="sb">GET api.withpersona.com/api/v1/inquiries/{id}  →  { inquiryId, sessionToken, oneTimeLink, existing: true }</code>
+    
+  </button>
+  
+</li><li class="step k-side">
+  <button type="button" class="box" data-hl="ci:158-194">
+    <span class="tag">Persona</span>
+    <span class="q">Otherwise create a new inquiry tagged with the user's ID</span>
+    <code class="sb">POST /api/v1/inquiries { &quot;inquiry-template-id&quot;, &quot;reference-id&quot;: user.id }</code>
+    
+  </button>
+  
+</li><li class="step k-side">
+  <button type="button" class="box" data-hl="ci:196-234">
+    <span class="tag">Persona</span>
+    <span class="q">Resume it to get the one-time hosted link</span>
+    <code class="sb">POST /api/v1/inquiries/{id}/resume  →  meta[&quot;one-time-link&quot;]</code>
+    
+  </button>
+  
+</li><li class="step k-write">
+  <button type="button" class="box" data-hl="ci:236-249">
+    <span class="tag">Supabase write</span>
+    <span class="q">Save the inquiry ID, mark pending, clear the old failure reason</span>
+    <code class="sb">profiles.update({ persona_inquiry_id, id_verification_status: &quot;pending&quot;, verification_failure_reason: null })</code>
+    <p class="note">If this update fails, it's logged and the link is still returned.</p>
+  </button>
+  
+</li><li class="step k-side">
+  <button type="button" class="box" data-hl="ci:251-257">
+    <span class="tag">HubSpot</span>
+    <span class="q">Set the HubSpot account status to Pending Verification</span>
+    <code class="sb">updateHubspotAccountCreationStatus(email, &quot;Pending Verification&quot;)</code>
+    <p class="note">Added Nov 9, 2026 for the marketing team&#x27;s lead tracking. A HubSpot failure does not stop the check.</p>
+  </button>
+  
+</li><li class="step k-ui">
+  <button type="button" class="box" data-hl="vi:107-160">
+    <span class="tag">Browser</span>
+    <span class="q">Open the link in a 500×800 popup and start polling</span>
+    
+    <p class="note">Popup blocked: the page offers the link as a button instead.</p>
+  </button>
+  
+</li></ol></div>
+  </div>
+  <div class="incode"><b>In the code</b>The attempt counter only goes up in the webhook, on a <i>failed</i> result with a reason. Inquiries that are abandoned, expire or come back without failure reasons don't count, so the 3-attempt limit only covers declines.</div><div class="incode"><b>In the code</b>A reused pending inquiry returns the <code>one-time-link</code> from a plain GET. If Persona doesn't include one in that response, <code>oneTimeLink</code> is empty and the page shows “Failed to get verification link” and sets itself to failed. The new-inquiry path has a fallback URL, the reuse path doesn't.</div>
+</section>
+<section class="panel" id="webhook">
+  <header class="ph">
+    <span class="num">Outside caller → server route · POST /api/verification/persona/webhook</span>
+    <h3>Persona&#x27;s webhook writes the result</h3>
+    <p class="lede">Persona calls this route when an inquiry changes. It checks the HMAC signature, maps the event to one of four statuses, and updates the profile that has this inquiry ID, including the legal name Persona read from the document.</p>
+    <div class="files"><span>Files</span><ul><li><code>app/api/verification/persona/webhook/route.ts</code></li></ul></div>
+    
+    <a class="totop" href="index.html#index">↑ Index</a>
+  </header>
+  <div class="split">
+    <div class="codecol"><div class="code" tabindex="0" aria-label="Source code for Persona&#x27;s webhook writes the result"><div class="file">app/api/verification/persona/webhook/route.ts</div>
+<div class="cl" data-k="wh:46"><span class="no">46</span><span class="tx"><span class="t-k">function</span> verifyPersonaSignature(</span></div>
+<div class="cl" data-k="wh:47"><span class="no">47</span><span class="tx">  rawBody: string,</span></div>
+<div class="cl" data-k="wh:48"><span class="no">48</span><span class="tx">  signatureHeader: string | <span class="t-k">null</span>,</span></div>
+<div class="cl" data-k="wh:49"><span class="no">49</span><span class="tx">  secret: string,</span></div>
+<div class="cl" data-k="wh:50"><span class="no">50</span><span class="tx">): boolean {</span></div>
+<div class="cl" data-k="wh:51"><span class="no">51</span><span class="tx">  <span class="t-k">if</span> (!signatureHeader) <span class="t-k">return</span> <span class="t-k">false</span>;</span></div>
+<div class="cl" data-k="wh:52"><span class="no">52</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:53"><span class="no">53</span><span class="tx">  <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="wh:54"><span class="no">54</span><span class="tx">    <span class="t-c">// Parse the signature header</span></span></div>
+<div class="cl" data-k="wh:55"><span class="no">55</span><span class="tx">    <span class="t-c">// Format: &quot;t=&lt;timestamp&gt;,v1=&lt;signature&gt;&quot; or multiple space-separated pairs during rotation</span></span></div>
+<div class="cl" data-k="wh:56"><span class="no">56</span><span class="tx">    <span class="t-k">const</span> signaturePairs = signatureHeader.split(<span class="t-s">&quot; &quot;</span>);</span></div>
+<div class="cl" data-k="wh:57"><span class="no">57</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:58"><span class="no">58</span><span class="tx">    <span class="t-c">// Extract timestamp from first pair</span></span></div>
+<div class="cl" data-k="wh:59"><span class="no">59</span><span class="tx">    <span class="t-k">const</span> firstPair = signaturePairs[<span class="t-n">0</span>];</span></div>
+<div class="cl" data-k="wh:60"><span class="no">60</span><span class="tx">    <span class="t-k">const</span> timestamp = firstPair.split(<span class="t-s">&quot;,&quot;</span>)[<span class="t-n">0</span>].split(<span class="t-s">&quot;=&quot;</span>)[<span class="t-n">1</span>];</span></div>
+<div class="cl" data-k="wh:61"><span class="no">61</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:62"><span class="no">62</span><span class="tx">    <span class="t-k">if</span> (!timestamp) {</span></div>
+<div class="cl" data-k="wh:63"><span class="no">63</span><span class="tx">      console.error(<span class="t-s">&quot;[PERSONA_WEBHOOK] Missing timestamp in signature&quot;</span>);</span></div>
+<div class="cl" data-k="wh:64"><span class="no">64</span><span class="tx">      <span class="t-k">return</span> <span class="t-k">false</span>;</span></div>
+<div class="cl" data-k="wh:65"><span class="no">65</span><span class="tx">    }</span></div>
+<div class="cl" data-k="wh:66"><span class="no">66</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:67"><span class="no">67</span><span class="tx">    <span class="t-c">// Extract all v1 signatures (in case of key rotation)</span></span></div>
+<div class="cl" data-k="wh:68"><span class="no">68</span><span class="tx">    <span class="t-k">const</span> signatures: string[] = [];</span></div>
+<div class="cl" data-k="wh:69"><span class="no">69</span><span class="tx">    <span class="t-k">for</span> (<span class="t-k">const</span> pair <span class="t-k">of</span> signaturePairs) {</span></div>
+<div class="cl" data-k="wh:70"><span class="no">70</span><span class="tx">      <span class="t-k">const</span> v1Match = pair<span class="t-m">.match</span>(/v1=([^,]+)/);</span></div>
+<div class="cl" data-k="wh:71"><span class="no">71</span><span class="tx">      <span class="t-k">if</span> (v1Match) {</span></div>
+<div class="cl" data-k="wh:72"><span class="no">72</span><span class="tx">        signatures.push(v1Match[<span class="t-n">1</span>]);</span></div>
+<div class="cl" data-k="wh:73"><span class="no">73</span><span class="tx">      }</span></div>
+<div class="cl" data-k="wh:74"><span class="no">74</span><span class="tx">    }</span></div>
+<div class="cl" data-k="wh:75"><span class="no">75</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:76"><span class="no">76</span><span class="tx">    <span class="t-k">if</span> (signatures.length === <span class="t-n">0</span>) {</span></div>
+<div class="cl" data-k="wh:77"><span class="no">77</span><span class="tx">      console.error(<span class="t-s">&quot;[PERSONA_WEBHOOK] No v1 signature found&quot;</span>);</span></div>
+<div class="cl" data-k="wh:78"><span class="no">78</span><span class="tx">      <span class="t-k">return</span> <span class="t-k">false</span>;</span></div>
+<div class="cl" data-k="wh:79"><span class="no">79</span><span class="tx">    }</span></div>
+<div class="cl" data-k="wh:80"><span class="no">80</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:81"><span class="no">81</span><span class="tx">    <span class="t-c">// Compute expected signature using timestamp.rawBody format</span></span></div>
+<div class="cl" data-k="wh:82"><span class="no">82</span><span class="tx">    <span class="t-k">const</span> signedPayload = <span class="t-s">`${timestamp}.${rawBody}`</span>;</span></div>
+<div class="cl" data-k="wh:83"><span class="no">83</span><span class="tx">    <span class="t-k">const</span> hmac = crypto.createHmac(<span class="t-s">&quot;sha256&quot;</span>, secret);</span></div>
+<div class="cl" data-k="wh:84"><span class="no">84</span><span class="tx">    hmac<span class="t-m">.update</span>(signedPayload, <span class="t-s">&quot;utf8&quot;</span>);</span></div>
+<div class="cl" data-k="wh:85"><span class="no">85</span><span class="tx">    <span class="t-k">const</span> expectedSignature = hmac.digest(<span class="t-s">&quot;hex&quot;</span>);</span></div>
+<div class="cl" data-k="wh:86"><span class="no">86</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:87"><span class="no">87</span><span class="tx">    <span class="t-c">// Check if any of the signatures match (for key rotation support)</span></span></div>
+<div class="cl" data-k="wh:88"><span class="no">88</span><span class="tx">    <span class="t-k">for</span> (<span class="t-k">const</span> signature <span class="t-k">of</span> signatures) {</span></div>
+<div class="cl" data-k="wh:89"><span class="no">89</span><span class="tx">      <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="wh:90"><span class="no">90</span><span class="tx">        <span class="t-k">const</span> isMatch = crypto.timingSafeEqual(</span></div>
+<div class="cl" data-k="wh:91"><span class="no">91</span><span class="tx">          Buffer<span class="t-m">.from</span>(expectedSignature),</span></div>
+<div class="cl" data-k="wh:92"><span class="no">92</span><span class="tx">          Buffer<span class="t-m">.from</span>(signature),</span></div>
+<div class="cl" data-k="wh:93"><span class="no">93</span><span class="tx">        );</span></div>
+<div class="cl" data-k="wh:94"><span class="no">94</span><span class="tx">        <span class="t-k">if</span> (isMatch) {</span></div>
+<div class="cl" data-k="wh:95"><span class="no">95</span><span class="tx">          <span class="t-k">return</span> <span class="t-k">true</span>;</span></div>
+<div class="cl" data-k="wh:96"><span class="no">96</span><span class="tx">        }</span></div>
+<div class="cl" data-k="wh:97"><span class="no">97</span><span class="tx">      } <span class="t-k">catch</span> {</span></div>
+<div class="cl" data-k="wh:98"><span class="no">98</span><span class="tx">        <span class="t-c">// Buffer lengths don&#x27;t match, try next signature</span></span></div>
+<div class="cl" data-k="wh:99"><span class="no">99</span><span class="tx">        <span class="t-k">continue</span>;</span></div>
+<div class="cl" data-k="wh:100"><span class="no">100</span><span class="tx">      }</span></div>
+<div class="cl" data-k="wh:101"><span class="no">101</span><span class="tx">    }</span></div>
+<div class="cl" data-k="wh:102"><span class="no">102</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:103"><span class="no">103</span><span class="tx">    <span class="t-k">return</span> <span class="t-k">false</span>;</span></div>
+<div class="cl" data-k="wh:104"><span class="no">104</span><span class="tx">  } <span class="t-k">catch</span> (error) {</span></div>
+<div class="cl" data-k="wh:105"><span class="no">105</span><span class="tx">    console.error(<span class="t-s">&quot;[PERSONA_WEBHOOK] Signature verification error:&quot;</span>, error);</span></div>
+<div class="cl" data-k="wh:106"><span class="no">106</span><span class="tx">    <span class="t-k">return</span> <span class="t-k">false</span>;</span></div>
+<div class="cl" data-k="wh:107"><span class="no">107</span><span class="tx">  }</span></div>
+<div class="cl" data-k="wh:108"><span class="no">108</span><span class="tx">}</span></div>
+<div class="cl" data-k="wh:109"><span class="no">109</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:110"><span class="no">110</span><span class="tx"><span class="t-c">// Map Persona inquiry status to our verification status</span></span></div>
+<div class="cl" data-k="wh:111"><span class="no">111</span><span class="tx"><span class="t-k">function</span> mapPersonaStatusToVerificationStatus(</span></div>
+<div class="cl" data-k="wh:112"><span class="no">112</span><span class="tx">  personaStatus: string,</span></div>
+<div class="cl" data-k="wh:113"><span class="no">113</span><span class="tx">): <span class="t-s">&quot;completed&quot;</span> | <span class="t-s">&quot;failed&quot;</span> | <span class="t-s">&quot;needs_review&quot;</span> | <span class="t-s">&quot;pending&quot;</span> {</span></div>
+<div class="cl" data-k="wh:114"><span class="no">114</span><span class="tx">  <span class="t-k">switch</span> (personaStatus) {</span></div>
+<div class="cl" data-k="wh:115"><span class="no">115</span><span class="tx">    <span class="t-k">case</span> <span class="t-s">&quot;approved&quot;</span>:</span></div>
+<div class="cl" data-k="wh:116"><span class="no">116</span><span class="tx">    <span class="t-k">case</span> <span class="t-s">&quot;completed&quot;</span>:</span></div>
+<div class="cl" data-k="wh:117"><span class="no">117</span><span class="tx">      <span class="t-k">return</span> <span class="t-s">&quot;completed&quot;</span>;</span></div>
+<div class="cl" data-k="wh:118"><span class="no">118</span><span class="tx">    <span class="t-k">case</span> <span class="t-s">&quot;declined&quot;</span>:</span></div>
+<div class="cl" data-k="wh:119"><span class="no">119</span><span class="tx">    <span class="t-k">case</span> <span class="t-s">&quot;failed&quot;</span>:</span></div>
+<div class="cl" data-k="wh:120"><span class="no">120</span><span class="tx">      <span class="t-k">return</span> <span class="t-s">&quot;failed&quot;</span>;</span></div>
+<div class="cl" data-k="wh:121"><span class="no">121</span><span class="tx">    <span class="t-k">case</span> <span class="t-s">&quot;needs-review&quot;</span>:</span></div>
+<div class="cl" data-k="wh:122"><span class="no">122</span><span class="tx">    <span class="t-k">case</span> <span class="t-s">&quot;needs_review&quot;</span>:</span></div>
+<div class="cl" data-k="wh:123"><span class="no">123</span><span class="tx">      <span class="t-k">return</span> <span class="t-s">&quot;needs_review&quot;</span>;</span></div>
+<div class="cl" data-k="wh:124"><span class="no">124</span><span class="tx">    default:</span></div>
+<div class="cl" data-k="wh:125"><span class="no">125</span><span class="tx">      <span class="t-k">return</span> <span class="t-s">&quot;pending&quot;</span>;</span></div>
+<div class="cl" data-k="wh:126"><span class="no">126</span><span class="tx">  }</span></div>
+<div class="cl" data-k="wh:127"><span class="no">127</span><span class="tx">}</span></div>
+<div class="cl" data-k="wh:128"><span class="no">128</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:129"><span class="no">129</span><span class="tx"><span class="t-k">type</span> VerificationStatus = <span class="t-s">&quot;completed&quot;</span> | <span class="t-s">&quot;failed&quot;</span> | <span class="t-s">&quot;needs_review&quot;</span> | <span class="t-s">&quot;pending&quot;</span>;</span></div>
+<div class="cl" data-k="wh:130"><span class="no">130</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:131"><span class="no">131</span><span class="tx"><span class="t-k">interface</span> ProfileUpdate {</span></div>
+<div class="cl" data-k="wh:132"><span class="no">132</span><span class="tx">  id_verification_status: VerificationStatus;</span></div>
+<div class="cl" data-k="wh:133"><span class="no">133</span><span class="tx">  first_name?: string;</span></div>
+<div class="cl" data-k="wh:134"><span class="no">134</span><span class="tx">  last_name?: string;</span></div>
+<div class="cl" data-k="wh:135"><span class="no">135</span><span class="tx">  legal_first_name?: string;</span></div>
+<div class="cl" data-k="wh:136"><span class="no">136</span><span class="tx">  legal_last_name?: string;</span></div>
+<div class="cl" data-k="wh:137"><span class="no">137</span><span class="tx">  verification_failure_reason?: string | <span class="t-k">null</span>;</span></div>
+<div class="cl" data-k="wh:138"><span class="no">138</span><span class="tx">  verification_attempts?: number;</span></div>
+<div class="cl" data-k="wh:139"><span class="no">139</span><span class="tx">  onboarding_completed?: boolean;</span></div>
+<div class="cl" data-k="wh:140"><span class="no">140</span><span class="tx">}</span></div>
+<div class="cl" data-k="wh:141"><span class="no">141</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:142"><span class="no">142</span><span class="tx"><span class="t-k">interface</span> VerificationContext {</span></div>
+<div class="cl" data-k="wh:143"><span class="no">143</span><span class="tx">  supabase: SupabaseClient;</span></div>
+<div class="cl" data-k="wh:144"><span class="no">144</span><span class="tx">  inquiryId: string;</span></div>
+<div class="cl" data-k="wh:145"><span class="no">145</span><span class="tx">  referenceId?: string;</span></div>
+<div class="cl" data-k="wh:146"><span class="no">146</span><span class="tx">  eventName: string;</span></div>
+<div class="cl" data-k="wh:147"><span class="no">147</span><span class="tx">  updateData: ProfileUpdate;</span></div>
+<div class="cl" data-k="wh:148"><span class="no">148</span><span class="tx">}</span></div>
+<div class="cl" data-k="wh:149"><span class="no">149</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:150"><span class="no">150</span><span class="tx"><span class="t-k">async</span> <span class="t-k">function</span> updateVerificationProfile({</span></div>
+<div class="cl" data-k="wh:151"><span class="no">151</span><span class="tx">  supabase,</span></div>
+<div class="cl" data-k="wh:152"><span class="no">152</span><span class="tx">  inquiryId,</span></div>
+<div class="cl" data-k="wh:153"><span class="no">153</span><span class="tx">  referenceId,</span></div>
+<div class="cl" data-k="wh:154"><span class="no">154</span><span class="tx">  eventName,</span></div>
+<div class="cl" data-k="wh:155"><span class="no">155</span><span class="tx">  updateData,</span></div>
+<div class="cl" data-k="wh:156"><span class="no">156</span><span class="tx">}: VerificationContext): Promise&lt;NextResponse | <span class="t-k">null</span>&gt; {</span></div>
+<div class="cl" data-k="wh:157"><span class="no">157</span><span class="tx">  <span class="t-k">const</span> updateResult = <span class="t-k">await</span> supabase</span></div>
+<div class="cl" data-k="wh:158"><span class="no">158</span><span class="tx">    <span class="t-m">.from</span>(<span class="t-s">&quot;profiles&quot;</span>)</span></div>
+<div class="cl" data-k="wh:159"><span class="no">159</span><span class="tx">    <span class="t-m">.update</span>(updateData)</span></div>
+<div class="cl" data-k="wh:160"><span class="no">160</span><span class="tx">    <span class="t-m">.eq</span>(inquiryId ? <span class="t-s">&quot;persona_inquiry_id&quot;</span> : <span class="t-s">&quot;id&quot;</span>, inquiryId || referenceId);</span></div>
+<div class="cl" data-k="wh:161"><span class="no">161</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:162"><span class="no">162</span><span class="tx">  <span class="t-k">if</span> (updateResult.error) {</span></div>
+<div class="cl" data-k="wh:163"><span class="no">163</span><span class="tx">    console.error(<span class="t-s">&quot;[PERSONA_WEBHOOK] Error updating profile:&quot;</span>, updateResult.error);</span></div>
+<div class="cl" data-k="wh:164"><span class="no">164</span><span class="tx">    <span class="t-k">return</span> NextResponse.json({ error: <span class="t-s">&quot;Failed to update profile&quot;</span> }, { status: <span class="t-n">500</span> });</span></div>
+<div class="cl" data-k="wh:165"><span class="no">165</span><span class="tx">  }</span></div>
+<div class="cl" data-k="wh:166"><span class="no">166</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:167"><span class="no">167</span><span class="tx">  console.log(<span class="t-s">&quot;[PERSONA_WEBHOOK] ✅ Successfully updated verification status in Supabase:&quot;</span>, {</span></div>
+<div class="cl" data-k="wh:168"><span class="no">168</span><span class="tx">    inquiryId,</span></div>
+<div class="cl" data-k="wh:169"><span class="no">169</span><span class="tx">    verificationStatus: updateData.id_verification_status,</span></div>
+<div class="cl" data-k="wh:170"><span class="no">170</span><span class="tx">    eventName,</span></div>
+<div class="cl" data-k="wh:171"><span class="no">171</span><span class="tx">  });</span></div>
+<div class="cl" data-k="wh:172"><span class="no">172</span><span class="tx">  <span class="t-k">return</span> <span class="t-k">null</span>;</span></div>
+<div class="cl" data-k="wh:173"><span class="no">173</span><span class="tx">}</span></div>
+<div class="cl" data-k="wh:174"><span class="no">174</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:175"><span class="no">175</span><span class="tx"><span class="t-k">async</span> <span class="t-k">function</span> syncHubspotVerificationStatus(</span></div>
+<div class="cl" data-k="wh:176"><span class="no">176</span><span class="tx">  { supabase, inquiryId, referenceId }: VerificationContext,</span></div>
+<div class="cl" data-k="wh:177"><span class="no">177</span><span class="tx">  status: <span class="t-s">&quot;Verified&quot;</span> | <span class="t-s">&quot;Failed Verification&quot;</span>,</span></div>
+<div class="cl" data-k="wh:178"><span class="no">178</span><span class="tx">): Promise&lt;<span class="t-k">void</span>&gt; {</span></div>
+<div class="cl" data-k="wh:179"><span class="no">179</span><span class="tx">  <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="wh:180"><span class="no">180</span><span class="tx">    <span class="t-k">const</span> { updateHubspotAccountCreationStatus } = <span class="t-k">await</span> <span class="t-k">import</span>(</span></div>
+<div class="cl" data-k="wh:181"><span class="no">181</span><span class="tx">      <span class="t-s">&quot;@/lib/utils/hubspotServer&quot;</span></span></div>
+<div class="cl" data-k="wh:182"><span class="no">182</span><span class="tx">    );</span></div>
+<div class="cl" data-k="wh:183"><span class="no">183</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:184"><span class="no">184</span><span class="tx">    <span class="t-k">let</span> email: string | <span class="t-k">null</span> = <span class="t-k">null</span>;</span></div>
+<div class="cl" data-k="wh:185"><span class="no">185</span><span class="tx">    <span class="t-k">if</span> (inquiryId) {</span></div>
+<div class="cl" data-k="wh:186"><span class="no">186</span><span class="tx">      <span class="t-k">const</span> { data: profileByInquiry } = <span class="t-k">await</span> supabase</span></div>
+<div class="cl" data-k="wh:187"><span class="no">187</span><span class="tx">        <span class="t-m">.from</span>(<span class="t-s">&quot;profiles&quot;</span>)</span></div>
+<div class="cl" data-k="wh:188"><span class="no">188</span><span class="tx">        <span class="t-m">.select</span>(<span class="t-s">&quot;id, email&quot;</span>)</span></div>
+<div class="cl" data-k="wh:189"><span class="no">189</span><span class="tx">        <span class="t-m">.eq</span>(<span class="t-s">&quot;persona_inquiry_id&quot;</span>, inquiryId)</span></div>
+<div class="cl" data-k="wh:190"><span class="no">190</span><span class="tx">        <span class="t-m">.single</span>();</span></div>
+<div class="cl" data-k="wh:191"><span class="no">191</span><span class="tx">      email = profileByInquiry?.email ?? <span class="t-k">null</span>;</span></div>
+<div class="cl" data-k="wh:192"><span class="no">192</span><span class="tx">    }</span></div>
+<div class="cl" data-k="wh:193"><span class="no">193</span><span class="tx">    <span class="t-k">if</span> (!email &amp;&amp; referenceId) {</span></div>
+<div class="cl" data-k="wh:194"><span class="no">194</span><span class="tx">      <span class="t-k">const</span> { data: profileById } = <span class="t-k">await</span> supabase</span></div>
+<div class="cl" data-k="wh:195"><span class="no">195</span><span class="tx">        <span class="t-m">.from</span>(<span class="t-s">&quot;profiles&quot;</span>)</span></div>
+<div class="cl" data-k="wh:196"><span class="no">196</span><span class="tx">        <span class="t-m">.select</span>(<span class="t-s">&quot;id, email&quot;</span>)</span></div>
+<div class="cl" data-k="wh:197"><span class="no">197</span><span class="tx">        <span class="t-m">.eq</span>(<span class="t-s">&quot;id&quot;</span>, referenceId)</span></div>
+<div class="cl" data-k="wh:198"><span class="no">198</span><span class="tx">        <span class="t-m">.single</span>();</span></div>
+<div class="cl" data-k="wh:199"><span class="no">199</span><span class="tx">      email = profileById?.email ?? <span class="t-k">null</span>;</span></div>
+<div class="cl" data-k="wh:200"><span class="no">200</span><span class="tx">    }</span></div>
+<div class="cl" data-k="wh:201"><span class="no">201</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:202"><span class="no">202</span><span class="tx">    <span class="t-k">if</span> (email) {</span></div>
+<div class="cl" data-k="wh:203"><span class="no">203</span><span class="tx">      <span class="t-k">await</span> updateHubspotAccountCreationStatus(email, status);</span></div>
+<div class="cl" data-k="wh:204"><span class="no">204</span><span class="tx">    } <span class="t-k">else</span> {</span></div>
+<div class="cl" data-k="wh:205"><span class="no">205</span><span class="tx">      console.warn(<span class="t-s">&quot;[PERSONA_WEBHOOK] Could not resolve email for HubSpot status update&quot;</span>);</span></div>
+<div class="cl" data-k="wh:206"><span class="no">206</span><span class="tx">    }</span></div>
+<div class="cl" data-k="wh:207"><span class="no">207</span><span class="tx">  } <span class="t-k">catch</span> (error) {</span></div>
+<div class="cl" data-k="wh:208"><span class="no">208</span><span class="tx">    console.error(<span class="t-s">&quot;[PERSONA_WEBHOOK] Error updating HubSpot status:&quot;</span>, error);</span></div>
+<div class="cl" data-k="wh:209"><span class="no">209</span><span class="tx">  }</span></div>
+<div class="cl" data-k="wh:210"><span class="no">210</span><span class="tx">}</span></div>
+<div class="cl" data-k="wh:211"><span class="no">211</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:212"><span class="no">212</span><span class="tx"><span class="t-k">async</span> <span class="t-k">function</span> handleCompletedVerification(</span></div>
+<div class="cl" data-k="wh:213"><span class="no">213</span><span class="tx">  context: VerificationContext,</span></div>
+<div class="cl" data-k="wh:214"><span class="no">214</span><span class="tx">): Promise&lt;NextResponse | <span class="t-k">null</span>&gt; {</span></div>
+<div class="cl" data-k="wh:215"><span class="no">215</span><span class="tx">  context.updateData.verification_failure_reason = <span class="t-k">null</span>;</span></div>
+<div class="cl" data-k="wh:216"><span class="no">216</span><span class="tx">  context.updateData.verification_attempts = <span class="t-n">0</span>;</span></div>
+<div class="cl" data-k="wh:217"><span class="no">217</span><span class="tx">  <span class="t-c">// The user must still confirm their name before onboarding is complete.</span></span></div>
+<div class="cl" data-k="wh:218"><span class="no">218</span><span class="tx">  context.updateData.onboarding_completed = <span class="t-k">false</span>;</span></div>
+<div class="cl" data-k="wh:219"><span class="no">219</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:220"><span class="no">220</span><span class="tx">  <span class="t-k">const</span> updateError = <span class="t-k">await</span> updateVerificationProfile(context);</span></div>
+<div class="cl" data-k="wh:221"><span class="no">221</span><span class="tx">  <span class="t-k">if</span> (updateError) <span class="t-k">return</span> updateError;</span></div>
+<div class="cl" data-k="wh:222"><span class="no">222</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:223"><span class="no">223</span><span class="tx">  <span class="t-k">const</span> { data: verifiedProfile, error } = <span class="t-k">await</span> context.supabase</span></div>
+<div class="cl" data-k="wh:224"><span class="no">224</span><span class="tx">    <span class="t-m">.from</span>(<span class="t-s">&quot;profiles&quot;</span>)</span></div>
+<div class="cl" data-k="wh:225"><span class="no">225</span><span class="tx">    <span class="t-m">.select</span>(<span class="t-s">&quot;id&quot;</span>)</span></div>
+<div class="cl" data-k="wh:226"><span class="no">226</span><span class="tx">    <span class="t-m">.eq</span>(context.inquiryId ? <span class="t-s">&quot;persona_inquiry_id&quot;</span> : <span class="t-s">&quot;id&quot;</span>, context.inquiryId || context.referenceId)</span></div>
+<div class="cl" data-k="wh:227"><span class="no">227</span><span class="tx">    <span class="t-m">.single</span>();</span></div>
+<div class="cl" data-k="wh:228"><span class="no">228</span><span class="tx">  <span class="t-k">if</span> (error || !verifiedProfile) {</span></div>
+<div class="cl" data-k="wh:229"><span class="no">229</span><span class="tx">    console.error(<span class="t-s">&quot;[PERSONA_WEBHOOK] Cannot resolve verified profile:&quot;</span>, error);</span></div>
+<div class="cl" data-k="wh:230"><span class="no">230</span><span class="tx">    <span class="t-k">return</span> NextResponse.json({ error: <span class="t-s">&quot;Cannot resolve verified profile&quot;</span> }, { status: <span class="t-n">500</span> });</span></div>
+<div class="cl" data-k="wh:231"><span class="no">231</span><span class="tx">  }</span></div>
+<div class="cl" data-k="wh:232"><span class="no">232</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:233"><span class="no">233</span><span class="tx">  <span class="t-k">const</span> { syncInspectorLifecycle } = <span class="t-k">await</span> <span class="t-k">import</span>(<span class="t-s">&quot;@/lib/utils/inspectorLifecycle.server&quot;</span>);</span></div>
+<div class="cl" data-k="wh:234"><span class="no">234</span><span class="tx">  <span class="t-k">await</span> syncInspectorLifecycle(verifiedProfile.id);</span></div>
+<div class="cl" data-k="wh:235"><span class="no">235</span><span class="tx">  <span class="t-k">return</span> <span class="t-k">null</span>;</span></div>
+<div class="cl" data-k="wh:236"><span class="no">236</span><span class="tx">}</span></div>
+<div class="cl" data-k="wh:237"><span class="no">237</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:238"><span class="no">238</span><span class="tx"><span class="t-c">// Health-check endpoint — hit GET /api/verification/persona/webhook in a</span></span></div>
+<div class="cl" data-k="wh:239"><span class="no">239</span><span class="tx"><span class="t-c">// browser to confirm the function is deployed and reachable on Vercel.</span></span></div>
+<div class="cl" data-k="wh:240"><span class="no">240</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> GET() {</span></div>
+<div class="cl" data-k="wh:241"><span class="no">241</span><span class="tx">  <span class="t-k">return</span> NextResponse.json({</span></div>
+<div class="cl" data-k="wh:242"><span class="no">242</span><span class="tx">    status: <span class="t-s">&quot;ok&quot;</span>,</span></div>
+<div class="cl" data-k="wh:243"><span class="no">243</span><span class="tx">    route: <span class="t-s">&quot;/api/verification/persona/webhook&quot;</span>,</span></div>
+<div class="cl" data-k="wh:244"><span class="no">244</span><span class="tx">    runtime: <span class="t-s">&quot;nodejs&quot;</span>,</span></div>
+<div class="cl" data-k="wh:245"><span class="no">245</span><span class="tx">    timestamp: <span class="t-k">new</span> Date().toISOString(),</span></div>
+<div class="cl" data-k="wh:246"><span class="no">246</span><span class="tx">    hasWebhookSecret: !!process.env.PERSONA_WEBHOOK_SECRET,</span></div>
+<div class="cl" data-k="wh:247"><span class="no">247</span><span class="tx">    hasSupabaseUrl: !!process.env.NEXT_PUBLIC_SUPABASE_URL,</span></div>
+<div class="cl" data-k="wh:248"><span class="no">248</span><span class="tx">    hasSupabaseKey: !!process.env.SUPABASE_SECRET_KEY,</span></div>
+<div class="cl" data-k="wh:249"><span class="no">249</span><span class="tx">  });</span></div>
+<div class="cl" data-k="wh:250"><span class="no">250</span><span class="tx">}</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="wh:252"><span class="no">252</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> POST(request: NextRequest) {</span></div>
+<div class="cl" data-k="wh:253"><span class="no">253</span><span class="tx">  console.log(<span class="t-s">&quot;[PERSONA_WEBHOOK] ▶ POST received&quot;</span>);</span></div>
+<div class="cl" data-k="wh:254"><span class="no">254</span><span class="tx">  <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="wh:255"><span class="no">255</span><span class="tx">    <span class="t-c">// Lazy imports to prevent module-level crashes if env vars are missing</span></span></div>
+<div class="cl" data-k="wh:256"><span class="no">256</span><span class="tx">    <span class="t-c">// (which would cause Vercel to return 503 before the handler runs)</span></span></div>
+<div class="cl" data-k="wh:257"><span class="no">257</span><span class="tx">    <span class="t-k">const</span> { supabaseAdmin } = <span class="t-k">await</span> <span class="t-k">import</span>(<span class="t-s">&quot;@/lib/utils/supabaseServer&quot;</span>);</span></div>
+<div class="cl" data-k="wh:258"><span class="no">258</span><span class="tx">    <span class="t-k">const</span> { smartCapitalizeName } = <span class="t-k">await</span> <span class="t-k">import</span>(<span class="t-s">&quot;@/lib/utils/nameFormatting&quot;</span>);</span></div>
+<div class="cl" data-k="wh:259"><span class="no">259</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:260"><span class="no">260</span><span class="tx">    <span class="t-c">// Get raw body for signature verification</span></span></div>
+<div class="cl" data-k="wh:261"><span class="no">261</span><span class="tx">    <span class="t-k">const</span> rawBody = <span class="t-k">await</span> request.text();</span></div>
+<div class="cl" data-k="wh:262"><span class="no">262</span><span class="tx">    <span class="t-k">const</span> signature = request.headers.get(<span class="t-s">&quot;persona-signature&quot;</span>);</span></div>
+<div class="cl" data-k="wh:263"><span class="no">263</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:264"><span class="no">264</span><span class="tx">    <span class="t-c">// Verify webhook signature</span></span></div>
+<div class="cl" data-k="wh:265"><span class="no">265</span><span class="tx">    <span class="t-k">const</span> webhookSecret = process.env.PERSONA_WEBHOOK_SECRET;</span></div>
+<div class="cl" data-k="wh:266"><span class="no">266</span><span class="tx">    <span class="t-k">if</span> (!webhookSecret) {</span></div>
+<div class="cl" data-k="wh:267"><span class="no">267</span><span class="tx">      console.error(<span class="t-s">&quot;[PERSONA_WEBHOOK] PERSONA_WEBHOOK_SECRET not configured&quot;</span>);</span></div>
+<div class="cl" data-k="wh:268"><span class="no">268</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="wh:269"><span class="no">269</span><span class="tx">        { error: <span class="t-s">&quot;Webhook secret not configured&quot;</span> },</span></div>
+<div class="cl" data-k="wh:270"><span class="no">270</span><span class="tx">        { status: <span class="t-n">500</span> },</span></div>
+<div class="cl" data-k="wh:271"><span class="no">271</span><span class="tx">      );</span></div>
+<div class="cl" data-k="wh:272"><span class="no">272</span><span class="tx">    }</span></div>
+<div class="cl" data-k="wh:273"><span class="no">273</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:274"><span class="no">274</span><span class="tx">    <span class="t-k">const</span> isValid = verifyPersonaSignature(rawBody, signature, webhookSecret);</span></div>
+<div class="cl" data-k="wh:275"><span class="no">275</span><span class="tx">    <span class="t-k">if</span> (!isValid) {</span></div>
+<div class="cl" data-k="wh:276"><span class="no">276</span><span class="tx">      console.error(<span class="t-s">&quot;[PERSONA_WEBHOOK] Invalid signature&quot;</span>);</span></div>
+<div class="cl" data-k="wh:277"><span class="no">277</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="wh:278"><span class="no">278</span><span class="tx">        { error: <span class="t-s">&quot;Invalid webhook signature&quot;</span> },</span></div>
+<div class="cl" data-k="wh:279"><span class="no">279</span><span class="tx">        { status: <span class="t-n">401</span> },</span></div>
+<div class="cl" data-k="wh:280"><span class="no">280</span><span class="tx">      );</span></div>
+<div class="cl" data-k="wh:281"><span class="no">281</span><span class="tx">    }</span></div>
+<div class="cl" data-k="wh:282"><span class="no">282</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:283"><span class="no">283</span><span class="tx">    console.log(<span class="t-s">&quot;[PERSONA_WEBHOOK] ✅ Signature verified&quot;</span>);</span></div>
+<div class="cl" data-k="wh:284"><span class="no">284</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:285"><span class="no">285</span><span class="tx">    <span class="t-c">// Parse webhook payload</span></span></div>
+<div class="cl" data-k="wh:286"><span class="no">286</span><span class="tx">    <span class="t-k">let</span> event;</span></div>
+<div class="cl" data-k="wh:287"><span class="no">287</span><span class="tx">    <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="wh:288"><span class="no">288</span><span class="tx">      event = JSON.parse(rawBody);</span></div>
+<div class="cl" data-k="wh:289"><span class="no">289</span><span class="tx">    } <span class="t-k">catch</span> (error) {</span></div>
+<div class="cl" data-k="wh:290"><span class="no">290</span><span class="tx">      console.error(<span class="t-s">&quot;[PERSONA_WEBHOOK] Failed to parse webhook body:&quot;</span>, error);</span></div>
+<div class="cl" data-k="wh:291"><span class="no">291</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="wh:292"><span class="no">292</span><span class="tx">        { error: <span class="t-s">&quot;Invalid JSON payload&quot;</span> },</span></div>
+<div class="cl" data-k="wh:293"><span class="no">293</span><span class="tx">        { status: <span class="t-n">400</span> },</span></div>
+<div class="cl" data-k="wh:294"><span class="no">294</span><span class="tx">      );</span></div>
+<div class="cl" data-k="wh:295"><span class="no">295</span><span class="tx">    }</span></div>
+<div class="cl" data-k="wh:296"><span class="no">296</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:297"><span class="no">297</span><span class="tx">    <span class="t-c">// Webhook event structure: { data: { type: &quot;event&quot;, attributes: { name: &quot;inquiry.approved&quot;, payload: { data: { ... } } } } }</span></span></div>
+<div class="cl" data-k="wh:298"><span class="no">298</span><span class="tx">    <span class="t-k">const</span> eventName = event.data?.attributes?.name;</span></div>
+<div class="cl" data-k="wh:299"><span class="no">299</span><span class="tx">    <span class="t-k">const</span> inquiryData = event.data?.attributes?.payload?.data;</span></div>
+<div class="cl" data-k="wh:300"><span class="no">300</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:301"><span class="no">301</span><span class="tx">    <span class="t-k">if</span> (!eventName || !inquiryData) {</span></div>
+<div class="cl" data-k="wh:302"><span class="no">302</span><span class="tx">      console.error(<span class="t-s">&quot;[PERSONA_WEBHOOK] Missing event name or inquiry data&quot;</span>);</span></div>
+<div class="cl" data-k="wh:303"><span class="no">303</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="wh:304"><span class="no">304</span><span class="tx">        { error: <span class="t-s">&quot;Invalid webhook payload structure&quot;</span> },</span></div>
+<div class="cl" data-k="wh:305"><span class="no">305</span><span class="tx">        { status: <span class="t-n">400</span> },</span></div>
+<div class="cl" data-k="wh:306"><span class="no">306</span><span class="tx">      );</span></div>
+<div class="cl" data-k="wh:307"><span class="no">307</span><span class="tx">    }</span></div>
+<div class="cl" data-k="wh:308"><span class="no">308</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:309"><span class="no">309</span><span class="tx">    console.log(<span class="t-s">&quot;[PERSONA_WEBHOOK] Received event:&quot;</span>, eventName);</span></div>
+<div class="cl" data-k="wh:310"><span class="no">310</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:311"><span class="no">311</span><span class="tx">    <span class="t-c">// Extract inquiry information</span></span></div>
+<div class="cl" data-k="wh:312"><span class="no">312</span><span class="tx">    <span class="t-k">const</span> inquiryId = inquiryData.id;</span></div>
+<div class="cl" data-k="wh:313"><span class="no">313</span><span class="tx">    <span class="t-k">const</span> inquiryStatus = inquiryData.attributes?.status;</span></div>
+<div class="cl" data-k="wh:314"><span class="no">314</span><span class="tx">    <span class="t-k">const</span> referenceId = inquiryData.attributes?.[<span class="t-s">&quot;reference-id&quot;</span>]; <span class="t-c">// Our user ID</span></span></div>
+<div class="cl" data-k="wh:315"><span class="no">315</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:316"><span class="no">316</span><span class="tx">    <span class="t-k">if</span> (!inquiryId) {</span></div>
+<div class="cl" data-k="wh:317"><span class="no">317</span><span class="tx">      console.error(<span class="t-s">&quot;[PERSONA_WEBHOOK] Missing inquiry ID&quot;</span>);</span></div>
+<div class="cl" data-k="wh:318"><span class="no">318</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="wh:319"><span class="no">319</span><span class="tx">        { error: <span class="t-s">&quot;Missing inquiry ID&quot;</span> },</span></div>
+<div class="cl" data-k="wh:320"><span class="no">320</span><span class="tx">        { status: <span class="t-n">400</span> },</span></div>
+<div class="cl" data-k="wh:321"><span class="no">321</span><span class="tx">      );</span></div>
+<div class="cl" data-k="wh:322"><span class="no">322</span><span class="tx">    }</span></div>
+<div class="cl" data-k="wh:323"><span class="no">323</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:324"><span class="no">324</span><span class="tx">    console.log(<span class="t-s">&quot;[PERSONA_WEBHOOK] Processing inquiry:&quot;</span>, {</span></div>
+<div class="cl" data-k="wh:325"><span class="no">325</span><span class="tx">      inquiryId,</span></div>
+<div class="cl" data-k="wh:326"><span class="no">326</span><span class="tx">      status: inquiryStatus,</span></div>
+<div class="cl" data-k="wh:327"><span class="no">327</span><span class="tx">      referenceId,</span></div>
+<div class="cl" data-k="wh:328"><span class="no">328</span><span class="tx">      eventName,</span></div>
+<div class="cl" data-k="wh:329"><span class="no">329</span><span class="tx">    });</span></div>
+<div class="cl" data-k="wh:330"><span class="no">330</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:331"><span class="no">331</span><span class="tx">    <span class="t-c">// Map Persona inquiry status to our verification status</span></span></div>
+<div class="cl" data-k="wh:332"><span class="no">332</span><span class="tx">    <span class="t-k">let</span> verificationStatus: VerificationStatus;</span></div>
+<div class="cl" data-k="wh:333"><span class="no">333</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:334"><span class="no">334</span><span class="tx">    <span class="t-c">// Handle event-based status mapping</span></span></div>
+<div class="cl" data-k="wh:335"><span class="no">335</span><span class="tx">    <span class="t-k">if</span> (eventName === <span class="t-s">&quot;inquiry.approved&quot;</span>) {</span></div>
+<div class="cl" data-k="wh:336"><span class="no">336</span><span class="tx">      verificationStatus = <span class="t-s">&quot;completed&quot;</span>;</span></div>
+<div class="cl" data-k="wh:337"><span class="no">337</span><span class="tx">    } <span class="t-k">else</span> <span class="t-k">if</span> (</span></div>
+<div class="cl" data-k="wh:338"><span class="no">338</span><span class="tx">      eventName === <span class="t-s">&quot;inquiry.declined&quot;</span> ||</span></div>
+<div class="cl" data-k="wh:339"><span class="no">339</span><span class="tx">      eventName === <span class="t-s">&quot;inquiry.failed&quot;</span></span></div>
+<div class="cl" data-k="wh:340"><span class="no">340</span><span class="tx">    ) {</span></div>
+<div class="cl" data-k="wh:341"><span class="no">341</span><span class="tx">      verificationStatus = <span class="t-s">&quot;failed&quot;</span>;</span></div>
+<div class="cl" data-k="wh:342"><span class="no">342</span><span class="tx">    } <span class="t-k">else</span> <span class="t-k">if</span> (eventName === <span class="t-s">&quot;inquiry.needs-review&quot;</span>) {</span></div>
+<div class="cl" data-k="wh:343"><span class="no">343</span><span class="tx">      verificationStatus = <span class="t-s">&quot;needs_review&quot;</span>;</span></div>
+<div class="cl" data-k="wh:344"><span class="no">344</span><span class="tx">    } <span class="t-k">else</span> <span class="t-k">if</span> (inquiryStatus) {</span></div>
+<div class="cl" data-k="wh:345"><span class="no">345</span><span class="tx">      <span class="t-c">// Fallback to status attribute</span></span></div>
+<div class="cl" data-k="wh:346"><span class="no">346</span><span class="tx">      verificationStatus = mapPersonaStatusToVerificationStatus(inquiryStatus);</span></div>
+<div class="cl" data-k="wh:347"><span class="no">347</span><span class="tx">    } <span class="t-k">else</span> {</span></div>
+<div class="cl" data-k="wh:348"><span class="no">348</span><span class="tx">      verificationStatus = <span class="t-s">&quot;pending&quot;</span>;</span></div>
+<div class="cl" data-k="wh:349"><span class="no">349</span><span class="tx">    }</span></div>
+<div class="cl" data-k="wh:350"><span class="no">350</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:351"><span class="no">351</span><span class="tx">    <span class="t-c">// Extract name fields from Persona inquiry data</span></span></div>
+<div class="cl" data-k="wh:352"><span class="no">352</span><span class="tx">    <span class="t-k">const</span> fields = inquiryData.attributes?.fields;</span></div>
+<div class="cl" data-k="wh:353"><span class="no">353</span><span class="tx">    <span class="t-k">const</span> legalFirstName = fields?.[<span class="t-s">&quot;name_first&quot;</span>]?.value; <span class="t-c">// Keep original (all caps)</span></span></div>
+<div class="cl" data-k="wh:354"><span class="no">354</span><span class="tx">    <span class="t-k">const</span> legalLastName = fields?.[<span class="t-s">&quot;name_last&quot;</span>]?.value; <span class="t-c">// Keep original (all caps)</span></span></div>
+<div class="cl" data-k="wh:355"><span class="no">355</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:356"><span class="no">356</span><span class="tx">    <span class="t-c">// Apply smart capitalization for display names</span></span></div>
+<div class="cl" data-k="wh:357"><span class="no">357</span><span class="tx">    <span class="t-k">const</span> displayFirstName = legalFirstName</span></div>
+<div class="cl" data-k="wh:358"><span class="no">358</span><span class="tx">      ? smartCapitalizeName(legalFirstName)</span></div>
+<div class="cl" data-k="wh:359"><span class="no">359</span><span class="tx">      : <span class="t-k">null</span>;</span></div>
+<div class="cl" data-k="wh:360"><span class="no">360</span><span class="tx">    <span class="t-k">const</span> displayLastName = legalLastName</span></div>
+<div class="cl" data-k="wh:361"><span class="no">361</span><span class="tx">      ? smartCapitalizeName(legalLastName)</span></div>
+<div class="cl" data-k="wh:362"><span class="no">362</span><span class="tx">      : <span class="t-k">null</span>;</span></div>
+<div class="cl" data-k="wh:363"><span class="no">363</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:364"><span class="no">364</span><span class="tx">    console.log(<span class="t-s">&quot;[PERSONA_WEBHOOK] Extracted names:&quot;</span>, {</span></div>
+<div class="cl" data-k="wh:365"><span class="no">365</span><span class="tx">      legal: { legalFirstName, legalLastName },</span></div>
+<div class="cl" data-k="wh:366"><span class="no">366</span><span class="tx">      display: { displayFirstName, displayLastName },</span></div>
+<div class="cl" data-k="wh:367"><span class="no">367</span><span class="tx">    });</span></div>
+<div class="cl" data-k="wh:368"><span class="no">368</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:369"><span class="no">369</span><span class="tx">    <span class="t-c">// Extract failure reasons if verification failed</span></span></div>
+<div class="cl" data-k="wh:370"><span class="no">370</span><span class="tx">    <span class="t-k">const</span> failureReasons = inquiryData.attributes?.[<span class="t-s">&quot;failure-reasons&quot;</span>];</span></div>
+<div class="cl" data-k="wh:371"><span class="no">371</span><span class="tx">    <span class="t-k">const</span> failureReason =</span></div>
+<div class="cl" data-k="wh:372"><span class="no">372</span><span class="tx">      failureReasons &amp;&amp; failureReasons.length &gt; <span class="t-n">0</span></span></div>
+<div class="cl" data-k="wh:373"><span class="no">373</span><span class="tx">        ? failureReasons.join(<span class="t-s">&quot;, &quot;</span>)</span></div>
+<div class="cl" data-k="wh:374"><span class="no">374</span><span class="tx">        : <span class="t-k">null</span>;</span></div>
+<div class="cl" data-k="wh:375"><span class="no">375</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:376"><span class="no">376</span><span class="tx">    <span class="t-c">// Prepare update data</span></span></div>
+<div class="cl" data-k="wh:377"><span class="no">377</span><span class="tx">    <span class="t-k">const</span> updateData: ProfileUpdate = {</span></div>
+<div class="cl" data-k="wh:378"><span class="no">378</span><span class="tx">      id_verification_status: verificationStatus,</span></div>
+<div class="cl" data-k="wh:379"><span class="no">379</span><span class="tx">    };</span></div>
+<div class="cl" data-k="wh:380"><span class="no">380</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:381"><span class="no">381</span><span class="tx">    <span class="t-c">// Store legal names (immutable, from ID)</span></span></div>
+<div class="cl" data-k="wh:382"><span class="no">382</span><span class="tx">    <span class="t-k">if</span> (legalFirstName) updateData.legal_first_name = legalFirstName;</span></div>
+<div class="cl" data-k="wh:383"><span class="no">383</span><span class="tx">    <span class="t-k">if</span> (legalLastName) updateData.legal_last_name = legalLastName;</span></div>
+<div class="cl" data-k="wh:384"><span class="no">384</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:385"><span class="no">385</span><span class="tx">    <span class="t-c">// Set display names with smart capitalization (user can change later in confirm-name step)</span></span></div>
+<div class="cl" data-k="wh:386"><span class="no">386</span><span class="tx">    <span class="t-k">if</span> (displayFirstName) updateData.first_name = displayFirstName;</span></div>
+<div class="cl" data-k="wh:387"><span class="no">387</span><span class="tx">    <span class="t-k">if</span> (displayLastName) updateData.last_name = displayLastName;</span></div>
+<div class="cl" data-k="wh:388"><span class="no">388</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:389"><span class="no">389</span><span class="tx">    <span class="t-c">// Store failure reason if verification failed</span></span></div>
+<div class="cl" data-k="wh:390"><span class="no">390</span><span class="tx">    <span class="t-k">if</span> (verificationStatus === <span class="t-s">&quot;failed&quot;</span> &amp;&amp; failureReason) {</span></div>
+<div class="cl" data-k="wh:391"><span class="no">391</span><span class="tx">      updateData.verification_failure_reason = failureReason;</span></div>
+<div class="cl" data-k="wh:392"><span class="no">392</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:393"><span class="no">393</span><span class="tx">      <span class="t-c">// Increment verification attempts on failure</span></span></div>
+<div class="cl" data-k="wh:394"><span class="no">394</span><span class="tx">      <span class="t-c">// Need to fetch current attempts first</span></span></div>
+<div class="cl" data-k="wh:395"><span class="no">395</span><span class="tx">      <span class="t-k">const</span> { data: currentProfile } = <span class="t-k">await</span> supabaseAdmin</span></div>
+<div class="cl" data-k="wh:396"><span class="no">396</span><span class="tx">        <span class="t-m">.from</span>(<span class="t-s">&quot;profiles&quot;</span>)</span></div>
+<div class="cl" data-k="wh:397"><span class="no">397</span><span class="tx">        <span class="t-m">.select</span>(<span class="t-s">&quot;verification_attempts&quot;</span>)</span></div>
+<div class="cl" data-k="wh:398"><span class="no">398</span><span class="tx">        <span class="t-m">.eq</span>(<span class="t-s">&quot;persona_inquiry_id&quot;</span>, inquiryId)</span></div>
+<div class="cl" data-k="wh:399"><span class="no">399</span><span class="tx">        <span class="t-m">.single</span>();</span></div>
+<div class="cl" data-k="wh:400"><span class="no">400</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:401"><span class="no">401</span><span class="tx">      <span class="t-k">const</span> currentAttempts = currentProfile?.verification_attempts || <span class="t-n">0</span>;</span></div>
+<div class="cl" data-k="wh:402"><span class="no">402</span><span class="tx">      updateData.verification_attempts = currentAttempts + <span class="t-n">1</span>;</span></div>
+<div class="cl" data-k="wh:403"><span class="no">403</span><span class="tx">    }</span></div>
+<div class="cl" data-k="wh:404"><span class="no">404</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:405"><span class="no">405</span><span class="tx">    <span class="t-k">const</span> context: VerificationContext = {</span></div>
+<div class="cl" data-k="wh:406"><span class="no">406</span><span class="tx">      supabase: supabaseAdmin, inquiryId, referenceId, eventName, updateData,</span></div>
+<div class="cl" data-k="wh:407"><span class="no">407</span><span class="tx">    };</span></div>
+<div class="cl" data-k="wh:408"><span class="no">408</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:409"><span class="no">409</span><span class="tx">    <span class="t-c">// Save every status to Supabase; only completed verification triggers</span></span></div>
+<div class="cl" data-k="wh:410"><span class="no">410</span><span class="tx">    <span class="t-c">// inspector lifecycle reconciliation.</span></span></div>
+<div class="cl" data-k="wh:411"><span class="no">411</span><span class="tx">    <span class="t-k">const</span> updateError = verificationStatus === <span class="t-s">&quot;completed&quot;</span></span></div>
+<div class="cl" data-k="wh:412"><span class="no">412</span><span class="tx">      ? <span class="t-k">await</span> handleCompletedVerification(context)</span></div>
+<div class="cl" data-k="wh:413"><span class="no">413</span><span class="tx">      : <span class="t-k">await</span> updateVerificationProfile(context);</span></div>
+<div class="cl" data-k="wh:414"><span class="no">414</span><span class="tx">    <span class="t-k">if</span> (updateError) <span class="t-k">return</span> updateError;</span></div>
+<div class="cl" data-k="wh:415"><span class="no">415</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:416"><span class="no">416</span><span class="tx">    <span class="t-c">// HubSpot account status is updated for terminal verification outcomes.</span></span></div>
+<div class="cl" data-k="wh:417"><span class="no">417</span><span class="tx">    <span class="t-c">// Pending is sent when the inquiry is created; review does not change it here.</span></span></div>
+<div class="cl" data-k="wh:418"><span class="no">418</span><span class="tx">    <span class="t-k">switch</span> (verificationStatus) {</span></div>
+<div class="cl" data-k="wh:419"><span class="no">419</span><span class="tx">      <span class="t-k">case</span> <span class="t-s">&quot;completed&quot;</span>:</span></div>
+<div class="cl" data-k="wh:420"><span class="no">420</span><span class="tx">        <span class="t-k">await</span> syncHubspotVerificationStatus(context, <span class="t-s">&quot;Verified&quot;</span>);</span></div>
+<div class="cl" data-k="wh:421"><span class="no">421</span><span class="tx">        <span class="t-k">break</span>;</span></div>
+<div class="cl" data-k="wh:422"><span class="no">422</span><span class="tx">      <span class="t-k">case</span> <span class="t-s">&quot;failed&quot;</span>:</span></div>
+<div class="cl" data-k="wh:423"><span class="no">423</span><span class="tx">        <span class="t-k">await</span> syncHubspotVerificationStatus(context, <span class="t-s">&quot;Failed Verification&quot;</span>);</span></div>
+<div class="cl" data-k="wh:424"><span class="no">424</span><span class="tx">        <span class="t-k">break</span>;</span></div>
+<div class="cl" data-k="wh:425"><span class="no">425</span><span class="tx">      <span class="t-k">case</span> <span class="t-s">&quot;pending&quot;</span>:</span></div>
+<div class="cl" data-k="wh:426"><span class="no">426</span><span class="tx">      <span class="t-k">case</span> <span class="t-s">&quot;needs_review&quot;</span>:</span></div>
+<div class="cl" data-k="wh:427"><span class="no">427</span><span class="tx">        <span class="t-k">break</span>;</span></div>
+<div class="cl" data-k="wh:428"><span class="no">428</span><span class="tx">    }</span></div>
+<div class="cl" data-k="wh:429"><span class="no">429</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:430"><span class="no">430</span><span class="tx">    <span class="t-c">// Return 200 to acknowledge receipt</span></span></div>
+<div class="cl" data-k="wh:431"><span class="no">431</span><span class="tx">    <span class="t-k">return</span> NextResponse.json({</span></div>
+<div class="cl" data-k="wh:432"><span class="no">432</span><span class="tx">      received: <span class="t-k">true</span>,</span></div>
+<div class="cl" data-k="wh:433"><span class="no">433</span><span class="tx">      inquiryId,</span></div>
+<div class="cl" data-k="wh:434"><span class="no">434</span><span class="tx">      status: verificationStatus,</span></div>
+<div class="cl" data-k="wh:435"><span class="no">435</span><span class="tx">    });</span></div>
+<div class="cl" data-k="wh:436"><span class="no">436</span><span class="tx">  } <span class="t-k">catch</span> (error) {</span></div>
+<div class="cl" data-k="wh:437"><span class="no">437</span><span class="tx">    console.error(<span class="t-s">&quot;[PERSONA_WEBHOOK] Unexpected error:&quot;</span>, error);</span></div>
+<div class="cl" data-k="wh:438"><span class="no">438</span><span class="tx">    <span class="t-c">// Log full stack trace for debugging on Vercel</span></span></div>
+<div class="cl" data-k="wh:439"><span class="no">439</span><span class="tx">    <span class="t-k">if</span> (error <span class="t-k">instanceof</span> Error) {</span></div>
+<div class="cl" data-k="wh:440"><span class="no">440</span><span class="tx">      console.error(<span class="t-s">&quot;[PERSONA_WEBHOOK] Stack:&quot;</span>, error.stack);</span></div>
+<div class="cl" data-k="wh:441"><span class="no">441</span><span class="tx">    }</span></div>
+<div class="cl" data-k="wh:442"><span class="no">442</span><span class="tx">    <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="wh:443"><span class="no">443</span><span class="tx">      { error: <span class="t-s">&quot;Internal server error&quot;</span> },</span></div>
+<div class="cl" data-k="wh:444"><span class="no">444</span><span class="tx">      { status: <span class="t-n">500</span> },</span></div>
+<div class="cl" data-k="wh:445"><span class="no">445</span><span class="tx">    );</span></div>
+<div class="cl" data-k="wh:446"><span class="no">446</span><span class="tx">  }</span></div>
+<div class="cl" data-k="wh:447"><span class="no">447</span><span class="tx">}</span></div></div></div>
+    <div class="flowcol"><ol class="flow"><li class="step k-gate">
+  <button type="button" class="box" data-hl="wh:252-272">
+    <span class="tag">Check</span>
+    <span class="q">Webhook secret configured?</span>
+    <code class="sb">PERSONA_WEBHOOK_SECRET</code>
+    <p class="note">Supabase and the name helper are imported inside the handler so a missing env var can't crash the module.</p>
+  </button>
+  <div class="fail"><span class="st">500</span> secret not configured</div>
+</li><li class="step k-gate">
+  <button type="button" class="box" data-hl="wh:46-108,wh:274-281">
+    <span class="tag">Check</span>
+    <span class="q">Does the persona-signature header match an HMAC of timestamp + body?</span>
+    <code class="sb">t=…,v1=…  →  hmac_sha256(secret, `${t}.${rawBody}`) timing-safe compared to each v1</code>
+    
+  </button>
+  <div class="fail"><span class="st">401</span> invalid signature</div>
+</li><li class="step k-gate">
+  <button type="button" class="box" data-hl="wh:286-322">
+    <span class="tag">Check</span>
+    <span class="q">Parse the event: name, inquiry ID, status, reference ID</span>
+    
+    
+  </button>
+  <div class="fail"><span class="st">400</span> bad JSON or missing fields</div>
+</li><li class="step k-gate">
+  <button type="button" class="box" data-hl="wh:111-127,wh:332-349">
+    <span class="tag">Map</span>
+    <span class="q">Event to status</span>
+    <code class="sb">approved → completed · declined/failed → failed · needs-review → needs_review · else from inquiry status (completed → completed)</code>
+    
+  </button>
+  
+</li><li class="step k-gate">
+  <button type="button" class="box" data-hl="wh:352-387">
+    <span class="tag">Names</span>
+    <span class="q">Keep Persona's name as the legal name. A tidied copy becomes the display name</span>
+    <code class="sb">legal_first_name = fields.name_first (as read) · first_name = smartCapitalizeName(…)</code>
+    
+  </button>
+  
+</li><li class="step k-gate">
+  <button type="button" class="box" data-hl="wh:389-403,wh:212-218">
+    <span class="tag">Attempts</span>
+    <span class="q">Failed with a reason: store it and add one attempt. Completed: clear both, and send them to confirm-name</span>
+    <code class="sb">completed → verification_attempts: 0, onboarding_completed: false</code>
+    
+  </button>
+  
+</li><li class="step k-write">
+  <button type="button" class="box" data-hl="wh:405-414,wh:150-173">
+    <span class="tag">Supabase write</span>
+    <span class="q">Update the profile with this inquiry ID</span>
+    <code class="sb">profiles.update(updateData).eq(&quot;persona_inquiry_id&quot;, inquiryId)</code>
+    <p class="note"><b>updateVerificationProfile</b> falls back to the profile ID (Persona&#x27;s reference ID) when there is no inquiry ID. A completed check goes through <b>handleCompletedVerification</b>, which saves the same update first.</p>
+  </button>
+  
+</li><li class="step k-side">
+  <button type="button" class="box" data-hl="wh:220-237">
+    <span class="tag">Lifecycle</span>
+    <span class="q">Completed only: create referral codes and update the HubSpot journey</span>
+    <code class="sb">syncInspectorLifecycle(verifiedProfile.id)</code>
+    <p class="note">Since Nov 24, 2026. A newly verified inspector who already meets the other portal requirements gets a referral code here (see Automatic inspector referral codes). If code creation throws, the webhook answers 500 and Persona retries it.</p>
+  </button>
+  
+</li><li class="step k-side">
+  <button type="button" class="box" data-hl="wh:416-428,wh:175-210">
+    <span class="tag">HubSpot</span>
+    <span class="q">Set the HubSpot account status to Verified or Failed Verification</span>
+    <code class="sb">updateHubspotAccountCreationStatus(email, status)</code>
+    <p class="note">Looks up the email by inquiry ID, then by profile ID. Errors are logged and do not fail the webhook. Pending and needs-review leave the status alone.</p>
+  </button>
+  
+</li><li class="step k-done">
+  <button type="button" class="box" data-hl="wh:430-435,wh:240-250">
+    <span class="tag">Result</span>
+    <span class="q">200 with the status. A GET on the same URL is a health check</span>
+    
+    
+  </button>
+  
+</li></ol></div>
+  </div>
+  <div class="incode"><b>In the code</b>The signature includes a timestamp, but the route never checks how old it is, so a captured webhook could be replayed later. Replaying a real event mostly re-applies the same status.</div><div class="incode"><b>In the code</b>An <code>inquiry.completed</code> event (the user finished the flow) falls through to the status map, where <code>completed</code> means verified. If the Persona template has a separate review/approval step, this marks users verified before it.</div><div class="incode"><b>In the code</b>The update matches on <code>persona_inquiry_id</code> only. Events for an older inquiry the user has since replaced update nothing, and the route still answers 200. The <code>reference-id</code> fallback can't run, because a missing inquiry ID is rejected earlier.</div><div class="incode"><b>In the code</b>Every webhook overwrites <code>first_name</code> and <code>last_name</code> with Persona's reading, so a display name the user changed is reset if Persona sends another event for the same inquiry.</div><div class="incode"><b>In the code</b>The GET health check is public and says which secrets are configured (as booleans).</div>
+</section>
+<section class="panel" id="poll">
+  <header class="ph">
+    <span class="num">Polling + route guard · GET /api/verification/status · useVerificationCheck</span>
+    <h3>Polling for the result, and where verification is enforced</h3>
+    <p class="lede">While the popup is open the page polls a tiny status route every 3 seconds. Elsewhere, <b>ProtectedRoute</b> uses <b>useVerificationCheck</b> to keep unverified inspectors out of the inspector portal pages.</p>
+    <div class="files"><span>Files</span><ul><li><code>app/api/verification/status/route.ts</code></li><li><code>app/onboarding/verify-identity/page.tsx</code></li><li><code>lib/hooks/useVerificationCheck.ts</code></li><li><code>components/context/ProtectedRoute.tsx</code></li></ul></div>
+    
+    <a class="totop" href="index.html#index">↑ Index</a>
+  </header>
+  <div class="split">
+    <div class="codecol"><div class="code" tabindex="0" aria-label="Source code for Polling for the result, and where verification is enforced"><div class="file">app/api/verification/status/route.ts</div>
+<div class="cl" data-k="st:18"><span class="no">18</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> GET(request: NextRequest) {</span></div>
+<div class="cl" data-k="st:19"><span class="no">19</span><span class="tx">  <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="st:20"><span class="no">20</span><span class="tx">    <span class="t-c">// Authenticate request</span></span></div>
+<div class="cl" data-k="st:21"><span class="no">21</span><span class="tx">    <span class="t-k">const</span> auth = <span class="t-k">await</span> authenticateApiRequest(request);</span></div>
+<div class="cl" data-k="st:22"><span class="no">22</span><span class="tx">    <span class="t-k">if</span> (!auth.success) <span class="t-k">return</span> auth.response;</span></div>
+<div class="cl" data-k="st:23"><span class="no">23</span><span class="tx"> </span></div>
+<div class="cl" data-k="st:24"><span class="no">24</span><span class="tx">    <span class="t-k">const</span> { user } = auth;</span></div>
+<div class="cl" data-k="st:25"><span class="no">25</span><span class="tx"> </span></div>
+<div class="cl" data-k="st:26"><span class="no">26</span><span class="tx">    <span class="t-c">// Get user&#x27;s verification status</span></span></div>
+<div class="cl" data-k="st:27"><span class="no">27</span><span class="tx">    <span class="t-k">const</span> { data: profile, error } = <span class="t-k">await</span> supabaseAdmin</span></div>
+<div class="cl" data-k="st:28"><span class="no">28</span><span class="tx">      <span class="t-m">.from</span>(<span class="t-s">&quot;profiles&quot;</span>)</span></div>
+<div class="cl" data-k="st:29"><span class="no">29</span><span class="tx">      <span class="t-m">.select</span>(<span class="t-s">&quot;id_verification_status, persona_inquiry_id&quot;</span>)</span></div>
+<div class="cl" data-k="st:30"><span class="no">30</span><span class="tx">      <span class="t-m">.eq</span>(<span class="t-s">&quot;id&quot;</span>, user.id)</span></div>
+<div class="cl" data-k="st:31"><span class="no">31</span><span class="tx">      <span class="t-m">.single</span>();</span></div>
+<div class="cl" data-k="st:32"><span class="no">32</span><span class="tx"> </span></div>
+<div class="cl" data-k="st:33"><span class="no">33</span><span class="tx">    <span class="t-k">if</span> (error) {</span></div>
+<div class="cl" data-k="st:34"><span class="no">34</span><span class="tx">      console.error(<span class="t-s">&quot;[VERIFICATION_STATUS] Error fetching profile:&quot;</span>, error);</span></div>
+<div class="cl" data-k="st:35"><span class="no">35</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="st:36"><span class="no">36</span><span class="tx">        { error: <span class="t-s">&quot;Failed to fetch verification status&quot;</span> },</span></div>
+<div class="cl" data-k="st:37"><span class="no">37</span><span class="tx">        { status: <span class="t-n">500</span> },</span></div>
+<div class="cl" data-k="st:38"><span class="no">38</span><span class="tx">      );</span></div>
+<div class="cl" data-k="st:39"><span class="no">39</span><span class="tx">    }</span></div>
+<div class="cl" data-k="st:40"><span class="no">40</span><span class="tx"> </span></div>
+<div class="cl" data-k="st:41"><span class="no">41</span><span class="tx">    <span class="t-k">return</span> NextResponse.json({</span></div>
+<div class="cl" data-k="st:42"><span class="no">42</span><span class="tx">      status: profile.id_verification_status || <span class="t-s">&quot;not_started&quot;</span>,</span></div>
+<div class="cl" data-k="st:43"><span class="no">43</span><span class="tx">      inquiryId: profile.persona_inquiry_id || <span class="t-k">null</span>,</span></div>
+<div class="cl" data-k="st:44"><span class="no">44</span><span class="tx">    });</span></div>
+<div class="cl" data-k="st:45"><span class="no">45</span><span class="tx">  } <span class="t-k">catch</span> (error) {</span></div>
+<div class="cl" data-k="st:46"><span class="no">46</span><span class="tx">    console.error(<span class="t-s">&quot;[VERIFICATION_STATUS] Unexpected error:&quot;</span>, error);</span></div>
+<div class="cl" data-k="st:47"><span class="no">47</span><span class="tx">    <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="st:48"><span class="no">48</span><span class="tx">      { error: <span class="t-s">&quot;Internal server error&quot;</span> },</span></div>
+<div class="cl" data-k="st:49"><span class="no">49</span><span class="tx">      { status: <span class="t-n">500</span> },</span></div>
+<div class="cl" data-k="st:50"><span class="no">50</span><span class="tx">    );</span></div>
+<div class="cl" data-k="st:51"><span class="no">51</span><span class="tx">  }</span></div>
+<div class="cl" data-k="st:52"><span class="no">52</span><span class="tx">}</span></div>
+<div class="file">app/onboarding/verify-identity/page.tsx</div>
+<div class="cl" data-k="vi:47"><span class="no">47</span><span class="tx">  <span class="t-c">// Poll verification status when in verifying state</span></span></div>
+<div class="cl" data-k="vi:48"><span class="no">48</span><span class="tx">  <span class="t-k">const</span> { data: verificationData } = useVerificationStatus({</span></div>
+<div class="cl" data-k="vi:49"><span class="no">49</span><span class="tx">    enabled: status === <span class="t-s">&quot;verifying&quot;</span>,</span></div>
+<div class="cl" data-k="vi:50"><span class="no">50</span><span class="tx">    refetchInterval: status === <span class="t-s">&quot;verifying&quot;</span> ? <span class="t-n">3000</span> : <span class="t-k">undefined</span>,</span></div>
+<div class="cl" data-k="vi:51"><span class="no">51</span><span class="tx">  });</span></div>
+<div class="cl" data-k="vi:52"><span class="no">52</span><span class="tx"> </span></div>
+<div class="cl" data-k="vi:53"><span class="no">53</span><span class="tx">  <span class="t-c">// Redirect already-verified users</span></span></div>
+<div class="cl" data-k="vi:54"><span class="no">54</span><span class="tx">  useEffect(() =&gt; {</span></div>
+<div class="cl" data-k="vi:55"><span class="no">55</span><span class="tx">    <span class="t-k">if</span> (!user) {</span></div>
+<div class="cl" data-k="vi:56"><span class="no">56</span><span class="tx">      router.push(<span class="t-s">&quot;/login&quot;</span>);</span></div>
+<div class="cl" data-k="vi:57"><span class="no">57</span><span class="tx">      <span class="t-k">return</span>;</span></div>
+<div class="cl" data-k="vi:58"><span class="no">58</span><span class="tx">    }</span></div>
+<div class="cl" data-k="vi:59"><span class="no">59</span><span class="tx"> </span></div>
+<div class="cl" data-k="vi:60"><span class="no">60</span><span class="tx">    <span class="t-k">if</span> (!profile || isLoadingProfile) <span class="t-k">return</span>;</span></div>
+<div class="cl" data-k="vi:61"><span class="no">61</span><span class="tx"> </span></div>
+<div class="cl" data-k="vi:62"><span class="no">62</span><span class="tx">    <span class="t-k">if</span> (profile.id_verification_status === <span class="t-s">&quot;completed&quot;</span>) {</span></div>
+<div class="cl" data-k="vi:63"><span class="no">63</span><span class="tx">      toast.success(<span class="t-s">&quot;You&#x27;re already verified!&quot;</span>);</span></div>
+<div class="cl" data-k="vi:64"><span class="no">64</span><span class="tx">      router.push(<span class="t-s">&quot;/onboarding/confirm-name&quot;</span>);</span></div>
+<div class="cl" data-k="vi:65"><span class="no">65</span><span class="tx">    }</span></div>
+<div class="cl" data-k="vi:66"><span class="no">66</span><span class="tx">  }, [user, profile, isLoadingProfile, router]);</span></div>
+<div class="cl" data-k="vi:67"><span class="no">67</span><span class="tx"> </span></div>
+<div class="cl" data-k="vi:68"><span class="no">68</span><span class="tx">  <span class="t-c">// Handle verification status changes from polling</span></span></div>
+<div class="cl" data-k="vi:69"><span class="no">69</span><span class="tx">  useEffect(() =&gt; {</span></div>
+<div class="cl" data-k="vi:70"><span class="no">70</span><span class="tx">    <span class="t-k">if</span> (!verificationData || status !== <span class="t-s">&quot;verifying&quot;</span>) <span class="t-k">return</span>;</span></div>
+<div class="cl" data-k="vi:71"><span class="no">71</span><span class="tx"> </span></div>
+<div class="cl" data-k="vi:72"><span class="no">72</span><span class="tx">    <span class="t-k">if</span> (verificationData.status === <span class="t-s">&quot;completed&quot;</span>) {</span></div>
+<div class="cl" data-k="vi:73"><span class="no">73</span><span class="tx">      setStatus(<span class="t-s">&quot;completed&quot;</span>);</span></div>
+<div class="cl" data-k="vi:74"><span class="no">74</span><span class="tx">      toast.success(<span class="t-s">&quot;🎉 Identity verified successfully!&quot;</span>);</span></div>
+<div class="cl" data-k="vi:75"><span class="no">75</span><span class="tx"> </span></div>
+<div class="cl" data-k="vi:76"><span class="no">76</span><span class="tx">    } <span class="t-k">else</span> <span class="t-k">if</span> (verificationData.status === <span class="t-s">&quot;failed&quot;</span>) {</span></div>
+<div class="cl" data-k="vi:77"><span class="no">77</span><span class="tx">      setStatus(<span class="t-s">&quot;failed&quot;</span>);</span></div>
+<div class="cl" data-k="vi:78"><span class="no">78</span><span class="tx">      toast.error(<span class="t-s">&quot;Verification failed. Please try again.&quot;</span>);</span></div>
+<div class="cl" data-k="vi:79"><span class="no">79</span><span class="tx">    }</span></div>
+<div class="cl" data-k="vi:80"><span class="no">80</span><span class="tx">  }, [verificationData, status, router]);</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="vi:336"><span class="no">336</span><span class="tx">            {status === <span class="t-s">&quot;failed&quot;</span> &amp;&amp; (</span></div>
+<div class="cl" data-k="vi:337"><span class="no">337</span><span class="tx">              &lt;div className=<span class="t-s">&quot;space-y-4&quot;</span>&gt;</span></div>
+<div class="cl" data-k="vi:338"><span class="no">338</span><span class="tx">                &lt;div className=<span class="t-s">&quot;flex flex-col items-center gap-3 py-8 text-red-600&quot;</span>&gt;</span></div>
+<div class="cl" data-k="vi:339"><span class="no">339</span><span class="tx">                  &lt;XCircle className=<span class="t-s">&quot;h-16 w-16&quot;</span> /&gt;</span></div>
+<div class="cl" data-k="vi:340"><span class="no">340</span><span class="tx">                  &lt;p className=<span class="t-s">&quot;font-semibold text-lg&quot;</span>&gt;Verification Failed&lt;/p&gt;</span></div>
+<div class="cl" data-k="vi:341"><span class="no">341</span><span class="tx">                  {profile?.verification_failure_reason &amp;&amp; (</span></div>
+<div class="cl" data-k="vi:342"><span class="no">342</span><span class="tx">                    &lt;div className=<span class="t-s">&quot;bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-900 rounded-lg p-4 max-w-md&quot;</span>&gt;</span></div>
+<div class="cl" data-k="vi:343"><span class="no">343</span><span class="tx">                      &lt;p className=<span class="t-s">&quot;text-sm text-red-900 dark:text-red-200&quot;</span>&gt;</span></div>
+<div class="cl" data-k="vi:344"><span class="no">344</span><span class="tx">                        &lt;strong&gt;Reason:&lt;/strong&gt;{<span class="t-s">&quot; &quot;</span>}</span></div>
+<div class="cl" data-k="vi:345"><span class="no">345</span><span class="tx">                        {profile.verification_failure_reason}</span></div>
+<div class="cl" data-k="vi:346"><span class="no">346</span><span class="tx">                      &lt;/p&gt;</span></div>
+<div class="cl" data-k="vi:347"><span class="no">347</span><span class="tx">                    &lt;/div&gt;</span></div>
+<div class="cl" data-k="vi:348"><span class="no">348</span><span class="tx">                  )}</span></div>
+<div class="cl" data-k="vi:349"><span class="no">349</span><span class="tx">                  {profile &amp;&amp; (profile.verification_attempts || <span class="t-n">0</span>) &gt;= <span class="t-n">3</span> ? (</span></div>
+<div class="cl" data-k="vi:350"><span class="no">350</span><span class="tx">                    &lt;div className=<span class="t-s">&quot;bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 rounded-lg p-4 max-w-md&quot;</span>&gt;</span></div>
+<div class="cl" data-k="vi:351"><span class="no">351</span><span class="tx">                      &lt;p className=<span class="t-s">&quot;text-sm text-amber-900 dark:text-amber-200 text-center&quot;</span>&gt;</span></div>
+<div class="cl" data-k="vi:352"><span class="no">352</span><span class="tx">                        &lt;strong&gt;Maximum attempts reached.&lt;/strong&gt; You have</span></div>
+<div class="cl" data-k="vi:353"><span class="no">353</span><span class="tx">                        exceeded the limit <span class="t-k">of</span> <span class="t-n">3</span> verification attempts. Please</span></div>
+<div class="cl" data-k="vi:354"><span class="no">354</span><span class="tx">                        contact our support team <span class="t-k">for</span> assistance.</span></div>
+<div class="cl" data-k="vi:355"><span class="no">355</span><span class="tx">                      &lt;/p&gt;</span></div>
+<div class="cl" data-k="vi:356"><span class="no">356</span><span class="tx">                    &lt;/div&gt;</span></div>
+<div class="cl" data-k="vi:357"><span class="no">357</span><span class="tx">                  ) : (</span></div>
+<div class="cl" data-k="vi:358"><span class="no">358</span><span class="tx">                    &lt;p className=<span class="t-s">&quot;text-sm text-muted-foreground text-center max-w-md&quot;</span>&gt;</span></div>
+<div class="cl" data-k="vi:359"><span class="no">359</span><span class="tx">                      Please <span class="t-k">try</span> again with a clear photo <span class="t-k">of</span> your ID. You have{<span class="t-s">&quot; &quot;</span>}</span></div>
+<div class="cl" data-k="vi:360"><span class="no">360</span><span class="tx">                      {<span class="t-n">3</span> - (profile?.verification_attempts || <span class="t-n">0</span>)} attempt(s)</span></div>
+<div class="cl" data-k="vi:361"><span class="no">361</span><span class="tx">                      remaining. If you <span class="t-k">continue</span> to experience issues, contact</span></div>
+<div class="cl" data-k="vi:362"><span class="no">362</span><span class="tx">                      our support team at{<span class="t-s">&quot; &quot;</span>}</span></div>
+<div class="cl" data-k="vi:363"><span class="no">363</span><span class="tx">                      &lt;a</span></div>
+<div class="cl" data-k="vi:364"><span class="no">364</span><span class="tx">                        href=<span class="t-s">&quot;mailto:support@guestguard.com&quot;</span></span></div>
+<div class="cl" data-k="vi:365"><span class="no">365</span><span class="tx">                        className=<span class="t-s">&quot;text-primary underline hover:text-primary/80&quot;</span></span></div>
+<div class="cl" data-k="vi:366"><span class="no">366</span><span class="tx">                      &gt;</span></div>
+<div class="cl" data-k="vi:367"><span class="no">367</span><span class="tx">                        support@guestguard.com</span></div>
+<div class="cl" data-k="vi:368"><span class="no">368</span><span class="tx">                      &lt;/a&gt;</span></div>
+<div class="cl" data-k="vi:369"><span class="no">369</span><span class="tx">                    &lt;/p&gt;</span></div>
+<div class="cl" data-k="vi:370"><span class="no">370</span><span class="tx">                  )}</span></div>
+<div class="cl" data-k="vi:371"><span class="no">371</span><span class="tx">                &lt;/div&gt;</span></div>
+<div class="cl" data-k="vi:372"><span class="no">372</span><span class="tx">                {profile &amp;&amp; (profile.verification_attempts || <span class="t-n">0</span>) &lt; <span class="t-n">3</span> ? (</span></div>
+<div class="cl" data-k="vi:373"><span class="no">373</span><span class="tx">                  &lt;&gt;</span></div>
+<div class="cl" data-k="vi:374"><span class="no">374</span><span class="tx">                    &lt;Button onClick={startVerification} className=<span class="t-s">&quot;w-full&quot;</span>&gt;</span></div>
+<div class="cl" data-k="vi:375"><span class="no">375</span><span class="tx">                      Try Again</span></div>
+<div class="cl" data-k="vi:376"><span class="no">376</span><span class="tx">                    &lt;/Button&gt;</span></div>
+<div class="cl" data-k="vi:377"><span class="no">377</span><span class="tx">                    &lt;Button</span></div>
+<div class="cl" data-k="vi:378"><span class="no">378</span><span class="tx">                      onClick={handleSkipForNow}</span></div>
+<div class="cl" data-k="vi:379"><span class="no">379</span><span class="tx">                      variant=<span class="t-s">&quot;outline&quot;</span></span></div>
+<div class="file">lib/hooks/useVerificationCheck.ts</div>
+<div class="cl" data-k="uv:40"><span class="no">40</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> useVerificationCheck({</span></div>
+<div class="cl" data-k="uv:41"><span class="no">41</span><span class="tx">  userId,</span></div>
+<div class="cl" data-k="uv:42"><span class="no">42</span><span class="tx">  requiredRole,</span></div>
+<div class="cl" data-k="uv:43"><span class="no">43</span><span class="tx">  redirectOnFail = <span class="t-k">true</span>,</span></div>
+<div class="cl" data-k="uv:44"><span class="no">44</span><span class="tx">}: VerificationCheckOptions): VerificationCheckResult {</span></div>
+<div class="cl" data-k="uv:45"><span class="no">45</span><span class="tx">  <span class="t-k">const</span> router = useRouter();</span></div>
+<div class="cl" data-k="uv:46"><span class="no">46</span><span class="tx">  <span class="t-k">const</span> { data: userProfile, isLoading } = useUserProfile(userId || <span class="t-s">&quot;&quot;</span>);</span></div>
+<div class="cl" data-k="uv:47"><span class="no">47</span><span class="tx"> </span></div>
+<div class="cl" data-k="uv:48"><span class="no">48</span><span class="tx">  <span class="t-c">// Check individual requirements to determine which onboarding step is needed</span></span></div>
+<div class="cl" data-k="uv:49"><span class="no">49</span><span class="tx">  <span class="t-k">const</span> hasRole = hasRoleSelected(userProfile, requiredRole);</span></div>
+<div class="cl" data-k="uv:50"><span class="no">50</span><span class="tx">  <span class="t-k">const</span> verificationStatus = userProfile?.id_verification_status;</span></div>
+<div class="cl" data-k="uv:51"><span class="no">51</span><span class="tx">  <span class="t-k">const</span> isVerified = ROLES_REQUIRING_VERIFICATION.includes(requiredRole)</span></div>
+<div class="cl" data-k="uv:52"><span class="no">52</span><span class="tx">    ? verificationStatus === <span class="t-s">&quot;completed&quot;</span></span></div>
+<div class="cl" data-k="uv:53"><span class="no">53</span><span class="tx">    : <span class="t-k">true</span>;</span></div>
+<div class="cl" data-k="uv:54"><span class="no">54</span><span class="tx"> </span></div>
+<div class="cl" data-k="uv:55"><span class="no">55</span><span class="tx">  <span class="t-k">const</span> needsRoleSelection = !hasRole;</span></div>
+<div class="cl" data-k="uv:56"><span class="no">56</span><span class="tx">  <span class="t-k">const</span> needsVerification = hasRole &amp;&amp; !isVerified;</span></div>
+<div class="cl" data-k="uv:57"><span class="no">57</span><span class="tx">  <span class="t-c">// Only flag needsOnboarding when role + verification requirements are already satisfied,</span></span></div>
+<div class="cl" data-k="uv:58"><span class="no">58</span><span class="tx">  <span class="t-c">// so the access-denied UI never stacks multiple sections at once.</span></span></div>
+<div class="cl" data-k="uv:59"><span class="no">59</span><span class="tx">  <span class="t-k">const</span> needsOnboarding =</span></div>
+<div class="cl" data-k="uv:60"><span class="no">60</span><span class="tx">    !isLoading &amp;&amp;</span></div>
+<div class="cl" data-k="uv:61"><span class="no">61</span><span class="tx">    !!userProfile &amp;&amp;</span></div>
+<div class="cl" data-k="uv:62"><span class="no">62</span><span class="tx">    !userProfile.onboarding_completed &amp;&amp;</span></div>
+<div class="cl" data-k="uv:63"><span class="no">63</span><span class="tx">    !needsRoleSelection &amp;&amp;</span></div>
+<div class="cl" data-k="uv:64"><span class="no">64</span><span class="tx">    !needsVerification;</span></div>
+<div class="cl" data-k="uv:65"><span class="no">65</span><span class="tx"> </span></div>
+<div class="cl" data-k="uv:66"><span class="no">66</span><span class="tx">  useEffect(() =&gt; {</span></div>
+<div class="cl" data-k="uv:67"><span class="no">67</span><span class="tx">    <span class="t-k">if</span> (isLoading || !userProfile || !redirectOnFail) <span class="t-k">return</span>;</span></div>
+<div class="cl" data-k="uv:68"><span class="no">68</span><span class="tx"> </span></div>
+<div class="cl" data-k="uv:69"><span class="no">69</span><span class="tx">    <span class="t-c">// Redirect to role selection if user doesn&#x27;t have the required role</span></span></div>
+<div class="cl" data-k="uv:70"><span class="no">70</span><span class="tx">    <span class="t-k">if</span> (needsRoleSelection) {</span></div>
+<div class="cl" data-k="uv:71"><span class="no">71</span><span class="tx">      console.log(</span></div>
+<div class="cl" data-k="uv:72"><span class="no">72</span><span class="tx">        <span class="t-s">`[VERIFICATION_CHECK] User missing ${requiredRole} role, redirecting to role selection`</span>,</span></div>
+<div class="cl" data-k="uv:73"><span class="no">73</span><span class="tx">      );</span></div>
+<div class="cl" data-k="uv:74"><span class="no">74</span><span class="tx">      router.replace(<span class="t-s">&quot;/onboarding/select-role&quot;</span>);</span></div>
+<div class="cl" data-k="uv:75"><span class="no">75</span><span class="tx">      <span class="t-k">return</span>;</span></div>
+<div class="cl" data-k="uv:76"><span class="no">76</span><span class="tx">    }</span></div>
+<div class="cl" data-k="uv:77"><span class="no">77</span><span class="tx"> </span></div>
+<div class="cl" data-k="uv:78"><span class="no">78</span><span class="tx">    <span class="t-c">// Redirect to verification if user has role but not verified</span></span></div>
+<div class="cl" data-k="uv:79"><span class="no">79</span><span class="tx">    <span class="t-k">if</span> (needsVerification) {</span></div>
+<div class="cl" data-k="uv:80"><span class="no">80</span><span class="tx">      console.log(</span></div>
+<div class="cl" data-k="uv:81"><span class="no">81</span><span class="tx">        <span class="t-s">`[VERIFICATION_CHECK] User has ${requiredRole} role but not verified, redirecting to verification`</span>,</span></div>
+<div class="cl" data-k="uv:82"><span class="no">82</span><span class="tx">      );</span></div>
+<div class="cl" data-k="uv:83"><span class="no">83</span><span class="tx">      router.replace(<span class="t-s">&quot;/onboarding/verify-identity&quot;</span>);</span></div>
+<div class="cl" data-k="uv:84"><span class="no">84</span><span class="tx">      <span class="t-k">return</span>;</span></div>
+<div class="cl" data-k="uv:85"><span class="no">85</span><span class="tx">    }</span></div>
+<div class="cl" data-k="uv:86"><span class="no">86</span><span class="tx"> </span></div>
+<div class="cl" data-k="uv:87"><span class="no">87</span><span class="tx">    <span class="t-c">// Redirect to confirm-name if onboarding not yet completed</span></span></div>
+<div class="cl" data-k="uv:88"><span class="no">88</span><span class="tx">    <span class="t-k">if</span> (needsOnboarding) {</span></div>
+<div class="cl" data-k="uv:89"><span class="no">89</span><span class="tx">      console.log(</span></div>
+<div class="cl" data-k="uv:90"><span class="no">90</span><span class="tx">        <span class="t-s">`[VERIFICATION_CHECK] User has not completed onboarding, redirecting to confirm-name`</span>,</span></div>
+<div class="cl" data-k="uv:91"><span class="no">91</span><span class="tx">      );</span></div>
+<div class="cl" data-k="uv:92"><span class="no">92</span><span class="tx">      router.replace(<span class="t-s">&quot;/onboarding/confirm-name&quot;</span>);</span></div>
+<div class="cl" data-k="uv:93"><span class="no">93</span><span class="tx">      <span class="t-k">return</span>;</span></div>
+<div class="cl" data-k="uv:94"><span class="no">94</span><span class="tx">    }</span></div>
+<div class="cl" data-k="uv:95"><span class="no">95</span><span class="tx">  }, [</span></div>
+<div class="cl" data-k="uv:96"><span class="no">96</span><span class="tx">    isLoading,</span></div>
+<div class="cl" data-k="uv:97"><span class="no">97</span><span class="tx">    userProfile,</span></div>
+<div class="cl" data-k="uv:98"><span class="no">98</span><span class="tx">    needsRoleSelection,</span></div>
+<div class="cl" data-k="uv:99"><span class="no">99</span><span class="tx">    needsVerification,</span></div>
+<div class="cl" data-k="uv:100"><span class="no">100</span><span class="tx">    needsOnboarding,</span></div>
+<div class="cl" data-k="uv:101"><span class="no">101</span><span class="tx">    requiredRole,</span></div>
+<div class="cl" data-k="uv:102"><span class="no">102</span><span class="tx">    redirectOnFail,</span></div>
+<div class="cl" data-k="uv:103"><span class="no">103</span><span class="tx">    router,</span></div>
+<div class="cl" data-k="uv:104"><span class="no">104</span><span class="tx">  ]);</span></div>
+<div class="cl" data-k="uv:105"><span class="no">105</span><span class="tx"> </span></div>
+<div class="cl" data-k="uv:106"><span class="no">106</span><span class="tx">  <span class="t-k">return</span> {</span></div>
+<div class="cl" data-k="uv:107"><span class="no">107</span><span class="tx">    isLoading,</span></div>
+<div class="cl" data-k="uv:108"><span class="no">108</span><span class="tx">    hasRole,</span></div>
+<div class="cl" data-k="uv:109"><span class="no">109</span><span class="tx">    isVerified,</span></div>
+<div class="cl" data-k="uv:110"><span class="no">110</span><span class="tx">    verificationStatus,</span></div>
+<div class="cl" data-k="uv:111"><span class="no">111</span><span class="tx">    needsRoleSelection,</span></div>
+<div class="cl" data-k="uv:112"><span class="no">112</span><span class="tx">    needsVerification,</span></div>
+<div class="cl" data-k="uv:113"><span class="no">113</span><span class="tx">    needsOnboarding,</span></div>
+<div class="cl" data-k="uv:114"><span class="no">114</span><span class="tx">  };</span></div>
+<div class="cl" data-k="uv:115"><span class="no">115</span><span class="tx">}</span></div>
+<div class="file">components/context/ProtectedRoute.tsx</div>
+<div class="cl" data-k="pr:22"><span class="no">22</span><span class="tx"><span class="t-k">export</span> <span class="t-k">default</span> <span class="t-k">function</span> ProtectedRoute({</span></div>
+<div class="cl" data-k="pr:23"><span class="no">23</span><span class="tx">  children,</span></div>
+<div class="cl" data-k="pr:24"><span class="no">24</span><span class="tx">  requireRole,</span></div>
+<div class="cl" data-k="pr:25"><span class="no">25</span><span class="tx">}: ProtectedRouteProps) {</span></div>
+<div class="cl" data-k="pr:26"><span class="no">26</span><span class="tx">  <span class="t-k">const</span> { user } = useAuth();</span></div>
+<div class="cl" data-k="pr:27"><span class="no">27</span><span class="tx">  <span class="t-k">const</span> router = useRouter();</span></div>
+<div class="cl" data-k="pr:28"><span class="no">28</span><span class="tx">  <span class="t-k">const</span> pathname = usePathname();</span></div>
+<div class="cl" data-k="pr:29"><span class="no">29</span><span class="tx"> </span></div>
+<div class="cl" data-k="pr:30"><span class="no">30</span><span class="tx">  <span class="t-c">// Use verification check if a specific role is required</span></span></div>
+<div class="cl" data-k="pr:31"><span class="no">31</span><span class="tx">  <span class="t-k">const</span> verificationCheck = useVerificationCheck({</span></div>
+<div class="cl" data-k="pr:32"><span class="no">32</span><span class="tx">    userId: user?.id,</span></div>
+<div class="cl" data-k="pr:33"><span class="no">33</span><span class="tx">    requiredRole: requireRole!,</span></div>
+<div class="cl" data-k="pr:34"><span class="no">34</span><span class="tx">    redirectOnFail: <span class="t-k">false</span>, <span class="t-c">// Don&#x27;t auto-redirect, show message instead</span></span></div>
+<div class="cl" data-k="pr:35"><span class="no">35</span><span class="tx">  });</span></div>
+<div class="cl" data-k="pr:36"><span class="no">36</span><span class="tx"> </span></div>
+<div class="cl" data-k="pr:37"><span class="no">37</span><span class="tx">  useEffect(() =&gt; {</span></div>
+<div class="cl" data-k="pr:38"><span class="no">38</span><span class="tx">    <span class="t-k">if</span> (!user) {</span></div>
+<div class="cl" data-k="pr:39"><span class="no">39</span><span class="tx">      <span class="t-c">// Redirect to login, passing current path so login can redirect back</span></span></div>
+<div class="cl" data-k="pr:40"><span class="no">40</span><span class="tx">      router.replace(<span class="t-s">`/login?redirectTo=${encodeURIComponent(pathname)}`</span>);</span></div>
+<div class="cl" data-k="pr:41"><span class="no">41</span><span class="tx">    }</span></div>
+<div class="cl" data-k="pr:42"><span class="no">42</span><span class="tx">  }, [user, router, pathname]);</span></div>
+<div class="cl" data-k="pr:43"><span class="no">43</span><span class="tx"> </span></div>
+<div class="cl" data-k="pr:44"><span class="no">44</span><span class="tx">  <span class="t-c">// Show nothing while redirecting to login</span></span></div>
+<div class="cl" data-k="pr:45"><span class="no">45</span><span class="tx">  <span class="t-k">if</span> (!user) {</span></div>
+<div class="cl" data-k="pr:46"><span class="no">46</span><span class="tx">    <span class="t-k">return</span> <span class="t-k">null</span>;</span></div>
+<div class="cl" data-k="pr:47"><span class="no">47</span><span class="tx">  }</span></div>
+<div class="cl" data-k="pr:48"><span class="no">48</span><span class="tx"> </span></div>
+<div class="cl" data-k="pr:49"><span class="no">49</span><span class="tx">  <span class="t-c">// If role is required, show loading state while checking verification</span></span></div>
+<div class="cl" data-k="pr:50"><span class="no">50</span><span class="tx">  <span class="t-k">if</span> (requireRole &amp;&amp; verificationCheck.isLoading) {</span></div>
+<div class="cl" data-k="pr:51"><span class="no">51</span><span class="tx">    <span class="t-k">return</span> (</span></div>
+<div class="cl" data-k="pr:52"><span class="no">52</span><span class="tx">      &lt;HeaderWrapper&gt;</span></div>
+<div class="cl" data-k="pr:53"><span class="no">53</span><span class="tx">        &lt;div className=<span class="t-s">&quot;flex items-center justify-center min-h-screen&quot;</span>&gt;</span></div>
+<div class="cl" data-k="pr:54"><span class="no">54</span><span class="tx">          &lt;div className=<span class="t-s">&quot;text-center&quot;</span>&gt;</span></div>
+<div class="cl" data-k="pr:55"><span class="no">55</span><span class="tx">            &lt;div className=<span class="t-s">&quot;animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4&quot;</span>&gt;&lt;/div&gt;</span></div>
+<div class="cl" data-k="pr:56"><span class="no">56</span><span class="tx">            &lt;p className=<span class="t-s">&quot;text-muted-foreground&quot;</span>&gt;Verifying access...&lt;/p&gt;</span></div>
+<div class="cl" data-k="pr:57"><span class="no">57</span><span class="tx">          &lt;/div&gt;</span></div>
+<div class="cl" data-k="pr:58"><span class="no">58</span><span class="tx">        &lt;/div&gt;</span></div>
+<div class="cl" data-k="pr:59"><span class="no">59</span><span class="tx">      &lt;/HeaderWrapper&gt;</span></div>
+<div class="cl" data-k="pr:60"><span class="no">60</span><span class="tx">    );</span></div>
+<div class="cl" data-k="pr:61"><span class="no">61</span><span class="tx">  }</span></div>
+<div class="cl" data-k="pr:62"><span class="no">62</span><span class="tx"> </span></div>
+<div class="cl" data-k="pr:63"><span class="no">63</span><span class="tx">  <span class="t-c">// If role is required but user doesn&#x27;t meet requirements, show access denied page</span></span></div>
+<div class="cl" data-k="pr:64"><span class="no">64</span><span class="tx">  <span class="t-k">if</span> (</span></div>
+<div class="cl" data-k="pr:65"><span class="no">65</span><span class="tx">    requireRole &amp;&amp;</span></div>
+<div class="cl" data-k="pr:66"><span class="no">66</span><span class="tx">    (verificationCheck.needsRoleSelection ||</span></div>
+<div class="cl" data-k="pr:67"><span class="no">67</span><span class="tx">      verificationCheck.needsVerification ||</span></div>
+<div class="cl" data-k="pr:68"><span class="no">68</span><span class="tx">      verificationCheck.needsOnboarding)</span></div>
+<div class="cl" data-k="pr:69"><span class="no">69</span><span class="tx">  ) {</span></div></div></div>
+    <div class="flowcol"><ol class="flow"><li class="step k-cache">
+  <button type="button" class="box" data-hl="vi:47-51">
+    <span class="tag">TanStack</span>
+    <span class="q">Poll every 3 s while verifying</span>
+    <code class="sb">useVerificationStatus({ enabled: verifying, refetchInterval: 3000 })  →  [&quot;verificationStatus&quot;]</code>
+    
+  </button>
+  
+</li><li class="step k-read">
+  <button type="button" class="box" data-hl="st:18-52">
+    <span class="tag">Supabase read</span>
+    <span class="q">The route returns the profile's status and inquiry ID</span>
+    <code class="sb">{ status: id_verification_status ?? &quot;not_started&quot;, inquiryId }</code>
+    
+  </button>
+  
+</li><li class="step k-ui">
+  <button type="button" class="box" data-hl="vi:68-88,vi:336-379">
+    <span class="tag">Screen</span>
+    <span class="q">completed → success toast, then confirm-name after 2 s. Failed → reason and attempts left</span>
+    
+    
+  </button>
+  
+</li><li class="step k-gate">
+  <button type="button" class="box" data-hl="uv:40-115,pr:22-69">
+    <span class="tag">Guard</span>
+    <span class="q">Inspector pages: role chosen, ID verified, onboarding finished?</span>
+    <code class="sb">ROLES_REQUIRING_VERIFICATION = [&quot;inspector&quot;]  (host is commented out)</code>
+    <p class="note"><b>ProtectedRoute</b> passes <b>redirectOnFail: false</b> and shows an access card instead.</p>
+  </button>
+  
+</li></ol></div>
+  </div>
+  <div class="incode"><b>In the code</b>Polling only acts on <code>completed</code> and <code>failed</code>. A <code>needs_review</code> result leaves the page spinning on “Checking verification status…” indefinitely, with no message.</div><div class="incode"><b>In the code</b>The failed screen reads the reason and attempt count from <code>useUserProfile</code>, which this flow never refreshes, so it can show the previous attempt's reason and count until the page is reloaded.</div><div class="incode"><b>In the code</b><code>ProtectedRoute</code> is the hook's only caller and always passes <code>redirectOnFail: false</code>, so the hook's own redirect branch never runs.</div><div class="incode"><b>In the code</b>On the server, only company creation, join requests and adding employees check <code>id_verification_status</code> (<a href="../flows/createco.html">Inspector creates a company</a>, <a href="../flows/joinco.html">Inspector asks to join a company</a>). Job and inspection routes rely on the inspector having got that far.</div>
+<div class="incode"><b>Changing roles</b>Since Dec 11, 2026 this page and confirm-name show a <b>Back to role selection</b> button (<code>app/onboarding/_components/BackToRoleSelectionButton.tsx</code>). It opens <code>/onboarding/select-role?edit=true</code>. Without <code>edit=true</code>, the role page moves straight on when roles are already known: from the profile (an email sign-up that carried roles) or from <code>?roles=</code> in the address (a Google sign-up that carried roles, saved once on arrival).</div>
+</section>
+
+<p class="foot">Built from the guestguard-platform-next snapshot dated Sep 24, 2026, the same one as the rest of the guide, and updated Dec 14, 2026 to the master branch as of commit 6795955 (Dec 11, 2026). Line numbers match those files. Notes marked <b>In the code</b> were worked out by reading the source. None of it was run against a live database.</p>
+</div>
+
+<div class="gg-rel"><h2 class="gg-rel-h">Related pages</h2><div class="gg-chips"><a class="gg-chip" href="../cards/verify.html">Settings: account type, verification and companies (see Verification and companies)</a><a class="gg-chip" href="../hooks/verification.html">Verification hooks</a><a class="gg-chip" href="../flows/finalize.html">Confirm name (where verified users go next)</a><a class="gg-chip" href="../concepts/shared.html#callers">How outside callers prove who they are</a><a class="gg-chip" href="signing.html">Where the legal name is used</a></div></div>
+<div class="gg-rel"><h2 class="gg-rel-h">Everything in the same area</h2><div class="gg-chips"><a class="gg-chip gg-chip-area" href="../index.html#area-sign-up-profiles-and-settings">Sign-up, profiles and settings</a></div></div>
+<nav class="gg-pager" aria-label="Previous and next"><a class="gg-prev" href="../platform/unsubscribe.html"><small>Previous</small>The unsubscribe page and the referral bonus email</a><a class="gg-next" href="../platform/training-signin.html"><small>Next</small>Signing in to the training sites</a></nav>
+</main>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/flows.js"></script>
+</body>
+</html>

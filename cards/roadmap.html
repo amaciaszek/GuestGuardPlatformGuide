@@ -1,0 +1,456 @@
+!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inspector qualification roadmap · GuestGuard Cards</title>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/guide.css"><link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="gg-p-cards">
+<div class="gg-shell">
+<aside class="gg-side" id="gg-side">
+<div class="gg-brand"><a href="../index.html"><span class="gg-brand-name">GuestGuard</span><span class="gg-brand-sub">Platform guide</span></a><button class="gg-menu-btn" type="button" id="gg-menu-btn" aria-expanded="false" aria-controls="gg-tree">Menu</button></div>
+<div class="gg-search gg-search-side"><label class="gg-sr" for="gg-q-side">Search the guide</label><input type="search" id="gg-q-side" data-gg-search="gg-res-side" placeholder="Search  ( / )" autocomplete="off"><div class="gg-results gg-results-pop" id="gg-res-side" hidden></div></div>
+<nav class="gg-tree" id="gg-tree" aria-label="Guide">
+<a class="gg-home" href="../index.html">Start here</a>
+<details class="gg-sec"><summary><span>Concepts</span><span class="gg-cnt">18 topics</span></summary>
+<a class="gg-ov" href="../concepts/index.html">Overview</a>
+<a class="gg-gl" href="../concepts/tanstack.html">TanStack</a>
+<ol>
+<li><a class="" href="../concepts/tanstack.html#where"><span>Where TanStack sits</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#sim"><span>Try the cache</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#pattern"><span>The use… hook pattern</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#card"><span>Host property card: &quot;Next inspection&quot;</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#types"><span>Job types and joins</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/access.html">Access</a>
+<ol>
+<li><a class="" href="../concepts/access.html#keys"><span>Keys and row-level security</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/stripe.html">Stripe</a>
+<ol>
+<li><a class="" href="../concepts/stripe.html#modes"><span>Test mode and live mode</span></a></li>
+<li><a class="" href="../concepts/stripe.html#prices"><span>Products, prices and discounts</span></a></li>
+<li><a class="" href="../concepts/stripe.html#money"><span>How money moves (Stripe Connect)</span></a></li>
+<li><a class="" href="../concepts/stripe.html#webhook"><span>The payment webhook, step by step</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/host-tasks.html">Host tasks</a>
+<ol>
+<li><a class="" href="../concepts/host-tasks.html#tasks"><span>A host task&#x27;s life</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-tanstack.html">Around TanStack</a>
+<ol>
+<li><a class="" href="../concepts/around-tanstack.html#auth"><span>Where user.id and the login token come from</span></a></li>
+<li><a class="" href="../concepts/around-tanstack.html#refresh"><span>What refreshes what</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-stripe.html">Around Stripe</a>
+<ol>
+<li><a class="" href="../concepts/around-stripe.html#connect"><span>How a company sets up payouts</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#holds"><span>Payout holds and issue reports</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#practice"><span>Jobs that skip payment</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/shared.html">Shared by both</a>
+<ol>
+<li><a class="" href="../concepts/shared.html#callers"><span>How outside callers prove who they are</span></a></li>
+<li><a class="" href="../concepts/shared.html#env"><span>The settings these pieces need</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Supabase flows</span><span class="gg-cnt">27 pages</span></summary>
+<a class="gg-ov" href="../flows/index.html">Overview</a>
+<a class="gg-gl" href="../flows/index.html#g-jobs">Jobs</a>
+<ol>
+<li><a class="" href="../flows/schedule.html"><span>Host schedules an inspection</span></a></li>
+<li><a class="" href="../flows/company.html"><span>How a job gets a company</span></a></li>
+<li><a class="" href="../flows/assign.html"><span>Manager assigns a job to an inspector</span></a></li>
+<li><a class="" href="../flows/accept.html"><span>Inspector accepts a job</span></a></li>
+<li><a class="" href="../flows/read.html"><span>Reading an inspector&#x27;s jobs</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-pay">Payments</a>
+<ol>
+<li><a class="" href="../flows/checkout.html"><span>Host pays for an inspection</span></a></li>
+<li><a class="" href="../flows/webhook.html"><span>Stripe confirms the payment</span></a></li>
+<li><a class="" href="../flows/payout.html"><span>Company gets paid out</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-promo">Promo codes</a>
+<ol>
+<li><a class="" href="../flows/promovalidate.html"><span>Host checks a promo code</span></a></li>
+<li><a class="" href="../flows/promocreate.html"><span>Admin creates a promo code</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-profiles">Profiles and sign-up</a>
+<ol>
+<li><a class="" href="../flows/signup.html"><span>New user signs up and gets a profile</span></a></li><li><a class="" href="../flows/signin.html"><span>Logging in, email confirmation and password reset</span></a></li>
+<li><a class="" href="../flows/finalize.html"><span>User confirms their name during onboarding</span></a></li>
+<li><a class="" href="../flows/profile.html"><span>Loading a user&#x27;s profile</span></a></li>
+<li><a class="" href="../flows/favorite.html"><span>Guest favorites a property</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-props">Properties</a>
+<ol>
+<li><a class="" href="../flows/addprop.html"><span>Host adds a property</span></a></li>
+<li><a class="" href="../flows/editprop.html"><span>Host edits a property</span></a></li>
+<li><a class="" href="../flows/visibility.html"><span>Host shows or hides a property</span></a></li>
+<li><a class="" href="../flows/search.html"><span>Guest portal property search</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-companies">Companies</a>
+<ol>
+<li><a class="" href="../flows/createco.html"><span>Inspector creates a company</span></a></li>
+<li><a class="" href="../flows/joinco.html"><span>Inspector asks to join a company</span></a></li>
+<li><a class="" href="../flows/approveco.html"><span>Manager approves a join request</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-insp">Inspections and remediations</a>
+<ol>
+<li><a class="" href="../flows/inspdone.html"><span>Inspector submits an inspection</span></a></li>
+<li><a class="" href="../flows/remsubmit.html"><span>Host submits a remediation</span></a></li>
+<li><a class="" href="../flows/remapprove.html"><span>Admin approves a remediation</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-msg">Messaging</a>
+<ol>
+<li><a class="" href="../flows/messages.html"><span>Starting a thread and sending messages</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-email">Emails</a>
+<ol>
+<li><a class="" href="../flows/emails.html"><span>How emails get sent</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Inspections</span><span class="gg-cnt">12 pages</span></summary>
+<a class="gg-ov" href="../inspect/index.html">Overview</a>
+<a class="gg-gl" href="../inspect/index.html#g-run">Running an inspection</a>
+<ol>
+<li><a class="" href="../inspect/init.html"><span>Inspector starts a new inspection</span></a></li>
+<li><a class="" href="../inspect/autosave.html"><span>The inspection form and autosave</span></a></li>
+<li><a class="" href="../inspect/conditional.html"><span>Conditional questions</span></a></li>
+<li><a class="" href="../inspect/scoring.html"><span>Scoring, badges and certification</span></a></li>
+<li><a class="" href="../inspect/rubric.html"><span>Rubric versions</span></a></li>
+<li><a class="" href="../inspect/media.html"><span>Photo and video uploads</span></a></li>
+<li><a class="" href="../inspect/report-cache.html"><span>Report caches: badges and room-by-room</span></a></li>
+<li><a class="" href="../inspect/edit-requests.html"><span>Edit requests: correcting a submitted inspection</span></a></li>
+<li><a class="" href="../inspect/pages.html"><span>The other inspection pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../inspect/index.html#g-review">Review and remediation</a>
+<ol>
+<li><a class="" href="../inspect/review.html"><span>The review page and a single remediation</span></a></li>
+<li><a class="" href="../inspect/products.html"><span>Product recommendations on a remediation</span></a></li>
+<li><a class="" href="../inspect/disapprove.html"><span>Admin disapproves a remediation</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Portals and services</span><span class="gg-cnt">21 pages</span></summary>
+<a class="gg-ov" href="../platform/index.html">Overview</a>
+<a class="gg-gl" href="../platform/index.html#g-inspector">Inspector portal</a>
+<ol>
+<li><a class="" href="../platform/my-inspections.html"><span>My Inspections: the list, the dialog and the map</span></a></li>
+<li><a class="" href="../platform/management.html"><span>The Management page</span></a></li>
+<li><a class="" href="../platform/job-stages.html"><span>Job Stages and Company Roles</span></a></li>
+<li><a class="" href="../platform/admin-pages.html"><span>Admin screens: Create Job, Outstanding Remediations, Promo Codes</span></a></li>
+<li><a class="" href="../platform/legacy.html"><span>What&#x27;s left in inspector-portal/legacy</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-host">Host portal and properties</a>
+<ol>
+<li><a class="" href="../platform/host-portal.html"><span>The host portal page: sorting, paging and the task count</span></a></li>
+<li><a class="" href="../platform/property-form.html"><span>Adding and editing a property: the form and Google address lookup</span></a></li>
+<li><a class="" href="../platform/property-photos.html"><span>Uploading property photos</span></a></li>
+<li><a class="" href="../platform/service-area.html"><span>The service-area check</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-guest">Guest portal</a>
+<ol>
+<li><a class="" href="../platform/guest-search.html"><span>The guest search screen: filters and sorting</span></a></li>
+<li><a class="" href="../platform/guest-map.html"><span>The guest map, clustering and mapBounds</span></a></li>
+<li><a class="" href="../platform/link-search.html"><span>Searching by a pasted Airbnb or VRBO link</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-legal">Legal agreements</a>
+<ol>
+<li><a class="" href="../platform/agreements.html"><span>Agreement versions and the consent rules</span></a></li>
+<li><a class="" href="../platform/signing.html"><span>Signing an agreement</span></a></li>
+<li><a class="" href="../platform/legal-pages.html"><span>The agreements banner and the terms, privacy and confidentiality pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-email">Email</a>
+<ol>
+<li><a class="" href="../platform/email-templates.html"><span>What each email says, and how it reaches SES</span></a></li>
+<li><a class="" href="../platform/reminders.html"><span>Daily reminders and the test route</span></a></li>
+<li><a class="" href="../platform/unsubscribe.html"><span>The unsubscribe page and the referral bonus email</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-verify">ID verification and training sign-in</a>
+<ol>
+<li><a class="" href="../platform/verification.html"><span>Persona ID verification, start to finish</span></a></li>
+<li><a class="" href="../platform/training-signin.html"><span>Signing in to the training sites</span></a></li>
+<li><a class="" href="../platform/training-progress.html"><span>Training progress and completion routes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Data and foundations</span><span class="gg-cnt">18 pages</span></summary>
+<a class="gg-ov" href="../foundations/index.html">Overview</a>
+<a class="gg-gl" href="../foundations/index.html#g-stripe">Stripe extras</a>
+<ol>
+<li><a class="" href="../foundations/connect-status.html"><span>Stripe Connect status</span></a></li>
+<li><a class="" href="../foundations/old-checkouts.html"><span>The older checkouts: subscription, per-property, billing portal</span></a></li>
+<li><a class="" href="../foundations/pricing.html"><span>Where the inspection price comes from</span></a></li>
+<li><a class="" href="../foundations/referrals.html"><span>How referral bonuses work</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-admin">Admin API routes</a>
+<ol>
+<li><a class="" href="../foundations/admin-routes.html"><span>The admin API routes not shown elsewhere</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-db">Database (Supabase)</a>
+<ol>
+<li><a class="" href="../foundations/schema-map.html"><span>Schema map: the 29 tables and how they connect</span></a></li>
+<li><a class="" href="../foundations/views.html"><span>The three views and what they join</span></a></li>
+<li><a class="" href="../foundations/functions-triggers.html"><span>Database functions and triggers</span></a></li>
+<li><a class="" href="../foundations/rls.html"><span>Row-level security, table by table</span></a></li>
+<li><a class="" href="../foundations/buckets.html"><span>Storage buckets and who can read or write each</span></a></li>
+<li><a class="" href="../foundations/migrations.html"><span>Migrations: adding one, applying it, and what they leave out</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-mongo">MongoDB</a>
+<ol>
+<li><a class="" href="../foundations/mongo-connection.html"><span>The MongoDB connection</span></a></li>
+<li><a class="" href="../foundations/mongo-models.html"><span>The MongoDB data models</span></a></li>
+<li><a class="" href="../foundations/inspection-document.html"><span>What an inspection document looks like</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-shell">App shell and UI system</a>
+<ol>
+<li><a class="" href="../foundations/app-layout.html"><span>App-wide setup: providers, header, navigation, footer, 404</span></a></li>
+<li><a class="" href="../foundations/theming.html"><span>Look and feel: theming, CSS variables, shadcn/ui and the search dialog</span></a></li>
+<li><a class="" href="../foundations/shared-habits.html"><span>Shared habits: toasts, ConfirmDialog, tooltips, hooks and utils</span></a></li>
+<li><a class="" href="../foundations/types-constants.html"><span>Types and constants</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Async hooks</span><span class="gg-cnt">133</span></summary>
+<a class="gg-ov" href="../hooks/index.html">Overview: Every use… hook, searchable</a>
+<ol>
+<li><a class="" href="../hooks/companies.html"><span>Companies</span></a></li>
+<li><a class="" href="../hooks/inspections.html"><span>Inspections</span></a></li>
+<li><a class="" href="../hooks/jobs.html"><span>Jobs</span></a></li>
+<li><a class="" href="../hooks/messaging.html"><span>Messaging</span></a></li>
+<li><a class="" href="../hooks/products.html"><span>Products</span></a></li>
+<li><a class="" href="../hooks/profiles.html"><span>Profiles</span></a></li>
+<li><a class="" href="../hooks/properties.html"><span>Properties</span></a></li>
+<li><a class="" href="../hooks/remediations.html"><span>Remediations</span></a></li>
+<li><a class="" href="../hooks/tasks.html"><span>Host tasks</span></a></li>
+<li><a class="" href="../hooks/verification.html"><span>Verification</span></a></li>
+<li><a class="" href="../hooks/admin-promo-codes.html"><span>Promo codes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec" open><summary><span>Cards</span><span class="gg-cnt">18 cards</span></summary>
+<a class="gg-ov" href="../cards/index.html">Overview</a>
+<span class="gg-gl">Guests and properties</span>
+<ol>
+<li><a class="" href="../cards/gcard.html"><span>Guest property card</span></a></li>
+<li><a class="" href="../cards/titlecard.html"><span>Property page title card</span></a></li>
+</ol>
+<span class="gg-gl">Inspector portal</span>
+<ol>
+<li><a class="" href="../cards/portal.html"><span>Inspector portal cards</span></a></li>
+<li><a class="on" href="../cards/roadmap.html" aria-current="page"><span>Qualification roadmap</span></a></li>
+<li><a class="" href="../cards/training.html"><span>Training card</span></a></li>
+</ol>
+<span class="gg-gl">Company page</span>
+<ol>
+<li><a class="" href="../cards/cotiers.html"><span>Info, contact and compliance</span></a></li>
+<li><a class="" href="../cards/licenses.html"><span>Licenses</span></a></li>
+<li><a class="" href="../cards/team.html"><span>Team members</span></a></li>
+<li><a class="" href="../cards/invites.html"><span>Invitation card</span></a></li>
+</ol>
+<span class="gg-gl">Inspections</span>
+<ol>
+<li><a class="" href="../cards/start.html"><span>Inspection start cards</span></a></li>
+<li><a class="" href="../cards/room.html"><span>Room inspection card</span></a></li>
+<li><a class="" href="../cards/status.html"><span>Inspection status card</span></a></li>
+</ol>
+<span class="gg-gl">Settings</span>
+<ol>
+<li><a class="" href="../cards/setname.html"><span>Name card</span></a></li>
+<li><a class="" href="../cards/photo.html"><span>Profile photo card</span></a></li>
+<li><a class="" href="../cards/verify.html"><span>Verification and companies</span></a></li>
+<li><a class="" href="../cards/legal.html"><span>Legal agreements card</span></a></li>
+</ol>
+<span class="gg-gl">Everything else</span>
+<ol>
+<li><a class="" href="../cards/product.html"><span>Store product card</span></a></li>
+<li><a class="" href="../cards/simple.html"><span>The rest of the cards</span></a></li>
+</ol>
+</details>
+</nav></aside>
+<main class="gg-main" id="main">
+<nav class="gg-crumbs" aria-label="Breadcrumb"><a href="../index.html">Guide</a><span class="gg-sep">/</span><a href="../cards/index.html">Cards</a><span class="gg-sep">/</span><span aria-current="page">Inspector portal</span><span class="gg-sep">/</span><span aria-current="page">Qualification roadmap</span></nav>
+<div class="wrap" id="top">
+<section class="c" id="roadmap">
+    <h3>Inspector qualification roadmap</h3>
+    <p>The step-by-step card shown on the inspector portal (until you finish) and always on the settings page. It works out the same "fully qualified" answer as the portal page and shows what's left.</p>
+    <div class="files"><b>Files</b> <code class="i">components/InspectorRoadmap.tsx</code> <code class="i">lib/legal/consent.ts</code> <code class="i">components/inspector-portal/CompanyMembershipManager.tsx</code></div>
+    <div class="dia"><div class="cardgrid"><div class="mockcol"><div class="dl">On screen</div><div class="mock"><div class="t1">Inspector Qualification</div><div class="muted">3 of 4 steps completed</div><div class="mk-bar"><span style="width:75%"></span></div>
+      <div class="mk-step done">✓ Identity Verification</div><div class="mk-step done">✓ Inspector Training</div>
+      <div class="mk-step done">✓ Inspection Company</div><div class="mk-step">○ Sign Legal Agreements <span class="mk-chip">Sign Inspector MSA</span></div></div></div><div class="flowcol"><div class="dl">Where the data comes from</div><div class="hooks auto"><div class="node n-cache">Same three queries as the portal page<small>Same keys, so on the portal page these are cache hits, not new requests</small></div><div class="node n-srv">useCreatePersonaInquiry<small>POST <code>/api/verification/persona/create-inquiry</code> when you press Verify Identity</small></div></div><div class="dl">What it decides</div><div class="decide auto"><div class="node n-gate"><span class="q">Not an inspector?</span>Renders nothing</div><div class="node n-gate"><span class="q">Active company?</span>Adds the 4th step, legal agreements</div><div class="node n-gate"><span class="q">All done and hideWhenComplete?</span>Renders nothing</div></div><div class="dl">What you can do</div><div class="hooks auto"><div class="node n-srv">Verify Identity<small>Opens Persona in a popup</small></div><div class="node n-ui">Inspector Training<small>Training platform link</small></div><div class="node n-ui">Company actions<small>Accept an invitation or register a company</small></div><div class="node n-ui">Sign agreements<small>Links to the signing pages</small></div></div></div></div></div><div class="cn"><div class="codestack"><div class="code"><div class="file">components/InspectorRoadmap.tsx</div>
+<div class="cl" data-sid="ra" data-n="190"><span class="mk0"></span><span class="no">190</span><span class="tx"><span class="t-k">export</span> default <span class="t-k">function</span> InspectorRoadmap({</span></div>
+<div class="cl" data-sid="ra" data-n="191"><span class="mk0"></span><span class="no">191</span><span class="tx">  hideWhenComplete = false,</span></div>
+<div class="cl" data-sid="ra" data-n="192"><span class="mk0"></span><span class="no">192</span><span class="tx">}: InspectorRoadmapProps) {</span></div>
+<div class="cl" data-sid="ra" data-n="193"><span class="mk" data-m="1">1</span><span class="no">193</span><span class="tx">  <span class="t-k">const</span> { user } = useAuth();</span></div>
+<div class="cl" data-sid="ra" data-n="194"><span class="mk0"></span><span class="no">194</span><span class="tx">  <span class="t-k">const</span> { data: userProfile, isLoading: isLoadingProfile } = useUserProfile(</span></div>
+<div class="cl" data-sid="ra" data-n="195"><span class="mk0"></span><span class="no">195</span><span class="tx">    user?.id || <span class="t-s">&quot;&quot;</span>,</span></div>
+<div class="cl" data-sid="ra" data-n="196"><span class="mk0"></span><span class="no">196</span><span class="tx">  );</span></div>
+<div class="cl" data-sid="ra" data-n="197"><span class="mk0"></span><span class="no">197</span><span class="tx">  <span class="t-k">const</span> { data: membershipsData, isLoading: isLoadingMemberships } =</span></div>
+<div class="cl" data-sid="ra" data-n="198"><span class="mk0"></span><span class="no">198</span><span class="tx">    useCompanyMemberships();</span></div>
+<div class="cl" data-sid="ra" data-n="199"><span class="mk0"></span><span class="no">199</span><span class="tx">  <span class="t-k">const</span> { data: consents, isLoading: isLoadingConsents } = useUserConsents();</span></div>
+<div class="cl" data-sid="ra" data-n="200"><span class="mk0"></span><span class="no">200</span><span class="tx"> </span></div>
+<div class="cl" data-sid="ra" data-n="201"><span class="mk" data-m="2">2</span><span class="no">201</span><span class="tx">  <span class="t-k">const</span> selectedRoles = userProfile?.selected_roles || [];</span></div>
+<div class="cl" data-sid="ra" data-n="202"><span class="mk0"></span><span class="no">202</span><span class="tx">  <span class="t-k">const</span> isInspector = selectedRoles.includes(<span class="t-s">&quot;inspector&quot;</span>);</span></div>
+<div class="cl" data-sid="ra" data-n="203"><span class="mk0"></span><span class="no">203</span><span class="tx"> </span></div>
+<div class="cl" data-sid="ra" data-n="204"><span class="mk0"></span><span class="no">204</span><span class="tx">  <span class="t-c">// Only show for users who have selected the inspector role</span></span></div>
+<div class="cl" data-sid="ra" data-n="205"><span class="mk0"></span><span class="no">205</span><span class="tx">  <span class="t-k">if</span> (!isInspector) <span class="t-k">return</span> null;</span></div>
+<div class="cl" data-sid="ra" data-n="206"><span class="mk0"></span><span class="no">206</span><span class="tx"> </span></div>
+<div class="cl" data-sid="ra" data-n="207"><span class="mk0"></span><span class="no">207</span><span class="tx">  <span class="t-k">const</span> isLoading =</span></div>
+<div class="cl" data-sid="ra" data-n="208"><span class="mk0"></span><span class="no">208</span><span class="tx">    isLoadingProfile || isLoadingMemberships || isLoadingConsents;</span></div>
+<div class="cl" data-sid="ra" data-n="209"><span class="mk0"></span><span class="no">209</span><span class="tx"> </span></div>
+<div class="cl" data-sid="ra" data-n="210"><span class="mk" data-m="3">3</span><span class="no">210</span><span class="tx">  <span class="t-c">// Compute step completion from profile and membership data</span></span></div>
+<div class="cl" data-sid="ra" data-n="211"><span class="mk0"></span><span class="no">211</span><span class="tx">  <span class="t-k">const</span> isVerified = userProfile?.id_verification_status === <span class="t-s">&quot;completed&quot;</span>;</span></div>
+<div class="cl" data-sid="ra" data-n="212"><span class="mk0"></span><span class="no">212</span><span class="tx">  <span class="t-k">const</span> isVerificationPending =</span></div>
+<div class="cl" data-sid="ra" data-n="213"><span class="mk0"></span><span class="no">213</span><span class="tx">    userProfile?.id_verification_status === <span class="t-s">&quot;pending&quot;</span>;</span></div>
+<div class="cl" data-sid="ra" data-n="214"><span class="mk0"></span><span class="no">214</span><span class="tx">  <span class="t-k">const</span> isTrainingComplete = userProfile?.inspector_training_complete === true;</span></div>
+<div class="cl" data-sid="ra" data-n="215"><span class="mk0"></span><span class="no">215</span><span class="tx">  <span class="t-k">const</span> trainingProgress = userProfile?.inspector_training_progress as</span></div>
+<div class="cl" data-sid="ra" data-n="216"><span class="mk0"></span><span class="no">216</span><span class="tx">    | { percentCompleted?: number }</span></div>
+<div class="cl" data-sid="ra" data-n="217"><span class="mk0"></span><span class="no">217</span><span class="tx">    | null</span></div>
+<div class="cl" data-sid="ra" data-n="218"><span class="mk0"></span><span class="no">218</span><span class="tx">    | undefined;</span></div>
+<div class="cl" data-sid="ra" data-n="219"><span class="mk0"></span><span class="no">219</span><span class="tx">  <span class="t-k">const</span> trainingPercentCompleted = trainingProgress?.percentCompleted;</span></div>
+<div class="cl" data-sid="ra" data-n="220"><span class="mk0"></span><span class="no">220</span><span class="tx"> </span></div>
+<div class="cl" data-sid="ra" data-n="221"><span class="mk" data-m="4">4</span><span class="no">221</span><span class="tx">  <span class="t-k">const</span> memberships = membershipsData?.memberships || [];</span></div>
+<div class="cl" data-sid="ra" data-n="222"><span class="mk0"></span><span class="no">222</span><span class="tx"> </span></div>
+<div class="cl" data-sid="ra" data-n="223"><span class="mk0"></span><span class="no">223</span><span class="tx">  <span class="t-c">// An inspector is only &quot;active&quot; if BOTH their employee status and the company status are active</span></span></div>
+<div class="cl" data-sid="ra" data-n="224"><span class="mk0"></span><span class="no">224</span><span class="tx">  <span class="t-k">const</span> fullyActiveCompanies = memberships.filter(</span></div>
+<div class="cl" data-sid="ra" data-n="225"><span class="mk0"></span><span class="no">225</span><span class="tx">    (m) =&gt; m.employmentStatus === <span class="t-s">&quot;active&quot;</span> &amp;&amp; m.company.status === <span class="t-s">&quot;active&quot;</span>,</span></div>
+<div class="cl" data-sid="ra" data-n="226"><span class="mk0"></span><span class="no">226</span><span class="tx">  );</span></div>
+<div class="cl" data-sid="ra" data-n="227"><span class="mk0"></span><span class="no">227</span><span class="tx">  <span class="t-k">const</span> hasActiveCompany = fullyActiveCompanies.length &gt; <span class="t-n">0</span>;</span></div>
+<div class="cl" data-sid="ra" data-n="228"><span class="mk0"></span><span class="no">228</span><span class="tx"> </span></div>
+<div class="cl" data-sid="ra" data-n="229"><span class="mk0"></span><span class="no">229</span><span class="tx">  <span class="t-k">const</span> adminCompanies = fullyActiveCompanies.filter((m) =&gt; m.role === <span class="t-s">&quot;admin&quot;</span>);</span></div>
+<div class="cl" data-sid="ra" data-n="230"><span class="mk0"></span><span class="no">230</span><span class="tx">  <span class="t-k">const</span> isCompanyAdmin = adminCompanies.length &gt; <span class="t-n">0</span>;</span></div>
+<div class="cl" data-sid="ra" data-n="231"><span class="mk0"></span><span class="no">231</span><span class="tx"> </span></div>
+<div class="cl" data-sid="ra" data-n="232"><span class="mk" data-m="5">5</span><span class="no">232</span><span class="tx">  <span class="t-k">const</span> hasSignedInspectorMSA = isAgreementSatisfied(consents, <span class="t-s">&quot;inspector_msa&quot;</span>);</span></div>
+<div class="cl" data-sid="ra" data-n="233"><span class="mk0"></span><span class="no">233</span><span class="tx"> </span></div>
+<div class="cl" data-sid="ra" data-n="234"><span class="mk0"></span><span class="no">234</span><span class="tx">  <span class="t-c">// Only one admin company&#x27;s MSA needs signing (matches existing behavior)</span></span></div>
+<div class="cl" data-sid="ra" data-n="235"><span class="mk0"></span><span class="no">235</span><span class="tx">  <span class="t-k">const</span> primaryAdminCompany = adminCompanies[<span class="t-n">0</span>];</span></div>
+<div class="cl" data-sid="ra" data-n="236"><span class="mk0"></span><span class="no">236</span><span class="tx">  <span class="t-k">const</span> hasSignedCompanyMSA =</span></div>
+<div class="cl" data-sid="ra" data-n="237"><span class="mk0"></span><span class="no">237</span><span class="tx">    !isCompanyAdmin ||</span></div>
+<div class="cl" data-sid="ra" data-n="238"><span class="mk0"></span><span class="no">238</span><span class="tx">    adminCompanies.some((m) =&gt;</span></div>
+<div class="cl" data-sid="ra" data-n="239"><span class="mk0"></span><span class="no">239</span><span class="tx">      isAgreementSatisfied(consents, <span class="t-s">&quot;company_msa&quot;</span>, m.company.id),</span></div>
+<div class="cl" data-sid="ra" data-n="240"><span class="mk0"></span><span class="no">240</span><span class="tx">    );</span></div>
+<div class="cl" data-sid="ra" data-n="241"><span class="mk0"></span><span class="no">241</span><span class="tx"> </span></div>
+<div class="cl" data-sid="ra" data-n="242"><span class="mk" data-m="6">6</span><span class="no">242</span><span class="tx">  <span class="t-k">const</span> outstandingAgreements = getOutstandingAgreements(consents, {</span></div>
+<div class="cl" data-sid="ra" data-n="243"><span class="mk0"></span><span class="no">243</span><span class="tx">    hasActiveCompany,</span></div>
+<div class="cl" data-sid="ra" data-n="244"><span class="mk0"></span><span class="no">244</span><span class="tx">    primaryCompanyId: fullyActiveCompanies[<span class="t-n">0</span>]?.company.id,</span></div>
+<div class="cl" data-sid="ra" data-n="245"><span class="mk0"></span><span class="no">245</span><span class="tx">    adminCompanies: adminCompanies.map((m) =&gt; ({</span></div>
+<div class="cl" data-sid="ra" data-n="246"><span class="mk0"></span><span class="no">246</span><span class="tx">      id: m.company.id,</span></div>
+<div class="cl" data-sid="ra" data-n="247"><span class="mk0"></span><span class="no">247</span><span class="tx">      name: m.company.name,</span></div>
+<div class="cl" data-sid="ra" data-n="248"><span class="mk0"></span><span class="no">248</span><span class="tx">    })),</span></div>
+<div class="cl" data-sid="ra" data-n="249"><span class="mk0"></span><span class="no">249</span><span class="tx">  });</span></div>
+<div class="cl" data-sid="ra" data-n="250"><span class="mk0"></span><span class="no">250</span><span class="tx">  <span class="t-k">const</span> hasStaleAgreement = outstandingAgreements.some((a) =&gt; a.isStale);</span></div>
+<div class="cl" data-sid="ra" data-n="251"><span class="mk0"></span><span class="no">251</span><span class="tx"> </span></div>
+<div class="cl" data-sid="ra" data-n="252"><span class="mk0"></span><span class="no">252</span><span class="tx">  <span class="t-k">const</span> hasPendingRequest = memberships.some(</span></div>
+<div class="cl" data-sid="ra" data-n="253"><span class="mk0"></span><span class="no">253</span><span class="tx">    (m) =&gt; m.employmentStatus === <span class="t-s">&quot;pending_approval&quot;</span>,</span></div>
+<div class="cl" data-sid="ra" data-n="254"><span class="mk0"></span><span class="no">254</span><span class="tx">  );</span></div>
+<div class="cl" data-sid="ra" data-n="255"><span class="mk0"></span><span class="no">255</span><span class="tx">  <span class="t-k">const</span> hasActiveEmployeeInPendingCompany = memberships.some(</span></div>
+<div class="cl" data-sid="ra" data-n="256"><span class="mk0"></span><span class="no">256</span><span class="tx">    (m) =&gt; m.employmentStatus === <span class="t-s">&quot;active&quot;</span> &amp;&amp; m.company.status !== <span class="t-s">&quot;active&quot;</span>,</span></div>
+<div class="cl" data-sid="ra" data-n="257"><span class="mk0"></span><span class="no">257</span><span class="tx">  );</span></div>
+<div class="cl" data-sid="ra" data-n="258"><span class="mk0"></span><span class="no">258</span><span class="tx">  <span class="t-k">const</span> pendingCompanies = memberships.filter(</span></div>
+<div class="cl" data-sid="ra" data-n="259"><span class="mk0"></span><span class="no">259</span><span class="tx">    (m) =&gt; m.employmentStatus === <span class="t-s">&quot;active&quot;</span> &amp;&amp; m.company.status !== <span class="t-s">&quot;active&quot;</span>,</span></div>
+<div class="cl" data-sid="ra" data-n="260"><span class="mk0"></span><span class="no">260</span><span class="tx">  );</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-sid="ra" data-n="312"><span class="mk" data-m="7">7</span><span class="no">312</span><span class="tx">  <span class="t-k">const</span> steps: RoadmapStep[] = [</span></div>
+<div class="cl" data-sid="ra" data-n="313"><span class="mk0"></span><span class="no">313</span><span class="tx">    {</span></div>
+<div class="cl" data-sid="ra" data-n="314"><span class="mk0"></span><span class="no">314</span><span class="tx">      id: <span class="t-s">&quot;verification&quot;</span>,</span></div>
+<div class="cl" data-sid="ra" data-n="315"><span class="mk0"></span><span class="no">315</span><span class="tx">      label: <span class="t-s">&quot;Identity Verification&quot;</span>,</span></div>
+<div class="cl" data-sid="ra" data-n="316"><span class="mk0"></span><span class="no">316</span><span class="tx">      description: isVerified</span></div>
+<div class="cl" data-sid="ra" data-n="317"><span class="mk0"></span><span class="no">317</span><span class="tx">        ? <span class="t-s">&quot;Your identity has been verified&quot;</span></span></div>
+<div class="cl" data-sid="ra" data-n="318"><span class="mk0"></span><span class="no">318</span><span class="tx">        : isVerificationPending</span></div>
+<div class="cl" data-sid="ra" data-n="319"><span class="mk0"></span><span class="no">319</span><span class="tx">          ? <span class="t-s">&quot;Your verification is being reviewed — this usually takes a few minutes&quot;</span></span></div>
+<div class="cl" data-sid="ra" data-n="320"><span class="mk0"></span><span class="no">320</span><span class="tx">          : <span class="t-s">&quot;Complete identity verification with a government-issued ID&quot;</span>,</span></div>
+<div class="cl" data-sid="ra" data-n="321"><span class="mk0"></span><span class="no">321</span><span class="tx">      completed: isVerified,</span></div>
+<div class="cl" data-sid="ra" data-n="322"><span class="mk0"></span><span class="no">322</span><span class="tx">      icon: &lt;ShieldCheck className=<span class="t-s">&quot;h-6 w-6&quot;</span> /&gt;,</span></div>
+<div class="cl" data-sid="ra" data-n="323"><span class="mk0"></span><span class="no">323</span><span class="tx">      actionContent: isVerificationPending ? null : &lt;VerifyIdentityAction /&gt;,</span></div>
+<div class="cl" data-sid="ra" data-n="324"><span class="mk0"></span><span class="no">324</span><span class="tx">    },</span></div>
+<div class="cl" data-sid="ra" data-n="325"><span class="mk" data-m="8">8</span><span class="no">325</span><span class="tx">    {</span></div>
+<div class="cl" data-sid="ra" data-n="326"><span class="mk0"></span><span class="no">326</span><span class="tx">      id: <span class="t-s">&quot;training&quot;</span>,</span></div>
+<div class="cl" data-sid="ra" data-n="327"><span class="mk0"></span><span class="no">327</span><span class="tx">      label: <span class="t-s">&quot;Inspector Training&quot;</span>,</span></div>
+<div class="cl" data-sid="ra" data-n="328"><span class="mk0"></span><span class="no">328</span><span class="tx">      description: isTrainingComplete ? (</span></div>
+<div class="cl" data-sid="ra" data-n="329"><span class="mk0"></span><span class="no">329</span><span class="tx">        &lt;span&gt;</span></div>
+<div class="cl" data-sid="ra" data-n="330"><span class="mk0"></span><span class="no">330</span><span class="tx">          Your inspector training is complete and you passed your Certification</span></div>
+<div class="cl" data-sid="ra" data-n="331"><span class="mk0"></span><span class="no">331</span><span class="tx">          Exam</span></div>
+<div class="cl" data-sid="ra" data-n="332"><span class="mk0"></span><span class="no">332</span><span class="tx">        &lt;/span&gt;</span></div>
+<div class="cl" data-sid="ra" data-n="333"><span class="mk0"></span><span class="no">333</span><span class="tx">      ) : (</span></div>
+<div class="cl" data-sid="ra" data-n="334"><span class="mk0"></span><span class="no">334</span><span class="tx">        <span class="t-s">&quot;Complete the GuestGuard inspector training course&quot;</span></span></div>
+<div class="cl" data-sid="ra" data-n="335"><span class="mk0"></span><span class="no">335</span><span class="tx">      ),</span></div>
+<div class="cl" data-sid="ra" data-n="336"><span class="mk0"></span><span class="no">336</span><span class="tx">      completed: isTrainingComplete,</span></div>
+<div class="cl" data-sid="ra" data-n="337"><span class="mk0"></span><span class="no">337</span><span class="tx">      icon: &lt;GraduationCap className=<span class="t-s">&quot;h-6 w-6&quot;</span> /&gt;,</span></div>
+<div class="cl" data-sid="ra" data-n="338"><span class="mk0"></span><span class="no">338</span><span class="tx">      alwaysShowAction: true,</span></div>
+<div class="cl" data-sid="ra" data-n="339"><span class="mk0"></span><span class="no">339</span><span class="tx">      actionContent: (</span></div>
+<div class="cl" data-sid="ra" data-n="340"><span class="mk0"></span><span class="no">340</span><span class="tx">        &lt;div className=<span class="t-s">&quot;flex items-center gap-3&quot;</span>&gt;</span></div>
+<div class="cl" data-sid="ra" data-n="341"><span class="mk0"></span><span class="no">341</span><span class="tx">          &lt;TrainingPlatformLinkSecure</span></div>
+<div class="cl" data-sid="ra" data-n="342"><span class="mk0"></span><span class="no">342</span><span class="tx">            role=<span class="t-s">&quot;inspector&quot;</span></span></div>
+<div class="cl" data-sid="ra" data-n="343"><span class="mk0"></span><span class="no">343</span><span class="tx">            className=<span class="t-s">&quot;h-9 text-sm&quot;</span></span></div>
+<div class="cl" data-sid="ra" data-n="344"><span class="mk0"></span><span class="no">344</span><span class="tx">            percentCompleted={trainingPercentCompleted}</span></div>
+<div class="cl" data-sid="ra" data-n="345"><span class="mk0"></span><span class="no">345</span><span class="tx">          /&gt;</span></div>
+<div class="cl" data-sid="ra" data-n="346"><span class="mk0"></span><span class="no">346</span><span class="tx">          {trainingPercentCompleted !== undefined &amp;&amp; (</span></div>
+<div class="cl" data-sid="ra" data-n="347"><span class="mk0"></span><span class="no">347</span><span class="tx">            &lt;span</span></div>
+<div class="cl" data-sid="ra" data-n="348"><span class="mk0"></span><span class="no">348</span><span class="tx">              className=<span class="t-s">&quot;text-sm tabular-nums&quot;</span></span></div>
+<div class="cl" data-sid="ra" data-n="349"><span class="mk0"></span><span class="no">349</span><span class="tx">              style={{ color: <span class="t-s">&quot;var(--success-border)&quot;</span> }}</span></div>
+<div class="cl" data-sid="ra" data-n="350"><span class="mk0"></span><span class="no">350</span><span class="tx">            &gt;</span></div>
+<div class="cl" data-sid="ra" data-n="351"><span class="mk0"></span><span class="no">351</span><span class="tx">              {trainingPercentCompleted}% completed</span></div>
+<div class="cl" data-sid="ra" data-n="352"><span class="mk0"></span><span class="no">352</span><span class="tx">            &lt;/span&gt;</span></div>
+<div class="cl" data-sid="ra" data-n="353"><span class="mk0"></span><span class="no">353</span><span class="tx">          )}</span></div>
+<div class="cl" data-sid="ra" data-n="354"><span class="mk0"></span><span class="no">354</span><span class="tx">        &lt;/div&gt;</span></div>
+<div class="cl" data-sid="ra" data-n="355"><span class="mk0"></span><span class="no">355</span><span class="tx">      ),</span></div>
+<div class="cl" data-sid="ra" data-n="356"><span class="mk0"></span><span class="no">356</span><span class="tx">    },</span></div>
+<div class="cl" data-sid="ra" data-n="357"><span class="mk" data-m="9">9</span><span class="no">357</span><span class="tx">    {</span></div>
+<div class="cl" data-sid="ra" data-n="358"><span class="mk0"></span><span class="no">358</span><span class="tx">      id: <span class="t-s">&quot;company&quot;</span>,</span></div>
+<div class="cl" data-sid="ra" data-n="359"><span class="mk0"></span><span class="no">359</span><span class="tx">      label: <span class="t-s">&quot;Inspection Company&quot;</span>,</span></div>
+<div class="cl" data-sid="ra" data-n="360"><span class="mk0"></span><span class="no">360</span><span class="tx">      description: getCompanyDescription(),</span></div>
+<div class="cl" data-sid="ra" data-n="361"><span class="mk0"></span><span class="no">361</span><span class="tx">      completed: hasActiveCompany,</span></div>
+<div class="cl" data-sid="ra" data-n="362"><span class="mk0"></span><span class="no">362</span><span class="tx">      icon: &lt;Building2 className=<span class="t-s">&quot;h-6 w-6&quot;</span> /&gt;,</span></div>
+<div class="cl" data-sid="ra" data-n="363"><span class="mk0"></span><span class="no">363</span><span class="tx">      actionContent: &lt;CompanyMembershipManager /&gt;,</span></div>
+<div class="cl" data-sid="ra" data-n="364"><span class="mk0"></span><span class="no">364</span><span class="tx">    },</span></div>
+<div class="cl" data-sid="ra" data-n="365"><span class="mk" data-m="10">10</span><span class="no">365</span><span class="tx">    ...(hasActiveCompany</span></div>
+<div class="cl" data-sid="ra" data-n="366"><span class="mk0"></span><span class="no">366</span><span class="tx">      ? [</span></div>
+<div class="cl" data-sid="ra" data-n="367"><span class="mk0"></span><span class="no">367</span><span class="tx">          {</span></div>
+<div class="cl" data-sid="ra" data-n="368"><span class="mk0"></span><span class="no">368</span><span class="tx">            id: <span class="t-s">&quot;legal_agreements&quot;</span>,</span></div>
+<div class="cl" data-sid="ra" data-n="369"><span class="mk0"></span><span class="no">369</span><span class="tx">            label: <span class="t-s">&quot;Sign Legal Agreements&quot;</span>,</span></div>
+<div class="cl" data-sid="ra" data-n="370"><span class="mk0"></span><span class="no">370</span><span class="tx">            description:</span></div>
+<div class="cl" data-sid="ra" data-n="371"><span class="mk0"></span><span class="no">371</span><span class="tx">              hasSignedInspectorMSA &amp;&amp; hasSignedCompanyMSA</span></div>
+<div class="cl" data-sid="ra" data-n="372"><span class="mk0"></span><span class="no">372</span><span class="tx">                ? <span class="t-s">&quot;All required agreements have been signed&quot;</span></span></div>
+<div class="cl" data-sid="ra" data-n="373"><span class="mk0"></span><span class="no">373</span><span class="tx">                : <span class="t-s">&quot;Review and sign the required GuestGuard legal agreements&quot;</span>,</span></div>
+<div class="cl" data-sid="ra" data-n="374"><span class="mk0"></span><span class="no">374</span><span class="tx">            completed: hasSignedInspectorMSA &amp;&amp; hasSignedCompanyMSA,</span></div>
+<div class="cl" data-sid="ra" data-n="375"><span class="mk0"></span><span class="no">375</span><span class="tx">            icon: &lt;FileSignature className=<span class="t-s">&quot;h-6 w-6&quot;</span> /&gt;,</span></div>
+<div class="cl" data-sid="ra" data-n="376"><span class="mk0"></span><span class="no">376</span><span class="tx">            alwaysShowAction: hasStaleAgreement,</span></div>
+<div class="cl" data-sid="ra" data-n="377"><span class="mk0"></span><span class="no">377</span><span class="tx">            actionContent: (</span></div>
+<div class="cl" data-sid="ra" data-n="378"><span class="mk0"></span><span class="no">378</span><span class="tx">              &lt;div className=<span class="t-s">&quot;flex flex-col gap-2&quot;</span>&gt;</span></div>
+<div class="cl" data-sid="ra" data-n="379"><span class="mk0"></span><span class="no">379</span><span class="tx">                &lt;AgreementStatusRow</span></div>
+<div class="cl" data-sid="ra" data-n="380"><span class="mk0"></span><span class="no">380</span><span class="tx">                  label=<span class="t-s">&quot;Inspector MSA&quot;</span></span></div>
+<div class="cl" data-sid="ra" data-n="381"><span class="mk0"></span><span class="no">381</span><span class="tx">                  consents={consents}</span></div>
+<div class="cl" data-sid="ra" data-n="382"><span class="mk0"></span><span class="no">382</span><span class="tx">                  agreementKey=<span class="t-s">&quot;inspector_msa&quot;</span></span></div>
+<div class="cl" data-sid="ra" data-n="383"><span class="mk0"></span><span class="no">383</span><span class="tx">                  href={<span class="t-s">`/legal/sign-inspector-msa?companyId=${fullyActiveCompanies[0].company.id}`</span>}</span></div>
+<div class="cl" data-sid="ra" data-n="384"><span class="mk0"></span><span class="no">384</span><span class="tx">                /&gt;</span></div>
+<div class="cl" data-sid="ra" data-n="385"><span class="mk0"></span><span class="no">385</span><span class="tx">                {isCompanyAdmin &amp;&amp; primaryAdminCompany &amp;&amp; (</span></div>
+<div class="cl" data-sid="ra" data-n="386"><span class="mk0"></span><span class="no">386</span><span class="tx">                  &lt;AgreementStatusRow</span></div>
+<div class="cl" data-sid="ra" data-n="387"><span class="mk0"></span><span class="no">387</span><span class="tx">                    label=<span class="t-s">&quot;Company MSA&quot;</span></span></div>
+<div class="cl" data-sid="ra" data-n="388"><span class="mk0"></span><span class="no">388</span><span class="tx">                    consents={consents}</span></div>
+<div class="cl" data-sid="ra" data-n="389"><span class="mk0"></span><span class="no">389</span><span class="tx">                    agreementKey=<span class="t-s">&quot;company_msa&quot;</span></span></div>
+<div class="cl" data-sid="ra" data-n="390"><span class="mk0"></span><span class="no">390</span><span class="tx">                    companyId={primaryAdminCompany.company.id}</span></div>
+<div class="cl" data-sid="ra" data-n="391"><span class="mk0"></span><span class="no">391</span><span class="tx">                    href={<span class="t-s">`/legal/sign-company-msa?companyId=${primaryAdminCompany.company.id}&amp;returnTo=/inspector-portal`</span>}</span></div>
+<div class="cl" data-sid="ra" data-n="392"><span class="mk0"></span><span class="no">392</span><span class="tx">                  /&gt;</span></div>
+<div class="cl" data-sid="ra" data-n="393"><span class="mk0"></span><span class="no">393</span><span class="tx">                )}</span></div>
+<div class="cl" data-sid="ra" data-n="394"><span class="mk0"></span><span class="no">394</span><span class="tx">              &lt;/div&gt;</span></div>
+<div class="cl" data-sid="ra" data-n="395"><span class="mk0"></span><span class="no">395</span><span class="tx">            ),</span></div>
+<div class="cl" data-sid="ra" data-n="396"><span class="mk0"></span><span class="no">396</span><span class="tx">          } as RoadmapStep,</span></div>
+<div class="cl" data-sid="ra" data-n="397"><span class="mk0"></span><span class="no">397</span><span class="tx">        ]</span></div>
+<div class="cl" data-sid="ra" data-n="398"><span class="mk0"></span><span class="no">398</span><span class="tx">      : []),</span></div>
+<div class="cl" data-sid="ra" data-n="399"><span class="mk0"></span><span class="no">399</span><span class="tx">  ];</span></div>
+<div class="cl" data-sid="ra" data-n="400"><span class="mk0"></span><span class="no">400</span><span class="tx"> </span></div>
+<div class="cl" data-sid="ra" data-n="401"><span class="mk" data-m="11">11</span><span class="no">401</span><span class="tx">  <span class="t-k">const</span> completedCount = steps.filter((s) =&gt; s.completed).length;</span></div>
+<div class="cl" data-sid="ra" data-n="402"><span class="mk0"></span><span class="no">402</span><span class="tx">  <span class="t-k">const</span> allComplete = completedCount === steps.length;</span></div>
+<div class="cl" data-sid="ra" data-n="403"><span class="mk0"></span><span class="no">403</span><span class="tx"> </span></div>
+<div class="cl" data-sid="ra" data-n="404"><span class="mk0"></span><span class="no">404</span><span class="tx">  <span class="t-c">// Optionally hide when fully qualified</span></span></div>
+<div class="cl" data-sid="ra" data-n="405"><span class="mk0"></span><span class="no">405</span><span class="tx">  <span class="t-k">if</span> (hideWhenComplete &amp;&amp; allComplete) <span class="t-k">return</span> null;</span></div></div></div><ol class="notes"><li><button type="button" class="note-btn" data-sid="ra" data-lines="193-199"><span class="mk">1</span><span><b>The same three queries</b><span class="nt">Identical keys to the portal page. TanStack sees the entries are already loading or loaded and shares them: one request each for the whole screen.</span></span></button></li><li><button type="button" class="note-btn" data-sid="ra" data-lines="201-205"><span class="mk">2</span><span><b>Inspectors only</b><span class="nt">Returns nothing for non-inspectors. The early return comes <b>after</b> the hooks because React needs every hook to run on every render, in the same order.</span></span></button></li><li><button type="button" class="note-btn" data-sid="ra" data-lines="210-219"><span class="mk">3</span><span><b>Verification and training</b><span class="nt">Includes <b>inspector_training_progress</b>, a percentage the training platform sends back through <b>/api/profiles/training-progress</b>.</span></span></button></li><li><button type="button" class="note-btn" data-sid="ra" data-lines="221-230"><span class="mk">4</span><span><b>Active and admin companies</b><span class="nt">Same rule as the portal page: membership and company both active.</span></span></button></li><li><button type="button" class="note-btn" data-sid="ra" data-lines="232-240"><span class="mk">5</span><span><b>Agreement checks</b><span class="nt"><b>isAgreementSatisfied</b> (in <b>lib/legal/consent.ts</b>) looks for a signed record of the required version.</span></span></button></li><li><button type="button" class="note-btn" data-sid="ra" data-lines="242-250"><span class="mk">6</span><span><b>Outstanding and stale agreements</b><span class="nt">Stale means you signed an older version and there's a deadline to re-sign. A stale agreement keeps the signing buttons visible even when the step counts as done.</span></span></button></li><li><button type="button" class="note-btn" data-sid="ra" data-lines="312-324"><span class="mk">7</span><span><b>Step 1: verify identity</b><span class="nt">The action is <b>VerifyIdentityAction</b> (lines 54–123): it creates a Persona inquiry through the server, opens it in a popup, and falls back to the same tab if popups are blocked. No button while a check is pending.</span></span></button></li><li><button type="button" class="note-btn" data-sid="ra" data-lines="325-356"><span class="mk">8</span><span><b>Step 2: training</b><span class="nt">The training link is always shown, even after completion, with the percentage beside it.</span></span></button></li><li><button type="button" class="note-btn" data-sid="ra" data-lines="357-364"><span class="mk">9</span><span><b>Step 3: company</b><span class="nt"><b>CompanyMembershipManager</b>: your companies, invitations waiting for you, and Register a New Company.</span></span></button></li><li><button type="button" class="note-btn" data-sid="ra" data-lines="365-398"><span class="mk">10</span><span><b>Step 4: agreements</b><span class="nt">Only added once there's an active company, so the total jumps from 3 steps to 4. The company MSA row appears only for company admins.</span></span></button></li><li><button type="button" class="note-btn" data-sid="ra" data-lines="401-405"><span class="mk">11</span><span><b>Count and hide</b><span class="nt">Completed steps over total steps for the bar. <b>hideWhenComplete</b> is what the portal page passes.</span></span></button></li></ol></div>
+    <a class="top" href="#top">↑ Back to the top</a>
+  </section>
+</div>
+<div class="gg-rel"><h2 class="gg-rel-h">Hooks on this page</h2><div class="gg-chips"><a class="gg-chip" href="../hooks/verification.html#hook-useCreatePersonaInquiry"><code>useCreatePersonaInquiry</code></a><a class="gg-chip" href="../hooks/profiles.html#hook-useUserProfile"><code>useUserProfile</code></a><a class="gg-chip" href="../hooks/profiles.html#hook-useCompanyMemberships"><code>useCompanyMemberships</code></a><a class="gg-chip" href="../hooks/profiles.html#hook-useUserConsents"><code>useUserConsents</code></a></div></div><div class="gg-rel"><h2 class="gg-rel-h">Portal and service flows</h2><div class="gg-chips"><a class="gg-chip" href="../platform/agreements.html">Agreement versions and consent rules</a><a class="gg-chip" href="../platform/signing.html">Signing an MSA</a><a class="gg-chip" href="../platform/verification.html">Persona ID verification</a><a class="gg-chip" href="../platform/training-progress.html">How training gets marked complete</a></div></div><div class="gg-rel"><h2 class="gg-rel-h">Everything in the same area</h2><div class="gg-chips"><a class="gg-chip gg-chip-area" href="../index.html#area-inspector-portal-and-training">Inspector portal and training</a></div></div>
+<nav class="gg-pager" aria-label="Previous and next"><a class="gg-prev" href="../cards/portal.html"><small>Previous</small>22. Inspector portal cards</a><a class="gg-next" href="../cards/training.html"><small>Next</small>24. Training card</a></nav>
+</main>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/guide.js"></script>
+</body>
+</html>

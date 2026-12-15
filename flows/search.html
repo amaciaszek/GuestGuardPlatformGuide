@@ -1,0 +1,544 @@
+!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guest portal property search · GuestGuard Flows</title>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/flows.css"><link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="gg-p-flows">
+<div class="gg-shell">
+<aside class="gg-side" id="gg-side">
+<div class="gg-brand"><a href="../index.html"><span class="gg-brand-name">GuestGuard</span><span class="gg-brand-sub">Platform guide</span></a><button class="gg-menu-btn" type="button" id="gg-menu-btn" aria-expanded="false" aria-controls="gg-tree">Menu</button></div>
+<div class="gg-search gg-search-side"><label class="gg-sr" for="gg-q-side">Search the guide</label><input type="search" id="gg-q-side" data-gg-search="gg-res-side" placeholder="Search  ( / )" autocomplete="off"><div class="gg-results gg-results-pop" id="gg-res-side" hidden></div></div>
+<nav class="gg-tree" id="gg-tree" aria-label="Guide">
+<a class="gg-home" href="../index.html">Start here</a>
+<details class="gg-sec"><summary><span>Concepts</span><span class="gg-cnt">18 topics</span></summary>
+<a class="gg-ov" href="../concepts/index.html">Overview</a>
+<a class="gg-gl" href="../concepts/tanstack.html">TanStack</a>
+<ol>
+<li><a class="" href="../concepts/tanstack.html#where"><span>Where TanStack sits</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#sim"><span>Try the cache</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#pattern"><span>The use… hook pattern</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#card"><span>Host property card: &quot;Next inspection&quot;</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#types"><span>Job types and joins</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/access.html">Access</a>
+<ol>
+<li><a class="" href="../concepts/access.html#keys"><span>Keys and row-level security</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/stripe.html">Stripe</a>
+<ol>
+<li><a class="" href="../concepts/stripe.html#modes"><span>Test mode and live mode</span></a></li>
+<li><a class="" href="../concepts/stripe.html#prices"><span>Products, prices and discounts</span></a></li>
+<li><a class="" href="../concepts/stripe.html#money"><span>How money moves (Stripe Connect)</span></a></li>
+<li><a class="" href="../concepts/stripe.html#webhook"><span>The payment webhook, step by step</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/host-tasks.html">Host tasks</a>
+<ol>
+<li><a class="" href="../concepts/host-tasks.html#tasks"><span>A host task&#x27;s life</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-tanstack.html">Around TanStack</a>
+<ol>
+<li><a class="" href="../concepts/around-tanstack.html#auth"><span>Where user.id and the login token come from</span></a></li>
+<li><a class="" href="../concepts/around-tanstack.html#refresh"><span>What refreshes what</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-stripe.html">Around Stripe</a>
+<ol>
+<li><a class="" href="../concepts/around-stripe.html#connect"><span>How a company sets up payouts</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#holds"><span>Payout holds and issue reports</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#practice"><span>Jobs that skip payment</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/shared.html">Shared by both</a>
+<ol>
+<li><a class="" href="../concepts/shared.html#callers"><span>How outside callers prove who they are</span></a></li>
+<li><a class="" href="../concepts/shared.html#env"><span>The settings these pieces need</span></a></li>
+</ol>
+</details>
+<details class="gg-sec" open><summary><span>Supabase flows</span><span class="gg-cnt">27 pages</span></summary>
+<a class="gg-ov" href="../flows/index.html">Overview</a>
+<a class="gg-gl" href="../flows/index.html#g-jobs">Jobs</a>
+<ol>
+<li><a class="" href="../flows/schedule.html"><span>Host schedules an inspection</span></a></li>
+<li><a class="" href="../flows/company.html"><span>How a job gets a company</span></a></li>
+<li><a class="" href="../flows/assign.html"><span>Manager assigns a job to an inspector</span></a></li>
+<li><a class="" href="../flows/accept.html"><span>Inspector accepts a job</span></a></li>
+<li><a class="" href="../flows/read.html"><span>Reading an inspector&#x27;s jobs</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-pay">Payments</a>
+<ol>
+<li><a class="" href="../flows/checkout.html"><span>Host pays for an inspection</span></a></li>
+<li><a class="" href="../flows/webhook.html"><span>Stripe confirms the payment</span></a></li>
+<li><a class="" href="../flows/payout.html"><span>Company gets paid out</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-promo">Promo codes</a>
+<ol>
+<li><a class="" href="../flows/promovalidate.html"><span>Host checks a promo code</span></a></li>
+<li><a class="" href="../flows/promocreate.html"><span>Admin creates a promo code</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-profiles">Profiles and sign-up</a>
+<ol>
+<li><a class="" href="../flows/signup.html"><span>New user signs up and gets a profile</span></a></li><li><a class="" href="../flows/signin.html"><span>Logging in, email confirmation and password reset</span></a></li>
+<li><a class="" href="../flows/finalize.html"><span>User confirms their name during onboarding</span></a></li>
+<li><a class="" href="../flows/profile.html"><span>Loading a user&#x27;s profile</span></a></li>
+<li><a class="" href="../flows/favorite.html"><span>Guest favorites a property</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-props">Properties</a>
+<ol>
+<li><a class="" href="../flows/addprop.html"><span>Host adds a property</span></a></li>
+<li><a class="" href="../flows/editprop.html"><span>Host edits a property</span></a></li>
+<li><a class="" href="../flows/visibility.html"><span>Host shows or hides a property</span></a></li>
+<li><a class="on" href="../flows/search.html" aria-current="page"><span>Guest portal property search</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-companies">Companies</a>
+<ol>
+<li><a class="" href="../flows/createco.html"><span>Inspector creates a company</span></a></li>
+<li><a class="" href="../flows/joinco.html"><span>Inspector asks to join a company</span></a></li>
+<li><a class="" href="../flows/approveco.html"><span>Manager approves a join request</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-insp">Inspections and remediations</a>
+<ol>
+<li><a class="" href="../flows/inspdone.html"><span>Inspector submits an inspection</span></a></li>
+<li><a class="" href="../flows/remsubmit.html"><span>Host submits a remediation</span></a></li>
+<li><a class="" href="../flows/remapprove.html"><span>Admin approves a remediation</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-msg">Messaging</a>
+<ol>
+<li><a class="" href="../flows/messages.html"><span>Starting a thread and sending messages</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-email">Emails</a>
+<ol>
+<li><a class="" href="../flows/emails.html"><span>How emails get sent</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Inspections</span><span class="gg-cnt">12 pages</span></summary>
+<a class="gg-ov" href="../inspect/index.html">Overview</a>
+<a class="gg-gl" href="../inspect/index.html#g-run">Running an inspection</a>
+<ol>
+<li><a class="" href="../inspect/init.html"><span>Inspector starts a new inspection</span></a></li>
+<li><a class="" href="../inspect/autosave.html"><span>The inspection form and autosave</span></a></li>
+<li><a class="" href="../inspect/conditional.html"><span>Conditional questions</span></a></li>
+<li><a class="" href="../inspect/scoring.html"><span>Scoring, badges and certification</span></a></li>
+<li><a class="" href="../inspect/rubric.html"><span>Rubric versions</span></a></li>
+<li><a class="" href="../inspect/media.html"><span>Photo and video uploads</span></a></li>
+<li><a class="" href="../inspect/report-cache.html"><span>Report caches: badges and room-by-room</span></a></li>
+<li><a class="" href="../inspect/edit-requests.html"><span>Edit requests: correcting a submitted inspection</span></a></li>
+<li><a class="" href="../inspect/pages.html"><span>The other inspection pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../inspect/index.html#g-review">Review and remediation</a>
+<ol>
+<li><a class="" href="../inspect/review.html"><span>The review page and a single remediation</span></a></li>
+<li><a class="" href="../inspect/products.html"><span>Product recommendations on a remediation</span></a></li>
+<li><a class="" href="../inspect/disapprove.html"><span>Admin disapproves a remediation</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Portals and services</span><span class="gg-cnt">21 pages</span></summary>
+<a class="gg-ov" href="../platform/index.html">Overview</a>
+<a class="gg-gl" href="../platform/index.html#g-inspector">Inspector portal</a>
+<ol>
+<li><a class="" href="../platform/my-inspections.html"><span>My Inspections: the list, the dialog and the map</span></a></li>
+<li><a class="" href="../platform/management.html"><span>The Management page</span></a></li>
+<li><a class="" href="../platform/job-stages.html"><span>Job Stages and Company Roles</span></a></li>
+<li><a class="" href="../platform/admin-pages.html"><span>Admin screens: Create Job, Outstanding Remediations, Promo Codes</span></a></li>
+<li><a class="" href="../platform/legacy.html"><span>What&#x27;s left in inspector-portal/legacy</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-host">Host portal and properties</a>
+<ol>
+<li><a class="" href="../platform/host-portal.html"><span>The host portal page: sorting, paging and the task count</span></a></li>
+<li><a class="" href="../platform/property-form.html"><span>Adding and editing a property: the form and Google address lookup</span></a></li>
+<li><a class="" href="../platform/property-photos.html"><span>Uploading property photos</span></a></li>
+<li><a class="" href="../platform/service-area.html"><span>The service-area check</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-guest">Guest portal</a>
+<ol>
+<li><a class="" href="../platform/guest-search.html"><span>The guest search screen: filters and sorting</span></a></li>
+<li><a class="" href="../platform/guest-map.html"><span>The guest map, clustering and mapBounds</span></a></li>
+<li><a class="" href="../platform/link-search.html"><span>Searching by a pasted Airbnb or VRBO link</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-legal">Legal agreements</a>
+<ol>
+<li><a class="" href="../platform/agreements.html"><span>Agreement versions and the consent rules</span></a></li>
+<li><a class="" href="../platform/signing.html"><span>Signing an agreement</span></a></li>
+<li><a class="" href="../platform/legal-pages.html"><span>The agreements banner and the terms, privacy and confidentiality pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-email">Email</a>
+<ol>
+<li><a class="" href="../platform/email-templates.html"><span>What each email says, and how it reaches SES</span></a></li>
+<li><a class="" href="../platform/reminders.html"><span>Daily reminders and the test route</span></a></li>
+<li><a class="" href="../platform/unsubscribe.html"><span>The unsubscribe page and the referral bonus email</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-verify">ID verification and training sign-in</a>
+<ol>
+<li><a class="" href="../platform/verification.html"><span>Persona ID verification, start to finish</span></a></li>
+<li><a class="" href="../platform/training-signin.html"><span>Signing in to the training sites</span></a></li>
+<li><a class="" href="../platform/training-progress.html"><span>Training progress and completion routes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Data and foundations</span><span class="gg-cnt">18 pages</span></summary>
+<a class="gg-ov" href="../foundations/index.html">Overview</a>
+<a class="gg-gl" href="../foundations/index.html#g-stripe">Stripe extras</a>
+<ol>
+<li><a class="" href="../foundations/connect-status.html"><span>Stripe Connect status</span></a></li>
+<li><a class="" href="../foundations/old-checkouts.html"><span>The older checkouts: subscription, per-property, billing portal</span></a></li>
+<li><a class="" href="../foundations/pricing.html"><span>Where the inspection price comes from</span></a></li>
+<li><a class="" href="../foundations/referrals.html"><span>How referral bonuses work</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-admin">Admin API routes</a>
+<ol>
+<li><a class="" href="../foundations/admin-routes.html"><span>The admin API routes not shown elsewhere</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-db">Database (Supabase)</a>
+<ol>
+<li><a class="" href="../foundations/schema-map.html"><span>Schema map: the 29 tables and how they connect</span></a></li>
+<li><a class="" href="../foundations/views.html"><span>The three views and what they join</span></a></li>
+<li><a class="" href="../foundations/functions-triggers.html"><span>Database functions and triggers</span></a></li>
+<li><a class="" href="../foundations/rls.html"><span>Row-level security, table by table</span></a></li>
+<li><a class="" href="../foundations/buckets.html"><span>Storage buckets and who can read or write each</span></a></li>
+<li><a class="" href="../foundations/migrations.html"><span>Migrations: adding one, applying it, and what they leave out</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-mongo">MongoDB</a>
+<ol>
+<li><a class="" href="../foundations/mongo-connection.html"><span>The MongoDB connection</span></a></li>
+<li><a class="" href="../foundations/mongo-models.html"><span>The MongoDB data models</span></a></li>
+<li><a class="" href="../foundations/inspection-document.html"><span>What an inspection document looks like</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-shell">App shell and UI system</a>
+<ol>
+<li><a class="" href="../foundations/app-layout.html"><span>App-wide setup: providers, header, navigation, footer, 404</span></a></li>
+<li><a class="" href="../foundations/theming.html"><span>Look and feel: theming, CSS variables, shadcn/ui and the search dialog</span></a></li>
+<li><a class="" href="../foundations/shared-habits.html"><span>Shared habits: toasts, ConfirmDialog, tooltips, hooks and utils</span></a></li>
+<li><a class="" href="../foundations/types-constants.html"><span>Types and constants</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Async hooks</span><span class="gg-cnt">133</span></summary>
+<a class="gg-ov" href="../hooks/index.html">Overview: Every use… hook, searchable</a>
+<ol>
+<li><a class="" href="../hooks/companies.html"><span>Companies</span></a></li>
+<li><a class="" href="../hooks/inspections.html"><span>Inspections</span></a></li>
+<li><a class="" href="../hooks/jobs.html"><span>Jobs</span></a></li>
+<li><a class="" href="../hooks/messaging.html"><span>Messaging</span></a></li>
+<li><a class="" href="../hooks/products.html"><span>Products</span></a></li>
+<li><a class="" href="../hooks/profiles.html"><span>Profiles</span></a></li>
+<li><a class="" href="../hooks/properties.html"><span>Properties</span></a></li>
+<li><a class="" href="../hooks/remediations.html"><span>Remediations</span></a></li>
+<li><a class="" href="../hooks/tasks.html"><span>Host tasks</span></a></li>
+<li><a class="" href="../hooks/verification.html"><span>Verification</span></a></li>
+<li><a class="" href="../hooks/admin-promo-codes.html"><span>Promo codes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Cards</span><span class="gg-cnt">18 cards</span></summary>
+<a class="gg-ov" href="../cards/index.html">Overview</a>
+<span class="gg-gl">Guests and properties</span>
+<ol>
+<li><a class="" href="../cards/gcard.html"><span>Guest property card</span></a></li>
+<li><a class="" href="../cards/titlecard.html"><span>Property page title card</span></a></li>
+</ol>
+<span class="gg-gl">Inspector portal</span>
+<ol>
+<li><a class="" href="../cards/portal.html"><span>Inspector portal cards</span></a></li>
+<li><a class="" href="../cards/roadmap.html"><span>Qualification roadmap</span></a></li>
+<li><a class="" href="../cards/training.html"><span>Training card</span></a></li>
+</ol>
+<span class="gg-gl">Company page</span>
+<ol>
+<li><a class="" href="../cards/cotiers.html"><span>Info, contact and compliance</span></a></li>
+<li><a class="" href="../cards/licenses.html"><span>Licenses</span></a></li>
+<li><a class="" href="../cards/team.html"><span>Team members</span></a></li>
+<li><a class="" href="../cards/invites.html"><span>Invitation card</span></a></li>
+</ol>
+<span class="gg-gl">Inspections</span>
+<ol>
+<li><a class="" href="../cards/start.html"><span>Inspection start cards</span></a></li>
+<li><a class="" href="../cards/room.html"><span>Room inspection card</span></a></li>
+<li><a class="" href="../cards/status.html"><span>Inspection status card</span></a></li>
+</ol>
+<span class="gg-gl">Settings</span>
+<ol>
+<li><a class="" href="../cards/setname.html"><span>Name card</span></a></li>
+<li><a class="" href="../cards/photo.html"><span>Profile photo card</span></a></li>
+<li><a class="" href="../cards/verify.html"><span>Verification and companies</span></a></li>
+<li><a class="" href="../cards/legal.html"><span>Legal agreements card</span></a></li>
+</ol>
+<span class="gg-gl">Everything else</span>
+<ol>
+<li><a class="" href="../cards/product.html"><span>Store product card</span></a></li>
+<li><a class="" href="../cards/simple.html"><span>The rest of the cards</span></a></li>
+</ol>
+</details>
+</nav></aside>
+<main class="gg-main" id="main">
+<nav class="gg-crumbs" aria-label="Breadcrumb"><a href="../index.html">Guide</a><span class="gg-sep">/</span><a href="../flows/index.html">Supabase flows</a><span class="gg-sep">/</span><a href="../flows/index.html#g-props">Properties</a><span class="gg-sep">/</span><span aria-current="page"><a href="search.html">Guest portal property search</a></span></nav>
+<div class="wrap" id="top">
+<details class="gg-legend"><summary>Key: step types, status codes and the two Supabase clients</summary><div class="legend">
+    <div>
+      <h3>Step types</h3>
+      <div class="chips">
+        <span class="tag k-gate">Check</span>
+        <span class="tag k-read">Supabase read</span>
+        <span class="tag k-write">Supabase write</span>
+        <span class="tag k-side">Side effect</span>
+        <span class="tag k-trig">Database trigger</span>
+        <span class="tag k-ask">Open question</span>
+        <span class="tag k-ui">Screen / TanStack / Result</span>
+      </div>
+    </div>
+    <div>
+      <h3>When a check fails, the route returns</h3>
+      <div class="codes">
+        <span>400</span><span>request is missing something, or job isn't paid</span>
+        <span>401</span><span>not logged in</span>
+        <span>403</span><span>logged in, but not allowed</span>
+        <span>404</span><span>job doesn't exist</span>
+        <span>409</span><span>job is in the wrong state</span>
+        <span>500</span><span>the database write failed</span>
+      </div>
+    </div>
+    <div>
+      <h3>Two Supabase clients</h3>
+      <p class="note" style="margin:0"><b>supabase</b> (client side) uses the anon key and the user's login, so row-level security applies. <b>supabaseAdmin</b> (server routes only) uses the secret key and skips row-level security, which is why every route checks the user itself.</p>
+    </div>
+  </div></details>
+<section class="panel" id="search">
+  <header class="ph">
+    <span class="num">Client read · useProperties()</span>
+    <h3>Guest portal property search</h3>
+    <p class="lede">Reads properties_joined_view with optional filters, pagination and a total count.</p>
+    <div class="files"><span>Files</span><ul><li><code>api-clientside/properties/queries.ts</code></li></ul></div>
+    
+    <a class="totop" href="index.html#index">↑ Index</a>
+  </header>
+  <div class="split">
+    <div class="codecol"><div class="code" tabindex="0" aria-label="Source code for Guest portal property search"><div class="file">api-clientside/properties/queries.ts</div>
+<div class="cl" data-k="q:93"><span class="no">93</span><span class="tx"><span class="t-k">async</span> <span class="t-k">function</span> fetchProperties(</span></div>
+<div class="cl" data-k="q:94"><span class="no">94</span><span class="tx">  offset: number,</span></div>
+<div class="cl" data-k="q:95"><span class="no">95</span><span class="tx">  itemsToReturn: number,</span></div>
+<div class="cl" data-k="q:96"><span class="no">96</span><span class="tx">  orderBy: string = <span class="t-s">&quot;id&quot;</span>,</span></div>
+<div class="cl" data-k="q:97"><span class="no">97</span><span class="tx">  ascending: boolean = true,</span></div>
+<div class="cl" data-k="q:98"><span class="no">98</span><span class="tx">  selectedBadges?: string[],</span></div>
+<div class="cl" data-k="q:99"><span class="no">99</span><span class="tx">  maxGuests?: number,</span></div>
+<div class="cl" data-k="q:100"><span class="no">100</span><span class="tx">  lastInspectionDate?: string,</span></div>
+<div class="cl" data-k="q:101"><span class="no">101</span><span class="tx">  mapBounds?: google.maps.LatLngBounds,</span></div>
+<div class="cl" data-k="q:102"><span class="no">102</span><span class="tx">  favorites?: string[],</span></div>
+<div class="cl" data-k="q:103"><span class="no">103</span><span class="tx">  filterOnlyFavoriteProperties: boolean = false,</span></div>
+<div class="cl" data-k="q:104"><span class="no">104</span><span class="tx">  specificPropertyIds?: number[],</span></div>
+<div class="cl" data-k="q:105"><span class="no">105</span><span class="tx">): Promise&lt;fetchPropertiesReturn&gt; {</span></div>
+<div class="cl" data-k="q:106"><span class="no">106</span><span class="tx">  <span class="t-k">let</span> query = supabase</span></div>
+<div class="cl" data-k="q:107"><span class="no">107</span><span class="tx">    <span class="t-m">.from</span>(<span class="t-s">&quot;properties_joined_view&quot;</span>)</span></div>
+<div class="cl" data-k="q:108"><span class="no">108</span><span class="tx">    <span class="t-m">.select</span>(<span class="t-s">&quot;*&quot;</span>, { count: <span class="t-s">&quot;exact&quot;</span> })</span></div>
+<div class="cl" data-k="q:109"><span class="no">109</span><span class="tx">    <span class="t-m">.eq</span>(<span class="t-s">&quot;certified&quot;</span>, true)</span></div>
+<div class="cl" data-k="q:110"><span class="no">110</span><span class="tx">    <span class="t-m">.neq</span>(<span class="t-s">&quot;is_practice&quot;</span>, true)</span></div>
+<div class="cl" data-k="q:111"><span class="no">111</span><span class="tx">    <span class="t-m">.order</span>(orderBy, { ascending })</span></div>
+<div class="cl" data-k="q:112"><span class="no">112</span><span class="tx">    <span class="t-m">.range</span>(offset, offset + itemsToReturn - <span class="t-n">1</span>);</span></div>
+<div class="cl" data-k="q:113"><span class="no">113</span><span class="tx"> </span></div>
+<div class="cl" data-k="q:114"><span class="no">114</span><span class="tx">  <span class="t-c">// Apply filters</span></span></div>
+<div class="cl" data-k="q:115"><span class="no">115</span><span class="tx">  <span class="t-k">if</span> (maxGuests) {</span></div>
+<div class="cl" data-k="q:116"><span class="no">116</span><span class="tx">    query = query<span class="t-m">.gte</span>(<span class="t-s">&quot;max_guests&quot;</span>, maxGuests);</span></div>
+<div class="cl" data-k="q:117"><span class="no">117</span><span class="tx">  }</span></div>
+<div class="cl" data-k="q:118"><span class="no">118</span><span class="tx">  <span class="t-k">if</span> (lastInspectionDate) {</span></div>
+<div class="cl" data-k="q:119"><span class="no">119</span><span class="tx">    <span class="t-k">const</span> inspectionDate = <span class="t-k">new</span> Date();</span></div>
+<div class="cl" data-k="q:120"><span class="no">120</span><span class="tx">    inspectionDate.setMonth(</span></div>
+<div class="cl" data-k="q:121"><span class="no">121</span><span class="tx">      inspectionDate.getMonth() - parseInt(lastInspectionDate),</span></div>
+<div class="cl" data-k="q:122"><span class="no">122</span><span class="tx">    );</span></div>
+<div class="cl" data-k="q:123"><span class="no">123</span><span class="tx">    query = query<span class="t-m">.filter</span>(</span></div>
+<div class="cl" data-k="q:124"><span class="no">124</span><span class="tx">      <span class="t-s">&quot;inspection_created_at&quot;</span>,</span></div>
+<div class="cl" data-k="q:125"><span class="no">125</span><span class="tx">      <span class="t-s">&quot;gte&quot;</span>,</span></div>
+<div class="cl" data-k="q:126"><span class="no">126</span><span class="tx">      inspectionDate.toISOString().split(<span class="t-s">&quot;T&quot;</span>)[<span class="t-n">0</span>],</span></div>
+<div class="cl" data-k="q:127"><span class="no">127</span><span class="tx">    );</span></div>
+<div class="cl" data-k="q:128"><span class="no">128</span><span class="tx">  }</span></div>
+<div class="cl" data-k="q:129"><span class="no">129</span><span class="tx">  <span class="t-c">// Apply badge filters - property must have ALL selected badges</span></span></div>
+<div class="cl" data-k="q:130"><span class="no">130</span><span class="tx">  <span class="t-k">if</span> (selectedBadges &amp;&amp; selectedBadges.length &gt; <span class="t-n">0</span>) {</span></div>
+<div class="cl" data-k="q:131"><span class="no">131</span><span class="tx">    selectedBadges.forEach((badge) =&gt; {</span></div>
+<div class="cl" data-k="q:132"><span class="no">132</span><span class="tx">      <span class="t-k">const</span> badgeField = <span class="t-s">`${badge}_badge`</span>;</span></div>
+<div class="cl" data-k="q:133"><span class="no">133</span><span class="tx">      query = query<span class="t-m">.eq</span>(badgeField, true);</span></div>
+<div class="cl" data-k="q:134"><span class="no">134</span><span class="tx">    });</span></div>
+<div class="cl" data-k="q:135"><span class="no">135</span><span class="tx">  }</span></div>
+<div class="cl" data-k="q:136"><span class="no">136</span><span class="tx">  <span class="t-k">if</span> (mapBounds &amp;&amp; !filterOnlyFavoriteProperties) {</span></div>
+<div class="cl" data-k="q:137"><span class="no">137</span><span class="tx">    <span class="t-k">const</span> sw = mapBounds.getSouthWest();</span></div>
+<div class="cl" data-k="q:138"><span class="no">138</span><span class="tx">    <span class="t-k">const</span> ne = mapBounds.getNorthEast();</span></div>
+<div class="cl" data-k="q:139"><span class="no">139</span><span class="tx">    query = query</span></div>
+<div class="cl" data-k="q:140"><span class="no">140</span><span class="tx">      <span class="t-m">.gte</span>(<span class="t-s">&quot;lat&quot;</span>, sw.lat())</span></div>
+<div class="cl" data-k="q:141"><span class="no">141</span><span class="tx">      <span class="t-m">.lte</span>(<span class="t-s">&quot;lat&quot;</span>, ne.lat())</span></div>
+<div class="cl" data-k="q:142"><span class="no">142</span><span class="tx">      <span class="t-m">.gte</span>(<span class="t-s">&quot;lng&quot;</span>, sw.lng())</span></div>
+<div class="cl" data-k="q:143"><span class="no">143</span><span class="tx">      <span class="t-m">.lte</span>(<span class="t-s">&quot;lng&quot;</span>, ne.lng());</span></div>
+<div class="cl" data-k="q:144"><span class="no">144</span><span class="tx">  }</span></div>
+<div class="cl" data-k="q:145"><span class="no">145</span><span class="tx">  <span class="t-k">if</span> (filterOnlyFavoriteProperties) {</span></div>
+<div class="cl" data-k="q:146"><span class="no">146</span><span class="tx">    <span class="t-k">if</span> (!favorites || favorites.length === <span class="t-n">0</span>) {</span></div>
+<div class="cl" data-k="q:147"><span class="no">147</span><span class="tx">      <span class="t-k">return</span> { data: [], count: <span class="t-n">0</span> };</span></div>
+<div class="cl" data-k="q:148"><span class="no">148</span><span class="tx">    }</span></div>
+<div class="cl" data-k="q:149"><span class="no">149</span><span class="tx">    query = query<span class="t-m">.in</span>(<span class="t-s">&quot;id&quot;</span>, favorites);</span></div>
+<div class="cl" data-k="q:150"><span class="no">150</span><span class="tx">  }</span></div>
+<div class="cl" data-k="q:151"><span class="no">151</span><span class="tx">  <span class="t-k">if</span> (specificPropertyIds) {</span></div>
+<div class="cl" data-k="q:152"><span class="no">152</span><span class="tx">    <span class="t-k">if</span> (specificPropertyIds.length === <span class="t-n">0</span>) {</span></div>
+<div class="cl" data-k="q:153"><span class="no">153</span><span class="tx">      <span class="t-k">return</span> { data: [], count: <span class="t-n">0</span> };</span></div>
+<div class="cl" data-k="q:154"><span class="no">154</span><span class="tx">    }</span></div>
+<div class="cl" data-k="q:155"><span class="no">155</span><span class="tx">    query = query<span class="t-m">.in</span>(<span class="t-s">&quot;id&quot;</span>, specificPropertyIds);</span></div>
+<div class="cl" data-k="q:156"><span class="no">156</span><span class="tx">  }</span></div>
+<div class="cl" data-k="q:157"><span class="no">157</span><span class="tx"> </span></div>
+<div class="cl" data-k="q:158"><span class="no">158</span><span class="tx">  <span class="t-k">const</span> response = <span class="t-k">await</span> query;</span></div>
+<div class="cl" data-k="q:159"><span class="no">159</span><span class="tx"> </span></div>
+<div class="cl" data-k="q:160"><span class="no">160</span><span class="tx">  <span class="t-k">if</span> (response.error) {</span></div>
+<div class="cl" data-k="q:161"><span class="no">161</span><span class="tx">    <span class="t-k">throw</span> <span class="t-k">new</span> Error(response.error.message);</span></div>
+<div class="cl" data-k="q:162"><span class="no">162</span><span class="tx">  }</span></div>
+<div class="cl" data-k="q:163"><span class="no">163</span><span class="tx"> </span></div>
+<div class="cl" data-k="q:164"><span class="no">164</span><span class="tx">  <span class="t-k">return</span> {</span></div>
+<div class="cl" data-k="q:165"><span class="no">165</span><span class="tx">    data: (response.data || []) as PropertyJoinedView[],</span></div>
+<div class="cl" data-k="q:166"><span class="no">166</span><span class="tx">    count: response.count,</span></div>
+<div class="cl" data-k="q:167"><span class="no">167</span><span class="tx">  };</span></div>
+<div class="cl" data-k="q:168"><span class="no">168</span><span class="tx">}</span></div>
+<div class="cl" data-k="q:169"><span class="no">169</span><span class="tx"> </span></div>
+<div class="cl" data-k="q:170"><span class="no">170</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> useProperties(</span></div>
+<div class="cl" data-k="q:171"><span class="no">171</span><span class="tx">  offset: number,</span></div>
+<div class="cl" data-k="q:172"><span class="no">172</span><span class="tx">  itemsToReturn: number,</span></div>
+<div class="cl" data-k="q:173"><span class="no">173</span><span class="tx">  orderBy: string = <span class="t-s">&quot;id&quot;</span>,</span></div>
+<div class="cl" data-k="q:174"><span class="no">174</span><span class="tx">  ascending: boolean = true,</span></div>
+<div class="cl" data-k="q:175"><span class="no">175</span><span class="tx">  selectedBadges?: string[],</span></div>
+<div class="cl" data-k="q:176"><span class="no">176</span><span class="tx">  maxGuests?: number,</span></div>
+<div class="cl" data-k="q:177"><span class="no">177</span><span class="tx">  lastInspectionDate?: string,</span></div>
+<div class="cl" data-k="q:178"><span class="no">178</span><span class="tx">  mapBounds?: google.maps.LatLngBounds,</span></div>
+<div class="cl" data-k="q:179"><span class="no">179</span><span class="tx">  favorites?: string[],</span></div>
+<div class="cl" data-k="q:180"><span class="no">180</span><span class="tx">  filterOnlyFavoriteProperties: boolean = false,</span></div>
+<div class="cl" data-k="q:181"><span class="no">181</span><span class="tx">  specificPropertyIds?: number[],</span></div>
+<div class="cl" data-k="q:182"><span class="no">182</span><span class="tx">) {</span></div>
+<div class="cl" data-k="q:183"><span class="no">183</span><span class="tx">  <span class="t-k">return</span> useQuery&lt;fetchPropertiesReturn, Error&gt;({</span></div>
+<div class="cl" data-k="q:184"><span class="no">184</span><span class="tx">    queryKey: [</span></div>
+<div class="cl" data-k="q:185"><span class="no">185</span><span class="tx">      <span class="t-s">&quot;properties&quot;</span>,</span></div>
+<div class="cl" data-k="q:186"><span class="no">186</span><span class="tx">      offset,</span></div>
+<div class="cl" data-k="q:187"><span class="no">187</span><span class="tx">      itemsToReturn,</span></div>
+<div class="cl" data-k="q:188"><span class="no">188</span><span class="tx">      orderBy,</span></div>
+<div class="cl" data-k="q:189"><span class="no">189</span><span class="tx">      ascending,</span></div>
+<div class="cl" data-k="q:190"><span class="no">190</span><span class="tx">      selectedBadges,</span></div>
+<div class="cl" data-k="q:191"><span class="no">191</span><span class="tx">      maxGuests,</span></div>
+<div class="cl" data-k="q:192"><span class="no">192</span><span class="tx">      lastInspectionDate,</span></div>
+<div class="cl" data-k="q:193"><span class="no">193</span><span class="tx">      mapBounds?.toString(),</span></div>
+<div class="cl" data-k="q:194"><span class="no">194</span><span class="tx">      favorites,</span></div>
+<div class="cl" data-k="q:195"><span class="no">195</span><span class="tx">      filterOnlyFavoriteProperties,</span></div>
+<div class="cl" data-k="q:196"><span class="no">196</span><span class="tx">      specificPropertyIds,</span></div>
+<div class="cl" data-k="q:197"><span class="no">197</span><span class="tx">    ],</span></div>
+<div class="cl" data-k="q:198"><span class="no">198</span><span class="tx">    queryFn: () =&gt;</span></div>
+<div class="cl" data-k="q:199"><span class="no">199</span><span class="tx">      fetchProperties(</span></div>
+<div class="cl" data-k="q:200"><span class="no">200</span><span class="tx">        offset,</span></div>
+<div class="cl" data-k="q:201"><span class="no">201</span><span class="tx">        itemsToReturn,</span></div>
+<div class="cl" data-k="q:202"><span class="no">202</span><span class="tx">        orderBy,</span></div>
+<div class="cl" data-k="q:203"><span class="no">203</span><span class="tx">        ascending,</span></div>
+<div class="cl" data-k="q:204"><span class="no">204</span><span class="tx">        selectedBadges,</span></div>
+<div class="cl" data-k="q:205"><span class="no">205</span><span class="tx">        maxGuests,</span></div>
+<div class="cl" data-k="q:206"><span class="no">206</span><span class="tx">        lastInspectionDate,</span></div>
+<div class="cl" data-k="q:207"><span class="no">207</span><span class="tx">        mapBounds,</span></div>
+<div class="cl" data-k="q:208"><span class="no">208</span><span class="tx">        favorites,</span></div>
+<div class="cl" data-k="q:209"><span class="no">209</span><span class="tx">        filterOnlyFavoriteProperties,</span></div>
+<div class="cl" data-k="q:210"><span class="no">210</span><span class="tx">        specificPropertyIds,</span></div>
+<div class="cl" data-k="q:211"><span class="no">211</span><span class="tx">      ),</span></div>
+<div class="cl" data-k="q:212"><span class="no">212</span><span class="tx">  });</span></div>
+<div class="cl" data-k="q:213"><span class="no">213</span><span class="tx">}</span></div></div></div>
+    <div class="flowcol"><ol class="flow"><li class="step k-read">
+  <button type="button" class="box" data-hl="q:106-108">
+    <span class="tag">Supabase read</span>
+    <span class="q">Query the properties_joined_view</span>
+    <code class="sb">supabase.from(&quot;properties_joined_view&quot;).select(&quot;*&quot;, { count: &quot;exact&quot; })</code>
+    <p class="note">A <b>view</b> is a saved query you can read like a table. This one joins each property with its latest completed inspection, so certified, scores and badges come along. <b>count: "exact"</b> also returns the total number of matches, for the page count.</p>
+  </button>
+  
+</li>
+<li class="step k-read">
+  <button type="button" class="box" data-hl="q:109">
+    <span class="tag">Supabase read</span>
+    <span class="q">Only certified properties</span>
+    <code class="sb">.eq(&quot;certified&quot;, true)</code>
+    
+  </button>
+  
+</li>
+<li class="step k-read">
+  <button type="button" class="box" data-hl="q:110">
+    <span class="tag">Supabase read</span>
+    <span class="q">Never show practice properties</span>
+    <code class="sb">.neq(&quot;is_practice&quot;, true)</code>
+    <p class="note"><b>.neq</b> is not-equal.</p>
+  </button>
+  
+</li>
+<li class="step k-read">
+  <button type="button" class="box" data-hl="q:111-112">
+    <span class="tag">Supabase read</span>
+    <span class="q">Sort, and fetch one page</span>
+    <code class="sb">.order(orderBy).range(offset, offset + itemsToReturn - 1)</code>
+    <p class="note"><b>.range()</b> is pagination: with 10 per page, rows 0–9, then 10–19, and so on.</p>
+  </button>
+  
+</li>
+<li class="step k-gate">
+  <button type="button" class="box" data-hl="q:114-144">
+    <span class="tag">Check</span>
+    <span class="q">Add each filter only if the guest set it</span>
+    
+    <p class="note">Each <b>if</b> chains one more condition onto the same query: <b>.gte</b> (at least) for max guests and inspection date, one <b>.eq</b> per selected badge, and four lat/lng bounds for the map area.</p>
+  </button>
+  
+</li>
+<li class="step k-gate">
+  <button type="button" class="box" data-hl="q:145-150">
+    <span class="tag">Check</span>
+    <span class="q">Favorites only?</span>
+    <code class="sb">.in(&quot;id&quot;, favorites)</code>
+    <p class="note"><b>.in</b> matches any ID in the list. If the list is empty it skips the database and returns nothing.</p>
+  </button>
+  
+</li>
+<li class="step k-read">
+  <button type="button" class="box" data-hl="q:158">
+    <span class="tag">Supabase read</span>
+    <span class="q">Run the query</span>
+    
+    <p class="note">Nothing is sent to Supabase until the <b>await</b>. All the lines above just build it.</p>
+  </button>
+  
+</li>
+<li class="step k-gate">
+  <button type="button" class="box" data-hl="q:160-162">
+    <span class="tag">Check</span>
+    <span class="q">Did Supabase return an error?</span>
+    
+    
+  </button>
+  <div class="fail"><span class="st">throw</span> error state</div>
+</li>
+<li class="step k-done">
+  <button type="button" class="box" data-hl="q:164-167">
+    <span class="tag">Result</span>
+    <span class="q">Return the page of properties and the total count</span>
+    
+    
+  </button>
+  
+</li>
+<li class="step k-cache">
+  <button type="button" class="box" data-hl="q:183-197">
+    <span class="tag">TanStack</span>
+    <span class="q">Cache under a key that includes every filter</span>
+    
+    <p class="note">Same idea as in Reading an inspector's jobs, with more dynamic parts. Changing any filter makes a new key, so it fetches.</p>
+  </button>
+  
+</li>
+<li class="step k-ask">
+  <button type="button" class="box" data-hl="q:109-110">
+    <span class="tag">Open question</span>
+    <span class="q">Where&#x27;s the is_visible check?</span>
+    
+    <p class="note">A guest should only see a property that's certified <b>and</b> has the host's visibility toggle on. This query checks certified, but there's no is_visible filter here, in the view, or in a policy. Is it handled somewhere else?</p>
+  </button>
+  
+</li></ol></div>
+  </div>
+</section>
+<p class="foot">Built from the guestguard-platform-next snapshot dated Sep 24, 2026, and updated Dec 14, 2026 to the master branch as of commit 6795955 (Dec 11, 2026). Line numbers match those files. Long stretches like the email-building code are collapsed (⋮).</p>
+</div>
+<div class="gg-rel"><h2 class="gg-rel-h">Hooks on this page</h2><div class="gg-chips"><a class="gg-chip" href="../hooks/properties.html#hook-useProperties"><code>useProperties</code></a></div></div><div class="gg-rel"><h2 class="gg-rel-h">Portal and service flows</h2><div class="gg-chips"><a class="gg-chip" href="../platform/guest-search.html">The screen in front of this query</a><a class="gg-chip" href="../platform/guest-map.html">Where mapBounds comes from</a><a class="gg-chip" href="../platform/link-search.html">Where specificPropertyIds comes from</a></div></div><div class="gg-rel"><h2 class="gg-rel-h">Data and foundations</h2><div class="gg-chips"><a class="gg-chip" href="../foundations/views.html#properties">properties_joined_view</a></div></div><div class="gg-rel"><h2 class="gg-rel-h">Everything in the same area</h2><div class="gg-chips"><a class="gg-chip gg-chip-area" href="../index.html#area-properties">Properties</a></div></div>
+<nav class="gg-pager" aria-label="Previous and next"><a class="gg-prev" href="../flows/visibility.html"><small>Previous</small>Host shows or hides a property</a><a class="gg-next" href="../flows/createco.html"><small>Next</small>Inspector creates a company</a></nav>
+</main>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/flows.js"></script>
+</body>
+</html>

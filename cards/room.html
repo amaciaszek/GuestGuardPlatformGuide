@@ -1,0 +1,540 @@
+!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Room inspection card · GuestGuard Cards</title>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/guide.css"><link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="gg-p-cards">
+<div class="gg-shell">
+<aside class="gg-side" id="gg-side">
+<div class="gg-brand"><a href="../index.html"><span class="gg-brand-name">GuestGuard</span><span class="gg-brand-sub">Platform guide</span></a><button class="gg-menu-btn" type="button" id="gg-menu-btn" aria-expanded="false" aria-controls="gg-tree">Menu</button></div>
+<div class="gg-search gg-search-side"><label class="gg-sr" for="gg-q-side">Search the guide</label><input type="search" id="gg-q-side" data-gg-search="gg-res-side" placeholder="Search  ( / )" autocomplete="off"><div class="gg-results gg-results-pop" id="gg-res-side" hidden></div></div>
+<nav class="gg-tree" id="gg-tree" aria-label="Guide">
+<a class="gg-home" href="../index.html">Start here</a>
+<details class="gg-sec"><summary><span>Concepts</span><span class="gg-cnt">18 topics</span></summary>
+<a class="gg-ov" href="../concepts/index.html">Overview</a>
+<a class="gg-gl" href="../concepts/tanstack.html">TanStack</a>
+<ol>
+<li><a class="" href="../concepts/tanstack.html#where"><span>Where TanStack sits</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#sim"><span>Try the cache</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#pattern"><span>The use… hook pattern</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#card"><span>Host property card: &quot;Next inspection&quot;</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#types"><span>Job types and joins</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/access.html">Access</a>
+<ol>
+<li><a class="" href="../concepts/access.html#keys"><span>Keys and row-level security</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/stripe.html">Stripe</a>
+<ol>
+<li><a class="" href="../concepts/stripe.html#modes"><span>Test mode and live mode</span></a></li>
+<li><a class="" href="../concepts/stripe.html#prices"><span>Products, prices and discounts</span></a></li>
+<li><a class="" href="../concepts/stripe.html#money"><span>How money moves (Stripe Connect)</span></a></li>
+<li><a class="" href="../concepts/stripe.html#webhook"><span>The payment webhook, step by step</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/host-tasks.html">Host tasks</a>
+<ol>
+<li><a class="" href="../concepts/host-tasks.html#tasks"><span>A host task&#x27;s life</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-tanstack.html">Around TanStack</a>
+<ol>
+<li><a class="" href="../concepts/around-tanstack.html#auth"><span>Where user.id and the login token come from</span></a></li>
+<li><a class="" href="../concepts/around-tanstack.html#refresh"><span>What refreshes what</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-stripe.html">Around Stripe</a>
+<ol>
+<li><a class="" href="../concepts/around-stripe.html#connect"><span>How a company sets up payouts</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#holds"><span>Payout holds and issue reports</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#practice"><span>Jobs that skip payment</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/shared.html">Shared by both</a>
+<ol>
+<li><a class="" href="../concepts/shared.html#callers"><span>How outside callers prove who they are</span></a></li>
+<li><a class="" href="../concepts/shared.html#env"><span>The settings these pieces need</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Supabase flows</span><span class="gg-cnt">27 pages</span></summary>
+<a class="gg-ov" href="../flows/index.html">Overview</a>
+<a class="gg-gl" href="../flows/index.html#g-jobs">Jobs</a>
+<ol>
+<li><a class="" href="../flows/schedule.html"><span>Host schedules an inspection</span></a></li>
+<li><a class="" href="../flows/company.html"><span>How a job gets a company</span></a></li>
+<li><a class="" href="../flows/assign.html"><span>Manager assigns a job to an inspector</span></a></li>
+<li><a class="" href="../flows/accept.html"><span>Inspector accepts a job</span></a></li>
+<li><a class="" href="../flows/read.html"><span>Reading an inspector&#x27;s jobs</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-pay">Payments</a>
+<ol>
+<li><a class="" href="../flows/checkout.html"><span>Host pays for an inspection</span></a></li>
+<li><a class="" href="../flows/webhook.html"><span>Stripe confirms the payment</span></a></li>
+<li><a class="" href="../flows/payout.html"><span>Company gets paid out</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-promo">Promo codes</a>
+<ol>
+<li><a class="" href="../flows/promovalidate.html"><span>Host checks a promo code</span></a></li>
+<li><a class="" href="../flows/promocreate.html"><span>Admin creates a promo code</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-profiles">Profiles and sign-up</a>
+<ol>
+<li><a class="" href="../flows/signup.html"><span>New user signs up and gets a profile</span></a></li><li><a class="" href="../flows/signin.html"><span>Logging in, email confirmation and password reset</span></a></li>
+<li><a class="" href="../flows/finalize.html"><span>User confirms their name during onboarding</span></a></li>
+<li><a class="" href="../flows/profile.html"><span>Loading a user&#x27;s profile</span></a></li>
+<li><a class="" href="../flows/favorite.html"><span>Guest favorites a property</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-props">Properties</a>
+<ol>
+<li><a class="" href="../flows/addprop.html"><span>Host adds a property</span></a></li>
+<li><a class="" href="../flows/editprop.html"><span>Host edits a property</span></a></li>
+<li><a class="" href="../flows/visibility.html"><span>Host shows or hides a property</span></a></li>
+<li><a class="" href="../flows/search.html"><span>Guest portal property search</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-companies">Companies</a>
+<ol>
+<li><a class="" href="../flows/createco.html"><span>Inspector creates a company</span></a></li>
+<li><a class="" href="../flows/joinco.html"><span>Inspector asks to join a company</span></a></li>
+<li><a class="" href="../flows/approveco.html"><span>Manager approves a join request</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-insp">Inspections and remediations</a>
+<ol>
+<li><a class="" href="../flows/inspdone.html"><span>Inspector submits an inspection</span></a></li>
+<li><a class="" href="../flows/remsubmit.html"><span>Host submits a remediation</span></a></li>
+<li><a class="" href="../flows/remapprove.html"><span>Admin approves a remediation</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-msg">Messaging</a>
+<ol>
+<li><a class="" href="../flows/messages.html"><span>Starting a thread and sending messages</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-email">Emails</a>
+<ol>
+<li><a class="" href="../flows/emails.html"><span>How emails get sent</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Inspections</span><span class="gg-cnt">12 pages</span></summary>
+<a class="gg-ov" href="../inspect/index.html">Overview</a>
+<a class="gg-gl" href="../inspect/index.html#g-run">Running an inspection</a>
+<ol>
+<li><a class="" href="../inspect/init.html"><span>Inspector starts a new inspection</span></a></li>
+<li><a class="" href="../inspect/autosave.html"><span>The inspection form and autosave</span></a></li>
+<li><a class="" href="../inspect/conditional.html"><span>Conditional questions</span></a></li>
+<li><a class="" href="../inspect/scoring.html"><span>Scoring, badges and certification</span></a></li>
+<li><a class="" href="../inspect/rubric.html"><span>Rubric versions</span></a></li>
+<li><a class="" href="../inspect/media.html"><span>Photo and video uploads</span></a></li>
+<li><a class="" href="../inspect/report-cache.html"><span>Report caches: badges and room-by-room</span></a></li>
+<li><a class="" href="../inspect/edit-requests.html"><span>Edit requests: correcting a submitted inspection</span></a></li>
+<li><a class="" href="../inspect/pages.html"><span>The other inspection pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../inspect/index.html#g-review">Review and remediation</a>
+<ol>
+<li><a class="" href="../inspect/review.html"><span>The review page and a single remediation</span></a></li>
+<li><a class="" href="../inspect/products.html"><span>Product recommendations on a remediation</span></a></li>
+<li><a class="" href="../inspect/disapprove.html"><span>Admin disapproves a remediation</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Portals and services</span><span class="gg-cnt">21 pages</span></summary>
+<a class="gg-ov" href="../platform/index.html">Overview</a>
+<a class="gg-gl" href="../platform/index.html#g-inspector">Inspector portal</a>
+<ol>
+<li><a class="" href="../platform/my-inspections.html"><span>My Inspections: the list, the dialog and the map</span></a></li>
+<li><a class="" href="../platform/management.html"><span>The Management page</span></a></li>
+<li><a class="" href="../platform/job-stages.html"><span>Job Stages and Company Roles</span></a></li>
+<li><a class="" href="../platform/admin-pages.html"><span>Admin screens: Create Job, Outstanding Remediations, Promo Codes</span></a></li>
+<li><a class="" href="../platform/legacy.html"><span>What&#x27;s left in inspector-portal/legacy</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-host">Host portal and properties</a>
+<ol>
+<li><a class="" href="../platform/host-portal.html"><span>The host portal page: sorting, paging and the task count</span></a></li>
+<li><a class="" href="../platform/property-form.html"><span>Adding and editing a property: the form and Google address lookup</span></a></li>
+<li><a class="" href="../platform/property-photos.html"><span>Uploading property photos</span></a></li>
+<li><a class="" href="../platform/service-area.html"><span>The service-area check</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-guest">Guest portal</a>
+<ol>
+<li><a class="" href="../platform/guest-search.html"><span>The guest search screen: filters and sorting</span></a></li>
+<li><a class="" href="../platform/guest-map.html"><span>The guest map, clustering and mapBounds</span></a></li>
+<li><a class="" href="../platform/link-search.html"><span>Searching by a pasted Airbnb or VRBO link</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-legal">Legal agreements</a>
+<ol>
+<li><a class="" href="../platform/agreements.html"><span>Agreement versions and the consent rules</span></a></li>
+<li><a class="" href="../platform/signing.html"><span>Signing an agreement</span></a></li>
+<li><a class="" href="../platform/legal-pages.html"><span>The agreements banner and the terms, privacy and confidentiality pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-email">Email</a>
+<ol>
+<li><a class="" href="../platform/email-templates.html"><span>What each email says, and how it reaches SES</span></a></li>
+<li><a class="" href="../platform/reminders.html"><span>Daily reminders and the test route</span></a></li>
+<li><a class="" href="../platform/unsubscribe.html"><span>The unsubscribe page and the referral bonus email</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-verify">ID verification and training sign-in</a>
+<ol>
+<li><a class="" href="../platform/verification.html"><span>Persona ID verification, start to finish</span></a></li>
+<li><a class="" href="../platform/training-signin.html"><span>Signing in to the training sites</span></a></li>
+<li><a class="" href="../platform/training-progress.html"><span>Training progress and completion routes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Data and foundations</span><span class="gg-cnt">18 pages</span></summary>
+<a class="gg-ov" href="../foundations/index.html">Overview</a>
+<a class="gg-gl" href="../foundations/index.html#g-stripe">Stripe extras</a>
+<ol>
+<li><a class="" href="../foundations/connect-status.html"><span>Stripe Connect status</span></a></li>
+<li><a class="" href="../foundations/old-checkouts.html"><span>The older checkouts: subscription, per-property, billing portal</span></a></li>
+<li><a class="" href="../foundations/pricing.html"><span>Where the inspection price comes from</span></a></li>
+<li><a class="" href="../foundations/referrals.html"><span>How referral bonuses work</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-admin">Admin API routes</a>
+<ol>
+<li><a class="" href="../foundations/admin-routes.html"><span>The admin API routes not shown elsewhere</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-db">Database (Supabase)</a>
+<ol>
+<li><a class="" href="../foundations/schema-map.html"><span>Schema map: the 29 tables and how they connect</span></a></li>
+<li><a class="" href="../foundations/views.html"><span>The three views and what they join</span></a></li>
+<li><a class="" href="../foundations/functions-triggers.html"><span>Database functions and triggers</span></a></li>
+<li><a class="" href="../foundations/rls.html"><span>Row-level security, table by table</span></a></li>
+<li><a class="" href="../foundations/buckets.html"><span>Storage buckets and who can read or write each</span></a></li>
+<li><a class="" href="../foundations/migrations.html"><span>Migrations: adding one, applying it, and what they leave out</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-mongo">MongoDB</a>
+<ol>
+<li><a class="" href="../foundations/mongo-connection.html"><span>The MongoDB connection</span></a></li>
+<li><a class="" href="../foundations/mongo-models.html"><span>The MongoDB data models</span></a></li>
+<li><a class="" href="../foundations/inspection-document.html"><span>What an inspection document looks like</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-shell">App shell and UI system</a>
+<ol>
+<li><a class="" href="../foundations/app-layout.html"><span>App-wide setup: providers, header, navigation, footer, 404</span></a></li>
+<li><a class="" href="../foundations/theming.html"><span>Look and feel: theming, CSS variables, shadcn/ui and the search dialog</span></a></li>
+<li><a class="" href="../foundations/shared-habits.html"><span>Shared habits: toasts, ConfirmDialog, tooltips, hooks and utils</span></a></li>
+<li><a class="" href="../foundations/types-constants.html"><span>Types and constants</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Async hooks</span><span class="gg-cnt">133</span></summary>
+<a class="gg-ov" href="../hooks/index.html">Overview: Every use… hook, searchable</a>
+<ol>
+<li><a class="" href="../hooks/companies.html"><span>Companies</span></a></li>
+<li><a class="" href="../hooks/inspections.html"><span>Inspections</span></a></li>
+<li><a class="" href="../hooks/jobs.html"><span>Jobs</span></a></li>
+<li><a class="" href="../hooks/messaging.html"><span>Messaging</span></a></li>
+<li><a class="" href="../hooks/products.html"><span>Products</span></a></li>
+<li><a class="" href="../hooks/profiles.html"><span>Profiles</span></a></li>
+<li><a class="" href="../hooks/properties.html"><span>Properties</span></a></li>
+<li><a class="" href="../hooks/remediations.html"><span>Remediations</span></a></li>
+<li><a class="" href="../hooks/tasks.html"><span>Host tasks</span></a></li>
+<li><a class="" href="../hooks/verification.html"><span>Verification</span></a></li>
+<li><a class="" href="../hooks/admin-promo-codes.html"><span>Promo codes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec" open><summary><span>Cards</span><span class="gg-cnt">18 cards</span></summary>
+<a class="gg-ov" href="../cards/index.html">Overview</a>
+<span class="gg-gl">Guests and properties</span>
+<ol>
+<li><a class="" href="../cards/gcard.html"><span>Guest property card</span></a></li>
+<li><a class="" href="../cards/titlecard.html"><span>Property page title card</span></a></li>
+</ol>
+<span class="gg-gl">Inspector portal</span>
+<ol>
+<li><a class="" href="../cards/portal.html"><span>Inspector portal cards</span></a></li>
+<li><a class="" href="../cards/roadmap.html"><span>Qualification roadmap</span></a></li>
+<li><a class="" href="../cards/training.html"><span>Training card</span></a></li>
+</ol>
+<span class="gg-gl">Company page</span>
+<ol>
+<li><a class="" href="../cards/cotiers.html"><span>Info, contact and compliance</span></a></li>
+<li><a class="" href="../cards/licenses.html"><span>Licenses</span></a></li>
+<li><a class="" href="../cards/team.html"><span>Team members</span></a></li>
+<li><a class="" href="../cards/invites.html"><span>Invitation card</span></a></li>
+</ol>
+<span class="gg-gl">Inspections</span>
+<ol>
+<li><a class="" href="../cards/start.html"><span>Inspection start cards</span></a></li>
+<li><a class="on" href="../cards/room.html" aria-current="page"><span>Room inspection card</span></a></li>
+<li><a class="" href="../cards/status.html"><span>Inspection status card</span></a></li>
+</ol>
+<span class="gg-gl">Settings</span>
+<ol>
+<li><a class="" href="../cards/setname.html"><span>Name card</span></a></li>
+<li><a class="" href="../cards/photo.html"><span>Profile photo card</span></a></li>
+<li><a class="" href="../cards/verify.html"><span>Verification and companies</span></a></li>
+<li><a class="" href="../cards/legal.html"><span>Legal agreements card</span></a></li>
+</ol>
+<span class="gg-gl">Everything else</span>
+<ol>
+<li><a class="" href="../cards/product.html"><span>Store product card</span></a></li>
+<li><a class="" href="../cards/simple.html"><span>The rest of the cards</span></a></li>
+</ol>
+</details>
+</nav></aside>
+<main class="gg-main" id="main">
+<nav class="gg-crumbs" aria-label="Breadcrumb"><a href="../index.html">Guide</a><span class="gg-sep">/</span><a href="../cards/index.html">Cards</a><span class="gg-sep">/</span><span aria-current="page">Inspections</span><span class="gg-sep">/</span><span aria-current="page">Room inspection card</span></nav>
+<div class="wrap" id="top">
+<section class="c" id="room">
+    <h3>Room inspection card</h3>
+    <p>The card an inspector fills in for each room during an inspection. It's the busiest card in the app, but it never talks to the server: it works out which questions to show and whether the room can be completed, and passes every change up to the inspection form.</p>
+    <div class="files"><b>Files</b> <code class="i">components/inspection/RoomInspectionCard.tsx</code> <code class="i">components/inspection/RubricContext.tsx</code> <code class="i">components/inspection/configFunctions.ts</code> <code class="i">components/inspection/utils/roomValidation.ts</code> <code class="i">components/inspection/InspectionForm.tsx</code></div>
+    <div class="dia"><div class="cardgrid"><div class="mockcol"><div class="dl">On screen</div><div class="mock"><div class="t1">⚠ Primary Bedroom <span class="mk-act">🗑 ⌃</span></div><div class="muted">Room Type: Bedroom 🏠</div>
+      <div class="muted"><b>Fire safety</b></div><div class="mk-mini">Is there a working smoke alarm? <span class="mk-chip okc">Yes</span> <span class="mk-chip">No</span></div>
+      <div class="mk-mini bad">Window opens fully? <small>Remediation required</small></div>
+      <div class="mk-row"><span class="mk-err">1 required question unanswered</span><span class="mk-btn sm">Complete Room</span></div></div></div><div class="flowcol"><div class="dl">Where the data comes from</div><div class="hooks auto"><div class="node n-cache">useRubricConfig()<small>Not TanStack directly: a React context. <code>RubricProvider</code> fills it with <code>useRubricVersionConfig</code> (cached forever), falling back to the built-in questions.</small></div><div class="node n-ui">Props from the form<small>The room's answers, notes and photos, plus callbacks. The card saves nothing itself.</small></div></div><div class="dl">What it decides</div><div class="decide auto"><div class="node n-gate"><span class="q">Excluded audit?</span>Drop those questions</div><div class="node n-gate"><span class="q">Conditional question?</span>Show only if earlier answers call for it</div><div class="node n-gate"><span class="q">Required and unanswered?</span>Block Complete Room and highlight it</div><div class="node n-gate"><span class="q">Room complete?</span>Collapse and turn green</div></div><div class="dl">What you can do</div><div class="hooks auto"><div class="node n-ui">Answer, note, photo<small>Calls the form's callbacks. The form autosaves every 30 s</small></div><div class="node n-ui">Complete Room<small>Validates first</small></div><div class="node n-ui">Delete Room<small>With a confirm dialog</small></div></div></div></div></div><div class="cn"><div class="codestack"><div class="code"><div class="file">components/inspection/RoomInspectionCard.tsx</div>
+<div class="cl" data-sid="rc" data-n="76"><span class="mk" data-m="1">1</span><span class="no">76</span><span class="tx"><span class="t-k">export</span> <span class="t-k">const</span> RoomInspectionCard = memo(<span class="t-k">function</span> RoomInspectionCard({</span></div>
+<div class="cl" data-sid="rc" data-n="77"><span class="mk0"></span><span class="no">77</span><span class="tx">  room,</span></div>
+<div class="cl" data-sid="rc" data-n="78"><span class="mk0"></span><span class="no">78</span><span class="tx">  onRemoveRoom,</span></div>
+<div class="cl" data-sid="rc" data-n="79"><span class="mk0"></span><span class="no">79</span><span class="tx">  onAnswerChange,</span></div>
+<div class="cl" data-sid="rc" data-n="80"><span class="mk0"></span><span class="no">80</span><span class="tx">  onRemediationChange,</span></div>
+<div class="cl" data-sid="rc" data-n="81"><span class="mk0"></span><span class="no">81</span><span class="tx">  onRemediationImagesChange,</span></div>
+<div class="cl" data-sid="rc" data-n="82"><span class="mk0"></span><span class="no">82</span><span class="tx">  onRoomNotesChange,</span></div>
+<div class="cl" data-sid="rc" data-n="83"><span class="mk0"></span><span class="no">83</span><span class="tx">  shouldShowQuestion,</span></div>
+<div class="cl" data-sid="rc" data-n="84"><span class="mk0"></span><span class="no">84</span><span class="tx">  propertyId,</span></div>
+<div class="cl" data-sid="rc" data-n="85"><span class="mk0"></span><span class="no">85</span><span class="tx">  supabaseInspectionId,</span></div>
+<div class="cl" data-sid="rc" data-n="86"><span class="mk0"></span><span class="no">86</span><span class="tx">  canDelete = true,</span></div>
+<div class="cl" data-sid="rc" data-n="87"><span class="mk0"></span><span class="no">87</span><span class="tx">  excludedAudits = EMPTY_EXCLUDED_AUDITS,</span></div>
+<div class="cl" data-sid="rc" data-n="88"><span class="mk0"></span><span class="no">88</span><span class="tx">  onCompleteRoom,</span></div>
+<div class="cl" data-sid="rc" data-n="89"><span class="mk0"></span><span class="no">89</span><span class="tx">  onExpandChange,</span></div>
+<div class="cl" data-sid="rc" data-n="90"><span class="mk0"></span><span class="no">90</span><span class="tx">  hideIncompleteState = false,</span></div>
+<div class="cl" data-sid="rc" data-n="91"><span class="mk0"></span><span class="no">91</span><span class="tx">  readOnly = false,</span></div>
+<div class="cl" data-sid="rc" data-n="92"><span class="mk0"></span><span class="no">92</span><span class="tx">  stagedEditId,</span></div>
+<div class="cl" data-sid="rc" data-n="93"><span class="mk0"></span><span class="no">93</span><span class="tx">}: RoomInspectionCardProps) {</span></div>
+<div class="cl" data-sid="rc" data-n="94"><span class="mk" data-m="2">2</span><span class="no">94</span><span class="tx">  <span class="t-c">// In readOnly mode start expanded; otherwise overall room starts minimized</span></span></div>
+<div class="cl" data-sid="rc" data-n="95"><span class="mk0"></span><span class="no">95</span><span class="tx">  <span class="t-k">const</span> [isExpanded, setIsExpanded] = useState(</span></div>
+<div class="cl" data-sid="rc" data-n="96"><span class="mk0"></span><span class="no">96</span><span class="tx">    readOnly ? true : room.roomType !== <span class="t-s">&quot;overall&quot;</span>,</span></div>
+<div class="cl" data-sid="rc" data-n="97"><span class="mk0"></span><span class="no">97</span><span class="tx">  );</span></div>
+<div class="cl" data-sid="rc" data-n="98"><span class="mk0"></span><span class="no">98</span><span class="tx">  <span class="t-k">const</span> [showValidation, setShowValidation] = useState(false);</span></div>
+<div class="cl" data-sid="rc" data-n="99"><span class="mk" data-m="3">3</span><span class="no">99</span><span class="tx">  <span class="t-k">const</span> { roomTypes } = useRubricConfig();</span></div>
+<div class="cl" data-sid="rc" data-n="100"><span class="mk0"></span><span class="no">100</span><span class="tx">  <span class="t-k">const</span> roomConfig = getRoomTypeConfigFiltered(</span></div>
+<div class="cl" data-sid="rc" data-n="101"><span class="mk0"></span><span class="no">101</span><span class="tx">    room.roomType,</span></div>
+<div class="cl" data-sid="rc" data-n="102"><span class="mk0"></span><span class="no">102</span><span class="tx">    excludedAudits,</span></div>
+<div class="cl" data-sid="rc" data-n="103"><span class="mk0"></span><span class="no">103</span><span class="tx">    roomTypes,</span></div>
+<div class="cl" data-sid="rc" data-n="104"><span class="mk0"></span><span class="no">104</span><span class="tx">  );</span></div>
+<div class="cl" data-sid="rc" data-n="105"><span class="mk0"></span><span class="no">105</span><span class="tx"> </span></div>
+<div class="cl" data-sid="rc" data-n="106"><span class="mk" data-m="4">4</span><span class="no">106</span><span class="tx">  <span class="t-c">// Auto-minimize when room becomes complete (skip in readOnly — always stay expanded)</span></span></div>
+<div class="cl" data-sid="rc" data-n="107"><span class="mk0"></span><span class="no">107</span><span class="tx">  useEffect(() =&gt; {</span></div>
+<div class="cl" data-sid="rc" data-n="108"><span class="mk0"></span><span class="no">108</span><span class="tx">    <span class="t-k">if</span> (!readOnly &amp;&amp; room.completed) {</span></div>
+<div class="cl" data-sid="rc" data-n="109"><span class="mk0"></span><span class="no">109</span><span class="tx">      setIsExpanded(false);</span></div>
+<div class="cl" data-sid="rc" data-n="110"><span class="mk0"></span><span class="no">110</span><span class="tx">    }</span></div>
+<div class="cl" data-sid="rc" data-n="111"><span class="mk0"></span><span class="no">111</span><span class="tx">  }, [readOnly, room.completed]);</span></div>
+<div class="cl" data-sid="rc" data-n="112"><span class="mk0"></span><span class="no">112</span><span class="tx"> </span></div>
+<div class="cl" data-sid="rc" data-n="113"><span class="mk0"></span><span class="no">113</span><span class="tx">  <span class="t-c">// Notify parent when expanded state changes</span></span></div>
+<div class="cl" data-sid="rc" data-n="114"><span class="mk0"></span><span class="no">114</span><span class="tx">  useEffect(() =&gt; {</span></div>
+<div class="cl" data-sid="rc" data-n="115"><span class="mk0"></span><span class="no">115</span><span class="tx">    onExpandChange?.(isExpanded);</span></div>
+<div class="cl" data-sid="rc" data-n="116"><span class="mk0"></span><span class="no">116</span><span class="tx">  }, [isExpanded, onExpandChange]);</span></div>
+<div class="cl" data-sid="rc" data-n="117"><span class="mk0"></span><span class="no">117</span><span class="tx"> </span></div>
+<div class="cl" data-sid="rc" data-n="118"><span class="mk" data-m="5">5</span><span class="no">118</span><span class="tx">  <span class="t-c">// Filter questions based on conditional logic - recalculates when room.answers changes</span></span></div>
+<div class="cl" data-sid="rc" data-n="119"><span class="mk0"></span><span class="no">119</span><span class="tx">  <span class="t-c">// Handle null roomConfig case within the hook</span></span></div>
+<div class="cl" data-sid="rc" data-n="120"><span class="mk0"></span><span class="no">120</span><span class="tx">  <span class="t-k">const</span> visibleQuestions = useMemo(() =&gt; {</span></div>
+<div class="cl" data-sid="rc" data-n="121"><span class="mk0"></span><span class="no">121</span><span class="tx">    <span class="t-k">if</span> (!roomConfig) <span class="t-k">return</span> [];</span></div>
+<div class="cl" data-sid="rc" data-n="122"><span class="mk0"></span><span class="no">122</span><span class="tx">    <span class="t-k">return</span> roomConfig.questions.filter((question) =&gt;</span></div>
+<div class="cl" data-sid="rc" data-n="123"><span class="mk0"></span><span class="no">123</span><span class="tx">      shouldShowQuestion(question, room.answers || {}),</span></div>
+<div class="cl" data-sid="rc" data-n="124"><span class="mk0"></span><span class="no">124</span><span class="tx">    );</span></div>
+<div class="cl" data-sid="rc" data-n="125"><span class="mk0"></span><span class="no">125</span><span class="tx">  }, [roomConfig, room.answers, shouldShowQuestion]);</span></div>
+<div class="cl" data-sid="rc" data-n="126"><span class="mk0"></span><span class="no">126</span><span class="tx"> </span></div>
+<div class="cl" data-sid="rc" data-n="127"><span class="mk" data-m="6">6</span><span class="no">127</span><span class="tx">  <span class="t-c">// Group questions by category - recalculates when visibleQuestions changes</span></span></div>
+<div class="cl" data-sid="rc" data-n="128"><span class="mk0"></span><span class="no">128</span><span class="tx">  <span class="t-k">const</span> groupedQuestions = useMemo(() =&gt; {</span></div>
+<div class="cl" data-sid="rc" data-n="129"><span class="mk0"></span><span class="no">129</span><span class="tx">    <span class="t-k">return</span> visibleQuestions.reduce(</span></div>
+<div class="cl" data-sid="rc" data-n="130"><span class="mk0"></span><span class="no">130</span><span class="tx">      (groups, question) =&gt; {</span></div>
+<div class="cl" data-sid="rc" data-n="131"><span class="mk0"></span><span class="no">131</span><span class="tx">        <span class="t-k">const</span> category = question.category;</span></div>
+<div class="cl" data-sid="rc" data-n="132"><span class="mk0"></span><span class="no">132</span><span class="tx">        <span class="t-k">if</span> (!groups[category]) {</span></div>
+<div class="cl" data-sid="rc" data-n="133"><span class="mk0"></span><span class="no">133</span><span class="tx">          groups[category] = [];</span></div>
+<div class="cl" data-sid="rc" data-n="134"><span class="mk0"></span><span class="no">134</span><span class="tx">        }</span></div>
+<div class="cl" data-sid="rc" data-n="135"><span class="mk0"></span><span class="no">135</span><span class="tx">        groups[category].push(question);</span></div>
+<div class="cl" data-sid="rc" data-n="136"><span class="mk0"></span><span class="no">136</span><span class="tx">        <span class="t-k">return</span> groups;</span></div>
+<div class="cl" data-sid="rc" data-n="137"><span class="mk0"></span><span class="no">137</span><span class="tx">      },</span></div>
+<div class="cl" data-sid="rc" data-n="138"><span class="mk0"></span><span class="no">138</span><span class="tx">      {} as Record&lt;string, InspectionQuestion[]&gt;,</span></div>
+<div class="cl" data-sid="rc" data-n="139"><span class="mk0"></span><span class="no">139</span><span class="tx">    );</span></div>
+<div class="cl" data-sid="rc" data-n="140"><span class="mk0"></span><span class="no">140</span><span class="tx">  }, [visibleQuestions]);</span></div>
+<div class="cl" data-sid="rc" data-n="141"><span class="mk0"></span><span class="no">141</span><span class="tx"> </span></div>
+<div class="cl" data-sid="rc" data-n="142"><span class="mk" data-m="7">7</span><span class="no">142</span><span class="tx">  <span class="t-c">// Calculate validation state once - single source of truth</span></span></div>
+<div class="cl" data-sid="rc" data-n="143"><span class="mk0"></span><span class="no">143</span><span class="tx">  <span class="t-k">const</span> questionValidationState = useMemo(() =&gt; {</span></div>
+<div class="cl" data-sid="rc" data-n="144"><span class="mk0"></span><span class="no">144</span><span class="tx">    <span class="t-k">const</span> state = <span class="t-k">new</span> Map&lt;string, boolean&gt;();</span></div>
+<div class="cl" data-sid="rc" data-n="145"><span class="mk0"></span><span class="no">145</span><span class="tx"> </span></div>
+<div class="cl" data-sid="rc" data-n="146"><span class="mk0"></span><span class="no">146</span><span class="tx">    <span class="t-c">// Safety check: ensure room.answers exists</span></span></div>
+<div class="cl" data-sid="rc" data-n="147"><span class="mk0"></span><span class="no">147</span><span class="tx">    <span class="t-k">const</span> answers = room.answers || {};</span></div>
+<div class="cl" data-sid="rc" data-n="148"><span class="mk0"></span><span class="no">148</span><span class="tx">    <span class="t-k">const</span> remediations = room.remediations || {};</span></div>
+<div class="cl" data-sid="rc" data-n="149"><span class="mk0"></span><span class="no">149</span><span class="tx"> </span></div>
+<div class="cl" data-sid="rc" data-n="150"><span class="mk0"></span><span class="no">150</span><span class="tx">    visibleQuestions.forEach((q) =&gt; {</span></div>
+<div class="cl" data-sid="rc" data-n="151"><span class="mk0"></span><span class="no">151</span><span class="tx">      <span class="t-k">if</span> (!q.required) {</span></div>
+<div class="cl" data-sid="rc" data-n="152"><span class="mk0"></span><span class="no">152</span><span class="tx">        state.set(q.id, false);</span></div>
+<div class="cl" data-sid="rc" data-n="153"><span class="mk0"></span><span class="no">153</span><span class="tx">        <span class="t-k">return</span>;</span></div>
+<div class="cl" data-sid="rc" data-n="154"><span class="mk0"></span><span class="no">154</span><span class="tx">      }</span></div>
+<div class="cl" data-sid="rc" data-n="155"><span class="mk0"></span><span class="no">155</span><span class="tx"> </span></div>
+<div class="cl" data-sid="rc" data-n="156"><span class="mk0"></span><span class="no">156</span><span class="tx">      <span class="t-k">const</span> answer = answers[q.id];</span></div>
+<div class="cl" data-sid="rc" data-n="157"><span class="mk0"></span><span class="no">157</span><span class="tx"> </span></div>
+<div class="cl" data-sid="rc" data-n="158"><span class="mk0"></span><span class="no">158</span><span class="tx">      <span class="t-c">// Use shouldShowRemediationBox to check if remediation is required</span></span></div>
+<div class="cl" data-sid="rc" data-n="159"><span class="mk0"></span><span class="no">159</span><span class="tx">      <span class="t-k">if</span> (shouldShowRemediationBox(q, answer)) {</span></div>
+<div class="cl" data-sid="rc" data-n="160"><span class="mk0"></span><span class="no">160</span><span class="tx">        <span class="t-k">const</span> remediation = remediations[q.id];</span></div>
+<div class="cl" data-sid="rc" data-n="161"><span class="mk0"></span><span class="no">161</span><span class="tx">        <span class="t-k">const</span> isRemediationMissing = !remediation || remediation.trim() === <span class="t-s">&quot;&quot;</span>;</span></div>
+<div class="cl" data-sid="rc" data-n="162"><span class="mk0"></span><span class="no">162</span><span class="tx">        state.set(q.id, isRemediationMissing);</span></div>
+<div class="cl" data-sid="rc" data-n="163"><span class="mk0"></span><span class="no">163</span><span class="tx">      } else {</span></div>
+<div class="cl" data-sid="rc" data-n="164"><span class="mk0"></span><span class="no">164</span><span class="tx">        <span class="t-c">// Use centralized logic to check if answer is missing</span></span></div>
+<div class="cl" data-sid="rc" data-n="165"><span class="mk0"></span><span class="no">165</span><span class="tx">        state.set(q.id, isQuestionMissing(q, answer));</span></div>
+<div class="cl" data-sid="rc" data-n="166"><span class="mk0"></span><span class="no">166</span><span class="tx">      }</span></div>
+<div class="cl" data-sid="rc" data-n="167"><span class="mk0"></span><span class="no">167</span><span class="tx">    });</span></div>
+<div class="cl" data-sid="rc" data-n="168"><span class="mk0"></span><span class="no">168</span><span class="tx"> </span></div>
+<div class="cl" data-sid="rc" data-n="169"><span class="mk0"></span><span class="no">169</span><span class="tx">    <span class="t-k">return</span> state;</span></div>
+<div class="cl" data-sid="rc" data-n="170"><span class="mk0"></span><span class="no">170</span><span class="tx">  }, [visibleQuestions, room.answers, room.remediations]);</span></div>
+<div class="cl" data-sid="rc" data-n="171"><span class="mk0"></span><span class="no">171</span><span class="tx"> </span></div>
+<div class="cl" data-sid="rc" data-n="172"><span class="mk0"></span><span class="no">172</span><span class="tx">  <span class="t-c">// Derive unanswered questions from validation state</span></span></div>
+<div class="cl" data-sid="rc" data-n="173"><span class="mk0"></span><span class="no">173</span><span class="tx">  <span class="t-k">const</span> unansweredRequired = useMemo(() =&gt; {</span></div>
+<div class="cl" data-sid="rc" data-n="174"><span class="mk0"></span><span class="no">174</span><span class="tx">    <span class="t-k">return</span> visibleQuestions.filter((q) =&gt; questionValidationState.get(q.id));</span></div>
+<div class="cl" data-sid="rc" data-n="175"><span class="mk0"></span><span class="no">175</span><span class="tx">  }, [visibleQuestions, questionValidationState]);</span></div>
+<div class="cl" data-sid="rc" data-n="176"><span class="mk0"></span><span class="no">176</span><span class="tx"> </span></div>
+<div class="cl" data-sid="rc" data-n="177"><span class="mk" data-m="8">8</span><span class="no">177</span><span class="tx">  <span class="t-c">// Stable callbacks that bind room.id to avoid new function refs per render</span></span></div>
+<div class="cl" data-sid="rc" data-n="178"><span class="mk0"></span><span class="no">178</span><span class="tx">  <span class="t-k">const</span> handleAnswerChange = useCallback(</span></div>
+<div class="cl" data-sid="rc" data-n="179"><span class="mk0"></span><span class="no">179</span><span class="tx">    (questionId: string, answer: AnswerValue) =&gt;</span></div>
+<div class="cl" data-sid="rc" data-n="180"><span class="mk0"></span><span class="no">180</span><span class="tx">      onAnswerChange(room.id, questionId, answer),</span></div>
+<div class="cl" data-sid="rc" data-n="181"><span class="mk0"></span><span class="no">181</span><span class="tx">    [room.id, onAnswerChange],</span></div>
+<div class="cl" data-sid="rc" data-n="182"><span class="mk0"></span><span class="no">182</span><span class="tx">  );</span></div>
+<div class="cl" data-sid="rc" data-n="183"><span class="mk0"></span><span class="no">183</span><span class="tx">  <span class="t-k">const</span> handleRemediationChange = useCallback(</span></div>
+<div class="cl" data-sid="rc" data-n="184"><span class="mk0"></span><span class="no">184</span><span class="tx">    (questionId: string, remediationText: string) =&gt;</span></div>
+<div class="cl" data-sid="rc" data-n="185"><span class="mk0"></span><span class="no">185</span><span class="tx">      onRemediationChange(room.id, questionId, remediationText),</span></div>
+<div class="cl" data-sid="rc" data-n="186"><span class="mk0"></span><span class="no">186</span><span class="tx">    [room.id, onRemediationChange],</span></div>
+<div class="cl" data-sid="rc" data-n="187"><span class="mk0"></span><span class="no">187</span><span class="tx">  );</span></div>
+<div class="cl" data-sid="rc" data-n="188"><span class="mk0"></span><span class="no">188</span><span class="tx"> </span></div>
+<div class="cl" data-sid="rc" data-n="189"><span class="mk0"></span><span class="no">189</span><span class="tx">  <span class="t-k">const</span> handleRemediationImagesChange = useCallback(</span></div>
+<div class="cl" data-sid="rc" data-n="190"><span class="mk0"></span><span class="no">190</span><span class="tx">    (questionId: string, urls: string[]) =&gt;</span></div>
+<div class="cl" data-sid="rc" data-n="191"><span class="mk0"></span><span class="no">191</span><span class="tx">      onRemediationImagesChange?.(room.id, questionId, urls),</span></div>
+<div class="cl" data-sid="rc" data-n="192"><span class="mk0"></span><span class="no">192</span><span class="tx">    [room.id, onRemediationImagesChange],</span></div>
+<div class="cl" data-sid="rc" data-n="193"><span class="mk0"></span><span class="no">193</span><span class="tx">  );</span></div>
+<div class="cl" data-sid="rc" data-n="194"><span class="mk0"></span><span class="no">194</span><span class="tx"> </span></div>
+<div class="cl" data-sid="rc" data-n="195"><span class="mk" data-m="9">9</span><span class="no">195</span><span class="tx">  <span class="t-k">const</span> handleCompleteRoom = useCallback(() =&gt; {</span></div>
+<div class="cl" data-sid="rc" data-n="196"><span class="mk0"></span><span class="no">196</span><span class="tx">    <span class="t-k">if</span> (unansweredRequired.length &gt; <span class="t-n">0</span>) {</span></div>
+<div class="cl" data-sid="rc" data-n="197"><span class="mk0"></span><span class="no">197</span><span class="tx">      setShowValidation(true);</span></div>
+<div class="cl" data-sid="rc" data-n="198"><span class="mk0"></span><span class="no">198</span><span class="tx">      setIsExpanded(true);</span></div>
+<div class="cl" data-sid="rc" data-n="199"><span class="mk0"></span><span class="no">199</span><span class="tx">      <span class="t-k">return</span>;</span></div>
+<div class="cl" data-sid="rc" data-n="200"><span class="mk0"></span><span class="no">200</span><span class="tx">    }</span></div>
+<div class="cl" data-sid="rc" data-n="201"><span class="mk0"></span><span class="no">201</span><span class="tx">    setShowValidation(false);</span></div>
+<div class="cl" data-sid="rc" data-n="202"><span class="mk0"></span><span class="no">202</span><span class="tx">    <span class="t-k">if</span> (onCompleteRoom) {</span></div>
+<div class="cl" data-sid="rc" data-n="203"><span class="mk0"></span><span class="no">203</span><span class="tx">      onCompleteRoom(room.id);</span></div>
+<div class="cl" data-sid="rc" data-n="204"><span class="mk0"></span><span class="no">204</span><span class="tx">    }</span></div>
+<div class="cl" data-sid="rc" data-n="205"><span class="mk0"></span><span class="no">205</span><span class="tx">  }, [unansweredRequired, onCompleteRoom, room.id]);</span></div>
+<div class="cl" data-sid="rc" data-n="206"><span class="mk0"></span><span class="no">206</span><span class="tx"> </span></div>
+<div class="cl" data-sid="rc" data-n="207"><span class="mk" data-m="10">10</span><span class="no">207</span><span class="tx">  <span class="t-c">// Early return after all hooks have been called</span></span></div>
+<div class="cl" data-sid="rc" data-n="208"><span class="mk0"></span><span class="no">208</span><span class="tx">  <span class="t-k">if</span> (!roomConfig) <span class="t-k">return</span> null;</span></div>
+<div class="cl" data-sid="rc" data-n="209"><span class="mk0"></span><span class="no">209</span><span class="tx"> </span></div>
+<div class="cl" data-sid="rc" data-n="210"><span class="mk0"></span><span class="no">210</span><span class="tx">  <span class="t-k">return</span> (</span></div>
+<div class="cl" data-sid="rc" data-n="211"><span class="mk" data-m="11">11</span><span class="no">211</span><span class="tx">    &lt;Card</span></div>
+<div class="cl" data-sid="rc" data-n="212"><span class="mk0"></span><span class="no">212</span><span class="tx">      className={`${</span></div>
+<div class="cl" data-sid="rc" data-n="213"><span class="mk0"></span><span class="no">213</span><span class="tx">        room.completed &amp;&amp; !readOnly</span></div>
+<div class="cl" data-sid="rc" data-n="214"><span class="mk0"></span><span class="no">214</span><span class="tx">          ? <span class="t-s">&quot;border-2 border-green-200 bg-green-50&quot;</span></span></div>
+<div class="cl" data-sid="rc" data-n="215"><span class="mk0"></span><span class="no">215</span><span class="tx">          : !isExpanded &amp;&amp; !hideIncompleteState &amp;&amp; !readOnly</span></div>
+<div class="cl" data-sid="rc" data-n="216"><span class="mk0"></span><span class="no">216</span><span class="tx">            ? <span class="t-s">&quot;border-3 border-[var(--danger-border)]&quot;</span></span></div>
+<div class="cl" data-sid="rc" data-n="217"><span class="mk0"></span><span class="no">217</span><span class="tx">            : <span class="t-s">&quot;border-2 border-gray-200&quot;</span></span></div>
+<div class="cl" data-sid="rc" data-n="218"><span class="mk0"></span><span class="no">218</span><span class="tx">      } ${!isExpanded ? <span class="t-s">&quot;cursor-pointer&quot;</span> : <span class="t-s">&quot;&quot;</span>}`}</span></div>
+<div class="cl" data-sid="rc" data-n="219"><span class="mk0"></span><span class="no">219</span><span class="tx">      onClick={() =&gt; {</span></div>
+<div class="cl" data-sid="rc" data-n="220"><span class="mk0"></span><span class="no">220</span><span class="tx">        <span class="t-k">if</span> (!isExpanded) {</span></div>
+<div class="cl" data-sid="rc" data-n="221"><span class="mk0"></span><span class="no">221</span><span class="tx">          setIsExpanded(true);</span></div>
+<div class="cl" data-sid="rc" data-n="222"><span class="mk0"></span><span class="no">222</span><span class="tx">        }</span></div>
+<div class="cl" data-sid="rc" data-n="223"><span class="mk0"></span><span class="no">223</span><span class="tx">      }}</span></div>
+<div class="cl" data-sid="rc" data-n="224"><span class="mk0"></span><span class="no">224</span><span class="tx">    &gt;</span></div>
+<div class="cl" data-sid="rc" data-n="225"><span class="mk0"></span><span class="no">225</span><span class="tx">      &lt;CardHeader className=<span class="t-s">&quot;p-3 sm:p-6&quot;</span>&gt;</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-sid="rc" data-n="296"><span class="mk" data-m="12">12</span><span class="no">296</span><span class="tx">      {isExpanded &amp;&amp; (</span></div>
+<div class="cl" data-sid="rc" data-n="297"><span class="mk0"></span><span class="no">297</span><span class="tx">        &lt;CardContent className=<span class="t-s">&quot;space-y-6 p-3 pt-0 sm:p-6 sm:pt-0&quot;</span>&gt;</span></div>
+<div class="cl" data-sid="rc" data-n="298"><span class="mk0"></span><span class="no">298</span><span class="tx">          {Object.entries(groupedQuestions).map(([category, questions]) =&gt; (</span></div>
+<div class="cl" data-sid="rc" data-n="299"><span class="mk0"></span><span class="no">299</span><span class="tx">            &lt;div key={category} className=<span class="t-s">&quot;space-y-4&quot;</span>&gt;</span></div>
+<div class="cl" data-sid="rc" data-n="300"><span class="mk0"></span><span class="no">300</span><span class="tx">              &lt;h4 className=<span class="t-s">&quot;font-semibold text-lg capitalize&quot;</span>&gt;{category}&lt;/h4&gt;</span></div>
+<div class="cl" data-sid="rc" data-n="301"><span class="mk0"></span><span class="no">301</span><span class="tx">              &lt;div className=<span class="t-s">&quot;space-y-4 pl-2 sm:pl-6&quot;</span>&gt;</span></div>
+<div class="cl" data-sid="rc" data-n="302"><span class="mk0"></span><span class="no">302</span><span class="tx">                {questions.map((question) =&gt; {</span></div>
+<div class="cl" data-sid="rc" data-n="303"><span class="mk0"></span><span class="no">303</span><span class="tx">                  <span class="t-c">// Simple O(1) lookup from validation state</span></span></div>
+<div class="cl" data-sid="rc" data-n="304"><span class="mk0"></span><span class="no">304</span><span class="tx">                  <span class="t-k">const</span> isMissing =</span></div>
+<div class="cl" data-sid="rc" data-n="305"><span class="mk0"></span><span class="no">305</span><span class="tx">                    showValidation &amp;&amp;</span></div>
+<div class="cl" data-sid="rc" data-n="306"><span class="mk0"></span><span class="no">306</span><span class="tx">                    (questionValidationState.get(question.id) ?? false);</span></div>
+<div class="cl" data-sid="rc" data-n="307"><span class="mk0"></span><span class="no">307</span><span class="tx"> </span></div>
+<div class="cl" data-sid="rc" data-n="308"><span class="mk0"></span><span class="no">308</span><span class="tx">                  <span class="t-k">return</span> (</span></div>
+<div class="cl" data-sid="rc" data-n="309"><span class="mk0"></span><span class="no">309</span><span class="tx">                    &lt;div</span></div>
+<div class="cl" data-sid="rc" data-n="310"><span class="mk0"></span><span class="no">310</span><span class="tx">                      key={question.id}</span></div>
+<div class="cl" data-sid="rc" data-n="311"><span class="mk0"></span><span class="no">311</span><span class="tx">                      id={<span class="t-s">`q-${room.id}-${question.id}`</span>}</span></div>
+<div class="cl" data-sid="rc" data-n="312"><span class="mk0"></span><span class="no">312</span><span class="tx">                      className=<span class="t-s">&quot;space-y-4&quot;</span></span></div>
+<div class="cl" data-sid="rc" data-n="313"><span class="mk0"></span><span class="no">313</span><span class="tx">                    &gt;</span></div>
+<div class="cl" data-sid="rc" data-n="314"><span class="mk0"></span><span class="no">314</span><span class="tx">                      &lt;QuestionWithRemediation</span></div>
+<div class="cl" data-sid="rc" data-n="315"><span class="mk0"></span><span class="no">315</span><span class="tx">                        question={question}</span></div>
+<div class="cl" data-sid="rc" data-n="316"><span class="mk0"></span><span class="no">316</span><span class="tx">                        roomId={room.id}</span></div>
+<div class="cl" data-sid="rc" data-n="317"><span class="mk0"></span><span class="no">317</span><span class="tx">                        currentAnswer={(room.answers || {})[question.id]}</span></div>
+<div class="cl" data-sid="rc" data-n="318"><span class="mk0"></span><span class="no">318</span><span class="tx">                        currentRemediation={</span></div>
+<div class="cl" data-sid="rc" data-n="319"><span class="mk0"></span><span class="no">319</span><span class="tx">                          room.remediations?.[question.id] || <span class="t-s">&quot;&quot;</span></span></div>
+<div class="cl" data-sid="rc" data-n="320"><span class="mk0"></span><span class="no">320</span><span class="tx">                        }</span></div>
+<div class="cl" data-sid="rc" data-n="321"><span class="mk0"></span><span class="no">321</span><span class="tx">                        currentRemediationImages={</span></div>
+<div class="cl" data-sid="rc" data-n="322"><span class="mk0"></span><span class="no">322</span><span class="tx">                          room.remediationImages?.[question.id]</span></div>
+<div class="cl" data-sid="rc" data-n="323"><span class="mk0"></span><span class="no">323</span><span class="tx">                        }</span></div>
+<div class="cl" data-sid="rc" data-n="324"><span class="mk0"></span><span class="no">324</span><span class="tx">                        onAnswerChange={handleAnswerChange}</span></div>
+<div class="cl" data-sid="rc" data-n="325"><span class="mk0"></span><span class="no">325</span><span class="tx">                        onRemediationChange={handleRemediationChange}</span></div>
+<div class="cl" data-sid="rc" data-n="326"><span class="mk0"></span><span class="no">326</span><span class="tx">                        onRemediationImagesChange={</span></div>
+<div class="cl" data-sid="rc" data-n="327"><span class="mk0"></span><span class="no">327</span><span class="tx">                          onRemediationImagesChange</span></div>
+<div class="cl" data-sid="rc" data-n="328"><span class="mk0"></span><span class="no">328</span><span class="tx">                            ? handleRemediationImagesChange</span></div>
+<div class="cl" data-sid="rc" data-n="329"><span class="mk0"></span><span class="no">329</span><span class="tx">                            : undefined</span></div>
+<div class="cl" data-sid="rc" data-n="330"><span class="mk0"></span><span class="no">330</span><span class="tx">                        }</span></div>
+<div class="cl" data-sid="rc" data-n="331"><span class="mk0"></span><span class="no">331</span><span class="tx">                        propertyId={propertyId}</span></div>
+<div class="cl" data-sid="rc" data-n="332"><span class="mk0"></span><span class="no">332</span><span class="tx">                        supabaseInspectionId={supabaseInspectionId}</span></div>
+<div class="cl" data-sid="rc" data-n="333"><span class="mk0"></span><span class="no">333</span><span class="tx">                        highlightMissing={isMissing}</span></div>
+<div class="cl" data-sid="rc" data-n="334"><span class="mk0"></span><span class="no">334</span><span class="tx">                        readOnly={readOnly}</span></div>
+<div class="cl" data-sid="rc" data-n="335"><span class="mk0"></span><span class="no">335</span><span class="tx">                        stagedEditId={stagedEditId}</span></div>
+<div class="cl" data-sid="rc" data-n="336"><span class="mk0"></span><span class="no">336</span><span class="tx">                      /&gt;</span></div>
+<div class="cl" data-sid="rc" data-n="337"><span class="mk0"></span><span class="no">337</span><span class="tx">                    &lt;/div&gt;</span></div>
+<div class="cl" data-sid="rc" data-n="338"><span class="mk0"></span><span class="no">338</span><span class="tx">                  );</span></div>
+<div class="cl" data-sid="rc" data-n="339"><span class="mk0"></span><span class="no">339</span><span class="tx">                })}</span></div>
+<div class="cl" data-sid="rc" data-n="340"><span class="mk0"></span><span class="no">340</span><span class="tx">              &lt;/div&gt;</span></div>
+<div class="cl" data-sid="rc" data-n="341"><span class="mk0"></span><span class="no">341</span><span class="tx">              &lt;Separator /&gt;</span></div>
+<div class="cl" data-sid="rc" data-n="342"><span class="mk0"></span><span class="no">342</span><span class="tx">            &lt;/div&gt;</span></div>
+<div class="cl" data-sid="rc" data-n="343"><span class="mk0"></span><span class="no">343</span><span class="tx">          ))}</span></div>
+<div class="cl" data-sid="rc" data-n="344"><span class="mk0"></span><span class="no">344</span><span class="tx"> </span></div>
+<div class="cl" data-sid="rc" data-n="345"><span class="mk0"></span><span class="no">345</span><span class="tx">          {/* Room Notes Section */}</span></div>
+<div class="cl" data-sid="rc" data-n="346"><span class="mk0"></span><span class="no">346</span><span class="tx">          &lt;RoomNotesTextArea</span></div>
+<div class="cl" data-sid="rc" data-n="347"><span class="mk0"></span><span class="no">347</span><span class="tx">            roomId={room.id}</span></div>
+<div class="cl" data-sid="rc" data-n="348"><span class="mk0"></span><span class="no">348</span><span class="tx">            notes={room.notes}</span></div>
+<div class="cl" data-sid="rc" data-n="349"><span class="mk0"></span><span class="no">349</span><span class="tx">            onNotesChange={onRoomNotesChange}</span></div>
+<div class="cl" data-sid="rc" data-n="350"><span class="mk0"></span><span class="no">350</span><span class="tx">          /&gt;</span></div>
+<div class="cl" data-sid="rc" data-n="351"><span class="mk0"></span><span class="no">351</span><span class="tx"> </span></div>
+<div class="cl" data-sid="rc" data-n="352"><span class="mk" data-m="13">13</span><span class="no">352</span><span class="tx">          {/* Complete Room Button at Bottom Right */}</span></div>
+<div class="cl" data-sid="rc" data-n="353"><span class="mk0"></span><span class="no">353</span><span class="tx">          {!room.completed &amp;&amp; !readOnly &amp;&amp; (</span></div>
+<div class="cl" data-sid="rc" data-n="354"><span class="mk0"></span><span class="no">354</span><span class="tx">            &lt;div className=<span class="t-s">&quot;flex items-end justify-end gap-2 mt-6 pt-4 border-t&quot;</span>&gt;</span></div>
+<div class="cl" data-sid="rc" data-n="355"><span class="mk0"></span><span class="no">355</span><span class="tx">              {showValidation &amp;&amp; unansweredRequired.length &gt; <span class="t-n">0</span> &amp;&amp; (</span></div>
+<div class="cl" data-sid="rc" data-n="356"><span class="mk0"></span><span class="no">356</span><span class="tx">                &lt;button</span></div>
+<div class="cl" data-sid="rc" data-n="357"><span class="mk0"></span><span class="no">357</span><span class="tx">                  type=<span class="t-s">&quot;button&quot;</span></span></div>
+<div class="cl" data-sid="rc" data-n="358"><span class="mk0"></span><span class="no">358</span><span class="tx">                  className=<span class="t-s">&quot;flex items-center gap-1 text-red-600 text-sm hover:underline cursor-pointer&quot;</span></span></div>
+<div class="cl" data-sid="rc" data-n="359"><span class="mk0"></span><span class="no">359</span><span class="tx">                  onClick={() =&gt; {</span></div>
+<div class="cl" data-sid="rc" data-n="360"><span class="mk0"></span><span class="no">360</span><span class="tx">                    <span class="t-k">const</span> el = document.getElementById(</span></div>
+<div class="cl" data-sid="rc" data-n="361"><span class="mk0"></span><span class="no">361</span><span class="tx">                      <span class="t-s">`q-${room.id}-${unansweredRequired[0].id}`</span>,</span></div>
+<div class="cl" data-sid="rc" data-n="362"><span class="mk0"></span><span class="no">362</span><span class="tx">                    );</span></div>
+<div class="cl" data-sid="rc" data-n="363"><span class="mk0"></span><span class="no">363</span><span class="tx">                    <span class="t-k">if</span> (el) {</span></div>
+<div class="cl" data-sid="rc" data-n="364"><span class="mk0"></span><span class="no">364</span><span class="tx">                      el.scrollIntoView({</span></div>
+<div class="cl" data-sid="rc" data-n="365"><span class="mk0"></span><span class="no">365</span><span class="tx">                        behavior: <span class="t-s">&quot;smooth&quot;</span>,</span></div>
+<div class="cl" data-sid="rc" data-n="366"><span class="mk0"></span><span class="no">366</span><span class="tx">                        block: <span class="t-s">&quot;center&quot;</span>,</span></div>
+<div class="cl" data-sid="rc" data-n="367"><span class="mk0"></span><span class="no">367</span><span class="tx">                      });</span></div>
+<div class="cl" data-sid="rc" data-n="368"><span class="mk0"></span><span class="no">368</span><span class="tx">                    }</span></div>
+<div class="cl" data-sid="rc" data-n="369"><span class="mk0"></span><span class="no">369</span><span class="tx">                  }}</span></div>
+<div class="cl" data-sid="rc" data-n="370"><span class="mk0"></span><span class="no">370</span><span class="tx">                &gt;</span></div>
+<div class="cl" data-sid="rc" data-n="371"><span class="mk0"></span><span class="no">371</span><span class="tx">                  &lt;AlertTriangle className=<span class="t-s">&quot;h-4 w-4&quot;</span> /&gt;</span></div>
+<div class="cl" data-sid="rc" data-n="372"><span class="mk0"></span><span class="no">372</span><span class="tx">                  &lt;span&gt;</span></div>
+<div class="cl" data-sid="rc" data-n="373"><span class="mk0"></span><span class="no">373</span><span class="tx">                    {unansweredRequired.length} required question</span></div>
+<div class="cl" data-sid="rc" data-n="374"><span class="mk0"></span><span class="no">374</span><span class="tx">                    {unansweredRequired.length !== <span class="t-n">1</span> ? <span class="t-s">&quot;s&quot;</span> : <span class="t-s">&quot;&quot;</span>} unanswered —</span></div>
+<div class="cl" data-sid="rc" data-n="375"><span class="mk0"></span><span class="no">375</span><span class="tx">                    Click here to address</span></div>
+<div class="cl" data-sid="rc" data-n="376"><span class="mk0"></span><span class="no">376</span><span class="tx">                  &lt;/span&gt;</span></div>
+<div class="cl" data-sid="rc" data-n="377"><span class="mk0"></span><span class="no">377</span><span class="tx">                &lt;/button&gt;</span></div>
+<div class="cl" data-sid="rc" data-n="378"><span class="mk0"></span><span class="no">378</span><span class="tx">              )}</span></div>
+<div class="cl" data-sid="rc" data-n="379"><span class="mk0"></span><span class="no">379</span><span class="tx">              &lt;Button</span></div>
+<div class="cl" data-sid="rc" data-n="380"><span class="mk0"></span><span class="no">380</span><span class="tx">                onClick={handleCompleteRoom}</span></div>
+<div class="cl" data-sid="rc" data-n="381"><span class="mk0"></span><span class="no">381</span><span class="tx">                <span class="t-c">//variant={showValidation &amp;&amp; unansweredRequired.length &gt; 0 ? &quot;destructive&quot; : &quot;default&quot;}</span></span></div>
+<div class="cl" data-sid="rc" data-n="382"><span class="mk0"></span><span class="no">382</span><span class="tx">                disabled={showValidation &amp;&amp; unansweredRequired.length &gt; <span class="t-n">0</span>}</span></div>
+<div class="cl" data-sid="rc" data-n="383"><span class="mk0"></span><span class="no">383</span><span class="tx">                size=<span class="t-s">&quot;sm&quot;</span></span></div>
+<div class="cl" data-sid="rc" data-n="384"><span class="mk0"></span><span class="no">384</span><span class="tx">              &gt;</span></div>
+<div class="cl" data-sid="rc" data-n="385"><span class="mk0"></span><span class="no">385</span><span class="tx">                Complete Room</span></div>
+<div class="cl" data-sid="rc" data-n="386"><span class="mk0"></span><span class="no">386</span><span class="tx">              &lt;/Button&gt;</span></div>
+<div class="cl" data-sid="rc" data-n="387"><span class="mk0"></span><span class="no">387</span><span class="tx">            &lt;/div&gt;</span></div>
+<div class="cl" data-sid="rc" data-n="388"><span class="mk0"></span><span class="no">388</span><span class="tx">          )}</span></div>
+<div class="cl" data-sid="rc" data-n="389"><span class="mk0"></span><span class="no">389</span><span class="tx">        &lt;/CardContent&gt;</span></div>
+<div class="cl" data-sid="rc" data-n="390"><span class="mk0"></span><span class="no">390</span><span class="tx">      )}</span></div>
+<div class="cl" data-sid="rc" data-n="391"><span class="mk0"></span><span class="no">391</span><span class="tx">    &lt;/Card&gt;</span></div>
+<div class="cl" data-sid="rc" data-n="392"><span class="mk0"></span><span class="no">392</span><span class="tx">  );</span></div>
+<div class="cl" data-sid="rc" data-n="393"><span class="mk0"></span><span class="no">393</span><span class="tx">});</span></div></div></div><ol class="notes"><li><button type="button" class="note-btn" data-sid="rc" data-lines="76-93"><span class="mk">1</span><span><b>memo and props</b><span class="nt"><b>memo</b> skips re-rendering this room when its props haven't changed. With many rooms on one page that matters, which is why the callbacks below are wrapped in <b>useCallback</b>.</span></span></button></li><li><button type="button" class="note-btn" data-sid="rc" data-lines="94-98"><span class="mk">2</span><span><b>Open or closed</b><span class="nt">Read-only views start open. The Overall room starts closed. Others start open.</span></span></button></li><li><button type="button" class="note-btn" data-sid="rc" data-lines="99-104"><span class="mk">3</span><span><b>Which questions exist</b><span class="nt">The rubric version this inspection was started on, filtered by the room type and the excluded audits chosen on the start page.</span></span></button></li><li><button type="button" class="note-btn" data-sid="rc" data-lines="106-111"><span class="mk">4</span><span><b>Collapse when complete</b><span class="nt"></span></span></button></li><li><button type="button" class="note-btn" data-sid="rc" data-lines="118-125"><span class="mk">5</span><span><b>Conditional questions</b><span class="nt"><b>shouldShowQuestion</b> comes from the form. Some questions only appear after a particular earlier answer.</span></span></button></li><li><button type="button" class="note-btn" data-sid="rc" data-lines="127-140"><span class="mk">6</span><span><b>Group by category</b><span class="nt">Builds <b>{ category: [questions] }</b> so each category gets its own heading.</span></span></button></li><li><button type="button" class="note-btn" data-sid="rc" data-lines="142-170"><span class="mk">7</span><span><b>What&#x27;s missing</b><span class="nt">One map of question → missing. A required question is missing if unanswered, or if the answer needs a remediation note and the note is empty.</span></span></button></li><li><button type="button" class="note-btn" data-sid="rc" data-lines="177-193"><span class="mk">8</span><span><b>Stable callbacks</b><span class="nt">Each binds this room's ID so child questions only pass their own ID and value.</span></span></button></li><li><button type="button" class="note-btn" data-sid="rc" data-lines="195-205"><span class="mk">9</span><span><b>Complete Room</b><span class="nt">If anything required is missing: show the red highlights and stay open. Otherwise tell the form.</span></span></button></li><li><button type="button" class="note-btn" data-sid="rc" data-lines="207-208"><span class="mk">10</span><span><b>Unknown room type</b><span class="nt">Returns nothing, after all hooks have run.</span></span></button></li><li><button type="button" class="note-btn" data-sid="rc" data-lines="211-223"><span class="mk">11</span><span><b>Border colour</b><span class="nt">Green when complete, red when collapsed but incomplete, grey otherwise. Clicking a collapsed card opens it.</span></span></button></li><li><button type="button" class="note-btn" data-sid="rc" data-lines="296-343"><span class="mk">12</span><span><b>Questions</b><span class="nt"><b>QuestionWithRemediation</b> handles the answer buttons, the remediation note and photo uploads for one question.</span></span></button></li><li><button type="button" class="note-btn" data-sid="rc" data-lines="352-388"><span class="mk">13</span><span><b>Footer</b><span class="nt">A link that scrolls to the first missing question, and the Complete Room button.</span></span></button></li></ol></div><p class="muted">Where the saving happens: <code class="i">components/inspection/hooks/useInspection.ts</code> holds the whole inspection in state and <code class="i">useUnifiedAutoSave</code> calls <b>useUpdateMongoInspection</b> (PATCH <code class="i">/api/inspections/[id]</code>) every 30 seconds while there are changes, plus once more when the page is closed.</p>
+    <a class="top" href="#top">↑ Back to the top</a>
+  </section>
+</div>
+<div class="gg-rel"><h2 class="gg-rel-h">Hooks on this page</h2><div class="gg-chips"><a class="gg-chip" href="../hooks/inspections.html#hook-useRubricVersionConfig"><code>useRubricVersionConfig</code></a><a class="gg-chip" href="../hooks/inspections.html#hook-useUpdateMongoInspection"><code>useUpdateMongoInspection</code></a></div></div><div class="gg-rel"><h2 class="gg-rel-h">Inspection flows</h2><div class="gg-chips"><a class="gg-chip" href="../inspect/autosave.html">The form and autosave</a><a class="gg-chip" href="../inspect/conditional.html">Conditional questions</a><a class="gg-chip" href="../inspect/media.html">Photo and video uploads</a></div></div><div class="gg-rel"><h2 class="gg-rel-h">Everything in the same area</h2><div class="gg-chips"><a class="gg-chip gg-chip-area" href="../index.html#area-inspections-and-remediations">Inspections and remediations</a></div></div>
+<nav class="gg-pager" aria-label="Previous and next"><a class="gg-prev" href="../cards/start.html"><small>Previous</small>29. Inspection start cards</a><a class="gg-next" href="../cards/status.html"><small>Next</small>31. Inspection status card</a></nav>
+</main>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/guide.js"></script>
+</body>
+</html>

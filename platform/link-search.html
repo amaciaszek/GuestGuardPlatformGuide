@@ -1,0 +1,621 @@
+!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Searching by a pasted Airbnb or VRBO link · GuestGuard Portals and services</title>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/flows.css"><link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="gg-p-flows">
+<div class="gg-shell">
+
+<aside class="gg-side" id="gg-side">
+<div class="gg-brand"><a href="../index.html"><span class="gg-brand-name">GuestGuard</span><span class="gg-brand-sub">Platform guide</span></a><button class="gg-menu-btn" type="button" id="gg-menu-btn" aria-expanded="false" aria-controls="gg-tree">Menu</button></div>
+<div class="gg-search gg-search-side"><label class="gg-sr" for="gg-q-side">Search the guide</label><input type="search" id="gg-q-side" data-gg-search="gg-res-side" placeholder="Search  ( / )" autocomplete="off"><div class="gg-results gg-results-pop" id="gg-res-side" hidden></div></div>
+<nav class="gg-tree" id="gg-tree" aria-label="Guide">
+<a class="gg-home" href="../index.html">Start here</a>
+<details class="gg-sec"><summary><span>Concepts</span><span class="gg-cnt">18 topics</span></summary>
+<a class="gg-ov" href="../concepts/index.html">Overview</a>
+<a class="gg-gl" href="../concepts/tanstack.html">TanStack</a>
+<ol>
+<li><a class="" href="../concepts/tanstack.html#where"><span>Where TanStack sits</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#sim"><span>Try the cache</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#pattern"><span>The use… hook pattern</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#card"><span>Host property card: &quot;Next inspection&quot;</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#types"><span>Job types and joins</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/access.html">Access</a>
+<ol>
+<li><a class="" href="../concepts/access.html#keys"><span>Keys and row-level security</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/stripe.html">Stripe</a>
+<ol>
+<li><a class="" href="../concepts/stripe.html#modes"><span>Test mode and live mode</span></a></li>
+<li><a class="" href="../concepts/stripe.html#prices"><span>Products, prices and discounts</span></a></li>
+<li><a class="" href="../concepts/stripe.html#money"><span>How money moves (Stripe Connect)</span></a></li>
+<li><a class="" href="../concepts/stripe.html#webhook"><span>The payment webhook, step by step</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/host-tasks.html">Host tasks</a>
+<ol>
+<li><a class="" href="../concepts/host-tasks.html#tasks"><span>A host task&#x27;s life</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-tanstack.html">Around TanStack</a>
+<ol>
+<li><a class="" href="../concepts/around-tanstack.html#auth"><span>Where user.id and the login token come from</span></a></li>
+<li><a class="" href="../concepts/around-tanstack.html#refresh"><span>What refreshes what</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-stripe.html">Around Stripe</a>
+<ol>
+<li><a class="" href="../concepts/around-stripe.html#connect"><span>How a company sets up payouts</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#holds"><span>Payout holds and issue reports</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#practice"><span>Jobs that skip payment</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/shared.html">Shared by both</a>
+<ol>
+<li><a class="" href="../concepts/shared.html#callers"><span>How outside callers prove who they are</span></a></li>
+<li><a class="" href="../concepts/shared.html#env"><span>The settings these pieces need</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Supabase flows</span><span class="gg-cnt">27 pages</span></summary>
+<a class="gg-ov" href="../flows/index.html">Overview</a>
+<a class="gg-gl" href="../flows/index.html#g-jobs">Jobs</a>
+<ol>
+<li><a class="" href="../flows/schedule.html"><span>Host schedules an inspection</span></a></li>
+<li><a class="" href="../flows/company.html"><span>How a job gets a company</span></a></li>
+<li><a class="" href="../flows/assign.html"><span>Manager assigns a job to an inspector</span></a></li>
+<li><a class="" href="../flows/accept.html"><span>Inspector accepts a job</span></a></li>
+<li><a class="" href="../flows/read.html"><span>Reading an inspector&#x27;s jobs</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-pay">Payments</a>
+<ol>
+<li><a class="" href="../flows/checkout.html"><span>Host pays for an inspection</span></a></li>
+<li><a class="" href="../flows/webhook.html"><span>Stripe confirms the payment</span></a></li>
+<li><a class="" href="../flows/payout.html"><span>Company gets paid out</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-promo">Promo codes</a>
+<ol>
+<li><a class="" href="../flows/promovalidate.html"><span>Host checks a promo code</span></a></li>
+<li><a class="" href="../flows/promocreate.html"><span>Admin creates a promo code</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-profiles">Profiles and sign-up</a>
+<ol>
+<li><a class="" href="../flows/signup.html"><span>New user signs up and gets a profile</span></a></li><li><a class="" href="../flows/signin.html"><span>Logging in, email confirmation and password reset</span></a></li>
+<li><a class="" href="../flows/finalize.html"><span>User confirms their name during onboarding</span></a></li>
+<li><a class="" href="../flows/profile.html"><span>Loading a user&#x27;s profile</span></a></li>
+<li><a class="" href="../flows/favorite.html"><span>Guest favorites a property</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-props">Properties</a>
+<ol>
+<li><a class="" href="../flows/addprop.html"><span>Host adds a property</span></a></li>
+<li><a class="" href="../flows/editprop.html"><span>Host edits a property</span></a></li>
+<li><a class="" href="../flows/visibility.html"><span>Host shows or hides a property</span></a></li>
+<li><a class="" href="../flows/search.html"><span>Guest portal property search</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-companies">Companies</a>
+<ol>
+<li><a class="" href="../flows/createco.html"><span>Inspector creates a company</span></a></li>
+<li><a class="" href="../flows/joinco.html"><span>Inspector asks to join a company</span></a></li>
+<li><a class="" href="../flows/approveco.html"><span>Manager approves a join request</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-insp">Inspections and remediations</a>
+<ol>
+<li><a class="" href="../flows/inspdone.html"><span>Inspector submits an inspection</span></a></li>
+<li><a class="" href="../flows/remsubmit.html"><span>Host submits a remediation</span></a></li>
+<li><a class="" href="../flows/remapprove.html"><span>Admin approves a remediation</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-msg">Messaging</a>
+<ol>
+<li><a class="" href="../flows/messages.html"><span>Starting a thread and sending messages</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-email">Emails</a>
+<ol>
+<li><a class="" href="../flows/emails.html"><span>How emails get sent</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Inspections</span><span class="gg-cnt">12 pages</span></summary>
+<a class="gg-ov" href="../inspect/index.html">Overview</a>
+<a class="gg-gl" href="../inspect/index.html#g-run">Running an inspection</a>
+<ol>
+<li><a class="" href="../inspect/init.html"><span>Inspector starts a new inspection</span></a></li>
+<li><a class="" href="../inspect/autosave.html"><span>The inspection form and autosave</span></a></li>
+<li><a class="" href="../inspect/conditional.html"><span>Conditional questions</span></a></li>
+<li><a class="" href="../inspect/scoring.html"><span>Scoring, badges and certification</span></a></li>
+<li><a class="" href="../inspect/rubric.html"><span>Rubric versions</span></a></li>
+<li><a class="" href="../inspect/media.html"><span>Photo and video uploads</span></a></li>
+<li><a class="" href="../inspect/report-cache.html"><span>Report caches: badges and room-by-room</span></a></li>
+<li><a class="" href="../inspect/edit-requests.html"><span>Edit requests: correcting a submitted inspection</span></a></li>
+<li><a class="" href="../inspect/pages.html"><span>The other inspection pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../inspect/index.html#g-review">Review and remediation</a>
+<ol>
+<li><a class="" href="../inspect/review.html"><span>The review page and a single remediation</span></a></li>
+<li><a class="" href="../inspect/products.html"><span>Product recommendations on a remediation</span></a></li>
+<li><a class="" href="../inspect/disapprove.html"><span>Admin disapproves a remediation</span></a></li>
+</ol>
+</details>
+<details class="gg-sec" open><summary><span>Portals and services</span><span class="gg-cnt">21 pages</span></summary>
+<a class="gg-ov" href="../platform/index.html">Overview</a>
+<a class="gg-gl" href="../platform/index.html#g-inspector">Inspector portal</a>
+<ol>
+<li><a class="" href="../platform/my-inspections.html"><span>My Inspections: the list, the dialog and the map</span></a></li>
+<li><a class="" href="../platform/management.html"><span>The Management page</span></a></li>
+<li><a class="" href="../platform/job-stages.html"><span>Job Stages and Company Roles</span></a></li>
+<li><a class="" href="../platform/admin-pages.html"><span>Admin screens: Create Job, Outstanding Remediations, Promo Codes</span></a></li>
+<li><a class="" href="../platform/legacy.html"><span>What&#x27;s left in inspector-portal/legacy</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-host">Host portal and properties</a>
+<ol>
+<li><a class="" href="../platform/host-portal.html"><span>The host portal page: sorting, paging and the task count</span></a></li>
+<li><a class="" href="../platform/property-form.html"><span>Adding and editing a property: the form and Google address lookup</span></a></li>
+<li><a class="" href="../platform/property-photos.html"><span>Uploading property photos</span></a></li>
+<li><a class="" href="../platform/service-area.html"><span>The service-area check</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-guest">Guest portal</a>
+<ol>
+<li><a class="" href="../platform/guest-search.html"><span>The guest search screen: filters and sorting</span></a></li>
+<li><a class="" href="../platform/guest-map.html"><span>The guest map, clustering and mapBounds</span></a></li>
+<li><a class="on" href="../platform/link-search.html" aria-current="page"><span>Searching by a pasted Airbnb or VRBO link</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-legal">Legal agreements</a>
+<ol>
+<li><a class="" href="../platform/agreements.html"><span>Agreement versions and the consent rules</span></a></li>
+<li><a class="" href="../platform/signing.html"><span>Signing an agreement</span></a></li>
+<li><a class="" href="../platform/legal-pages.html"><span>The agreements banner and the terms, privacy and confidentiality pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-email">Email</a>
+<ol>
+<li><a class="" href="../platform/email-templates.html"><span>What each email says, and how it reaches SES</span></a></li>
+<li><a class="" href="../platform/reminders.html"><span>Daily reminders and the test route</span></a></li>
+<li><a class="" href="../platform/unsubscribe.html"><span>The unsubscribe page and the referral bonus email</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-verify">ID verification and training sign-in</a>
+<ol>
+<li><a class="" href="../platform/verification.html"><span>Persona ID verification, start to finish</span></a></li>
+<li><a class="" href="../platform/training-signin.html"><span>Signing in to the training sites</span></a></li>
+<li><a class="" href="../platform/training-progress.html"><span>Training progress and completion routes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Data and foundations</span><span class="gg-cnt">18 pages</span></summary>
+<a class="gg-ov" href="../foundations/index.html">Overview</a>
+<a class="gg-gl" href="../foundations/index.html#g-stripe">Stripe extras</a>
+<ol>
+<li><a class="" href="../foundations/connect-status.html"><span>Stripe Connect status</span></a></li>
+<li><a class="" href="../foundations/old-checkouts.html"><span>The older checkouts: subscription, per-property, billing portal</span></a></li>
+<li><a class="" href="../foundations/pricing.html"><span>Where the inspection price comes from</span></a></li>
+<li><a class="" href="../foundations/referrals.html"><span>How referral bonuses work</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-admin">Admin API routes</a>
+<ol>
+<li><a class="" href="../foundations/admin-routes.html"><span>The admin API routes not shown elsewhere</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-db">Database (Supabase)</a>
+<ol>
+<li><a class="" href="../foundations/schema-map.html"><span>Schema map: the 29 tables and how they connect</span></a></li>
+<li><a class="" href="../foundations/views.html"><span>The three views and what they join</span></a></li>
+<li><a class="" href="../foundations/functions-triggers.html"><span>Database functions and triggers</span></a></li>
+<li><a class="" href="../foundations/rls.html"><span>Row-level security, table by table</span></a></li>
+<li><a class="" href="../foundations/buckets.html"><span>Storage buckets and who can read or write each</span></a></li>
+<li><a class="" href="../foundations/migrations.html"><span>Migrations: adding one, applying it, and what they leave out</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-mongo">MongoDB</a>
+<ol>
+<li><a class="" href="../foundations/mongo-connection.html"><span>The MongoDB connection</span></a></li>
+<li><a class="" href="../foundations/mongo-models.html"><span>The MongoDB data models</span></a></li>
+<li><a class="" href="../foundations/inspection-document.html"><span>What an inspection document looks like</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-shell">App shell and UI system</a>
+<ol>
+<li><a class="" href="../foundations/app-layout.html"><span>App-wide setup: providers, header, navigation, footer, 404</span></a></li>
+<li><a class="" href="../foundations/theming.html"><span>Look and feel: theming, CSS variables, shadcn/ui and the search dialog</span></a></li>
+<li><a class="" href="../foundations/shared-habits.html"><span>Shared habits: toasts, ConfirmDialog, tooltips, hooks and utils</span></a></li>
+<li><a class="" href="../foundations/types-constants.html"><span>Types and constants</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Async hooks</span><span class="gg-cnt">133</span></summary>
+<a class="gg-ov" href="../hooks/index.html">Overview: Every use… hook, searchable</a>
+<ol>
+<li><a class="" href="../hooks/companies.html"><span>Companies</span></a></li>
+<li><a class="" href="../hooks/inspections.html"><span>Inspections</span></a></li>
+<li><a class="" href="../hooks/jobs.html"><span>Jobs</span></a></li>
+<li><a class="" href="../hooks/messaging.html"><span>Messaging</span></a></li>
+<li><a class="" href="../hooks/products.html"><span>Products</span></a></li>
+<li><a class="" href="../hooks/profiles.html"><span>Profiles</span></a></li>
+<li><a class="" href="../hooks/properties.html"><span>Properties</span></a></li>
+<li><a class="" href="../hooks/remediations.html"><span>Remediations</span></a></li>
+<li><a class="" href="../hooks/tasks.html"><span>Host tasks</span></a></li>
+<li><a class="" href="../hooks/verification.html"><span>Verification</span></a></li>
+<li><a class="" href="../hooks/admin-promo-codes.html"><span>Promo codes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Cards</span><span class="gg-cnt">18 cards</span></summary>
+<a class="gg-ov" href="../cards/index.html">Overview</a>
+<span class="gg-gl">Guests and properties</span>
+<ol>
+<li><a class="" href="../cards/gcard.html"><span>Guest property card</span></a></li>
+<li><a class="" href="../cards/titlecard.html"><span>Property page title card</span></a></li>
+</ol>
+<span class="gg-gl">Inspector portal</span>
+<ol>
+<li><a class="" href="../cards/portal.html"><span>Inspector portal cards</span></a></li>
+<li><a class="" href="../cards/roadmap.html"><span>Qualification roadmap</span></a></li>
+<li><a class="" href="../cards/training.html"><span>Training card</span></a></li>
+</ol>
+<span class="gg-gl">Company page</span>
+<ol>
+<li><a class="" href="../cards/cotiers.html"><span>Info, contact and compliance</span></a></li>
+<li><a class="" href="../cards/licenses.html"><span>Licenses</span></a></li>
+<li><a class="" href="../cards/team.html"><span>Team members</span></a></li>
+<li><a class="" href="../cards/invites.html"><span>Invitation card</span></a></li>
+</ol>
+<span class="gg-gl">Inspections</span>
+<ol>
+<li><a class="" href="../cards/start.html"><span>Inspection start cards</span></a></li>
+<li><a class="" href="../cards/room.html"><span>Room inspection card</span></a></li>
+<li><a class="" href="../cards/status.html"><span>Inspection status card</span></a></li>
+</ol>
+<span class="gg-gl">Settings</span>
+<ol>
+<li><a class="" href="../cards/setname.html"><span>Name card</span></a></li>
+<li><a class="" href="../cards/photo.html"><span>Profile photo card</span></a></li>
+<li><a class="" href="../cards/verify.html"><span>Verification and companies</span></a></li>
+<li><a class="" href="../cards/legal.html"><span>Legal agreements card</span></a></li>
+</ol>
+<span class="gg-gl">Everything else</span>
+<ol>
+<li><a class="" href="../cards/product.html"><span>Store product card</span></a></li>
+<li><a class="" href="../cards/simple.html"><span>The rest of the cards</span></a></li>
+</ol>
+</details>
+</nav></aside>
+
+<main class="gg-main" id="main">
+
+<nav class="gg-crumbs" aria-label="Breadcrumb"><a href="../index.html">Guide</a><span class="gg-sep">/</span><a href="../platform/index.html">Portals and services</a><span class="gg-sep">/</span><a href="../platform/index.html#g-guest">Guest portal</a><span class="gg-sep">/</span><span aria-current="page"><a href="link-search.html">Searching by a pasted Airbnb or VRBO link</a></span></nav>
+
+<div class="wrap" id="top">
+
+<details class="gg-legend"><summary>Key: step types and status codes</summary><div class="legend">
+    <div>
+      <h3>Step types</h3>
+      <div class="chips">
+        <span class="tag k-gate">Check</span>
+        <span class="tag k-read">Supabase read</span>
+        <span class="tag k-write">Supabase write</span>
+        <span class="tag k-side">Outside service / side effect</span>
+        <span class="tag k-trig">Database trigger</span>
+        <span class="tag k-ask">Open question</span>
+        <span class="tag k-ui">Screen / TanStack / Result</span>
+      </div>
+    </div>
+    <div>
+      <h3>When a check fails, the route returns</h3>
+      <div class="codes">
+        <span>400</span><span>request is missing something or is in the wrong state</span>
+        <span>401</span><span>not logged in, bad secret or bad signature</span>
+        <span>403</span><span>logged in, but not allowed</span>
+        <span>404</span><span>the thing asked for doesn't exist</span>
+        <span>500</span><span>a database write failed, or a setting is missing</span>
+      </div>
+    </div>
+    <div>
+      <h3>Outside services</h3>
+      <p class="note" style="margin:0">This section talks to services outside Supabase: <b>Google Maps / Places</b> (maps, address lookup), <b>Persona</b> (ID checks), <b>Amazon SES</b> (email) and the two <b>training sites</b> on Cloudflare Workers. Their steps are tagged as side effects. Nothing here was run against them.</p>
+    </div>
+  </div></details>
+
+
+<section class="panel" id="link">
+  <header class="ph">
+    <span class="num">Component → browser read · VRMSearch → property_links</span>
+    <h3>From a pasted URL to specificPropertyIds</h3>
+    <p class="lede">Hosts save one or more listing links per property (<a href="property-form.html">Adding and editing a property: the form and Google address lookup</a>). The guest pastes a link. The browser cleans it the same way, looks for saved links that start with it, keeps the exact matches, and stores the property IDs in the context. The regular search then adds <b>.in("id", ids)</b>.</p>
+    <div class="files"><span>Files</span><ul><li><code>app/guest-portal/_components/search/VRMSearch.tsx</code></li><li><code>lib/types/propertyLinks.ts</code></li><li><code>api-clientside/properties/links.ts</code></li><li><code>supabase/migrations/20260224200000_create_property_links.sql</code></li><li><code>api-clientside/properties/queries.ts</code></li><li><code>app/guest-portal/page.tsx</code></li><li><code>app/guest-portal/_components/properties/PropertyCardInfo.tsx</code></li></ul></div>
+    
+    <a class="totop" href="index.html#index">↑ Index</a>
+  </header>
+  <div class="split">
+    <div class="codecol"><div class="code" tabindex="0" aria-label="Source code for From a pasted URL to specificPropertyIds"><div class="file">app/guest-portal/_components/search/VRMSearch.tsx</div>
+<div class="cl" data-k="vs:19"><span class="no">19</span><span class="tx"><span class="t-k">export</span> <span class="t-k">default</span> <span class="t-k">function</span> VRMSearch() {</span></div>
+<div class="cl" data-k="vs:20"><span class="no">20</span><span class="tx">  <span class="t-k">const</span> { setCurrentPage, setSpecificPropertyIds, specificPropertyIds } =</span></div>
+<div class="cl" data-k="vs:21"><span class="no">21</span><span class="tx">    usePropertiesContext();</span></div>
+<div class="cl" data-k="vs:22"><span class="no">22</span><span class="tx"> </span></div>
+<div class="cl" data-k="vs:23"><span class="no">23</span><span class="tx">  <span class="t-k">const</span> [urlInput, setUrlInput] = useState(<span class="t-s">&quot;&quot;</span>);</span></div>
+<div class="cl" data-k="vs:24"><span class="no">24</span><span class="tx">  <span class="t-k">const</span> [isSearching, setIsSearching] = useState(<span class="t-k">false</span>);</span></div>
+<div class="cl" data-k="vs:25"><span class="no">25</span><span class="tx">  <span class="t-k">const</span> [searchMessage, setSearchMessage] = useState&lt;string | <span class="t-k">null</span>&gt;(<span class="t-k">null</span>);</span></div>
+<div class="cl" data-k="vs:26"><span class="no">26</span><span class="tx">  <span class="t-k">const</span> hasActiveFilter = useMemo(</span></div>
+<div class="cl" data-k="vs:27"><span class="no">27</span><span class="tx">    () =&gt; specificPropertyIds !== <span class="t-k">undefined</span>,</span></div>
+<div class="cl" data-k="vs:28"><span class="no">28</span><span class="tx">    [specificPropertyIds],</span></div>
+<div class="cl" data-k="vs:29"><span class="no">29</span><span class="tx">  );</span></div>
+<div class="cl" data-k="vs:30"><span class="no">30</span><span class="tx">  <span class="t-k">const</span> hasInputText = useMemo(() =&gt; urlInput.trim().length &gt; <span class="t-n">0</span>, [urlInput]);</span></div>
+<div class="cl" data-k="vs:31"><span class="no">31</span><span class="tx"> </span></div>
+<div class="cl" data-k="vs:32"><span class="no">32</span><span class="tx">  <span class="t-k">const</span> handleSearch = <span class="t-k">async</span> (event: FormEvent&lt;HTMLFormElement&gt;) =&gt; {</span></div>
+<div class="cl" data-k="vs:33"><span class="no">33</span><span class="tx">    event.preventDefault();</span></div>
+<div class="cl" data-k="vs:34"><span class="no">34</span><span class="tx"> </span></div>
+<div class="cl" data-k="vs:35"><span class="no">35</span><span class="tx">    <span class="t-k">const</span> trimmedUrl = urlInput.trim();</span></div>
+<div class="cl" data-k="vs:36"><span class="no">36</span><span class="tx">    <span class="t-k">if</span> (!trimmedUrl) {</span></div>
+<div class="cl" data-k="vs:37"><span class="no">37</span><span class="tx">      setSearchMessage(<span class="t-s">&quot;Enter a listing URL to search.&quot;</span>);</span></div>
+<div class="cl" data-k="vs:38"><span class="no">38</span><span class="tx">      <span class="t-k">return</span>;</span></div>
+<div class="cl" data-k="vs:39"><span class="no">39</span><span class="tx">    }</span></div>
+<div class="cl" data-k="vs:40"><span class="no">40</span><span class="tx"> </span></div>
+<div class="cl" data-k="vs:41"><span class="no">41</span><span class="tx">    <span class="t-k">if</span> (!detectPlatformFromUrl(trimmedUrl)) {</span></div>
+<div class="cl" data-k="vs:42"><span class="no">42</span><span class="tx">      setSearchMessage(</span></div>
+<div class="cl" data-k="vs:43"><span class="no">43</span><span class="tx">        <span class="t-s">&quot;Use a supported URL from Airbnb, VRBO, or Booking.com.&quot;</span>,</span></div>
+<div class="cl" data-k="vs:44"><span class="no">44</span><span class="tx">      );</span></div>
+<div class="cl" data-k="vs:45"><span class="no">45</span><span class="tx">      <span class="t-k">return</span>;</span></div>
+<div class="cl" data-k="vs:46"><span class="no">46</span><span class="tx">    }</span></div>
+<div class="cl" data-k="vs:47"><span class="no">47</span><span class="tx"> </span></div>
+<div class="cl" data-k="vs:48"><span class="no">48</span><span class="tx">    <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="vs:49"><span class="no">49</span><span class="tx">      setIsSearching(<span class="t-k">true</span>);</span></div>
+<div class="cl" data-k="vs:50"><span class="no">50</span><span class="tx">      setSearchMessage(<span class="t-k">null</span>);</span></div>
+<div class="cl" data-k="vs:51"><span class="no">51</span><span class="tx"> </span></div>
+<div class="cl" data-k="vs:52"><span class="no">52</span><span class="tx">      <span class="t-k">const</span> propertyIds = <span class="t-k">await</span> fetchPropertyIdsByUrl(trimmedUrl);</span></div>
+<div class="cl" data-k="vs:53"><span class="no">53</span><span class="tx">      setSpecificPropertyIds(propertyIds);</span></div>
+<div class="cl" data-k="vs:54"><span class="no">54</span><span class="tx">      setCurrentPage(<span class="t-n">1</span>);</span></div>
+<div class="cl" data-k="vs:55"><span class="no">55</span><span class="tx"> </span></div>
+<div class="cl" data-k="vs:56"><span class="no">56</span><span class="tx">      <span class="t-k">if</span> (propertyIds.length === <span class="t-n">0</span>) {</span></div>
+<div class="cl" data-k="vs:57"><span class="no">57</span><span class="tx">        setSearchMessage(</span></div>
+<div class="cl" data-k="vs:58"><span class="no">58</span><span class="tx">          <span class="t-s">&quot;No certified GuestGuard properties matched that listing link.&quot;</span>,</span></div>
+<div class="cl" data-k="vs:59"><span class="no">59</span><span class="tx">        );</span></div>
+<div class="cl" data-k="vs:60"><span class="no">60</span><span class="tx">      } <span class="t-k">else</span> <span class="t-k">if</span> (propertyIds.length === <span class="t-n">1</span>) {</span></div>
+<div class="cl" data-k="vs:61"><span class="no">61</span><span class="tx">        setSearchMessage(<span class="t-s">&quot;Found 1 matching property.&quot;</span>);</span></div>
+<div class="cl" data-k="vs:62"><span class="no">62</span><span class="tx">      } <span class="t-k">else</span> {</span></div>
+<div class="cl" data-k="vs:63"><span class="no">63</span><span class="tx">        setSearchMessage(<span class="t-s">`Found ${propertyIds.length} matching properties.`</span>);</span></div>
+<div class="cl" data-k="vs:64"><span class="no">64</span><span class="tx">      }</span></div>
+<div class="cl" data-k="vs:65"><span class="no">65</span><span class="tx">    } <span class="t-k">catch</span> {</span></div>
+<div class="cl" data-k="vs:66"><span class="no">66</span><span class="tx">      setSearchMessage(<span class="t-s">&quot;We could not search that link right now. Try again.&quot;</span>);</span></div>
+<div class="cl" data-k="vs:67"><span class="no">67</span><span class="tx">    } <span class="t-k">finally</span> {</span></div>
+<div class="cl" data-k="vs:68"><span class="no">68</span><span class="tx">      setIsSearching(<span class="t-k">false</span>);</span></div>
+<div class="cl" data-k="vs:69"><span class="no">69</span><span class="tx">    }</span></div>
+<div class="cl" data-k="vs:70"><span class="no">70</span><span class="tx">  };</span></div>
+<div class="cl" data-k="vs:71"><span class="no">71</span><span class="tx"> </span></div>
+<div class="cl" data-k="vs:72"><span class="no">72</span><span class="tx">  <span class="t-k">const</span> handleClear = () =&gt; {</span></div>
+<div class="cl" data-k="vs:73"><span class="no">73</span><span class="tx">    setUrlInput(<span class="t-s">&quot;&quot;</span>);</span></div>
+<div class="cl" data-k="vs:74"><span class="no">74</span><span class="tx">    setSearchMessage(<span class="t-k">null</span>);</span></div>
+<div class="cl" data-k="vs:75"><span class="no">75</span><span class="tx">    setSpecificPropertyIds(<span class="t-k">undefined</span>);</span></div>
+<div class="cl" data-k="vs:76"><span class="no">76</span><span class="tx">    setCurrentPage(<span class="t-n">1</span>);</span></div>
+<div class="cl" data-k="vs:77"><span class="no">77</span><span class="tx">  };</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="vs:118"><span class="no">118</span><span class="tx">          {searchMessage ? (</span></div>
+<div class="cl" data-k="vs:119"><span class="no">119</span><span class="tx">            &lt;p className=<span class="t-s">&quot;text-md text-[var(--ggSecondary)]&quot;</span>&gt;</span></div>
+<div class="cl" data-k="vs:120"><span class="no">120</span><span class="tx">              {searchMessage}</span></div>
+<div class="cl" data-k="vs:121"><span class="no">121</span><span class="tx">              {hasActiveFilter &amp;&amp; specificPropertyIds?.length === <span class="t-n">0</span></span></div>
+<div class="cl" data-k="vs:122"><span class="no">122</span><span class="tx">                ? <span class="t-s">&quot; Close this dialog to clear the empty link search.&quot;</span></span></div>
+<div class="cl" data-k="vs:123"><span class="no">123</span><span class="tx">                : <span class="t-s">&quot;&quot;</span>}</span></div>
+<div class="cl" data-k="vs:124"><span class="no">124</span><span class="tx">            &lt;/p&gt;</span></div>
+<div class="cl" data-k="vs:125"><span class="no">125</span><span class="tx">          ) : <span class="t-k">null</span>}</span></div>
+<div class="file">lib/types/propertyLinks.ts</div>
+<div class="cl" data-k="pl:23"><span class="no">23</span><span class="tx">/** Detect platform from URL */</span></div>
+<div class="cl" data-k="pl:24"><span class="no">24</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> detectPlatformFromUrl(</span></div>
+<div class="cl" data-k="pl:25"><span class="no">25</span><span class="tx">  url: string,</span></div>
+<div class="cl" data-k="pl:26"><span class="no">26</span><span class="tx">): PropertyLinkPlatform | <span class="t-k">null</span> {</span></div>
+<div class="cl" data-k="pl:27"><span class="no">27</span><span class="tx">  <span class="t-k">const</span> lowerUrl = url.toLowerCase();</span></div>
+<div class="cl" data-k="pl:28"><span class="no">28</span><span class="tx">  <span class="t-k">if</span> (lowerUrl.includes(<span class="t-s">&quot;airbnb.com&quot;</span>)) <span class="t-k">return</span> <span class="t-s">&quot;airbnb&quot;</span>;</span></div>
+<div class="cl" data-k="pl:29"><span class="no">29</span><span class="tx">  <span class="t-k">if</span> (lowerUrl.includes(<span class="t-s">&quot;vrbo.com&quot;</span>)) <span class="t-k">return</span> <span class="t-s">&quot;vrbo&quot;</span>;</span></div>
+<div class="cl" data-k="pl:30"><span class="no">30</span><span class="tx">  <span class="t-k">if</span> (lowerUrl.includes(<span class="t-s">&quot;booking.com&quot;</span>)) <span class="t-k">return</span> <span class="t-s">&quot;booking&quot;</span>;</span></div>
+<div class="cl" data-k="pl:31"><span class="no">31</span><span class="tx">  <span class="t-k">return</span> <span class="t-k">null</span>;</span></div>
+<div class="cl" data-k="pl:32"><span class="no">32</span><span class="tx">}</span></div>
+<div class="cl" data-k="pl:33"><span class="no">33</span><span class="tx"> </span></div>
+<div class="cl" data-k="pl:34"><span class="no">34</span><span class="tx">/**</span></div>
+<div class="cl" data-k="pl:35"><span class="no">35</span><span class="tx"> * Platform-specific URL validation regex patterns.</span></div>
+<div class="cl" data-k="pl:36"><span class="no">36</span><span class="tx"> * Returns an error message if the URL doesn&#x27;t match the expected format,</span></div>
+<div class="cl" data-k="pl:37"><span class="no">37</span><span class="tx"> * or null if it&#x27;s valid.</span></div>
+<div class="cl" data-k="pl:38"><span class="no">38</span><span class="tx"> */</span></div>
+<div class="cl" data-k="pl:39"><span class="no">39</span><span class="tx"><span class="t-k">const</span> AIRBNB_REGEX = /^https?:\/\/(www\.)?airbnb\.com\/rooms\/\d{<span class="t-n">5</span>,}$/i;</span></div>
+<div class="cl" data-k="pl:40"><span class="no">40</span><span class="tx"> </span></div>
+<div class="cl" data-k="pl:41"><span class="no">41</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> validatePlatformUrl(url: string): string | <span class="t-k">null</span> {</span></div>
+<div class="cl" data-k="pl:42"><span class="no">42</span><span class="tx">  <span class="t-k">const</span> platform = detectPlatformFromUrl(url);</span></div>
+<div class="cl" data-k="pl:43"><span class="no">43</span><span class="tx">  <span class="t-k">if</span> (!platform) <span class="t-k">return</span> <span class="t-k">null</span>; <span class="t-c">// Not a recognized platform — handled elsewhere</span></span></div>
+<div class="cl" data-k="pl:44"><span class="no">44</span><span class="tx"> </span></div>
+<div class="cl" data-k="pl:45"><span class="no">45</span><span class="tx">  <span class="t-k">switch</span> (platform) {</span></div>
+<div class="cl" data-k="pl:46"><span class="no">46</span><span class="tx">    <span class="t-k">case</span> <span class="t-s">&quot;airbnb&quot;</span>:</span></div>
+<div class="cl" data-k="pl:47"><span class="no">47</span><span class="tx">      <span class="t-k">if</span> (!AIRBNB_REGEX.test(url)) {</span></div>
+<div class="cl" data-k="pl:48"><span class="no">48</span><span class="tx">        <span class="t-k">return</span> <span class="t-s">&quot;Airbnb link should look like: https://www.airbnb.com/rooms/1234567890 — copy the guest-facing URL from your listing page.&quot;</span>;</span></div>
+<div class="cl" data-k="pl:49"><span class="no">49</span><span class="tx">      }</span></div>
+<div class="cl" data-k="pl:50"><span class="no">50</span><span class="tx">      <span class="t-k">return</span> <span class="t-k">null</span>;</span></div>
+<div class="cl" data-k="pl:51"><span class="no">51</span><span class="tx">    <span class="t-c">// VRBO and Booking.com validation can be added here later</span></span></div>
+<div class="cl" data-k="pl:52"><span class="no">52</span><span class="tx">    <span class="t-k">default</span>:</span></div>
+<div class="cl" data-k="pl:53"><span class="no">53</span><span class="tx">      <span class="t-k">return</span> <span class="t-k">null</span>;</span></div>
+<div class="cl" data-k="pl:54"><span class="no">54</span><span class="tx">  }</span></div>
+<div class="cl" data-k="pl:55"><span class="no">55</span><span class="tx">}</span></div>
+<div class="cl" data-k="pl:56"><span class="no">56</span><span class="tx"> </span></div>
+<div class="cl" data-k="pl:57"><span class="no">57</span><span class="tx">/**</span></div>
+<div class="cl" data-k="pl:58"><span class="no">58</span><span class="tx"> * Strip query parameters and fragments from a URL.</span></div>
+<div class="cl" data-k="pl:59"><span class="no">59</span><span class="tx"> * e.g. &quot;https://www.airbnb.com/rooms/123?source=search&quot; → &quot;https://www.airbnb.com/rooms/123&quot;</span></div>
+<div class="cl" data-k="pl:60"><span class="no">60</span><span class="tx"> */</span></div>
+<div class="cl" data-k="pl:61"><span class="no">61</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> sanitizePlatformUrl(url: string): string {</span></div>
+<div class="cl" data-k="pl:62"><span class="no">62</span><span class="tx">  <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="pl:63"><span class="no">63</span><span class="tx">    <span class="t-k">const</span> parsed = <span class="t-k">new</span> URL(url);</span></div>
+<div class="cl" data-k="pl:64"><span class="no">64</span><span class="tx">    <span class="t-k">return</span> <span class="t-s">`${parsed.origin}${parsed.pathname}`</span>.replace(/\/+$/, <span class="t-s">&quot;&quot;</span>);</span></div>
+<div class="cl" data-k="pl:65"><span class="no">65</span><span class="tx">  } <span class="t-k">catch</span> {</span></div>
+<div class="cl" data-k="pl:66"><span class="no">66</span><span class="tx">    <span class="t-k">return</span> url; <span class="t-c">// If it can&#x27;t be parsed, return as-is</span></span></div>
+<div class="cl" data-k="pl:67"><span class="no">67</span><span class="tx">  }</span></div>
+<div class="cl" data-k="pl:68"><span class="no">68</span><span class="tx">}</span></div>
+<div class="file">api-clientside/properties/links.ts</div>
+<div class="cl" data-k="lk:19"><span class="no">19</span><span class="tx">/**</span></div>
+<div class="cl" data-k="lk:20"><span class="no">20</span><span class="tx"> * Lookup property IDs that match a listing URL.</span></div>
+<div class="cl" data-k="lk:21"><span class="no">21</span><span class="tx"> * Matches URLs even when stored links include query params or a trailing slash.</span></div>
+<div class="cl" data-k="lk:22"><span class="no">22</span><span class="tx"> */</span></div>
+<div class="cl" data-k="lk:23"><span class="no">23</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> fetchPropertyIdsByUrl(url: string): Promise&lt;number[]&gt; {</span></div>
+<div class="cl" data-k="lk:24"><span class="no">24</span><span class="tx">  <span class="t-k">const</span> normalizedUrl = sanitizePlatformUrl(url.trim());</span></div>
+<div class="cl" data-k="lk:25"><span class="no">25</span><span class="tx"> </span></div>
+<div class="cl" data-k="lk:26"><span class="no">26</span><span class="tx">  <span class="t-k">if</span> (!normalizedUrl) {</span></div>
+<div class="cl" data-k="lk:27"><span class="no">27</span><span class="tx">    <span class="t-k">return</span> [];</span></div>
+<div class="cl" data-k="lk:28"><span class="no">28</span><span class="tx">  }</span></div>
+<div class="cl" data-k="lk:29"><span class="no">29</span><span class="tx"> </span></div>
+<div class="cl" data-k="lk:30"><span class="no">30</span><span class="tx">  <span class="t-k">const</span> { data, error } = <span class="t-k">await</span> supabase</span></div>
+<div class="cl" data-k="lk:31"><span class="no">31</span><span class="tx">    <span class="t-m">.from</span>(<span class="t-s">&quot;property_links&quot;</span>)</span></div>
+<div class="cl" data-k="lk:32"><span class="no">32</span><span class="tx">    <span class="t-m">.select</span>(<span class="t-s">&quot;property_id, url&quot;</span>)</span></div>
+<div class="cl" data-k="lk:33"><span class="no">33</span><span class="tx">    .ilike(<span class="t-s">&quot;url&quot;</span>, <span class="t-s">`${normalizedUrl}%`</span>);</span></div>
+<div class="cl" data-k="lk:34"><span class="no">34</span><span class="tx"> </span></div>
+<div class="cl" data-k="lk:35"><span class="no">35</span><span class="tx">  <span class="t-k">if</span> (error) <span class="t-k">throw</span> <span class="t-k">new</span> Error(error.message);</span></div>
+<div class="cl" data-k="lk:36"><span class="no">36</span><span class="tx"> </span></div>
+<div class="cl" data-k="lk:37"><span class="no">37</span><span class="tx">  <span class="t-k">const</span> links = (data || []) <span class="t-k">as</span> PropertyLinkUrlMatch[];</span></div>
+<div class="cl" data-k="lk:38"><span class="no">38</span><span class="tx">  <span class="t-k">const</span> matchingPropertyIds = links</span></div>
+<div class="cl" data-k="lk:39"><span class="no">39</span><span class="tx">    <span class="t-m">.filter</span>((link) =&gt; sanitizePlatformUrl(link.url) === normalizedUrl)</span></div>
+<div class="cl" data-k="lk:40"><span class="no">40</span><span class="tx">    .map((link) =&gt; link.property_id);</span></div>
+<div class="cl" data-k="lk:41"><span class="no">41</span><span class="tx"> </span></div>
+<div class="cl" data-k="lk:42"><span class="no">42</span><span class="tx">  <span class="t-k">return</span> [...<span class="t-k">new</span> Set(matchingPropertyIds)];</span></div>
+<div class="cl" data-k="lk:43"><span class="no">43</span><span class="tx">}</span></div>
+<div class="file">supabase/migrations/20260224200000_create_property_links.sql</div>
+<div class="cl" data-k="mg:5"><span class="no">5</span><span class="tx"><span class="t-k">CREATE</span> <span class="t-k">TABLE</span> property_links (</span></div>
+<div class="cl" data-k="mg:6"><span class="no">6</span><span class="tx">  id bigint GENERATED BY DEFAULT <span class="t-k">AS</span> IDENTITY PRIMARY KEY,</span></div>
+<div class="cl" data-k="mg:7"><span class="no">7</span><span class="tx">  created_at timestamptz <span class="t-k">NOT</span> <span class="t-k">NULL</span> DEFAULT now(),</span></div>
+<div class="cl" data-k="mg:8"><span class="no">8</span><span class="tx">  property_id integer <span class="t-k">NOT</span> <span class="t-k">NULL</span> REFERENCES properties(id) <span class="t-k">ON</span> <span class="t-k">DELETE</span> CASCADE,</span></div>
+<div class="cl" data-k="mg:9"><span class="no">9</span><span class="tx">  url text <span class="t-k">NOT</span> <span class="t-k">NULL</span>,</span></div>
+<div class="cl" data-k="mg:10"><span class="no">10</span><span class="tx">  listing_name text <span class="t-k">NOT</span> <span class="t-k">NULL</span>,</span></div>
+<div class="cl" data-k="mg:11"><span class="no">11</span><span class="tx">  platform text <span class="t-k">NOT</span> <span class="t-k">NULL</span> <span class="t-k">CHECK</span> (platform IN (<span class="t-s">&#x27;airbnb&#x27;</span>, <span class="t-s">&#x27;vrbo&#x27;</span>, <span class="t-s">&#x27;booking&#x27;</span>))</span></div>
+<div class="cl" data-k="mg:12"><span class="no">12</span><span class="tx">);</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="mg:55"><span class="no">55</span><span class="tx"><span class="t-c">-- Public can view links (for guest portal)</span></span></div>
+<div class="cl" data-k="mg:56"><span class="no">56</span><span class="tx"><span class="t-k">CREATE</span> <span class="t-k">POLICY</span> <span class="t-s">&quot;Public can view property links&quot;</span></span></div>
+<div class="cl" data-k="mg:57"><span class="no">57</span><span class="tx"><span class="t-k">ON</span> property_links <span class="t-k">FOR</span> <span class="t-k">SELECT</span></span></div>
+<div class="cl" data-k="mg:58"><span class="no">58</span><span class="tx"><span class="t-k">USING</span> (true);</span></div>
+<div class="cl" data-k="mg:59"><span class="no">59</span><span class="tx"> </span></div>
+<div class="cl" data-k="mg:60"><span class="no">60</span><span class="tx"><span class="t-c">-- Grant permissions</span></span></div>
+<div class="cl" data-k="mg:61"><span class="no">61</span><span class="tx">GRANT <span class="t-k">SELECT</span> <span class="t-k">ON</span> property_links TO anon;</span></div>
+<div class="cl" data-k="mg:62"><span class="no">62</span><span class="tx">GRANT <span class="t-k">SELECT</span>, <span class="t-k">INSERT</span>, <span class="t-k">UPDATE</span>, <span class="t-k">DELETE</span> <span class="t-k">ON</span> property_links TO authenticated;</span></div>
+<div class="file">api-clientside/properties/queries.ts</div>
+<div class="cl" data-k="pq:106"><span class="no">106</span><span class="tx">  <span class="t-k">let</span> query = supabase</span></div>
+<div class="cl" data-k="pq:107"><span class="no">107</span><span class="tx">    <span class="t-m">.from</span>(<span class="t-s">&quot;properties_joined_view&quot;</span>)</span></div>
+<div class="cl" data-k="pq:108"><span class="no">108</span><span class="tx">    <span class="t-m">.select</span>(<span class="t-s">&quot;*&quot;</span>, { count: <span class="t-s">&quot;exact&quot;</span> })</span></div>
+<div class="cl" data-k="pq:109"><span class="no">109</span><span class="tx">    <span class="t-m">.eq</span>(<span class="t-s">&quot;certified&quot;</span>, <span class="t-k">true</span>)</span></div>
+<div class="cl" data-k="pq:110"><span class="no">110</span><span class="tx">    <span class="t-m">.neq</span>(<span class="t-s">&quot;is_practice&quot;</span>, <span class="t-k">true</span>)</span></div>
+<div class="cl" data-k="pq:111"><span class="no">111</span><span class="tx">    <span class="t-m">.order</span>(orderBy, { ascending })</span></div>
+<div class="cl" data-k="pq:112"><span class="no">112</span><span class="tx">    <span class="t-m">.range</span>(offset, offset + itemsToReturn - <span class="t-n">1</span>);</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="pq:136"><span class="no">136</span><span class="tx">  <span class="t-k">if</span> (mapBounds &amp;&amp; !filterOnlyFavoriteProperties) {</span></div>
+<div class="cl" data-k="pq:137"><span class="no">137</span><span class="tx">    <span class="t-k">const</span> sw = mapBounds.getSouthWest();</span></div>
+<div class="cl" data-k="pq:138"><span class="no">138</span><span class="tx">    <span class="t-k">const</span> ne = mapBounds.getNorthEast();</span></div>
+<div class="cl" data-k="pq:139"><span class="no">139</span><span class="tx">    query = query</span></div>
+<div class="cl" data-k="pq:140"><span class="no">140</span><span class="tx">      <span class="t-m">.gte</span>(<span class="t-s">&quot;lat&quot;</span>, sw.lat())</span></div>
+<div class="cl" data-k="pq:141"><span class="no">141</span><span class="tx">      <span class="t-m">.lte</span>(<span class="t-s">&quot;lat&quot;</span>, ne.lat())</span></div>
+<div class="cl" data-k="pq:142"><span class="no">142</span><span class="tx">      <span class="t-m">.gte</span>(<span class="t-s">&quot;lng&quot;</span>, sw.lng())</span></div>
+<div class="cl" data-k="pq:143"><span class="no">143</span><span class="tx">      <span class="t-m">.lte</span>(<span class="t-s">&quot;lng&quot;</span>, ne.lng());</span></div>
+<div class="cl" data-k="pq:144"><span class="no">144</span><span class="tx">  }</span></div>
+<div class="cl" data-k="pq:145"><span class="no">145</span><span class="tx">  <span class="t-k">if</span> (filterOnlyFavoriteProperties) {</span></div>
+<div class="cl" data-k="pq:146"><span class="no">146</span><span class="tx">    <span class="t-k">if</span> (!favorites || favorites.length === <span class="t-n">0</span>) {</span></div>
+<div class="cl" data-k="pq:147"><span class="no">147</span><span class="tx">      <span class="t-k">return</span> { data: [], count: <span class="t-n">0</span> };</span></div>
+<div class="cl" data-k="pq:148"><span class="no">148</span><span class="tx">    }</span></div>
+<div class="cl" data-k="pq:149"><span class="no">149</span><span class="tx">    query = query<span class="t-m">.in</span>(<span class="t-s">&quot;id&quot;</span>, favorites);</span></div>
+<div class="cl" data-k="pq:150"><span class="no">150</span><span class="tx">  }</span></div>
+<div class="cl" data-k="pq:151"><span class="no">151</span><span class="tx">  <span class="t-k">if</span> (specificPropertyIds) {</span></div>
+<div class="cl" data-k="pq:152"><span class="no">152</span><span class="tx">    <span class="t-k">if</span> (specificPropertyIds.length === <span class="t-n">0</span>) {</span></div>
+<div class="cl" data-k="pq:153"><span class="no">153</span><span class="tx">      <span class="t-k">return</span> { data: [], count: <span class="t-n">0</span> };</span></div>
+<div class="cl" data-k="pq:154"><span class="no">154</span><span class="tx">    }</span></div>
+<div class="cl" data-k="pq:155"><span class="no">155</span><span class="tx">    query = query<span class="t-m">.in</span>(<span class="t-s">&quot;id&quot;</span>, specificPropertyIds);</span></div>
+<div class="cl" data-k="pq:156"><span class="no">156</span><span class="tx">  }</span></div>
+<div class="file">app/guest-portal/page.tsx</div>
+<div class="cl" data-k="pg:128"><span class="no">128</span><span class="tx"><span class="t-c">// Desktop Layout (&gt;= 1380px)</span></span></div>
+<div class="cl" data-k="pg:129"><span class="no">129</span><span class="tx"><span class="t-k">function</span> DesktopGuestLayout() {</span></div>
+<div class="cl" data-k="pg:130"><span class="no">130</span><span class="tx">  <span class="t-k">const</span> [criteriaOpen, setCriteriaOpen] = useState(<span class="t-k">false</span>);</span></div>
+<div class="cl" data-k="pg:131"><span class="no">131</span><span class="tx">  <span class="t-k">const</span> [vrmOpen, setVrmOpen] = useState(<span class="t-k">false</span>);</span></div>
+<div class="cl" data-k="pg:132"><span class="no">132</span><span class="tx">  <span class="t-k">const</span> [linkSearchRenderKey, setLinkSearchRenderKey] = useState(<span class="t-n">0</span>);</span></div>
+<div class="cl" data-k="pg:133"><span class="no">133</span><span class="tx">  <span class="t-k">const</span> { specificPropertyIds, setSpecificPropertyIds } =</span></div>
+<div class="cl" data-k="pg:134"><span class="no">134</span><span class="tx">    usePropertiesContext();</span></div>
+<div class="cl" data-k="pg:135"><span class="no">135</span><span class="tx"> </span></div>
+<div class="cl" data-k="pg:136"><span class="no">136</span><span class="tx">  <span class="t-k">const</span> handleVrmOpenChange = (open: boolean) =&gt; {</span></div>
+<div class="cl" data-k="pg:137"><span class="no">137</span><span class="tx">    <span class="t-k">if</span> (!open &amp;&amp; specificPropertyIds &amp;&amp; specificPropertyIds.length === <span class="t-n">0</span>) {</span></div>
+<div class="cl" data-k="pg:138"><span class="no">138</span><span class="tx">      setSpecificPropertyIds(<span class="t-k">undefined</span>);</span></div>
+<div class="cl" data-k="pg:139"><span class="no">139</span><span class="tx">      setLinkSearchRenderKey((previous) =&gt; previous + <span class="t-n">1</span>);</span></div>
+<div class="cl" data-k="pg:140"><span class="no">140</span><span class="tx">    }</span></div>
+<div class="cl" data-k="pg:141"><span class="no">141</span><span class="tx"> </span></div>
+<div class="cl" data-k="pg:142"><span class="no">142</span><span class="tx">    setVrmOpen(open);</span></div>
+<div class="cl" data-k="pg:143"><span class="no">143</span><span class="tx">  };</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="pg:177"><span class="no">177</span><span class="tx">      &lt;SearchDialog open={vrmOpen} onOpenChange={handleVrmOpenChange}&gt;</span></div>
+<div class="cl" data-k="pg:178"><span class="no">178</span><span class="tx">        &lt;SearchDialogContent className=<span class="t-s">&quot;p-4 pt-10 sm:max-w-xl&quot;</span>&gt;</span></div>
+<div class="cl" data-k="pg:179"><span class="no">179</span><span class="tx">          &lt;DialogTitle className=<span class="t-s">&quot;sr-only&quot;</span>&gt;VRM Search&lt;/DialogTitle&gt;</span></div>
+<div class="cl" data-k="pg:180"><span class="no">180</span><span class="tx">          &lt;div className=<span class="t-s">&quot;flex flex-col justify-center items-center&quot;</span>&gt;</span></div>
+<div class="cl" data-k="pg:181"><span class="no">181</span><span class="tx">            &lt;VRMSearch key={linkSearchRenderKey} /&gt;</span></div>
+<div class="cl" data-k="pg:182"><span class="no">182</span><span class="tx">          &lt;/div&gt;</span></div>
+<div class="cl" data-k="pg:183"><span class="no">183</span><span class="tx">        &lt;/SearchDialogContent&gt;</span></div>
+<div class="cl" data-k="pg:184"><span class="no">184</span><span class="tx">      &lt;/SearchDialog&gt;</span></div>
+<div class="file">app/guest-portal/_components/properties/PropertyCardInfo.tsx</div>
+<div class="cl" data-k="ci:13"><span class="no">13</span><span class="tx">  <span class="t-k">const</span> { specificPropertyIds } = usePropertiesContext();</span></div>
+<div class="cl" data-k="ci:14"><span class="no">14</span><span class="tx">  <span class="t-k">const</span> displayTitle = property.property_name</span></div>
+<div class="cl" data-k="ci:15"><span class="no">15</span><span class="tx">    ? property.property_name</span></div>
+<div class="cl" data-k="ci:16"><span class="no">16</span><span class="tx">    : <span class="t-s">`${property.bedrooms} Bedroom in ${property.city}, ${property.state}`</span>;</span></div>
+<div class="cl" data-k="ci:17"><span class="no">17</span><span class="tx">  <span class="t-k">const</span> numericPropertyId = Number(property.id);</span></div>
+<div class="cl" data-k="ci:18"><span class="no">18</span><span class="tx">  <span class="t-k">const</span> isLinkSearchMatch = !!specificPropertyIds?.includes(numericPropertyId);</span></div></div></div>
+    <div class="flowcol"><ol class="flow"><li class="step k-gate">
+  <button type="button" class="box" data-hl="vs:32-46,pl:23-32">
+    <span class="tag">Check</span>
+    <span class="q">Something typed, and it mentions airbnb.com, vrbo.com or booking.com?</span>
+    <code class="sb">detectPlatformFromUrl(url)  — a substring test</code>
+    
+  </button>
+  
+</li><li class="step k-ui">
+  <button type="button" class="box" data-hl="lk:23-28,pl:57-68">
+    <span class="tag">Browser</span>
+    <span class="q">Clean it: origin + path, no query, no fragment, no trailing slash</span>
+    <code class="sb">sanitizePlatformUrl(&quot;https://www.airbnb.com/rooms/123?source=x&quot;) → &quot;https://www.airbnb.com/rooms/123&quot;</code>
+    <p class="note">The same function cleans links when hosts save them, so both sides are normalised alike.</p>
+  </button>
+  
+</li><li class="step k-read">
+  <button type="button" class="box" data-hl="lk:30-35,mg:5-12,mg:55-62">
+    <span class="tag">Supabase read</span>
+    <span class="q">Find saved links that start with it, case-insensitively</span>
+    <code class="sb">from(&quot;property_links&quot;).select(&quot;property_id, url&quot;).ilike(&quot;url&quot;, `${normalized}%`)</code>
+    <p class="note">Readable by anyone: the table has a public select policy.</p>
+  </button>
+  
+</li><li class="step k-gate">
+  <button type="button" class="box" data-hl="lk:37-43">
+    <span class="tag">Filter</span>
+    <span class="q">Keep exact matches after cleaning, one ID per property</span>
+    <code class="sb">links.filter(l =&gt; sanitizePlatformUrl(l.url) === normalized)  →  [...new Set(ids)]</code>
+    <p class="note">So <b>/rooms/123</b> doesn't also match <b>/rooms/1234</b>.</p>
+  </button>
+  
+</li><li class="step k-ui">
+  <button type="button" class="box" data-hl="vs:48-70,vs:118-125">
+    <span class="tag">Context</span>
+    <span class="q">Store the IDs, go to page 1, say how many matched</span>
+    <code class="sb">setSpecificPropertyIds(ids); setCurrentPage(1)  →  “Found 1 matching property.”</code>
+    
+  </button>
+  
+</li><li class="step k-read">
+  <button type="button" class="box" data-hl="pq:106-112,pq:136-156">
+    <span class="tag">Supabase read</span>
+    <span class="q">The normal query now also requires the ID to be in the list</span>
+    <code class="sb">ids.length === 0 → no query, empty result  ·  else .in(&quot;id&quot;, ids)</code>
+    <p class="note">Still with <b>certified = true</b>, not practice, and every other active filter, including the map rectangle.</p>
+  </button>
+  
+</li><li class="step k-ui">
+  <button type="button" class="box" data-hl="ci:13-18">
+    <span class="tag">Screen</span>
+    <span class="q">Matching cards get a “Matches searched link” badge. “Link Filter Active ×” clears it</span>
+    
+    
+  </button>
+  
+</li><li class="step k-ui">
+  <button type="button" class="box" data-hl="pg:128-143,pg:177-184,vs:72-77">
+    <span class="tag">Screen</span>
+    <span class="q">Closing the dialog after an empty search clears it and remounts the form</span>
+    <code class="sb">specificPropertyIds.length === 0 → setSpecificPropertyIds(undefined); key + 1</code>
+    
+  </button>
+  
+</li></ol></div>
+  </div>
+  <div class="incode"><b>In the code</b>The map rectangle stays in the query during a link search (<a href="guest-map.html">The guest map, clustering and mapBounds</a>). A guest looking at Boston who pastes the link for a certified property in Maine gets “Found 1 matching property.” and an empty list. Badge, guest-count and date filters from an earlier search also still apply.</div><div class="incode"><b>In the code</b>The count in the message is taken before the certified filter. A link to a property that exists but isn't certified (or is a practice property) also reports “Found 1”, with nothing shown.</div><div class="incode"><b>In the code</b>Matching is exact on the origin, so <code>https://airbnb.com/rooms/123</code> doesn't match a saved <code>https://www.airbnb.com/rooms/123</code>, regional domains (<code>airbnb.co.uk</code>, <code>vrbo.ca</code>) and <code>abnb.me</code> share links are rejected as unsupported, and short links such as <code>airbnb.com/slink/…</code> pass the check but can't match a saved <code>/rooms/…</code> link. Only Airbnb links are format-checked when hosts save them.</div><div class="incode"><b>In the code</b>Because of the public select policy, anyone with the anon key can read every saved link with its property ID, including properties that aren't certified or are hidden.</div>
+</section>
+
+<p class="foot">Built from the guestguard-platform-next snapshot dated Sep 24, 2026, the same one as the rest of the guide, and updated Dec 14, 2026 to the master branch as of commit 6795955 (Dec 11, 2026). Line numbers match those files. Notes marked <b>In the code</b> were worked out by reading the source. None of it was run against a live database.</p>
+</div>
+
+<div class="gg-rel"><h2 class="gg-rel-h">Related pages</h2><div class="gg-chips"><a class="gg-chip" href="property-form.html">Where hosts enter the links</a><a class="gg-chip" href="guest-search.html">The search screen</a><a class="gg-chip" href="guest-map.html">mapBounds</a><a class="gg-chip" href="../flows/search.html">The query it narrows</a><a class="gg-chip" href="../cards/gcard.html">Guest property card (see Guest property card)</a></div></div>
+<div class="gg-rel"><h2 class="gg-rel-h">Everything in the same area</h2><div class="gg-chips"><a class="gg-chip gg-chip-area" href="../index.html#area-properties">Properties</a></div></div>
+<nav class="gg-pager" aria-label="Previous and next"><a class="gg-prev" href="../platform/guest-map.html"><small>Previous</small>The guest map, clustering and mapBounds</a><a class="gg-next" href="../platform/agreements.html"><small>Next</small>Agreement versions and the consent rules</a></nav>
+</main>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/flows.js"></script>
+</body>
+</html>

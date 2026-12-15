@@ -1,0 +1,1388 @@
+!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Logging in, confirming email and resetting passwords · GuestGuard Flows</title>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/flows.css"><link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="gg-p-flows">
+<div class="gg-shell">
+<aside class="gg-side" id="gg-side">
+<div class="gg-brand"><a href="../index.html"><span class="gg-brand-name">GuestGuard</span><span class="gg-brand-sub">Platform guide</span></a><button class="gg-menu-btn" type="button" id="gg-menu-btn" aria-expanded="false" aria-controls="gg-tree">Menu</button></div>
+<div class="gg-search gg-search-side"><label class="gg-sr" for="gg-q-side">Search the guide</label><input type="search" id="gg-q-side" data-gg-search="gg-res-side" placeholder="Search  ( / )" autocomplete="off"><div class="gg-results gg-results-pop" id="gg-res-side" hidden></div></div>
+<nav class="gg-tree" id="gg-tree" aria-label="Guide">
+<a class="gg-home" href="../index.html">Start here</a>
+<details class="gg-sec"><summary><span>Concepts</span><span class="gg-cnt">18 topics</span></summary>
+<a class="gg-ov" href="../concepts/index.html">Overview</a>
+<a class="gg-gl" href="../concepts/tanstack.html">TanStack</a>
+<ol>
+<li><a class="" href="../concepts/tanstack.html#where"><span>Where TanStack sits</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#sim"><span>Try the cache</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#pattern"><span>The use… hook pattern</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#card"><span>Host property card: &quot;Next inspection&quot;</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#types"><span>Job types and joins</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/access.html">Access</a>
+<ol>
+<li><a class="" href="../concepts/access.html#keys"><span>Keys and row-level security</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/stripe.html">Stripe</a>
+<ol>
+<li><a class="" href="../concepts/stripe.html#modes"><span>Test mode and live mode</span></a></li>
+<li><a class="" href="../concepts/stripe.html#prices"><span>Products, prices and discounts</span></a></li>
+<li><a class="" href="../concepts/stripe.html#money"><span>How money moves (Stripe Connect)</span></a></li>
+<li><a class="" href="../concepts/stripe.html#webhook"><span>The payment webhook, step by step</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/host-tasks.html">Host tasks</a>
+<ol>
+<li><a class="" href="../concepts/host-tasks.html#tasks"><span>A host task&#x27;s life</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-tanstack.html">Around TanStack</a>
+<ol>
+<li><a class="" href="../concepts/around-tanstack.html#auth"><span>Where user.id and the login token come from</span></a></li>
+<li><a class="" href="../concepts/around-tanstack.html#refresh"><span>What refreshes what</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-stripe.html">Around Stripe</a>
+<ol>
+<li><a class="" href="../concepts/around-stripe.html#connect"><span>How a company sets up payouts</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#holds"><span>Payout holds and issue reports</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#practice"><span>Jobs that skip payment</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/shared.html">Shared by both</a>
+<ol>
+<li><a class="" href="../concepts/shared.html#callers"><span>How outside callers prove who they are</span></a></li>
+<li><a class="" href="../concepts/shared.html#env"><span>The settings these pieces need</span></a></li>
+</ol>
+</details>
+<details class="gg-sec" open><summary><span>Supabase flows</span><span class="gg-cnt">27 pages</span></summary>
+<a class="gg-ov" href="../flows/index.html">Overview</a>
+<a class="gg-gl" href="../flows/index.html#g-jobs">Jobs</a>
+<ol>
+<li><a class="" href="../flows/schedule.html"><span>Host schedules an inspection</span></a></li>
+<li><a class="" href="../flows/company.html"><span>How a job gets a company</span></a></li>
+<li><a class="" href="../flows/assign.html"><span>Manager assigns a job to an inspector</span></a></li>
+<li><a class="" href="../flows/accept.html"><span>Inspector accepts a job</span></a></li>
+<li><a class="" href="../flows/read.html"><span>Reading an inspector&#x27;s jobs</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-pay">Payments</a>
+<ol>
+<li><a class="" href="../flows/checkout.html"><span>Host pays for an inspection</span></a></li>
+<li><a class="" href="../flows/webhook.html"><span>Stripe confirms the payment</span></a></li>
+<li><a class="" href="../flows/payout.html"><span>Company gets paid out</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-promo">Promo codes</a>
+<ol>
+<li><a class="" href="../flows/promovalidate.html"><span>Host checks a promo code</span></a></li>
+<li><a class="" href="../flows/promocreate.html"><span>Admin creates a promo code</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-profiles">Profiles and sign-up</a>
+<ol>
+<li><a class="" href="../flows/signup.html"><span>New user signs up and gets a profile</span></a></li><li><a class="on" href="../flows/signin.html" aria-current="page"><span>Logging in, email confirmation and password reset</span></a></li>
+<li><a class="" href="../flows/finalize.html"><span>User confirms their name during onboarding</span></a></li>
+<li><a class="" href="../flows/profile.html"><span>Loading a user&#x27;s profile</span></a></li>
+<li><a class="" href="../flows/favorite.html"><span>Guest favorites a property</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-props">Properties</a>
+<ol>
+<li><a class="" href="../flows/addprop.html"><span>Host adds a property</span></a></li>
+<li><a class="" href="../flows/editprop.html"><span>Host edits a property</span></a></li>
+<li><a class="" href="../flows/visibility.html"><span>Host shows or hides a property</span></a></li>
+<li><a class="" href="../flows/search.html"><span>Guest portal property search</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-companies">Companies</a>
+<ol>
+<li><a class="" href="../flows/createco.html"><span>Inspector creates a company</span></a></li>
+<li><a class="" href="../flows/joinco.html"><span>Inspector asks to join a company</span></a></li>
+<li><a class="" href="../flows/approveco.html"><span>Manager approves a join request</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-insp">Inspections and remediations</a>
+<ol>
+<li><a class="" href="../flows/inspdone.html"><span>Inspector submits an inspection</span></a></li>
+<li><a class="" href="../flows/remsubmit.html"><span>Host submits a remediation</span></a></li>
+<li><a class="" href="../flows/remapprove.html"><span>Admin approves a remediation</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-msg">Messaging</a>
+<ol>
+<li><a class="" href="../flows/messages.html"><span>Starting a thread and sending messages</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-email">Emails</a>
+<ol>
+<li><a class="" href="../flows/emails.html"><span>How emails get sent</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Inspections</span><span class="gg-cnt">12 pages</span></summary>
+<a class="gg-ov" href="../inspect/index.html">Overview</a>
+<a class="gg-gl" href="../inspect/index.html#g-run">Running an inspection</a>
+<ol>
+<li><a class="" href="../inspect/init.html"><span>Inspector starts a new inspection</span></a></li>
+<li><a class="" href="../inspect/autosave.html"><span>The inspection form and autosave</span></a></li>
+<li><a class="" href="../inspect/conditional.html"><span>Conditional questions</span></a></li>
+<li><a class="" href="../inspect/scoring.html"><span>Scoring, badges and certification</span></a></li>
+<li><a class="" href="../inspect/rubric.html"><span>Rubric versions</span></a></li>
+<li><a class="" href="../inspect/media.html"><span>Photo and video uploads</span></a></li>
+<li><a class="" href="../inspect/report-cache.html"><span>Report caches: badges and room-by-room</span></a></li>
+<li><a class="" href="../inspect/edit-requests.html"><span>Edit requests: correcting a submitted inspection</span></a></li>
+<li><a class="" href="../inspect/pages.html"><span>The other inspection pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../inspect/index.html#g-review">Review and remediation</a>
+<ol>
+<li><a class="" href="../inspect/review.html"><span>The review page and a single remediation</span></a></li>
+<li><a class="" href="../inspect/products.html"><span>Product recommendations on a remediation</span></a></li>
+<li><a class="" href="../inspect/disapprove.html"><span>Admin disapproves a remediation</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Portals and services</span><span class="gg-cnt">21 pages</span></summary>
+<a class="gg-ov" href="../platform/index.html">Overview</a>
+<a class="gg-gl" href="../platform/index.html#g-inspector">Inspector portal</a>
+<ol>
+<li><a class="" href="../platform/my-inspections.html"><span>My Inspections: the list, the dialog and the map</span></a></li>
+<li><a class="" href="../platform/management.html"><span>The Management page</span></a></li>
+<li><a class="" href="../platform/job-stages.html"><span>Job Stages and Company Roles</span></a></li>
+<li><a class="" href="../platform/admin-pages.html"><span>Admin screens: Create Job, Outstanding Remediations, Promo Codes</span></a></li>
+<li><a class="" href="../platform/legacy.html"><span>What&#x27;s left in inspector-portal/legacy</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-host">Host portal and properties</a>
+<ol>
+<li><a class="" href="../platform/host-portal.html"><span>The host portal page: sorting, paging and the task count</span></a></li>
+<li><a class="" href="../platform/property-form.html"><span>Adding and editing a property: the form and Google address lookup</span></a></li>
+<li><a class="" href="../platform/property-photos.html"><span>Uploading property photos</span></a></li>
+<li><a class="" href="../platform/service-area.html"><span>The service-area check</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-guest">Guest portal</a>
+<ol>
+<li><a class="" href="../platform/guest-search.html"><span>The guest search screen: filters and sorting</span></a></li>
+<li><a class="" href="../platform/guest-map.html"><span>The guest map, clustering and mapBounds</span></a></li>
+<li><a class="" href="../platform/link-search.html"><span>Searching by a pasted Airbnb or VRBO link</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-legal">Legal agreements</a>
+<ol>
+<li><a class="" href="../platform/agreements.html"><span>Agreement versions and the consent rules</span></a></li>
+<li><a class="" href="../platform/signing.html"><span>Signing an agreement</span></a></li>
+<li><a class="" href="../platform/legal-pages.html"><span>The agreements banner and the terms, privacy and confidentiality pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-email">Email</a>
+<ol>
+<li><a class="" href="../platform/email-templates.html"><span>What each email says, and how it reaches SES</span></a></li>
+<li><a class="" href="../platform/reminders.html"><span>Daily reminders and the test route</span></a></li>
+<li><a class="" href="../platform/unsubscribe.html"><span>The unsubscribe page and the referral bonus email</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-verify">ID verification and training sign-in</a>
+<ol>
+<li><a class="" href="../platform/verification.html"><span>Persona ID verification, start to finish</span></a></li>
+<li><a class="" href="../platform/training-signin.html"><span>Signing in to the training sites</span></a></li>
+<li><a class="" href="../platform/training-progress.html"><span>Training progress and completion routes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Data and foundations</span><span class="gg-cnt">18 pages</span></summary>
+<a class="gg-ov" href="../foundations/index.html">Overview</a>
+<a class="gg-gl" href="../foundations/index.html#g-stripe">Stripe extras</a>
+<ol>
+<li><a class="" href="../foundations/connect-status.html"><span>Stripe Connect status</span></a></li>
+<li><a class="" href="../foundations/old-checkouts.html"><span>The older checkouts: subscription, per-property, billing portal</span></a></li>
+<li><a class="" href="../foundations/pricing.html"><span>Where the inspection price comes from</span></a></li>
+<li><a class="" href="../foundations/referrals.html"><span>How referral bonuses work</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-admin">Admin API routes</a>
+<ol>
+<li><a class="" href="../foundations/admin-routes.html"><span>The admin API routes not shown elsewhere</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-db">Database (Supabase)</a>
+<ol>
+<li><a class="" href="../foundations/schema-map.html"><span>Schema map: the 29 tables and how they connect</span></a></li>
+<li><a class="" href="../foundations/views.html"><span>The three views and what they join</span></a></li>
+<li><a class="" href="../foundations/functions-triggers.html"><span>Database functions and triggers</span></a></li>
+<li><a class="" href="../foundations/rls.html"><span>Row-level security, table by table</span></a></li>
+<li><a class="" href="../foundations/buckets.html"><span>Storage buckets and who can read or write each</span></a></li>
+<li><a class="" href="../foundations/migrations.html"><span>Migrations: adding one, applying it, and what they leave out</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-mongo">MongoDB</a>
+<ol>
+<li><a class="" href="../foundations/mongo-connection.html"><span>The MongoDB connection</span></a></li>
+<li><a class="" href="../foundations/mongo-models.html"><span>The MongoDB data models</span></a></li>
+<li><a class="" href="../foundations/inspection-document.html"><span>What an inspection document looks like</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-shell">App shell and UI system</a>
+<ol>
+<li><a class="" href="../foundations/app-layout.html"><span>App-wide setup: providers, header, navigation, footer, 404</span></a></li>
+<li><a class="" href="../foundations/theming.html"><span>Look and feel: theming, CSS variables, shadcn/ui and the search dialog</span></a></li>
+<li><a class="" href="../foundations/shared-habits.html"><span>Shared habits: toasts, ConfirmDialog, tooltips, hooks and utils</span></a></li>
+<li><a class="" href="../foundations/types-constants.html"><span>Types and constants</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Async hooks</span><span class="gg-cnt">133</span></summary>
+<a class="gg-ov" href="../hooks/index.html">Overview: Every use… hook, searchable</a>
+<ol>
+<li><a class="" href="../hooks/companies.html"><span>Companies</span></a></li>
+<li><a class="" href="../hooks/inspections.html"><span>Inspections</span></a></li>
+<li><a class="" href="../hooks/jobs.html"><span>Jobs</span></a></li>
+<li><a class="" href="../hooks/messaging.html"><span>Messaging</span></a></li>
+<li><a class="" href="../hooks/products.html"><span>Products</span></a></li>
+<li><a class="" href="../hooks/profiles.html"><span>Profiles</span></a></li>
+<li><a class="" href="../hooks/properties.html"><span>Properties</span></a></li>
+<li><a class="" href="../hooks/remediations.html"><span>Remediations</span></a></li>
+<li><a class="" href="../hooks/tasks.html"><span>Host tasks</span></a></li>
+<li><a class="" href="../hooks/verification.html"><span>Verification</span></a></li>
+<li><a class="" href="../hooks/admin-promo-codes.html"><span>Promo codes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Cards</span><span class="gg-cnt">18 cards</span></summary>
+<a class="gg-ov" href="../cards/index.html">Overview</a>
+<span class="gg-gl">Guests and properties</span>
+<ol>
+<li><a class="" href="../cards/gcard.html"><span>Guest property card</span></a></li>
+<li><a class="" href="../cards/titlecard.html"><span>Property page title card</span></a></li>
+</ol>
+<span class="gg-gl">Inspector portal</span>
+<ol>
+<li><a class="" href="../cards/portal.html"><span>Inspector portal cards</span></a></li>
+<li><a class="" href="../cards/roadmap.html"><span>Qualification roadmap</span></a></li>
+<li><a class="" href="../cards/training.html"><span>Training card</span></a></li>
+</ol>
+<span class="gg-gl">Company page</span>
+<ol>
+<li><a class="" href="../cards/cotiers.html"><span>Info, contact and compliance</span></a></li>
+<li><a class="" href="../cards/licenses.html"><span>Licenses</span></a></li>
+<li><a class="" href="../cards/team.html"><span>Team members</span></a></li>
+<li><a class="" href="../cards/invites.html"><span>Invitation card</span></a></li>
+</ol>
+<span class="gg-gl">Inspections</span>
+<ol>
+<li><a class="" href="../cards/start.html"><span>Inspection start cards</span></a></li>
+<li><a class="" href="../cards/room.html"><span>Room inspection card</span></a></li>
+<li><a class="" href="../cards/status.html"><span>Inspection status card</span></a></li>
+</ol>
+<span class="gg-gl">Settings</span>
+<ol>
+<li><a class="" href="../cards/setname.html"><span>Name card</span></a></li>
+<li><a class="" href="../cards/photo.html"><span>Profile photo card</span></a></li>
+<li><a class="" href="../cards/verify.html"><span>Verification and companies</span></a></li>
+<li><a class="" href="../cards/legal.html"><span>Legal agreements card</span></a></li>
+</ol>
+<span class="gg-gl">Everything else</span>
+<ol>
+<li><a class="" href="../cards/product.html"><span>Store product card</span></a></li>
+<li><a class="" href="../cards/simple.html"><span>The rest of the cards</span></a></li>
+</ol>
+</details>
+</nav></aside>
+<main class="gg-main" id="main">
+<nav class="gg-crumbs" aria-label="Breadcrumb"><a href="../index.html">Guide</a><span class="gg-sep">/</span><a href="../flows/index.html">Supabase flows</a><span class="gg-sep">/</span><a href="../flows/index.html#g-profiles">Profiles and sign-up</a><span class="gg-sep">/</span><span aria-current="page"><a href="signin.html#login">User logs in</a></span></nav>
+<div class="wrap" id="top">
+<details class="gg-legend"><summary>Key: step types, status codes and the two Supabase clients</summary><div class="legend">
+<div>
+  <h3>Step types</h3>
+  <div class="chips">
+    <span class="tag k-gate">Check</span>
+    <span class="tag k-read">Supabase read</span>
+    <span class="tag k-write">Supabase write</span>
+    <span class="tag k-side">Side effect</span>
+    <span class="tag k-ask">Open question</span>
+    <span class="tag k-ui">Screen / TanStack / Result</span>
+  </div>
+</div>
+<div>
+  <h3>When a check fails</h3>
+  <div class="codes">
+    <span>—</span><span>no server involved: the form shows a message</span>
+    <span>400</span><span>request is missing something, or Supabase refused it</span>
+    <span>401</span><span>no valid login token</span>
+    <span>500</span><span>the database write failed</span>
+  </div>
+</div>
+<div>
+  <h3>Two Supabase clients</h3>
+  <p class="note" style="margin:0"><b>supabase</b> (client side) uses the anon key and the user's login, so row-level security applies. Almost everything on this page uses it to talk to <b>Supabase Auth</b>, the built-in login service, directly. <b>supabaseAdmin</b> (server routes only) uses the secret key and skips row-level security. Here only the two <b>auth_sessions</b> routes use it.</p>
+</div>
+</div></details>
+<section class="panel" id="login">
+  <header class="ph">
+    <span class="num">Page + Supabase Auth · /login → supabase.auth.signInWithPassword()</span>
+    <h3>User logs in</h3>
+    <p class="lede">The login page shows either the login form or the sign-up form. Logging in happens in the browser, straight against Supabase Auth, behind an invisible hCaptcha check. No GuestGuard server route is involved. The page then decides where to send the user.</p>
+    <div class="files"><span>Files</span><ul><li><code>app/login/page.tsx</code></li><li><code>app/login/LoginWidget.tsx</code></li><li><code>app/login/components/LoginForm.tsx</code></li><li><code>app/login/types.ts</code></li><li><code>app/login/components/GoogleAuthButton.tsx</code></li></ul></div>
+    <a class="totop" href="index.html#index">↑ Index</a>
+  </header>
+  <div class="split">
+    <div class="codecol"><div class="code" tabindex="0" aria-label="Source code for User logs in">
+<div class="file">app/login/LoginWidget.tsx</div>
+<div class="cl" data-k="lw:13"><span class="no">13</span><span class="tx"><span class="t-k">export</span> default <span class="t-k">function</span> LoginWidget() {</span></div>
+<div class="cl" data-k="lw:14"><span class="no">14</span><span class="tx">  <span class="t-k">const</span> searchParams = useSearchParams();</span></div>
+<div class="cl" data-k="lw:15"><span class="no">15</span><span class="tx">  <span class="t-k">const</span> registerParam = searchParams.get(<span class="t-s">&quot;register&quot;</span>);</span></div>
+<div class="cl" data-k="lw:16"><span class="no">16</span><span class="tx">  <span class="t-k">const</span> initialEmail = searchParams.get(<span class="t-s">&quot;email&quot;</span>) ?? <span class="t-s">&quot;&quot;</span>;</span></div>
+<div class="cl" data-k="lw:17"><span class="no">17</span><span class="tx">  <span class="t-k">const</span> firstName = searchParams.get(<span class="t-s">&quot;firstName&quot;</span>)?.trim() ?? <span class="t-s">&quot;&quot;</span>;</span></div>
+<div class="cl" data-k="lw:18"><span class="no">18</span><span class="tx">  <span class="t-k">const</span> roles = parseSignupRoles(searchParams.getAll(<span class="t-s">&quot;roles&quot;</span>));</span></div>
+<div class="cl" data-k="lw:19"><span class="no">19</span><span class="tx"> </span></div>
+<div class="cl" data-k="lw:20"><span class="no">20</span><span class="tx">  <span class="t-k">const</span> [authMode, setAuthMode] = useState&lt;AuthMode&gt;(</span></div>
+<div class="cl" data-k="lw:21"><span class="no">21</span><span class="tx">    registerParam ? <span class="t-s">&quot;signup&quot;</span> : <span class="t-s">&quot;login&quot;</span>,</span></div>
+<div class="cl" data-k="lw:22"><span class="no">22</span><span class="tx">  );</span></div>
+<div class="file">app/login/types.ts</div>
+<div class="cl" data-k="lt:22"><span class="no">22</span><span class="tx"><span class="t-k">export</span> <span class="t-k">const</span> LoginSchema = z.object({</span></div>
+<div class="cl" data-k="lt:23"><span class="no">23</span><span class="tx">  email: z.string().email(<span class="t-s">&quot;Enter a valid email&quot;</span>),</span></div>
+<div class="cl" data-k="lt:24"><span class="no">24</span><span class="tx">  password: z.string().min(<span class="t-n">1</span>, <span class="t-s">&quot;Password is required&quot;</span>),</span></div>
+<div class="cl" data-k="lt:25"><span class="no">25</span><span class="tx">  rememberMe: z.boolean().optional(),</span></div>
+<div class="cl" data-k="lt:26"><span class="no">26</span><span class="tx">});</span></div>
+<div class="file">app/login/components/LoginForm.tsx</div>
+<div class="cl" data-k="lf:27"><span class="no">27</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> LoginForm({</span></div>
+<div class="cl" data-k="lf:28"><span class="no">28</span><span class="tx">  onSuccess,</span></div>
+<div class="cl" data-k="lf:29"><span class="no">29</span><span class="tx">  disabled,</span></div>
+<div class="cl" data-k="lf:30"><span class="no">30</span><span class="tx">  initialEmail = <span class="t-s">&quot;&quot;</span>,</span></div>
+<div class="cl" data-k="lf:31"><span class="no">31</span><span class="tx">}: LoginFormProps) {</span></div>
+<div class="cl" data-k="lf:32"><span class="no">32</span><span class="tx">  <span class="t-k">const</span> [isSubmitting, setIsSubmitting] = useState(<span class="t-k">false</span>);</span></div>
+<div class="cl" data-k="lf:33"><span class="no">33</span><span class="tx">  <span class="t-k">const</span> [submitError, setSubmitError] = useState&lt;string | <span class="t-k">null</span>&gt;(<span class="t-k">null</span>);</span></div>
+<div class="cl" data-k="lf:34"><span class="no">34</span><span class="tx">  <span class="t-k">const</span> captchaRef = useRef&lt;HCaptcha&gt;(<span class="t-k">null</span>);</span></div>
+<div class="cl" data-k="lf:35"><span class="no">35</span><span class="tx"> </span></div>
+<div class="cl" data-k="lf:36"><span class="no">36</span><span class="tx">  <span class="t-k">const</span> form = useForm&lt;LoginFormValues&gt;({</span></div>
+<div class="cl" data-k="lf:37"><span class="no">37</span><span class="tx">    resolver: zodResolver(LoginSchema),</span></div>
+<div class="cl" data-k="lf:38"><span class="no">38</span><span class="tx">    defaultValues: {</span></div>
+<div class="cl" data-k="lf:39"><span class="no">39</span><span class="tx">      email: initialEmail,</span></div>
+<div class="cl" data-k="lf:40"><span class="no">40</span><span class="tx">      password: <span class="t-s">&quot;&quot;</span>,</span></div>
+<div class="cl" data-k="lf:41"><span class="no">41</span><span class="tx">      rememberMe: <span class="t-k">false</span>,</span></div>
+<div class="cl" data-k="lf:42"><span class="no">42</span><span class="tx">    },</span></div>
+<div class="cl" data-k="lf:43"><span class="no">43</span><span class="tx">  });</span></div>
+<div class="cl" data-k="lf:44"><span class="no">44</span><span class="tx"> </span></div>
+<div class="cl" data-k="lf:45"><span class="no">45</span><span class="tx">  <span class="t-c">// Called ONLY when form is valid (RHF automatically validates)</span></span></div>
+<div class="cl" data-k="lf:46"><span class="no">46</span><span class="tx">  <span class="t-k">const</span> handleFormSubmit = <span class="t-k">async</span> (values: LoginFormValues) =&gt; {</span></div>
+<div class="cl" data-k="lf:47"><span class="no">47</span><span class="tx">    setIsSubmitting(<span class="t-k">true</span>);</span></div>
+<div class="cl" data-k="lf:48"><span class="no">48</span><span class="tx">    setSubmitError(<span class="t-k">null</span>);</span></div>
+<div class="cl" data-k="lf:49"><span class="no">49</span><span class="tx">    <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="lf:50"><span class="no">50</span><span class="tx">      <span class="t-c">// Trigger invisible captcha - login happens in onVerify callback</span></span></div>
+<div class="cl" data-k="lf:51"><span class="no">51</span><span class="tx">      captchaRef.current?.execute();</span></div>
+<div class="cl" data-k="lf:52"><span class="no">52</span><span class="tx">    } <span class="t-k">catch</span> (error) {</span></div>
+<div class="cl" data-k="lf:53"><span class="no">53</span><span class="tx">      console.error(<span class="t-s">&quot;[CAPTCHA] Failed to execute&quot;</span>, error);</span></div>
+<div class="cl" data-k="lf:54"><span class="no">54</span><span class="tx">      setSubmitError(<span class="t-s">&quot;Security verification failed. Please try again.&quot;</span>);</span></div>
+<div class="cl" data-k="lf:55"><span class="no">55</span><span class="tx">      setIsSubmitting(<span class="t-k">false</span>);</span></div>
+<div class="cl" data-k="lf:56"><span class="no">56</span><span class="tx">    }</span></div>
+<div class="cl" data-k="lf:57"><span class="no">57</span><span class="tx">  };</span></div>
+<div class="cl" data-k="lf:58"><span class="no">58</span><span class="tx"> </span></div>
+<div class="cl" data-k="lf:59"><span class="no">59</span><span class="tx">  <span class="t-k">const</span> performLogin = <span class="t-k">async</span> (token: string) =&gt; {</span></div>
+<div class="cl" data-k="lf:60"><span class="no">60</span><span class="tx">    <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="lf:61"><span class="no">61</span><span class="tx">      <span class="t-k">const</span> values = form.getValues();</span></div>
+<div class="cl" data-k="lf:62"><span class="no">62</span><span class="tx"> </span></div>
+<div class="cl" data-k="lf:63"><span class="no">63</span><span class="tx">      <span class="t-c">// Add timeout protection (30 seconds)</span></span></div>
+<div class="cl" data-k="lf:64"><span class="no">64</span><span class="tx">      <span class="t-k">const</span> timeoutPromise = <span class="t-k">new</span> Promise((_, reject) =&gt;</span></div>
+<div class="cl" data-k="lf:65"><span class="no">65</span><span class="tx">        setTimeout(() =&gt; reject(<span class="t-k">new</span> Error(<span class="t-s">&quot;Request timeout&quot;</span>)), <span class="t-n">30000</span>),</span></div>
+<div class="cl" data-k="lf:66"><span class="no">66</span><span class="tx">      );</span></div>
+<div class="cl" data-k="lf:67"><span class="no">67</span><span class="tx"> </span></div>
+<div class="cl" data-k="lf:68"><span class="no">68</span><span class="tx">      <span class="t-k">const</span> loginPromise = supabase.auth.signInWithPassword({</span></div>
+<div class="cl" data-k="lf:69"><span class="no">69</span><span class="tx">        email: values.email,</span></div>
+<div class="cl" data-k="lf:70"><span class="no">70</span><span class="tx">        password: values.password,</span></div>
+<div class="cl" data-k="lf:71"><span class="no">71</span><span class="tx">        options: { captchaToken: token },</span></div>
+<div class="cl" data-k="lf:72"><span class="no">72</span><span class="tx">      });</span></div>
+<div class="cl" data-k="lf:73"><span class="no">73</span><span class="tx"> </span></div>
+<div class="cl" data-k="lf:74"><span class="no">74</span><span class="tx">      <span class="t-k">const</span> { error } = (<span class="t-k">await</span> Promise.race([</span></div>
+<div class="cl" data-k="lf:75"><span class="no">75</span><span class="tx">        loginPromise,</span></div>
+<div class="cl" data-k="lf:76"><span class="no">76</span><span class="tx">        timeoutPromise,</span></div>
+<div class="cl" data-k="lf:77"><span class="no">77</span><span class="tx">      ])) <span class="t-k">as</span> { error: Error | <span class="t-k">null</span> };</span></div>
+<div class="cl" data-k="lf:78"><span class="no">78</span><span class="tx"> </span></div>
+<div class="cl" data-k="lf:79"><span class="no">79</span><span class="tx">      <span class="t-k">if</span> (error) {</span></div>
+<div class="cl" data-k="lf:80"><span class="no">80</span><span class="tx">        <span class="t-c">// Check if error is CAPTCHA-related (Supabase-enforced)</span></span></div>
+<div class="cl" data-k="lf:81"><span class="no">81</span><span class="tx">        <span class="t-k">if</span> (</span></div>
+<div class="cl" data-k="lf:82"><span class="no">82</span><span class="tx">          error.message.toLowerCase().includes(<span class="t-s">&quot;captcha&quot;</span>) ||</span></div>
+<div class="cl" data-k="lf:83"><span class="no">83</span><span class="tx">          error.message.includes(<span class="t-s">&quot;verification process failed&quot;</span>)</span></div>
+<div class="cl" data-k="lf:84"><span class="no">84</span><span class="tx">        ) {</span></div>
+<div class="cl" data-k="lf:85"><span class="no">85</span><span class="tx">          console.warn(</span></div>
+<div class="cl" data-k="lf:86"><span class="no">86</span><span class="tx">            <span class="t-s">&quot;[CAPTCHA] Login requires CAPTCHA verification (Supabase-enforced)&quot;</span>,</span></div>
+<div class="cl" data-k="lf:87"><span class="no">87</span><span class="tx">          );</span></div>
+<div class="cl" data-k="lf:88"><span class="no">88</span><span class="tx">          setSubmitError(<span class="t-s">&quot;Security verification failed. Please try again.&quot;</span>);</span></div>
+<div class="cl" data-k="lf:89"><span class="no">89</span><span class="tx">        } <span class="t-k">else</span> {</span></div>
+<div class="cl" data-k="lf:90"><span class="no">90</span><span class="tx">          setSubmitError(<span class="t-s">&quot;Incorrect email or password&quot;</span>);</span></div>
+<div class="cl" data-k="lf:91"><span class="no">91</span><span class="tx">        }</span></div>
+<div class="cl" data-k="lf:92"><span class="no">92</span><span class="tx">        <span class="t-c">// Reset captcha on any login error to allow retry</span></span></div>
+<div class="cl" data-k="lf:93"><span class="no">93</span><span class="tx">        captchaRef.current?.resetCaptcha();</span></div>
+<div class="cl" data-k="lf:94"><span class="no">94</span><span class="tx">      } <span class="t-k">else</span> {</span></div>
+<div class="cl" data-k="lf:95"><span class="no">95</span><span class="tx">        console.log(<span class="t-s">&quot;[LOGIN] Successful login&quot;</span>);</span></div>
+<div class="cl" data-k="lf:96"><span class="no">96</span><span class="tx">        onSuccess(<span class="t-s">&quot;Logged in! Redirecting...&quot;</span>);</span></div>
+<div class="cl" data-k="lf:97"><span class="no">97</span><span class="tx">      }</span></div>
+<div class="cl" data-k="lf:98"><span class="no">98</span><span class="tx">    } <span class="t-k">catch</span> (error) {</span></div>
+<div class="cl" data-k="lf:99"><span class="no">99</span><span class="tx">      console.error(<span class="t-s">&quot;[LOGIN] Error during login&quot;</span>, error);</span></div>
+<div class="cl" data-k="lf:100"><span class="no">100</span><span class="tx">      captchaRef.current?.resetCaptcha();</span></div>
+<div class="cl" data-k="lf:101"><span class="no">101</span><span class="tx">      <span class="t-k">if</span> (error <span class="t-k">instanceof</span> Error &amp;&amp; error.message === <span class="t-s">&quot;Request timeout&quot;</span>) {</span></div>
+<div class="cl" data-k="lf:102"><span class="no">102</span><span class="tx">        setSubmitError(</span></div>
+<div class="cl" data-k="lf:103"><span class="no">103</span><span class="tx">          <span class="t-s">&quot;Login request timed out. Please check your connection and try again.&quot;</span>,</span></div>
+<div class="cl" data-k="lf:104"><span class="no">104</span><span class="tx">        );</span></div>
+<div class="cl" data-k="lf:105"><span class="no">105</span><span class="tx">      } <span class="t-k">else</span> {</span></div>
+<div class="cl" data-k="lf:106"><span class="no">106</span><span class="tx">        setSubmitError(<span class="t-s">&quot;An unexpected error occurred. Please try again.&quot;</span>);</span></div>
+<div class="cl" data-k="lf:107"><span class="no">107</span><span class="tx">      }</span></div>
+<div class="cl" data-k="lf:108"><span class="no">108</span><span class="tx">    } <span class="t-k">finally</span> {</span></div>
+<div class="cl" data-k="lf:109"><span class="no">109</span><span class="tx">      setIsSubmitting(<span class="t-k">false</span>);</span></div>
+<div class="cl" data-k="lf:110"><span class="no">110</span><span class="tx">    }</span></div>
+<div class="cl" data-k="lf:111"><span class="no">111</span><span class="tx">  };</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="lf:171"><span class="no">171</span><span class="tx">        {<span class="t-c">/* Invisible hCaptcha - triggered on form submit */</span>}</span></div>
+<div class="cl" data-k="lf:172"><span class="no">172</span><span class="tx">        &lt;HCaptcha</span></div>
+<div class="cl" data-k="lf:173"><span class="no">173</span><span class="tx">          ref={captchaRef}</span></div>
+<div class="cl" data-k="lf:174"><span class="no">174</span><span class="tx">          sitekey={process.env.NEXT_PUBLIC_HCAPTCHA_SITE_KEY!}</span></div>
+<div class="cl" data-k="lf:175"><span class="no">175</span><span class="tx">          size=<span class="t-s">&quot;invisible&quot;</span></span></div>
+<div class="cl" data-k="lf:176"><span class="no">176</span><span class="tx">          onVerify={(token) =&gt; {</span></div>
+<div class="cl" data-k="lf:177"><span class="no">177</span><span class="tx">            console.log(<span class="t-s">&quot;[CAPTCHA] Login token verified&quot;</span>);</span></div>
+<div class="cl" data-k="lf:178"><span class="no">178</span><span class="tx">            performLogin(token);</span></div>
+<div class="cl" data-k="lf:179"><span class="no">179</span><span class="tx">          }}</span></div>
+<div class="cl" data-k="lf:180"><span class="no">180</span><span class="tx">          onExpire={() =&gt; {</span></div>
+<div class="cl" data-k="lf:181"><span class="no">181</span><span class="tx">            setIsSubmitting(<span class="t-k">false</span>);</span></div>
+<div class="cl" data-k="lf:182"><span class="no">182</span><span class="tx">            console.warn(<span class="t-s">&quot;[CAPTCHA] Login token expired&quot;</span>);</span></div>
+<div class="cl" data-k="lf:183"><span class="no">183</span><span class="tx">            captchaRef.current?.resetCaptcha();</span></div>
+<div class="cl" data-k="lf:184"><span class="no">184</span><span class="tx">            setSubmitError(<span class="t-s">&quot;Security verification expired. Please try again.&quot;</span>);</span></div>
+<div class="cl" data-k="lf:185"><span class="no">185</span><span class="tx">          }}</span></div>
+<div class="cl" data-k="lf:186"><span class="no">186</span><span class="tx">          onError={(err) =&gt; {</span></div>
+<div class="cl" data-k="lf:187"><span class="no">187</span><span class="tx">            setIsSubmitting(<span class="t-k">false</span>);</span></div>
+<div class="cl" data-k="lf:188"><span class="no">188</span><span class="tx">            console.error(<span class="t-s">&quot;[CAPTCHA] Login widget error&quot;</span>, err);</span></div>
+<div class="cl" data-k="lf:189"><span class="no">189</span><span class="tx">            captchaRef.current?.resetCaptcha();</span></div>
+<div class="cl" data-k="lf:190"><span class="no">190</span><span class="tx">            setSubmitError(<span class="t-s">&quot;Security verification failed. Please try again.&quot;</span>);</span></div>
+<div class="cl" data-k="lf:191"><span class="no">191</span><span class="tx">          }}</span></div>
+<div class="cl" data-k="lf:192"><span class="no">192</span><span class="tx">        /&gt;</span></div>
+<div class="file">app/login/page.tsx</div>
+<div class="cl" data-k="lp:17"><span class="no">17</span><span class="tx"><span class="t-k">export</span> default <span class="t-k">function</span> Login() {</span></div>
+<div class="cl" data-k="lp:18"><span class="no">18</span><span class="tx">  <span class="t-k">const</span> { user } = useAuth();</span></div>
+<div class="cl" data-k="lp:19"><span class="no">19</span><span class="tx">  <span class="t-k">const</span> router = useRouter();</span></div>
+<div class="cl" data-k="lp:20"><span class="no">20</span><span class="tx">  <span class="t-k">const</span> searchParams = useSearchParams();</span></div>
+<div class="cl" data-k="lp:21"><span class="no">21</span><span class="tx">  <span class="t-k">const</span> redirectTo = searchParams.get(<span class="t-s">&quot;redirectTo&quot;</span>);</span></div>
+<div class="cl" data-k="lp:22"><span class="no">22</span><span class="tx">  <span class="t-k">const</span> { data: profile, isLoading } = useUserProfile(user?.id || <span class="t-s">&quot;&quot;</span>);</span></div>
+<div class="cl" data-k="lp:23"><span class="no">23</span><span class="tx"> </span></div>
+<div class="cl" data-k="lp:24"><span class="no">24</span><span class="tx">  useEffect(() =&gt; {</span></div>
+<div class="cl" data-k="lp:25"><span class="no">25</span><span class="tx">    <span class="t-k">if</span> (user &amp;&amp; !isLoading) {</span></div>
+<div class="cl" data-k="lp:26"><span class="no">26</span><span class="tx">      <span class="t-c">// Check if user needs to complete onboarding or a specific step</span></span></div>
+<div class="cl" data-k="lp:27"><span class="no">27</span><span class="tx">      <span class="t-k">if</span> (profile &amp;&amp; !profile.confirmed_profile) {</span></div>
+<div class="cl" data-k="lp:28"><span class="no">28</span><span class="tx">        <span class="t-k">const</span> hasRoles =</span></div>
+<div class="cl" data-k="lp:29"><span class="no">29</span><span class="tx">          profile.selected_roles &amp;&amp; profile.selected_roles.length &gt; <span class="t-n">0</span>;</span></div>
+<div class="cl" data-k="lp:30"><span class="no">30</span><span class="tx"> </span></div>
+<div class="cl" data-k="lp:31"><span class="no">31</span><span class="tx">        <span class="t-k">if</span> (!hasRoles) {</span></div>
+<div class="cl" data-k="lp:32"><span class="no">32</span><span class="tx">          console.log(<span class="t-s">&quot;[LOGIN] No roles selected, redirecting to select-role&quot;</span>);</span></div>
+<div class="cl" data-k="lp:33"><span class="no">33</span><span class="tx">          <span class="t-k">const</span> roles = parseSignupRoles(searchParams.getAll(<span class="t-s">&quot;roles&quot;</span>));</span></div>
+<div class="cl" data-k="lp:34"><span class="no">34</span><span class="tx">          <span class="t-k">const</span> roleParams = <span class="t-k">new</span> URLSearchParams();</span></div>
+<div class="cl" data-k="lp:35"><span class="no">35</span><span class="tx">          roles.forEach((role) =&gt; roleParams.append(<span class="t-s">&quot;roles&quot;</span>, role));</span></div>
+<div class="cl" data-k="lp:36"><span class="no">36</span><span class="tx">          router.replace(</span></div>
+<div class="cl" data-k="lp:37"><span class="no">37</span><span class="tx">            roles.length &gt; <span class="t-n">0</span></span></div>
+<div class="cl" data-k="lp:38"><span class="no">38</span><span class="tx">              ? <span class="t-s">`/onboarding/select-role?${roleParams}`</span></span></div>
+<div class="cl" data-k="lp:39"><span class="no">39</span><span class="tx">              : <span class="t-s">&quot;/onboarding/select-role&quot;</span>,</span></div>
+<div class="cl" data-k="lp:40"><span class="no">40</span><span class="tx">          );</span></div>
+<div class="cl" data-k="lp:41"><span class="no">41</span><span class="tx">          <span class="t-k">return</span>;</span></div>
+<div class="cl" data-k="lp:42"><span class="no">42</span><span class="tx">        }</span></div>
+<div class="cl" data-k="lp:43"><span class="no">43</span><span class="tx"> </span></div>
+<div class="cl" data-k="lp:44"><span class="no">44</span><span class="tx">        <span class="t-k">const</span> needsVerification =</span></div>
+<div class="cl" data-k="lp:45"><span class="no">45</span><span class="tx">          (profile.selected_roles <span class="t-k">as</span> UserRole[]).some((r) =&gt;</span></div>
+<div class="cl" data-k="lp:46"><span class="no">46</span><span class="tx">            ROLES_REQUIRING_VERIFICATION.includes(r),</span></div>
+<div class="cl" data-k="lp:47"><span class="no">47</span><span class="tx">          ) &amp;&amp; profile.id_verification_status !== <span class="t-s">&quot;completed&quot;</span>;</span></div>
+<div class="cl" data-k="lp:48"><span class="no">48</span><span class="tx"> </span></div>
+<div class="cl" data-k="lp:49"><span class="no">49</span><span class="tx">        <span class="t-k">if</span> (needsVerification) {</span></div>
+<div class="cl" data-k="lp:50"><span class="no">50</span><span class="tx">          console.log(</span></div>
+<div class="cl" data-k="lp:51"><span class="no">51</span><span class="tx">            <span class="t-s">&quot;[LOGIN] Verification needed, redirecting to verify-identity&quot;</span>,</span></div>
+<div class="cl" data-k="lp:52"><span class="no">52</span><span class="tx">          );</span></div>
+<div class="cl" data-k="lp:53"><span class="no">53</span><span class="tx">          router.replace(<span class="t-s">&quot;/onboarding/verify-identity&quot;</span>);</span></div>
+<div class="cl" data-k="lp:54"><span class="no">54</span><span class="tx">          <span class="t-k">return</span>;</span></div>
+<div class="cl" data-k="lp:55"><span class="no">55</span><span class="tx">        }</span></div>
+<div class="cl" data-k="lp:56"><span class="no">56</span><span class="tx"> </span></div>
+<div class="cl" data-k="lp:57"><span class="no">57</span><span class="tx">        console.log(</span></div>
+<div class="cl" data-k="lp:58"><span class="no">58</span><span class="tx">          <span class="t-s">&quot;[LOGIN] Profile not confirmed, redirecting to confirm-name&quot;</span>,</span></div>
+<div class="cl" data-k="lp:59"><span class="no">59</span><span class="tx">        );</span></div>
+<div class="cl" data-k="lp:60"><span class="no">60</span><span class="tx">        router.replace(<span class="t-s">&quot;/onboarding/confirm-name&quot;</span>);</span></div>
+<div class="cl" data-k="lp:61"><span class="no">61</span><span class="tx">        <span class="t-k">return</span>;</span></div>
+<div class="cl" data-k="lp:62"><span class="no">62</span><span class="tx">      }</span></div>
+<div class="cl" data-k="lp:63"><span class="no">63</span><span class="tx"> </span></div>
+<div class="cl" data-k="lp:64"><span class="no">64</span><span class="tx">      <span class="t-c">// If a redirectTo path was provided (e.g. from ProtectedRoute), go there</span></span></div>
+<div class="cl" data-k="lp:65"><span class="no">65</span><span class="tx">      <span class="t-k">if</span> (redirectTo) {</span></div>
+<div class="cl" data-k="lp:66"><span class="no">66</span><span class="tx">        router.replace(redirectTo);</span></div>
+<div class="cl" data-k="lp:67"><span class="no">67</span><span class="tx">        <span class="t-k">return</span>;</span></div>
+<div class="cl" data-k="lp:68"><span class="no">68</span><span class="tx">      }</span></div>
+<div class="cl" data-k="lp:69"><span class="no">69</span><span class="tx"> </span></div>
+<div class="cl" data-k="lp:70"><span class="no">70</span><span class="tx">      <span class="t-c">// Otherwise try to go back to the previous page</span></span></div>
+<div class="cl" data-k="lp:71"><span class="no">71</span><span class="tx">      router.back();</span></div>
+<div class="cl" data-k="lp:72"><span class="no">72</span><span class="tx"> </span></div>
+<div class="cl" data-k="lp:73"><span class="no">73</span><span class="tx">      <span class="t-c">// Fallback: if still on login page after 100ms, redirect to home</span></span></div>
+<div class="cl" data-k="lp:74"><span class="no">74</span><span class="tx">      <span class="t-c">// This handles cases where there&#x27;s no history (direct navigation to /login)</span></span></div>
+<div class="cl" data-k="lp:75"><span class="no">75</span><span class="tx">      <span class="t-k">const</span> fallbackTimer = setTimeout(() =&gt; {</span></div>
+<div class="cl" data-k="lp:76"><span class="no">76</span><span class="tx">        <span class="t-k">if</span> (window.location.pathname === <span class="t-s">&quot;/login&quot;</span>) {</span></div>
+<div class="cl" data-k="lp:77"><span class="no">77</span><span class="tx">          router.replace(<span class="t-s">&quot;/&quot;</span>);</span></div>
+<div class="cl" data-k="lp:78"><span class="no">78</span><span class="tx">        }</span></div>
+<div class="cl" data-k="lp:79"><span class="no">79</span><span class="tx">      }, <span class="t-n">100</span>);</span></div>
+<div class="cl" data-k="lp:80"><span class="no">80</span><span class="tx"> </span></div>
+<div class="cl" data-k="lp:81"><span class="no">81</span><span class="tx">      <span class="t-k">return</span> () =&gt; clearTimeout(fallbackTimer);</span></div>
+<div class="cl" data-k="lp:82"><span class="no">82</span><span class="tx">    }</span></div>
+<div class="cl" data-k="lp:83"><span class="no">83</span><span class="tx">  }, [user, profile, isLoading, router, redirectTo, searchParams]);</span></div>
+<div class="file">app/login/components/GoogleAuthButton.tsx</div>
+<div class="cl" data-k="gb:21"><span class="no">21</span><span class="tx">  <span class="t-k">const</span> handleGoogleAuth = <span class="t-k">async</span> () =&gt; {</span></div>
+<div class="cl" data-k="gb:22"><span class="no">22</span><span class="tx">    setLoading(<span class="t-k">true</span>);</span></div>
+<div class="cl" data-k="gb:23"><span class="no">23</span><span class="tx">    setError(<span class="t-k">null</span>);</span></div>
+<div class="cl" data-k="gb:24"><span class="no">24</span><span class="tx"> </span></div>
+<div class="cl" data-k="gb:25"><span class="no">25</span><span class="tx">    <span class="t-k">const</span> redirectParams = <span class="t-k">new</span> URLSearchParams({ register: <span class="t-s">&quot;true&quot;</span> });</span></div>
+<div class="cl" data-k="gb:26"><span class="no">26</span><span class="tx">    roles.forEach((role) =&gt; redirectParams.append(<span class="t-s">&quot;roles&quot;</span>, role));</span></div>
+<div class="cl" data-k="gb:27"><span class="no">27</span><span class="tx"> </span></div>
+<div class="cl" data-k="gb:28"><span class="no">28</span><span class="tx">    <span class="t-k">const</span> { error } = <span class="t-k">await</span> supabase.auth.signInWithOAuth({</span></div>
+<div class="cl" data-k="gb:29"><span class="no">29</span><span class="tx">      provider: <span class="t-s">&quot;google&quot;</span>,</span></div>
+<div class="cl" data-k="gb:30"><span class="no">30</span><span class="tx">      ...(variant === <span class="t-s">&quot;signup&quot;</span> &amp;&amp; roles.length &gt; <span class="t-n">0</span></span></div>
+<div class="cl" data-k="gb:31"><span class="no">31</span><span class="tx">        ? {</span></div>
+<div class="cl" data-k="gb:32"><span class="no">32</span><span class="tx">            options: {</span></div>
+<div class="cl" data-k="gb:33"><span class="no">33</span><span class="tx">              redirectTo: <span class="t-s">`${window.location.origin}/login?${redirectParams}`</span>,</span></div>
+<div class="cl" data-k="gb:34"><span class="no">34</span><span class="tx">            },</span></div>
+<div class="cl" data-k="gb:35"><span class="no">35</span><span class="tx">          }</span></div>
+<div class="cl" data-k="gb:36"><span class="no">36</span><span class="tx">        : {}),</span></div>
+<div class="cl" data-k="gb:37"><span class="no">37</span><span class="tx">    });</span></div>
+<div class="cl" data-k="gb:38"><span class="no">38</span><span class="tx"> </span></div>
+<div class="cl" data-k="gb:39"><span class="no">39</span><span class="tx">    <span class="t-k">if</span> (error) {</span></div>
+<div class="cl" data-k="gb:40"><span class="no">40</span><span class="tx">      setError(error.message);</span></div>
+<div class="cl" data-k="gb:41"><span class="no">41</span><span class="tx">    }</span></div>
+<div class="cl" data-k="gb:42"><span class="no">42</span><span class="tx"> </span></div>
+<div class="cl" data-k="gb:43"><span class="no">43</span><span class="tx">    setLoading(<span class="t-k">false</span>);</span></div>
+<div class="cl" data-k="gb:44"><span class="no">44</span><span class="tx">  };</span></div></div></div>
+    <div class="flowcol"><ol class="flow"><li class="step k-ui">
+  <button type="button" class="box" data-hl="lw:13-22">
+    <span class="tag">Screen</span>
+    <span class="q">Show the login form, or the sign-up form if the URL has ?register=</span>
+    
+    <p class="note">Both live on <b>/login</b>. Links at the bottom switch between them, and "Forgot password?" opens the dialog in Forgot password and reset. Since Dec 11, 2026 a link can also carry <b>?email=</b>, <b>?firstName=</b> and <b>?roles=</b> (the marketing site sends these). The email pre-fills either form, and the first name and roles go to the sign-up form and the Google button.</p>
+  </button>
+  
+</li><li class="step k-gate">
+  <button type="button" class="box" data-hl="lt:22-26,lf:36-43">
+    <span class="tag">Check</span>
+    <span class="q">Is the email valid and the password filled in?</span>
+    
+    <p class="note">Checked in the browser by the zod schema. There are no password rules at login. Those apply only when a password is set (see The sign-up form, up to "check your email" and Forgot password and reset).</p>
+  </button>
+  <div class="fail"><span class="st">—</span> message under the field, nothing is sent</div>
+</li><li class="step k-side">
+  <button type="button" class="box" data-hl="lf:46-57,lf:171-192">
+    <span class="tag">hCaptcha</span>
+    <span class="q">Run the invisible captcha</span>
+    
+    <p class="note">Pressing Login runs hCaptcha in the background. Most people never see a puzzle. When it passes, it hands over a one-time token and <b>performLogin</b> runs.</p>
+  </button>
+  
+</li><li class="step k-write">
+  <button type="button" class="box" data-hl="lf:59-77">
+    <span class="tag">Supabase Auth</span>
+    <span class="q">Log in with email, password and the captcha token</span>
+    <code class="sb">supabase.auth.signInWithPassword({ email, password, options: { captchaToken } })</code>
+    <p class="note">The browser Supabase client talks to Supabase Auth directly. Supabase checks the captcha token itself (that switch is in the Supabase dashboard, not in this repo). On success the login is saved in the browser's local storage. The call is raced against a 30-second timeout.</p>
+  </button>
+  
+</li><li class="step k-gate">
+  <button type="button" class="box" data-hl="lf:79-93">
+    <span class="tag">Check</span>
+    <span class="q">Did Supabase refuse?</span>
+    
+    
+  </button>
+  <div class="fail"><span class="st">—</span> "Security verification failed" or "Incorrect email or password". The captcha resets for another try</div>
+</li><li class="step k-ui">
+  <button type="button" class="box" data-hl="lp:18-25">
+    <span class="tag">TanStack</span>
+    <span class="q">The page sees the new login and loads the profile</span>
+    <code class="sb">useUserProfile(user?.id)</code>
+    <p class="note"><b>useAuth()</b> picks up the login (see Where user.id and the login token come from). <b>useUserProfile</b> (see Loading a user&#x27;s profile) then loads the profiles row.</p>
+  </button>
+  
+</li><li class="step k-gate">
+  <button type="button" class="box" data-hl="lp:27-62">
+    <span class="tag">Check</span>
+    <span class="q">Is onboarding unfinished? Send them to the right step</span>
+    
+    <p class="note"><b>confirmed_profile</b> false means onboarding isn't done. No roles yet → <b>/onboarding/select-role</b>, keeping any <b>?roles=</b> from the address so that page can pre-select them. A role that needs an ID check, and no completed check → <b>/onboarding/verify-identity</b>. Otherwise → <b>/onboarding/confirm-name</b> (see User confirms their name during onboarding).</p>
+  </button>
+  
+</li><li class="step k-done">
+  <button type="button" class="box" data-hl="lp:64-81">
+    <span class="tag">Result</span>
+    <span class="q">Go to ?redirectTo=, or back a page, or home</span>
+    
+    <p class="note"><b>redirectTo</b> is set when a protected page bounced them here. With no history to go back to, it falls back to <b>/</b> after 100 ms.</p>
+  </button>
+  
+</li><li class="step k-side">
+  <button type="button" class="box" data-hl="gb:21-44">
+    <span class="tag">Alternative</span>
+    <span class="q">Or: sign in with Google</span>
+    <code class="sb">supabase.auth.signInWithOAuth({ provider: &quot;google&quot; })</code>
+    <p class="note">The browser leaves for Google and comes back logged in. No captcha, no password and no email confirmation. On the sign-up form, roles from the link are added to a <b>redirectTo</b> back to <b>/login?register=true&amp;roles=…</b>, because Google sign-up cannot write to the profile. Otherwise no <b>redirectTo</b> is passed, and Supabase sends them to the Site URL set in its dashboard.</p>
+  </button>
+  
+</li></ol></div>
+  </div>
+  <div class="incode"><b>In the code</b>An unconfirmed email gets "Incorrect email or password". Supabase refuses to log in someone who hasn't clicked the confirmation link, but every error that isn't about the captcha is shown with the same message, so they're told their password is wrong.</div><div class="incode"><b>In the code</b>The <b>Remember me</b> box is collected (line 36) but never used. Supabase keeps the login in local storage either way, so every login is remembered.</div><div class="incode"><b>In the code</b>Signing up with Google skips the sign-up route (see <a href="signup.html">New user signs up and gets a profile</a>), so no policy versions are put in the new user's metadata. <b>handle_new_user()</b> only records a consent when a version is there, so Google sign-ups start with no <b>user_consents</b> rows and never see the Privacy Policy and Terms checkboxes.</div>
+</section>
+<section class="panel" id="signup-form">
+  <header class="ph">
+    <span class="num">Form → server route · SignupForm → POST /api/auth/signup</span>
+    <h3>The sign-up form, up to "check your email"</h3>
+    <p class="lede">The form checks the password rules and needs a visible captcha. It then calls the sign-up route from <a href="signup.html">New user signs up and gets a profile</a>, keeps the email and password in the tab's session storage, and goes to the waiting page.</p>
+    <div class="files"><span>Files</span><ul><li><code>app/login/components/SignupForm.tsx</code></li><li><code>app/login/hooks/useSignupForm.ts</code></li><li><code>app/login/types.ts</code></li><li><code>lib/validation/passwordSchema.ts</code></li></ul></div>
+    <a class="totop" href="index.html#index">↑ Index</a>
+  </header>
+  <div class="split">
+    <div class="codecol"><div class="code" tabindex="0" aria-label="Source code for The sign-up form, up to &quot;check your email&quot;">
+<div class="file">app/login/types.ts</div>
+<div class="cl" data-k="sy:4"><span class="no">4</span><span class="tx"><span class="t-k">export</span> <span class="t-k">const</span> SignupSchema = z</span></div>
+<div class="cl" data-k="sy:5"><span class="no">5</span><span class="tx">  .object({</span></div>
+<div class="cl" data-k="sy:6"><span class="no">6</span><span class="tx">    email: z.string().email(<span class="t-s">&quot;Enter a valid email&quot;</span>),</span></div>
+<div class="cl" data-k="sy:7"><span class="no">7</span><span class="tx">    password: passwordValidation,</span></div>
+<div class="cl" data-k="sy:8"><span class="no">8</span><span class="tx">    confirmPassword: z.string().min(<span class="t-n">1</span>, <span class="t-s">&quot;Please confirm your password&quot;</span>),</span></div>
+<div class="cl" data-k="sy:9"><span class="no">9</span><span class="tx">    captchaToken: z.string().optional(),</span></div>
+<div class="cl" data-k="sy:10"><span class="no">10</span><span class="tx">    privacyConsent: z.boolean().refine((val) =&gt; val === <span class="t-k">true</span>, {</span></div>
+<div class="cl" data-k="sy:11"><span class="no">11</span><span class="tx">      message: <span class="t-s">&quot;You must accept the Privacy Policy to create an account&quot;</span>,</span></div>
+<div class="cl" data-k="sy:12"><span class="no">12</span><span class="tx">    }),</span></div>
+<div class="cl" data-k="sy:13"><span class="no">13</span><span class="tx">    termsConsent: z.boolean().refine((val) =&gt; val === <span class="t-k">true</span>, {</span></div>
+<div class="cl" data-k="sy:14"><span class="no">14</span><span class="tx">      message: <span class="t-s">&quot;You must accept the Terms of Service to create an account&quot;</span>,</span></div>
+<div class="cl" data-k="sy:15"><span class="no">15</span><span class="tx">    }),</span></div>
+<div class="cl" data-k="sy:16"><span class="no">16</span><span class="tx">  })</span></div>
+<div class="cl" data-k="sy:17"><span class="no">17</span><span class="tx">  .refine((data) =&gt; data.password === data.confirmPassword, {</span></div>
+<div class="cl" data-k="sy:18"><span class="no">18</span><span class="tx">    message: <span class="t-s">&quot;Passwords do not match&quot;</span>,</span></div>
+<div class="cl" data-k="sy:19"><span class="no">19</span><span class="tx">    path: [<span class="t-s">&quot;confirmPassword&quot;</span>],</span></div>
+<div class="cl" data-k="sy:20"><span class="no">20</span><span class="tx">  });</span></div>
+<div class="file">lib/validation/passwordSchema.ts</div>
+<div class="cl" data-k="pw:10"><span class="no">10</span><span class="tx"><span class="t-k">export</span> <span class="t-k">const</span> passwordValidation = z</span></div>
+<div class="cl" data-k="pw:11"><span class="no">11</span><span class="tx">  .string()</span></div>
+<div class="cl" data-k="pw:12"><span class="no">12</span><span class="tx">  .min(<span class="t-n">6</span>, <span class="t-s">&quot;Password must be at least 6 characters&quot;</span>)</span></div>
+<div class="cl" data-k="pw:13"><span class="no">13</span><span class="tx">  .regex(/[A-Z]/, <span class="t-s">&quot;Password must contain at least one uppercase letter&quot;</span>)</span></div>
+<div class="cl" data-k="pw:14"><span class="no">14</span><span class="tx">  .regex(/[<span class="t-n">0</span>-<span class="t-n">9</span>]/, <span class="t-s">&quot;Password must contain at least one digit&quot;</span>)</span></div>
+<div class="cl" data-k="pw:15"><span class="no">15</span><span class="tx">  .regex(</span></div>
+<div class="cl" data-k="pw:16"><span class="no">16</span><span class="tx">    /[^A-Za-z0-<span class="t-n">9</span>]/,</span></div>
+<div class="cl" data-k="pw:17"><span class="no">17</span><span class="tx">    <span class="t-s">&quot;Password must contain at least one special symbol (/, ., !, @, #, -)&quot;</span></span></div>
+<div class="cl" data-k="pw:18"><span class="no">18</span><span class="tx">  );</span></div>
+<div class="file">app/login/components/SignupForm.tsx</div>
+<div class="cl" data-k="sf:172"><span class="no">172</span><span class="tx">        &lt;div className=<span class="t-s">&quot;flex flex-col gap-2&quot;</span>&gt;</span></div>
+<div class="cl" data-k="sf:173"><span class="no">173</span><span class="tx">          &lt;FormLabel&gt;Security Verification&lt;/FormLabel&gt;</span></div>
+<div class="cl" data-k="sf:174"><span class="no">174</span><span class="tx">          &lt;HCaptcha</span></div>
+<div class="cl" data-k="sf:175"><span class="no">175</span><span class="tx">            ref={captchaRef}</span></div>
+<div class="cl" data-k="sf:176"><span class="no">176</span><span class="tx">            sitekey={process.env.NEXT_PUBLIC_HCAPTCHA_SITE_KEY!}</span></div>
+<div class="cl" data-k="sf:177"><span class="no">177</span><span class="tx">            onVerify={handleCaptchaVerify}</span></div>
+<div class="cl" data-k="sf:178"><span class="no">178</span><span class="tx">            onExpire={handleCaptchaExpire}</span></div>
+<div class="cl" data-k="sf:179"><span class="no">179</span><span class="tx">            onError={handleCaptchaError}</span></div>
+<div class="cl" data-k="sf:180"><span class="no">180</span><span class="tx">          /&gt;</span></div>
+<div class="cl" data-k="sf:181"><span class="no">181</span><span class="tx">        &lt;/div&gt;</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="sf:199"><span class="no">199</span><span class="tx">        &lt;Button</span></div>
+<div class="cl" data-k="sf:200"><span class="no">200</span><span class="tx">          <span class="t-k">type</span>=<span class="t-s">&quot;submit&quot;</span></span></div>
+<div class="cl" data-k="sf:201"><span class="no">201</span><span class="tx">          disabled={!captchaToken || form.formState.isSubmitting || disabled}</span></div>
+<div class="cl" data-k="sf:202"><span class="no">202</span><span class="tx">          className=<span class="t-s">&quot;w-full&quot;</span></span></div>
+<div class="cl" data-k="sf:203"><span class="no">203</span><span class="tx">        &gt;</span></div>
+<div class="cl" data-k="sf:204"><span class="no">204</span><span class="tx">          {disabled</span></div>
+<div class="cl" data-k="sf:205"><span class="no">205</span><span class="tx">            ? <span class="t-s">&quot;Logging in...&quot;</span></span></div>
+<div class="cl" data-k="sf:206"><span class="no">206</span><span class="tx">            : form.formState.isSubmitting</span></div>
+<div class="cl" data-k="sf:207"><span class="no">207</span><span class="tx">              ? <span class="t-s">&quot;Signing up...&quot;</span></span></div>
+<div class="cl" data-k="sf:208"><span class="no">208</span><span class="tx">              : !captchaToken</span></div>
+<div class="cl" data-k="sf:209"><span class="no">209</span><span class="tx">                ? <span class="t-s">&quot;Complete Security Check&quot;</span></span></div>
+<div class="cl" data-k="sf:210"><span class="no">210</span><span class="tx">                : <span class="t-s">&quot;Sign Up&quot;</span>}</span></div>
+<div class="cl" data-k="sf:211"><span class="no">211</span><span class="tx">        &lt;/Button&gt;</span></div>
+<div class="file">app/login/hooks/useSignupForm.ts</div>
+<div class="cl" data-k="us:10"><span class="no">10</span><span class="tx"><span class="t-k">const</span> STORAGE_KEY = <span class="t-s">&quot;guestguard_pending_login&quot;</span>;</span></div>
+<div class="cl" data-k="us:11"><span class="no">11</span><span class="tx"> </span></div>
+<div class="cl" data-k="us:12"><span class="no">12</span><span class="tx"><span class="t-k">function</span> getSignupErrorMessage(message: string): string {</span></div>
+<div class="cl" data-k="us:13"><span class="no">13</span><span class="tx">  <span class="t-k">const</span> lower = message.toLowerCase();</span></div>
+<div class="cl" data-k="us:14"><span class="no">14</span><span class="tx">  <span class="t-k">if</span> (lower.includes(<span class="t-s">&quot;captcha&quot;</span>))</span></div>
+<div class="cl" data-k="us:15"><span class="no">15</span><span class="tx">    <span class="t-k">return</span> <span class="t-s">&quot;Security verification failed. Please try again.&quot;</span>;</span></div>
+<div class="cl" data-k="us:16"><span class="no">16</span><span class="tx">  <span class="t-k">if</span> (</span></div>
+<div class="cl" data-k="us:17"><span class="no">17</span><span class="tx">    lower.includes(<span class="t-s">&quot;database error&quot;</span>) ||</span></div>
+<div class="cl" data-k="us:18"><span class="no">18</span><span class="tx">    lower.includes(<span class="t-s">&quot;500&quot;</span>) ||</span></div>
+<div class="cl" data-k="us:19"><span class="no">19</span><span class="tx">    lower.includes(<span class="t-s">&quot;internal server&quot;</span>) ||</span></div>
+<div class="cl" data-k="us:20"><span class="no">20</span><span class="tx">    lower.includes(<span class="t-s">&quot;unexpected&quot;</span>) ||</span></div>
+<div class="cl" data-k="us:21"><span class="no">21</span><span class="tx">    lower.includes(<span class="t-s">&quot;service unavailable&quot;</span>) ||</span></div>
+<div class="cl" data-k="us:22"><span class="no">22</span><span class="tx">    lower.includes(<span class="t-s">&quot;connection&quot;</span>)</span></div>
+<div class="cl" data-k="us:23"><span class="no">23</span><span class="tx">  )</span></div>
+<div class="cl" data-k="us:24"><span class="no">24</span><span class="tx">    <span class="t-k">return</span> <span class="t-s">&quot;We&#x27;re experiencing a cloud services outage. Please try again in a few minutes.&quot;</span>;</span></div>
+<div class="cl" data-k="us:25"><span class="no">25</span><span class="tx">  <span class="t-k">if</span> (lower.includes(<span class="t-s">&quot;you can only request this after&quot;</span>)) {</span></div>
+<div class="cl" data-k="us:26"><span class="no">26</span><span class="tx">    <span class="t-k">const</span> seconds = message<span class="t-m">.match</span>(/(\d+)\s*second/)?.[<span class="t-n">1</span>];</span></div>
+<div class="cl" data-k="us:27"><span class="no">27</span><span class="tx">    <span class="t-k">return</span> <span class="t-s">`Too many signup attempts for this email.${</span></span></div>
+<div class="cl" data-k="us:28"><span class="no">28</span><span class="tx"><span class="t-s">      seconds</span></span></div>
+<div class="cl" data-k="us:29"><span class="no">29</span><span class="tx"><span class="t-s">        ? `</span> Please wait ${seconds} seconds and <span class="t-k">try</span> again.<span class="t-s">`</span></span></div>
+<div class="cl" data-k="us:30"><span class="no">30</span><span class="tx"><span class="t-s">        : &quot; Please wait a moment and try again.&quot;</span></span></div>
+<div class="cl" data-k="us:31"><span class="no">31</span><span class="tx"><span class="t-s">    }`</span>;</span></div>
+<div class="cl" data-k="us:32"><span class="no">32</span><span class="tx">  }</span></div>
+<div class="cl" data-k="us:33"><span class="no">33</span><span class="tx">  <span class="t-k">return</span> message;</span></div>
+<div class="cl" data-k="us:34"><span class="no">34</span><span class="tx">}</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="us:71"><span class="no">71</span><span class="tx">  <span class="t-k">const</span> handleCaptchaVerify = useCallback((token: string) =&gt; {</span></div>
+<div class="cl" data-k="us:72"><span class="no">72</span><span class="tx">    setCaptchaToken(token);</span></div>
+<div class="cl" data-k="us:73"><span class="no">73</span><span class="tx">    setSubmitError(<span class="t-k">null</span>);</span></div>
+<div class="cl" data-k="us:74"><span class="no">74</span><span class="tx">  }, []);</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="us:94"><span class="no">94</span><span class="tx">  <span class="t-k">const</span> handleSubmit = <span class="t-k">async</span> (values: SignupFormValues) =&gt; {</span></div>
+<div class="cl" data-k="us:95"><span class="no">95</span><span class="tx">    <span class="t-k">if</span> (!captchaToken) {</span></div>
+<div class="cl" data-k="us:96"><span class="no">96</span><span class="tx">      setSubmitError(<span class="t-s">&quot;Please complete the security verification&quot;</span>);</span></div>
+<div class="cl" data-k="us:97"><span class="no">97</span><span class="tx">      <span class="t-k">return</span>;</span></div>
+<div class="cl" data-k="us:98"><span class="no">98</span><span class="tx">    }</span></div>
+<div class="cl" data-k="us:99"><span class="no">99</span><span class="tx"> </span></div>
+<div class="cl" data-k="us:100"><span class="no">100</span><span class="tx">    setSubmitError(<span class="t-k">null</span>);</span></div>
+<div class="cl" data-k="us:101"><span class="no">101</span><span class="tx"> </span></div>
+<div class="cl" data-k="us:102"><span class="no">102</span><span class="tx">    <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="us:103"><span class="no">103</span><span class="tx">      <span class="t-k">const</span> res = <span class="t-k">await</span> fetch(<span class="t-s">&quot;/api/auth/signup&quot;</span>, {</span></div>
+<div class="cl" data-k="us:104"><span class="no">104</span><span class="tx">        method: <span class="t-s">&quot;POST&quot;</span>,</span></div>
+<div class="cl" data-k="us:105"><span class="no">105</span><span class="tx">        headers: { <span class="t-s">&quot;Content-Type&quot;</span>: <span class="t-s">&quot;application/json&quot;</span> },</span></div>
+<div class="cl" data-k="us:106"><span class="no">106</span><span class="tx">        body: JSON.stringify({</span></div>
+<div class="cl" data-k="us:107"><span class="no">107</span><span class="tx">          email: values.email,</span></div>
+<div class="cl" data-k="us:108"><span class="no">108</span><span class="tx">          password: values.password,</span></div>
+<div class="cl" data-k="us:109"><span class="no">109</span><span class="tx">          captchaToken,</span></div>
+<div class="cl" data-k="us:110"><span class="no">110</span><span class="tx">          firstName,</span></div>
+<div class="cl" data-k="us:111"><span class="no">111</span><span class="tx">          roles,</span></div>
+<div class="cl" data-k="us:112"><span class="no">112</span><span class="tx">        }),</span></div>
+<div class="cl" data-k="us:113"><span class="no">113</span><span class="tx">      });</span></div>
+<div class="cl" data-k="us:114"><span class="no">114</span><span class="tx"> </span></div>
+<div class="cl" data-k="us:115"><span class="no">115</span><span class="tx">      <span class="t-k">const</span> json = <span class="t-k">await</span> res.json();</span></div>
+<div class="cl" data-k="us:116"><span class="no">116</span><span class="tx"> </span></div>
+<div class="cl" data-k="us:117"><span class="no">117</span><span class="tx">      <span class="t-k">if</span> (!res.ok) {</span></div>
+<div class="cl" data-k="us:118"><span class="no">118</span><span class="tx">        setSubmitError(getSignupErrorMessage(json.error ?? <span class="t-s">&quot;Signup failed&quot;</span>));</span></div>
+<div class="cl" data-k="us:119"><span class="no">119</span><span class="tx">        resetCaptcha();</span></div>
+<div class="cl" data-k="us:120"><span class="no">120</span><span class="tx">        <span class="t-k">return</span>;</span></div>
+<div class="cl" data-k="us:121"><span class="no">121</span><span class="tx">      }</span></div>
+<div class="cl" data-k="us:122"><span class="no">122</span><span class="tx"> </span></div>
+<div class="cl" data-k="us:123"><span class="no">123</span><span class="tx">      <span class="t-k">const</span> userId: string | <span class="t-k">null</span> = json.userId ?? <span class="t-k">null</span>;</span></div>
+<div class="cl" data-k="us:124"><span class="no">124</span><span class="tx">      onSuccess();</span></div>
+<div class="cl" data-k="us:125"><span class="no">125</span><span class="tx"> </span></div>
+<div class="cl" data-k="us:126"><span class="no">126</span><span class="tx">      <span class="t-k">if</span> (userId) {</span></div>
+<div class="cl" data-k="us:127"><span class="no">127</span><span class="tx">        sessionStorage.setItem(</span></div>
+<div class="cl" data-k="us:128"><span class="no">128</span><span class="tx">          STORAGE_KEY,</span></div>
+<div class="cl" data-k="us:129"><span class="no">129</span><span class="tx">          JSON.stringify({ email: values.email, password: values.password }),</span></div>
+<div class="cl" data-k="us:130"><span class="no">130</span><span class="tx">        );</span></div>
+<div class="cl" data-k="us:131"><span class="no">131</span><span class="tx">        router.push(</span></div>
+<div class="cl" data-k="us:132"><span class="no">132</span><span class="tx">          <span class="t-s">`/auth/pending-confirmation?userId=${encodeURIComponent(userId)}`</span>,</span></div>
+<div class="cl" data-k="us:133"><span class="no">133</span><span class="tx">        );</span></div>
+<div class="cl" data-k="us:134"><span class="no">134</span><span class="tx">      } <span class="t-k">else</span> {</span></div>
+<div class="cl" data-k="us:135"><span class="no">135</span><span class="tx">        <span class="t-c">// Supabase SDK returns null user when the email already exists (anti-enumeration).</span></span></div>
+<div class="cl" data-k="us:136"><span class="no">136</span><span class="tx">        <span class="t-c">// Redirect anyway — pending page will show the manual login fallback.</span></span></div>
+<div class="cl" data-k="us:137"><span class="no">137</span><span class="tx">        router.push(<span class="t-s">&quot;/auth/pending-confirmation&quot;</span>);</span></div>
+<div class="cl" data-k="us:138"><span class="no">138</span><span class="tx">      }</span></div></div></div>
+    <div class="flowcol"><ol class="flow"><li class="step k-gate">
+  <button type="button" class="box" data-hl="sy:4-20,pw:10-18">
+    <span class="tag">Check</span>
+    <span class="q">Valid email, a strong enough password, matching passwords, both boxes ticked</span>
+    
+    <p class="note">Password rules: at least 6 characters, with an upper-case letter, a digit and a symbol. The same rules are used on the reset page (see Forgot password and reset). Errors show once a field has been touched.</p>
+  </button>
+  <div class="fail"><span class="st">—</span> message under the field</div>
+</li><li class="step k-side">
+  <button type="button" class="box" data-hl="sf:172-181,sf:199-211,us:71-74">
+    <span class="tag">hCaptcha</span>
+    <span class="q">Complete the captcha. The button stays disabled until then</span>
+    
+    <p class="note">Unlike login, this captcha is visible. Its token is kept in state and expires. Expiry or an error resets it.</p>
+  </button>
+  
+</li><li class="step k-read">
+  <button type="button" class="box" data-hl="us:94-113">
+    <span class="tag">Server route</span>
+    <span class="q">Send email, password and captcha token to the sign-up route</span>
+    <code class="sb">fetch(&quot;/api/auth/signup&quot;, { method: &quot;POST&quot;, body: { email, password, captchaToken, firstName, roles } })</code>
+    <p class="note">This is New user signs up and gets a profile: it creates the login, the trigger creates the profile and the consent rows. The two checkboxes aren't sent. The route records privacy, host terms and guest terms as accepted on its own.</p>
+  </button>
+  
+</li><li class="step k-gate">
+  <button type="button" class="box" data-hl="us:115-121,us:12-34">
+    <span class="tag">Check</span>
+    <span class="q">Did the route refuse?</span>
+    
+    <p class="note">Supabase's messages are turned into plainer ones: captcha failures, outages ("cloud services outage") and the rate limit ("wait N seconds").</p>
+  </button>
+  <div class="fail"><span class="st">400 / 500</span> message above the button. The captcha resets</div>
+</li><li class="step k-write">
+  <button type="button" class="box" data-hl="us:123-130">
+    <span class="tag">Browser storage</span>
+    <span class="q">Keep the email and password in this tab's session storage</span>
+    <code class="sb">sessionStorage.setItem(&quot;guestguard_pending_login&quot;, JSON.stringify({ email, password }))</code>
+    <p class="note">So the waiting page can log them in after they confirm on another device (see Confirming the email, on this device or another). Only done when the route returned a user ID.</p>
+  </button>
+  
+</li><li class="step k-done">
+  <button type="button" class="box" data-hl="us:131-138">
+    <span class="tag">Result</span>
+    <span class="q">Go to /auth/pending-confirmation?userId=…</span>
+    
+    <p class="note">There's no user ID when the email already has a confirmed account, or an unconfirmed one more than 10 minutes old (see New user signs up and gets a profile's lookup only finds fresh ones). Supabase hides it so nobody can test which emails have accounts. The waiting page then can't poll and only offers a "Log in" link.</p>
+  </button>
+  
+</li></ol></div>
+  </div>
+  <div class="incode"><b>In the code</b>The password sits in <b>sessionStorage</b> as plain text from sign-up until the waiting page logs them in. Any script running on the site can read it during that time. If they confirm in this same browser it's removed when the waiting tab sees the login. If they never come back to that tab, it stays until the tab is closed.</div><div class="incode"><b>In the code</b>The form has one Terms of Service box linking to <b>/legal/terms</b>, but the route records both the host terms and the guest terms as accepted.</div>
+</section>
+<section class="panel" id="confirm">
+  <header class="ph">
+    <span class="num">Pages + server routes · /auth/email-confirmation · /auth/pending-confirmation</span>
+    <h3>Confirming the email, on this device or another</h3>
+    <p class="lede">Supabase emails a link to /auth/email-confirmation. That page checks the token, which logs the user in, and records the moment in auth_sessions. Meanwhile the waiting page notices in one of two ways: in the same browser the login is shared between tabs. On another device it polls a server route.</p>
+    <div class="files"><span>Files</span><ul><li><code>app/auth/email-confirmation/page.tsx</code></li><li><code>app/api/auth/email-confirmation/store-session/route.ts</code></li><li><code>app/auth/pending-confirmation/_components/PendingConfirmationContent.tsx</code></li><li><code>app/login/hooks/useAuthPolling.ts</code></li><li><code>app/api/auth/email-confirmation/poll-status/route.ts</code></li></ul></div>
+    <a class="totop" href="index.html#index">↑ Index</a>
+  </header>
+  <div class="split">
+    <div class="codecol"><div class="code" tabindex="0" aria-label="Source code for Confirming the email, on this device or another">
+<div class="file">app/auth/email-confirmation/page.tsx</div>
+<div class="cl" data-k="ec:27"><span class="no">27</span><span class="tx">  <span class="t-k">const</span> handleContinueHere = <span class="t-k">async</span> () =&gt; {</span></div>
+<div class="cl" data-k="ec:28"><span class="no">28</span><span class="tx">    <span class="t-c">// Check if user needs onboarding</span></span></div>
+<div class="cl" data-k="ec:29"><span class="no">29</span><span class="tx">    <span class="t-k">if</span> (userId) {</span></div>
+<div class="cl" data-k="ec:30"><span class="no">30</span><span class="tx">      <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="ec:31"><span class="no">31</span><span class="tx">        <span class="t-k">const</span> { data: profile } = <span class="t-k">await</span> supabase</span></div>
+<div class="cl" data-k="ec:32"><span class="no">32</span><span class="tx">          .<span class="t-k">from</span>(<span class="t-s">&quot;profiles&quot;</span>)</span></div>
+<div class="cl" data-k="ec:33"><span class="no">33</span><span class="tx">          <span class="t-m">.select</span>(<span class="t-s">&quot;onboarding_completed&quot;</span>)</span></div>
+<div class="cl" data-k="ec:34"><span class="no">34</span><span class="tx">          <span class="t-m">.eq</span>(<span class="t-s">&quot;id&quot;</span>, userId)</span></div>
+<div class="cl" data-k="ec:35"><span class="no">35</span><span class="tx">          <span class="t-m">.single</span>();</span></div>
+<div class="cl" data-k="ec:36"><span class="no">36</span><span class="tx"> </span></div>
+<div class="cl" data-k="ec:37"><span class="no">37</span><span class="tx">        <span class="t-k">if</span> (profile &amp;&amp; !profile.onboarding_completed) {</span></div>
+<div class="cl" data-k="ec:38"><span class="no">38</span><span class="tx">          console.log(<span class="t-s">&quot;[EMAIL_CONFIRM] New user, redirecting to onboarding&quot;</span>);</span></div>
+<div class="cl" data-k="ec:39"><span class="no">39</span><span class="tx">          window.location.href = <span class="t-s">&quot;/onboarding/select-role&quot;</span>;</span></div>
+<div class="cl" data-k="ec:40"><span class="no">40</span><span class="tx">          <span class="t-k">return</span>;</span></div>
+<div class="cl" data-k="ec:41"><span class="no">41</span><span class="tx">        }</span></div>
+<div class="cl" data-k="ec:42"><span class="no">42</span><span class="tx">      } <span class="t-k">catch</span> (error) {</span></div>
+<div class="cl" data-k="ec:43"><span class="no">43</span><span class="tx">        console.warn(</span></div>
+<div class="cl" data-k="ec:44"><span class="no">44</span><span class="tx">          <span class="t-s">&quot;[EMAIL_CONFIRM] Failed to check onboarding status:&quot;</span>,</span></div>
+<div class="cl" data-k="ec:45"><span class="no">45</span><span class="tx">          error,</span></div>
+<div class="cl" data-k="ec:46"><span class="no">46</span><span class="tx">        );</span></div>
+<div class="cl" data-k="ec:47"><span class="no">47</span><span class="tx">      }</span></div>
+<div class="cl" data-k="ec:48"><span class="no">48</span><span class="tx">    }</span></div>
+<div class="cl" data-k="ec:49"><span class="no">49</span><span class="tx"> </span></div>
+<div class="cl" data-k="ec:50"><span class="no">50</span><span class="tx">    <span class="t-c">// Default to home for existing users</span></span></div>
+<div class="cl" data-k="ec:51"><span class="no">51</span><span class="tx">    window.location.href = <span class="t-s">&quot;/&quot;</span>;</span></div>
+<div class="cl" data-k="ec:52"><span class="no">52</span><span class="tx">  };</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="ec:54"><span class="no">54</span><span class="tx">  useEffect(() =&gt; {</span></div>
+<div class="cl" data-k="ec:55"><span class="no">55</span><span class="tx">    <span class="t-k">const</span> handleEmailConfirmation = <span class="t-k">async</span> () =&gt; {</span></div>
+<div class="cl" data-k="ec:56"><span class="no">56</span><span class="tx">      <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="ec:57"><span class="no">57</span><span class="tx">        <span class="t-c">// Check if we have query parameters (token_hash)</span></span></div>
+<div class="cl" data-k="ec:58"><span class="no">58</span><span class="tx">        <span class="t-k">const</span> urlParams = <span class="t-k">new</span> URLSearchParams(window.location.search);</span></div>
+<div class="cl" data-k="ec:59"><span class="no">59</span><span class="tx">        <span class="t-k">const</span> token_hash = urlParams.get(<span class="t-s">&quot;token_hash&quot;</span>);</span></div>
+<div class="cl" data-k="ec:60"><span class="no">60</span><span class="tx">        <span class="t-k">const</span> <span class="t-k">type</span> = urlParams.get(<span class="t-s">&quot;type&quot;</span>);</span></div>
+<div class="cl" data-k="ec:61"><span class="no">61</span><span class="tx"> </span></div>
+<div class="cl" data-k="ec:62"><span class="no">62</span><span class="tx">        <span class="t-k">if</span> (token_hash &amp;&amp; <span class="t-k">type</span>) {</span></div>
+<div class="cl" data-k="ec:63"><span class="no">63</span><span class="tx">          setMessage(<span class="t-s">&quot;Verifying email confirmation token...&quot;</span>);</span></div>
+<div class="cl" data-k="ec:64"><span class="no">64</span><span class="tx"> </span></div>
+<div class="cl" data-k="ec:65"><span class="no">65</span><span class="tx">          <span class="t-c">// Verify the OTP token hash to create a session</span></span></div>
+<div class="cl" data-k="ec:66"><span class="no">66</span><span class="tx">          <span class="t-k">const</span> { data, error } = <span class="t-k">await</span> supabase.auth.verifyOtp({</span></div>
+<div class="cl" data-k="ec:67"><span class="no">67</span><span class="tx">            token_hash,</span></div>
+<div class="cl" data-k="ec:68"><span class="no">68</span><span class="tx">            <span class="t-k">type</span>: <span class="t-s">&quot;email&quot;</span>,</span></div>
+<div class="cl" data-k="ec:69"><span class="no">69</span><span class="tx">          });</span></div>
+<div class="cl" data-k="ec:70"><span class="no">70</span><span class="tx"> </span></div>
+<div class="cl" data-k="ec:71"><span class="no">71</span><span class="tx">          <span class="t-k">if</span> (error) {</span></div>
+<div class="cl" data-k="ec:72"><span class="no">72</span><span class="tx">            console.error(<span class="t-s">&quot;Email verification error:&quot;</span>, error);</span></div>
+<div class="cl" data-k="ec:73"><span class="no">73</span><span class="tx">            setStatus(<span class="t-s">&quot;error&quot;</span>);</span></div>
+<div class="cl" data-k="ec:74"><span class="no">74</span><span class="tx">            setMessage(<span class="t-s">`Email confirmation failed: ${error.message}`</span>);</span></div>
+<div class="cl" data-k="ec:75"><span class="no">75</span><span class="tx">            <span class="t-k">return</span>;</span></div>
+<div class="cl" data-k="ec:76"><span class="no">76</span><span class="tx">          }</span></div>
+<div class="cl" data-k="ec:77"><span class="no">77</span><span class="tx"> </span></div>
+<div class="cl" data-k="ec:78"><span class="no">78</span><span class="tx">          <span class="t-k">if</span> (data.session) {</span></div>
+<div class="cl" data-k="ec:79"><span class="no">79</span><span class="tx">            setMessage(<span class="t-s">&quot;Email confirmed! Setting up your session...&quot;</span>);</span></div>
+<div class="cl" data-k="ec:80"><span class="no">80</span><span class="tx"> </span></div>
+<div class="cl" data-k="ec:81"><span class="no">81</span><span class="tx">            <span class="t-c">// Store user ID for onboarding check</span></span></div>
+<div class="cl" data-k="ec:82"><span class="no">82</span><span class="tx">            setUserId(data.session.user.id);</span></div>
+<div class="cl" data-k="ec:83"><span class="no">83</span><span class="tx"> </span></div>
+<div class="cl" data-k="ec:84"><span class="no">84</span><span class="tx">            <span class="t-c">// Store auth success in database for cross-device detection</span></span></div>
+<div class="cl" data-k="ec:85"><span class="no">85</span><span class="tx">            <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="ec:86"><span class="no">86</span><span class="tx">              <span class="t-k">const</span> response = <span class="t-k">await</span> fetch(</span></div>
+<div class="cl" data-k="ec:87"><span class="no">87</span><span class="tx">                <span class="t-s">&quot;/api/auth/email-confirmation/store-session&quot;</span>,</span></div>
+<div class="cl" data-k="ec:88"><span class="no">88</span><span class="tx">                {</span></div>
+<div class="cl" data-k="ec:89"><span class="no">89</span><span class="tx">                  method: <span class="t-s">&quot;POST&quot;</span>,</span></div>
+<div class="cl" data-k="ec:90"><span class="no">90</span><span class="tx">                  headers: {</span></div>
+<div class="cl" data-k="ec:91"><span class="no">91</span><span class="tx">                    <span class="t-s">&quot;Content-Type&quot;</span>: <span class="t-s">&quot;application/json&quot;</span>,</span></div>
+<div class="cl" data-k="ec:92"><span class="no">92</span><span class="tx">                    Authorization: <span class="t-s">`Bearer ${data.session.access_token}`</span>,</span></div>
+<div class="cl" data-k="ec:93"><span class="no">93</span><span class="tx">                  },</span></div>
+<div class="cl" data-k="ec:94"><span class="no">94</span><span class="tx">                },</span></div>
+<div class="cl" data-k="ec:95"><span class="no">95</span><span class="tx">              );</span></div>
+<div class="cl" data-k="ec:96"><span class="no">96</span><span class="tx"> </span></div>
+<div class="cl" data-k="ec:97"><span class="no">97</span><span class="tx">              <span class="t-k">if</span> (!response.ok) {</span></div>
+<div class="cl" data-k="ec:98"><span class="no">98</span><span class="tx">                console.warn(</span></div>
+<div class="cl" data-k="ec:99"><span class="no">99</span><span class="tx">                  <span class="t-s">&quot;Failed to store auth success for cross-device detection&quot;</span>,</span></div>
+<div class="cl" data-k="ec:100"><span class="no">100</span><span class="tx">                );</span></div>
+<div class="cl" data-k="ec:101"><span class="no">101</span><span class="tx">              }</span></div>
+<div class="cl" data-k="ec:102"><span class="no">102</span><span class="tx">            } <span class="t-k">catch</span> (e) {</span></div>
+<div class="cl" data-k="ec:103"><span class="no">103</span><span class="tx">              console.warn(</span></div>
+<div class="cl" data-k="ec:104"><span class="no">104</span><span class="tx">                <span class="t-s">&quot;Failed to store auth success for cross-device detection:&quot;</span>,</span></div>
+<div class="cl" data-k="ec:105"><span class="no">105</span><span class="tx">                e,</span></div>
+<div class="cl" data-k="ec:106"><span class="no">106</span><span class="tx">              );</span></div>
+<div class="cl" data-k="ec:107"><span class="no">107</span><span class="tx">            }</span></div>
+<div class="cl" data-k="ec:108"><span class="no">108</span><span class="tx"> </span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="ec:147"><span class="no">147</span><span class="tx">  <span class="t-c">// Auto-redirect countdown for non-popup confirmations</span></span></div>
+<div class="cl" data-k="ec:148"><span class="no">148</span><span class="tx">  useEffect(() =&gt; {</span></div>
+<div class="cl" data-k="ec:149"><span class="no">149</span><span class="tx">    <span class="t-k">if</span> (status === <span class="t-s">&quot;success&quot;</span> &amp;&amp; !isPopup &amp;&amp; countdown &gt; <span class="t-n">0</span>) {</span></div>
+<div class="cl" data-k="ec:150"><span class="no">150</span><span class="tx">      <span class="t-k">const</span> timer = setTimeout(() =&gt; {</span></div>
+<div class="cl" data-k="ec:151"><span class="no">151</span><span class="tx">        setCountdown((prev) =&gt; prev - <span class="t-n">1</span>);</span></div>
+<div class="cl" data-k="ec:152"><span class="no">152</span><span class="tx">      }, <span class="t-n">1000</span>);</span></div>
+<div class="cl" data-k="ec:153"><span class="no">153</span><span class="tx">      <span class="t-k">return</span> () =&gt; clearTimeout(timer);</span></div>
+<div class="cl" data-k="ec:154"><span class="no">154</span><span class="tx">    } <span class="t-k">else</span> <span class="t-k">if</span> (status === <span class="t-s">&quot;success&quot;</span> &amp;&amp; !isPopup &amp;&amp; countdown === <span class="t-n">0</span>) {</span></div>
+<div class="cl" data-k="ec:155"><span class="no">155</span><span class="tx">      handleContinueHere();</span></div>
+<div class="cl" data-k="ec:156"><span class="no">156</span><span class="tx">    }</span></div>
+<div class="cl" data-k="ec:157"><span class="no">157</span><span class="tx">  }, [status, isPopup, countdown]);</span></div>
+<div class="file">app/api/auth/email-confirmation/store-session/route.ts</div>
+<div class="cl" data-k="ss:14"><span class="no">14</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> POST(request: NextRequest) {</span></div>
+<div class="cl" data-k="ss:15"><span class="no">15</span><span class="tx">  <span class="t-c">// Authenticate the request and get user ID from the token</span></span></div>
+<div class="cl" data-k="ss:16"><span class="no">16</span><span class="tx">  <span class="t-k">const</span> authResult = <span class="t-k">await</span> authenticateApiRequest(request);</span></div>
+<div class="cl" data-k="ss:17"><span class="no">17</span><span class="tx"> </span></div>
+<div class="cl" data-k="ss:18"><span class="no">18</span><span class="tx">  <span class="t-k">if</span> (!authResult.success) {</span></div>
+<div class="cl" data-k="ss:19"><span class="no">19</span><span class="tx">    <span class="t-k">return</span> authResult.response;</span></div>
+<div class="cl" data-k="ss:20"><span class="no">20</span><span class="tx">  }</span></div>
+<div class="cl" data-k="ss:21"><span class="no">21</span><span class="tx"> </span></div>
+<div class="cl" data-k="ss:22"><span class="no">22</span><span class="tx">  <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="ss:23"><span class="no">23</span><span class="tx">    <span class="t-c">// Store auth success in Supabase for cross-device detection</span></span></div>
+<div class="cl" data-k="ss:24"><span class="no">24</span><span class="tx">    <span class="t-k">const</span> { error } = <span class="t-k">await</span> supabaseAdmin.<span class="t-k">from</span>(<span class="t-s">&quot;auth_sessions&quot;</span>)<span class="t-m">.upsert</span>({</span></div>
+<div class="cl" data-k="ss:25"><span class="no">25</span><span class="tx">      user_id: authResult.user.id,</span></div>
+<div class="cl" data-k="ss:26"><span class="no">26</span><span class="tx">      authenticated_at: <span class="t-k">new</span> Date().toISOString(),</span></div>
+<div class="cl" data-k="ss:27"><span class="no">27</span><span class="tx">    });</span></div>
+<div class="cl" data-k="ss:28"><span class="no">28</span><span class="tx"> </span></div>
+<div class="cl" data-k="ss:29"><span class="no">29</span><span class="tx">    <span class="t-k">if</span> (error) {</span></div>
+<div class="cl" data-k="ss:30"><span class="no">30</span><span class="tx">      console.error(<span class="t-s">&quot;Database error storing auth session:&quot;</span>, error);</span></div>
+<div class="cl" data-k="ss:31"><span class="no">31</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="ss:32"><span class="no">32</span><span class="tx">        { error: <span class="t-s">&quot;Failed to store auth session&quot;</span> },</span></div>
+<div class="cl" data-k="ss:33"><span class="no">33</span><span class="tx">        { status: <span class="t-n">500</span> }</span></div>
+<div class="cl" data-k="ss:34"><span class="no">34</span><span class="tx">      );</span></div>
+<div class="cl" data-k="ss:35"><span class="no">35</span><span class="tx">    }</span></div>
+<div class="cl" data-k="ss:36"><span class="no">36</span><span class="tx"> </span></div>
+<div class="cl" data-k="ss:37"><span class="no">37</span><span class="tx">    <span class="t-k">return</span> NextResponse.json({ success: <span class="t-k">true</span> });</span></div>
+<div class="file">app/auth/pending-confirmation/_components/PendingConfirmationContent.tsx</div>
+<div class="cl" data-k="pc:8"><span class="no">8</span><span class="tx"><span class="t-k">const</span> STORAGE_KEY = <span class="t-s">&quot;guestguard_pending_login&quot;</span>;</span></div>
+<div class="cl" data-k="pc:9"><span class="no">9</span><span class="tx"> </span></div>
+<div class="cl" data-k="pc:10"><span class="no">10</span><span class="tx"><span class="t-k">async</span> <span class="t-k">function</span> redirectAfterAuth(</span></div>
+<div class="cl" data-k="pc:11"><span class="no">11</span><span class="tx">  userId: string,</span></div>
+<div class="cl" data-k="pc:12"><span class="no">12</span><span class="tx">  router: ReturnType&lt;<span class="t-k">typeof</span> useRouter&gt;,</span></div>
+<div class="cl" data-k="pc:13"><span class="no">13</span><span class="tx">) {</span></div>
+<div class="cl" data-k="pc:14"><span class="no">14</span><span class="tx">  <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="pc:15"><span class="no">15</span><span class="tx">    <span class="t-k">const</span> { data: profile } = <span class="t-k">await</span> supabase</span></div>
+<div class="cl" data-k="pc:16"><span class="no">16</span><span class="tx">      .<span class="t-k">from</span>(<span class="t-s">&quot;profiles&quot;</span>)</span></div>
+<div class="cl" data-k="pc:17"><span class="no">17</span><span class="tx">      <span class="t-m">.select</span>(<span class="t-s">&quot;onboarding_completed&quot;</span>)</span></div>
+<div class="cl" data-k="pc:18"><span class="no">18</span><span class="tx">      <span class="t-m">.eq</span>(<span class="t-s">&quot;id&quot;</span>, userId)</span></div>
+<div class="cl" data-k="pc:19"><span class="no">19</span><span class="tx">      <span class="t-m">.single</span>();</span></div>
+<div class="cl" data-k="pc:20"><span class="no">20</span><span class="tx">    <span class="t-k">if</span> (profile &amp;&amp; !profile.onboarding_completed) {</span></div>
+<div class="cl" data-k="pc:21"><span class="no">21</span><span class="tx">      router.push(<span class="t-s">&quot;/onboarding/select-role&quot;</span>);</span></div>
+<div class="cl" data-k="pc:22"><span class="no">22</span><span class="tx">      <span class="t-k">return</span>;</span></div>
+<div class="cl" data-k="pc:23"><span class="no">23</span><span class="tx">    }</span></div>
+<div class="cl" data-k="pc:24"><span class="no">24</span><span class="tx">  } <span class="t-k">catch</span> {</span></div>
+<div class="cl" data-k="pc:25"><span class="no">25</span><span class="tx">    <span class="t-c">// fall through to default redirect</span></span></div>
+<div class="cl" data-k="pc:26"><span class="no">26</span><span class="tx">  }</span></div>
+<div class="cl" data-k="pc:27"><span class="no">27</span><span class="tx">  router.push(<span class="t-s">&quot;/&quot;</span>);</span></div>
+<div class="cl" data-k="pc:28"><span class="no">28</span><span class="tx">}</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="pc:47"><span class="no">47</span><span class="tx">  useEffect(() =&gt; {</span></div>
+<div class="cl" data-k="pc:48"><span class="no">48</span><span class="tx">    <span class="t-k">const</span> stored = sessionStorage.getItem(STORAGE_KEY);</span></div>
+<div class="cl" data-k="pc:49"><span class="no">49</span><span class="tx">    <span class="t-k">if</span> (stored) {</span></div>
+<div class="cl" data-k="pc:50"><span class="no">50</span><span class="tx">      <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="pc:51"><span class="no">51</span><span class="tx">        setCredentials(JSON.parse(stored));</span></div>
+<div class="cl" data-k="pc:52"><span class="no">52</span><span class="tx">      } <span class="t-k">catch</span> {</span></div>
+<div class="cl" data-k="pc:53"><span class="no">53</span><span class="tx">        <span class="t-c">// ignore parse error</span></span></div>
+<div class="cl" data-k="pc:54"><span class="no">54</span><span class="tx">      }</span></div>
+<div class="cl" data-k="pc:55"><span class="no">55</span><span class="tx">    }</span></div>
+<div class="cl" data-k="pc:56"><span class="no">56</span><span class="tx">  }, []);</span></div>
+<div class="cl" data-k="pc:57"><span class="no">57</span><span class="tx"> </span></div>
+<div class="cl" data-k="pc:58"><span class="no">58</span><span class="tx">  <span class="t-c">// Primary detection: Supabase syncs sessions across tabs via localStorage.</span></span></div>
+<div class="cl" data-k="pc:59"><span class="no">59</span><span class="tx">  <span class="t-c">// When the user clicks the confirmation email link in any tab in this browser,</span></span></div>
+<div class="cl" data-k="pc:60"><span class="no">60</span><span class="tx">  <span class="t-c">// verifyOtp() creates a session there and SIGNED_IN fires here automatically.</span></span></div>
+<div class="cl" data-k="pc:61"><span class="no">61</span><span class="tx">  <span class="t-c">// This handles the common case without requiring userId or a captcha.</span></span></div>
+<div class="cl" data-k="pc:62"><span class="no">62</span><span class="tx">  useEffect(() =&gt; {</span></div>
+<div class="cl" data-k="pc:63"><span class="no">63</span><span class="tx">    <span class="t-k">const</span> {</span></div>
+<div class="cl" data-k="pc:64"><span class="no">64</span><span class="tx">      data: { subscription },</span></div>
+<div class="cl" data-k="pc:65"><span class="no">65</span><span class="tx">    } = supabase.auth.onAuthStateChange(<span class="t-k">async</span> (event, session) =&gt; {</span></div>
+<div class="cl" data-k="pc:66"><span class="no">66</span><span class="tx">      <span class="t-k">if</span> (event === <span class="t-s">&quot;SIGNED_IN&quot;</span> &amp;&amp; session) {</span></div>
+<div class="cl" data-k="pc:67"><span class="no">67</span><span class="tx">        sessionStorage.removeItem(STORAGE_KEY);</span></div>
+<div class="cl" data-k="pc:68"><span class="no">68</span><span class="tx">        <span class="t-k">await</span> redirectAfterAuth(session.user.id, router);</span></div>
+<div class="cl" data-k="pc:69"><span class="no">69</span><span class="tx">      }</span></div>
+<div class="cl" data-k="pc:70"><span class="no">70</span><span class="tx">    });</span></div>
+<div class="cl" data-k="pc:71"><span class="no">71</span><span class="tx">    <span class="t-k">return</span> () =&gt; subscription.unsubscribe();</span></div>
+<div class="cl" data-k="pc:72"><span class="no">72</span><span class="tx">  }, [router]);</span></div>
+<div class="cl" data-k="pc:73"><span class="no">73</span><span class="tx"> </span></div>
+<div class="cl" data-k="pc:74"><span class="no">74</span><span class="tx">  <span class="t-c">// Cross-device fallback: poll auth_sessions table.</span></span></div>
+<div class="cl" data-k="pc:75"><span class="no">75</span><span class="tx">  <span class="t-c">// Used when the user confirms on a different device/browser (no shared localStorage).</span></span></div>
+<div class="cl" data-k="pc:76"><span class="no">76</span><span class="tx">  <span class="t-c">// Requires userId in the URL to look up the record.</span></span></div>
+<div class="cl" data-k="pc:77"><span class="no">77</span><span class="tx">  <span class="t-k">const</span> handleAuthDetected = useCallback(() =&gt; {</span></div>
+<div class="cl" data-k="pc:78"><span class="no">78</span><span class="tx">    setEmailConfirmed(<span class="t-k">true</span>);</span></div>
+<div class="cl" data-k="pc:79"><span class="no">79</span><span class="tx">    setMessage(<span class="t-s">&quot;Email confirmed! Click below to sign in.&quot;</span>);</span></div>
+<div class="cl" data-k="pc:80"><span class="no">80</span><span class="tx">  }, []);</span></div>
+<div class="cl" data-k="pc:81"><span class="no">81</span><span class="tx"> </span></div>
+<div class="cl" data-k="pc:82"><span class="no">82</span><span class="tx">  <span class="t-k">const</span> handleTimeout = useCallback(() =&gt; {</span></div>
+<div class="cl" data-k="pc:83"><span class="no">83</span><span class="tx">    setTimedOut(<span class="t-k">true</span>);</span></div>
+<div class="cl" data-k="pc:84"><span class="no">84</span><span class="tx">    setMessage(</span></div>
+<div class="cl" data-k="pc:85"><span class="no">85</span><span class="tx">      <span class="t-s">&quot;Timed out waiting for confirmation. Please check your email and try again.&quot;</span>,</span></div>
+<div class="cl" data-k="pc:86"><span class="no">86</span><span class="tx">    );</span></div>
+<div class="cl" data-k="pc:87"><span class="no">87</span><span class="tx">  }, []);</span></div>
+<div class="cl" data-k="pc:88"><span class="no">88</span><span class="tx"> </span></div>
+<div class="cl" data-k="pc:89"><span class="no">89</span><span class="tx">  <span class="t-k">const</span> handlePollingError = useCallback((err: string) =&gt; {</span></div>
+<div class="cl" data-k="pc:90"><span class="no">90</span><span class="tx">    console.error(<span class="t-s">&quot;[PENDING_CONFIRM] Polling error:&quot;</span>, err);</span></div>
+<div class="cl" data-k="pc:91"><span class="no">91</span><span class="tx">  }, []);</span></div>
+<div class="cl" data-k="pc:92"><span class="no">92</span><span class="tx"> </span></div>
+<div class="cl" data-k="pc:93"><span class="no">93</span><span class="tx">  useAuthPolling({</span></div>
+<div class="cl" data-k="pc:94"><span class="no">94</span><span class="tx">    userId,</span></div>
+<div class="cl" data-k="pc:95"><span class="no">95</span><span class="tx">    enabled: !!userId &amp;&amp; !emailConfirmed,</span></div>
+<div class="cl" data-k="pc:96"><span class="no">96</span><span class="tx">    onAuthDetected: handleAuthDetected,</span></div>
+<div class="cl" data-k="pc:97"><span class="no">97</span><span class="tx">    onTimeout: handleTimeout,</span></div>
+<div class="cl" data-k="pc:98"><span class="no">98</span><span class="tx">    onError: handlePollingError,</span></div>
+<div class="cl" data-k="pc:99"><span class="no">99</span><span class="tx">  });</span></div>
+<div class="cl" data-k="pc:100"><span class="no">100</span><span class="tx"> </span></div>
+<div class="cl" data-k="pc:101"><span class="no">101</span><span class="tx">  <span class="t-c">// Cross-device path: after polling detects confirmation, user must sign in</span></span></div>
+<div class="cl" data-k="pc:102"><span class="no">102</span><span class="tx">  <span class="t-c">// with stored credentials (they have no session on this device).</span></span></div>
+<div class="cl" data-k="pc:103"><span class="no">103</span><span class="tx">  <span class="t-k">const</span> performLogin = <span class="t-k">async</span> (token: string) =&gt; {</span></div>
+<div class="cl" data-k="pc:104"><span class="no">104</span><span class="tx">    <span class="t-k">if</span> (!credentials) {</span></div>
+<div class="cl" data-k="pc:105"><span class="no">105</span><span class="tx">      setError(<span class="t-s">&quot;Session expired. Please log in manually.&quot;</span>);</span></div>
+<div class="cl" data-k="pc:106"><span class="no">106</span><span class="tx">      <span class="t-k">return</span>;</span></div>
+<div class="cl" data-k="pc:107"><span class="no">107</span><span class="tx">    }</span></div>
+<div class="cl" data-k="pc:108"><span class="no">108</span><span class="tx">    setMessage(<span class="t-s">&quot;Signing you in...&quot;</span>);</span></div>
+<div class="cl" data-k="pc:109"><span class="no">109</span><span class="tx">    setError(<span class="t-k">null</span>);</span></div>
+<div class="cl" data-k="pc:110"><span class="no">110</span><span class="tx"> </span></div>
+<div class="cl" data-k="pc:111"><span class="no">111</span><span class="tx">    <span class="t-k">const</span> { data, error: loginError } = <span class="t-k">await</span> supabase.auth.signInWithPassword({</span></div>
+<div class="cl" data-k="pc:112"><span class="no">112</span><span class="tx">      email: credentials.email,</span></div>
+<div class="cl" data-k="pc:113"><span class="no">113</span><span class="tx">      password: credentials.password,</span></div>
+<div class="cl" data-k="pc:114"><span class="no">114</span><span class="tx">      options: { captchaToken: token },</span></div>
+<div class="cl" data-k="pc:115"><span class="no">115</span><span class="tx">    });</span></div>
+<div class="cl" data-k="pc:116"><span class="no">116</span><span class="tx"> </span></div>
+<div class="cl" data-k="pc:117"><span class="no">117</span><span class="tx">    <span class="t-k">if</span> (loginError) {</span></div>
+<div class="cl" data-k="pc:118"><span class="no">118</span><span class="tx">      setError(<span class="t-s">&quot;Sign in failed: &quot;</span> + loginError.message);</span></div>
+<div class="cl" data-k="pc:119"><span class="no">119</span><span class="tx">      setMessage(<span class="t-s">&quot;Email confirmed! Click below to try again.&quot;</span>);</span></div>
+<div class="cl" data-k="pc:120"><span class="no">120</span><span class="tx">      <span class="t-k">return</span>;</span></div>
+<div class="cl" data-k="pc:121"><span class="no">121</span><span class="tx">    }</span></div>
+<div class="cl" data-k="pc:122"><span class="no">122</span><span class="tx"> </span></div>
+<div class="cl" data-k="pc:123"><span class="no">123</span><span class="tx">    sessionStorage.removeItem(STORAGE_KEY);</span></div>
+<div class="cl" data-k="pc:124"><span class="no">124</span><span class="tx">    <span class="t-k">if</span> (data.user) {</span></div>
+<div class="cl" data-k="pc:125"><span class="no">125</span><span class="tx">      <span class="t-k">await</span> redirectAfterAuth(data.user.id, router);</span></div>
+<div class="cl" data-k="pc:126"><span class="no">126</span><span class="tx">    }</span></div>
+<div class="cl" data-k="pc:127"><span class="no">127</span><span class="tx">  };</span></div>
+<div class="file">app/login/hooks/useAuthPolling.ts</div>
+<div class="cl" data-k="ap:25"><span class="no">25</span><span class="tx">  useEffect(() =&gt; {</span></div>
+<div class="cl" data-k="ap:26"><span class="no">26</span><span class="tx">    <span class="t-k">if</span> (!userId || !enabled) {</span></div>
+<div class="cl" data-k="ap:27"><span class="no">27</span><span class="tx">      setIsPolling(<span class="t-k">false</span>);</span></div>
+<div class="cl" data-k="ap:28"><span class="no">28</span><span class="tx">      <span class="t-k">return</span>;</span></div>
+<div class="cl" data-k="ap:29"><span class="no">29</span><span class="tx">    }</span></div>
+<div class="cl" data-k="ap:30"><span class="no">30</span><span class="tx"> </span></div>
+<div class="cl" data-k="ap:31"><span class="no">31</span><span class="tx">    setIsPolling(<span class="t-k">true</span>);</span></div>
+<div class="cl" data-k="ap:32"><span class="no">32</span><span class="tx">    <span class="t-k">const</span> startTime = Date.now();</span></div>
+<div class="cl" data-k="ap:33"><span class="no">33</span><span class="tx"> </span></div>
+<div class="cl" data-k="ap:34"><span class="no">34</span><span class="tx">    <span class="t-k">const</span> pollForAuth = <span class="t-k">async</span> () =&gt; {</span></div>
+<div class="cl" data-k="ap:35"><span class="no">35</span><span class="tx">      <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="ap:36"><span class="no">36</span><span class="tx">        <span class="t-k">const</span> response = <span class="t-k">await</span> fetch(</span></div>
+<div class="cl" data-k="ap:37"><span class="no">37</span><span class="tx">          `/api/auth/email-confirmation/poll-status?userId=${encodeURIComponent(</span></div>
+<div class="cl" data-k="ap:38"><span class="no">38</span><span class="tx">            userId</span></div>
+<div class="cl" data-k="ap:39"><span class="no">39</span><span class="tx">          )}&amp;since=${startTime}`</span></div>
+<div class="cl" data-k="ap:40"><span class="no">40</span><span class="tx">        );</span></div>
+<div class="cl" data-k="ap:41"><span class="no">41</span><span class="tx">        <span class="t-k">const</span> data = <span class="t-k">await</span> response.json();</span></div>
+<div class="cl" data-k="ap:42"><span class="no">42</span><span class="tx"> </span></div>
+<div class="cl" data-k="ap:43"><span class="no">43</span><span class="tx">        <span class="t-k">if</span> (data.authenticated) {</span></div>
+<div class="cl" data-k="ap:44"><span class="no">44</span><span class="tx">          setIsPolling(<span class="t-k">false</span>);</span></div>
+<div class="cl" data-k="ap:45"><span class="no">45</span><span class="tx">          onAuthDetected();</span></div>
+<div class="cl" data-k="ap:46"><span class="no">46</span><span class="tx">          <span class="t-k">return</span>;</span></div>
+<div class="cl" data-k="ap:47"><span class="no">47</span><span class="tx">        }</span></div>
+<div class="cl" data-k="ap:48"><span class="no">48</span><span class="tx">      } <span class="t-k">catch</span> (error) {</span></div>
+<div class="cl" data-k="ap:49"><span class="no">49</span><span class="tx">        onError(error instanceof Error ? error.message : <span class="t-s">&quot;Auth polling error&quot;</span>);</span></div>
+<div class="cl" data-k="ap:50"><span class="no">50</span><span class="tx">      }</span></div>
+<div class="cl" data-k="ap:51"><span class="no">51</span><span class="tx">    };</span></div>
+<div class="cl" data-k="ap:52"><span class="no">52</span><span class="tx"> </span></div>
+<div class="cl" data-k="ap:53"><span class="no">53</span><span class="tx">    <span class="t-c">// Poll every 2 seconds for 5 minutes</span></span></div>
+<div class="cl" data-k="ap:54"><span class="no">54</span><span class="tx">    <span class="t-k">const</span> interval = setInterval(pollForAuth, <span class="t-n">2000</span>);</span></div>
+<div class="cl" data-k="ap:55"><span class="no">55</span><span class="tx"> </span></div>
+<div class="cl" data-k="ap:56"><span class="no">56</span><span class="tx">    <span class="t-c">// Stop polling after 5 minutes</span></span></div>
+<div class="cl" data-k="ap:57"><span class="no">57</span><span class="tx">    <span class="t-k">const</span> timeout = setTimeout(() =&gt; {</span></div>
+<div class="cl" data-k="ap:58"><span class="no">58</span><span class="tx">      setIsPolling(<span class="t-k">false</span>);</span></div>
+<div class="cl" data-k="ap:59"><span class="no">59</span><span class="tx">      clearInterval(interval);</span></div>
+<div class="cl" data-k="ap:60"><span class="no">60</span><span class="tx">      onTimeout();</span></div>
+<div class="cl" data-k="ap:61"><span class="no">61</span><span class="tx">    }, <span class="t-n">5</span> * <span class="t-n">60</span> * <span class="t-n">1000</span>);</span></div>
+<div class="cl" data-k="ap:62"><span class="no">62</span><span class="tx"> </span></div>
+<div class="cl" data-k="ap:63"><span class="no">63</span><span class="tx">    <span class="t-k">return</span> () =&gt; {</span></div>
+<div class="cl" data-k="ap:64"><span class="no">64</span><span class="tx">      clearInterval(interval);</span></div>
+<div class="cl" data-k="ap:65"><span class="no">65</span><span class="tx">      clearTimeout(timeout);</span></div>
+<div class="cl" data-k="ap:66"><span class="no">66</span><span class="tx">      setIsPolling(<span class="t-k">false</span>);</span></div>
+<div class="cl" data-k="ap:67"><span class="no">67</span><span class="tx">    };</span></div>
+<div class="cl" data-k="ap:68"><span class="no">68</span><span class="tx">  }, [userId, enabled, onAuthDetected, onTimeout, onError]);</span></div>
+<div class="file">app/api/auth/email-confirmation/poll-status/route.ts</div>
+<div class="cl" data-k="ps:14"><span class="no">14</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> GET(request: NextRequest) {</span></div>
+<div class="cl" data-k="ps:15"><span class="no">15</span><span class="tx">  <span class="t-k">const</span> { searchParams } = <span class="t-k">new</span> URL(request.url);</span></div>
+<div class="cl" data-k="ps:16"><span class="no">16</span><span class="tx">  <span class="t-k">const</span> userId = searchParams.get(<span class="t-s">&quot;userId&quot;</span>);</span></div>
+<div class="cl" data-k="ps:17"><span class="no">17</span><span class="tx">  <span class="t-k">const</span> since = searchParams.get(<span class="t-s">&quot;since&quot;</span>); <span class="t-c">// timestamp to check for recent auth</span></span></div>
+<div class="cl" data-k="ps:18"><span class="no">18</span><span class="tx"> </span></div>
+<div class="cl" data-k="ps:19"><span class="no">19</span><span class="tx">  <span class="t-k">if</span> (!userId || !since) {</span></div>
+<div class="cl" data-k="ps:20"><span class="no">20</span><span class="tx">    <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="ps:21"><span class="no">21</span><span class="tx">      { error: <span class="t-s">&quot;Missing userId or since parameter&quot;</span> },</span></div>
+<div class="cl" data-k="ps:22"><span class="no">22</span><span class="tx">      { status: <span class="t-n">400</span> }</span></div>
+<div class="cl" data-k="ps:23"><span class="no">23</span><span class="tx">    );</span></div>
+<div class="cl" data-k="ps:24"><span class="no">24</span><span class="tx">  }</span></div>
+<div class="cl" data-k="ps:25"><span class="no">25</span><span class="tx"> </span></div>
+<div class="cl" data-k="ps:26"><span class="no">26</span><span class="tx">  <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="ps:27"><span class="no">27</span><span class="tx">    <span class="t-c">// Check if user has been authenticated since the given timestamp</span></span></div>
+<div class="cl" data-k="ps:28"><span class="no">28</span><span class="tx">    <span class="t-k">const</span> { data, error } = <span class="t-k">await</span> supabaseAdmin</span></div>
+<div class="cl" data-k="ps:29"><span class="no">29</span><span class="tx">      .<span class="t-k">from</span>(<span class="t-s">&quot;auth_sessions&quot;</span>)</span></div>
+<div class="cl" data-k="ps:30"><span class="no">30</span><span class="tx">      <span class="t-m">.select</span>(<span class="t-s">&quot;authenticated_at&quot;</span>)</span></div>
+<div class="cl" data-k="ps:31"><span class="no">31</span><span class="tx">      <span class="t-m">.eq</span>(<span class="t-s">&quot;user_id&quot;</span>, userId)</span></div>
+<div class="cl" data-k="ps:32"><span class="no">32</span><span class="tx">      <span class="t-m">.gte</span>(<span class="t-s">&quot;authenticated_at&quot;</span>, <span class="t-k">new</span> Date(parseInt(since)).toISOString())</span></div>
+<div class="cl" data-k="ps:33"><span class="no">33</span><span class="tx">      <span class="t-m">.order</span>(<span class="t-s">&quot;authenticated_at&quot;</span>, { ascending: <span class="t-k">false</span> })</span></div>
+<div class="cl" data-k="ps:34"><span class="no">34</span><span class="tx">      <span class="t-m">.limit</span>(<span class="t-n">1</span>)</span></div>
+<div class="cl" data-k="ps:35"><span class="no">35</span><span class="tx">      <span class="t-m">.single</span>();</span></div>
+<div class="cl" data-k="ps:36"><span class="no">36</span><span class="tx"> </span></div>
+<div class="cl" data-k="ps:37"><span class="no">37</span><span class="tx">    <span class="t-k">if</span> (error &amp;&amp; error.code !== <span class="t-s">&quot;PGRST116&quot;</span>) {</span></div>
+<div class="cl" data-k="ps:38"><span class="no">38</span><span class="tx">      <span class="t-c">// PGRST116 is &quot;no rows returned&quot;</span></span></div>
+<div class="cl" data-k="ps:39"><span class="no">39</span><span class="tx">      console.error(<span class="t-s">&quot;Auth status check error:&quot;</span>, error);</span></div>
+<div class="cl" data-k="ps:40"><span class="no">40</span><span class="tx">      <span class="t-k">return</span> NextResponse.json({ authenticated: <span class="t-k">false</span> });</span></div>
+<div class="cl" data-k="ps:41"><span class="no">41</span><span class="tx">    }</span></div>
+<div class="cl" data-k="ps:42"><span class="no">42</span><span class="tx"> </span></div>
+<div class="cl" data-k="ps:43"><span class="no">43</span><span class="tx">    <span class="t-k">if</span> (data) {</span></div>
+<div class="cl" data-k="ps:44"><span class="no">44</span><span class="tx">      <span class="t-k">return</span> NextResponse.json({</span></div>
+<div class="cl" data-k="ps:45"><span class="no">45</span><span class="tx">        authenticated: <span class="t-k">true</span>,</span></div>
+<div class="cl" data-k="ps:46"><span class="no">46</span><span class="tx">        authenticated_at: data.authenticated_at,</span></div>
+<div class="cl" data-k="ps:47"><span class="no">47</span><span class="tx">      });</span></div>
+<div class="cl" data-k="ps:48"><span class="no">48</span><span class="tx">    }</span></div>
+<div class="cl" data-k="ps:49"><span class="no">49</span><span class="tx"> </span></div>
+<div class="cl" data-k="ps:50"><span class="no">50</span><span class="tx">    <span class="t-k">return</span> NextResponse.json({ authenticated: <span class="t-k">false</span> });</span></div></div></div>
+    <div class="flowcol"><ol class="flow"><li class="step k-ask">
+  <button type="button" class="box" data-hl="ec:57-60">
+    <span class="tag">Open question</span>
+    <span class="q">Does the email link carry token_hash and type?</span>
+    
+    <p class="note">The route in New user signs up and gets a profile sets the link to point here, but the email itself comes from a template in the Supabase dashboard, not this repo. This page only works if that template puts <b>token_hash</b> and <b>type</b> in the query string.</p>
+  </button>
+  
+</li><li class="step k-write">
+  <button type="button" class="box" data-hl="ec:62-82">
+    <span class="tag">Supabase Auth</span>
+    <span class="q">Check the token. This logs the user in</span>
+    <code class="sb">supabase.auth.verifyOtp({ token_hash, type: &quot;email&quot; })</code>
+    
+  </button>
+  <div class="fail"><span class="st">—</span> "Confirmation Failed" with Supabase's message</div>
+</li><li class="step k-write">
+  <button type="button" class="box" data-hl="ec:84-107,ss:14-27">
+    <span class="tag">Supabase write</span>
+    <span class="q">Record the confirmation in auth_sessions</span>
+    <code class="sb">supabaseAdmin.from(&quot;auth_sessions&quot;).upsert({ user_id, authenticated_at: now })</code>
+    <p class="note">The page sends the new login token to <b>store-session</b>, which checks it and writes a row with the service key. A failure is only logged. There's no conflict column, so each confirmation adds a new row.</p>
+  </button>
+  
+</li><li class="step k-done">
+  <button type="button" class="box" data-hl="ec:147-157,ec:27-52">
+    <span class="tag">Result</span>
+    <span class="q">This page: on to onboarding or home after 5 seconds</span>
+    
+    <p class="note"><b>profiles.onboarding_completed</b> false → <b>/onboarding/select-role</b>, otherwise <b>/</b>. If the page was opened as a popup it asks them to close it instead.</p>
+  </button>
+  
+</li><li class="step k-ui">
+  <button type="button" class="box" data-hl="pc:58-72,pc:8-28">
+    <span class="tag">Same browser</span>
+    <span class="q">The waiting tab is logged in too, and moves on</span>
+    
+    <p class="note">Supabase shares the login between tabs through local storage, so <b>SIGNED_IN</b> fires on the waiting page. It removes the stored password and goes to onboarding or home, like the confirmation page.</p>
+  </button>
+  
+</li><li class="step k-read">
+  <button type="button" class="box" data-hl="ap:25-68,pc:74-99">
+    <span class="tag">Other device</span>
+    <span class="q">Poll every 2 seconds, for up to 5 minutes</span>
+    <code class="sb">GET /api/auth/email-confirmation/poll-status?userId=…&amp;since=…</code>
+    <p class="note">Only when the URL has a <b>userId</b>. <b>since</b> is when the waiting page started. After 5 minutes it stops and says it timed out.</p>
+  </button>
+  
+</li><li class="step k-read">
+  <button type="button" class="box" data-hl="ps:14-50">
+    <span class="tag">Supabase read</span>
+    <span class="q">Server: has this user confirmed since then?</span>
+    <code class="sb">supabaseAdmin.from(&quot;auth_sessions&quot;).select(&quot;authenticated_at&quot;).eq(&quot;user_id&quot;, userId).gte(&quot;authenticated_at&quot;, since)</code>
+    
+  </button>
+  <div class="fail"><span class="st">400</span> userId or since missing</div>
+</li><li class="step k-write">
+  <button type="button" class="box" data-hl="pc:101-127">
+    <span class="tag">Supabase Auth</span>
+    <span class="q">Show Complete Sign In. Log in with the saved password</span>
+    <code class="sb">supabase.auth.signInWithPassword({ email, password, options: { captchaToken } })</code>
+    <p class="note">This device has no login yet, so it uses the email and password kept at sign-up (see The sign-up form, up to "check your email"), behind an invisible captcha. If they aren't there (a different tab), it says to log in by hand.</p>
+  </button>
+  
+</li><li class="step k-done">
+  <button type="button" class="box" data-hl="pc:123-126">
+    <span class="tag">Result</span>
+    <span class="q">Waiting page: on to onboarding or home</span>
+    
+    
+  </button>
+  
+</li></ol></div>
+  </div>
+  <div class="incode"><b>In the code</b><b>poll-status</b> has no login check. Given any user ID it says whether, and when, that user last confirmed an email. <b>since</b> is taken from the URL, so <b>since=0</b> returns their latest confirmation ever: <b>cleanup_old_auth_sessions()</b> exists but nothing schedules it (see <a href="../foundations/functions-triggers.html">Database functions and triggers</a>). Low risk, but it's a public window onto account activity.</div><div class="incode"><b>In the code</b>Two different tests for "finished onboarding": these pages read <b>onboarding_completed</b>, while the login page (see <a href="signin.html#login">User logs in</a>) reads <b>confirmed_profile</b> and <b>selected_roles</b>.</div>
+</section>
+<section class="panel" id="reset">
+  <header class="ph">
+    <span class="num">Dialog + page · resetPasswordForEmail() → /reset-password → updateUser()</span>
+    <h3>Forgot password and reset</h3>
+    <p class="lede">The login page's "Forgot password?" dialog asks Supabase to email a reset link. The link opens /reset-password, which checks the token (logging the user in) and then lets them set a new password. Everything goes straight from the browser to Supabase Auth.</p>
+    <div class="files"><span>Files</span><ul><li><code>app/login/components/ForgotPasswordDialog.tsx</code></li><li><code>app/reset-password/page.tsx</code></li><li><code>lib/validation/passwordSchema.ts</code></li></ul></div>
+    <a class="totop" href="index.html#index">↑ Index</a>
+  </header>
+  <div class="split">
+    <div class="codecol"><div class="code" tabindex="0" aria-label="Source code for Forgot password and reset">
+<div class="file">app/login/components/ForgotPasswordDialog.tsx</div>
+<div class="cl" data-k="fp:39"><span class="no">39</span><span class="tx">  <span class="t-k">const</span> handleSubmit = <span class="t-k">async</span> (values: ForgotPasswordFormValues) =&gt; {</span></div>
+<div class="cl" data-k="fp:40"><span class="no">40</span><span class="tx">    setError(<span class="t-k">null</span>);</span></div>
+<div class="cl" data-k="fp:41"><span class="no">41</span><span class="tx">    setMessage(<span class="t-k">null</span>);</span></div>
+<div class="cl" data-k="fp:42"><span class="no">42</span><span class="tx">    setLoading(<span class="t-k">true</span>);</span></div>
+<div class="cl" data-k="fp:43"><span class="no">43</span><span class="tx"> </span></div>
+<div class="cl" data-k="fp:44"><span class="no">44</span><span class="tx">    <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="fp:45"><span class="no">45</span><span class="tx">      <span class="t-c">// Supabase only sends reset emails to valid accounts, but doesn&#x27;t reveal if email exists</span></span></div>
+<div class="cl" data-k="fp:46"><span class="no">46</span><span class="tx">      <span class="t-c">// This prevents account enumeration attacks</span></span></div>
+<div class="cl" data-k="fp:47"><span class="no">47</span><span class="tx">      <span class="t-k">const</span> { error } = <span class="t-k">await</span> supabase.auth.resetPasswordForEmail(</span></div>
+<div class="cl" data-k="fp:48"><span class="no">48</span><span class="tx">        values.email,</span></div>
+<div class="cl" data-k="fp:49"><span class="no">49</span><span class="tx">        {</span></div>
+<div class="cl" data-k="fp:50"><span class="no">50</span><span class="tx">          redirectTo: <span class="t-s">`${window.location.origin}/reset-password`</span>,</span></div>
+<div class="cl" data-k="fp:51"><span class="no">51</span><span class="tx">        }</span></div>
+<div class="cl" data-k="fp:52"><span class="no">52</span><span class="tx">      );</span></div>
+<div class="cl" data-k="fp:53"><span class="no">53</span><span class="tx"> </span></div>
+<div class="cl" data-k="fp:54"><span class="no">54</span><span class="tx">      <span class="t-k">if</span> (error) {</span></div>
+<div class="cl" data-k="fp:55"><span class="no">55</span><span class="tx">        <span class="t-c">// Generic error for any failure</span></span></div>
+<div class="cl" data-k="fp:56"><span class="no">56</span><span class="tx">        setError(</span></div>
+<div class="cl" data-k="fp:57"><span class="no">57</span><span class="tx">          <span class="t-s">&quot;Unable to send reset email. Please try again or contact support.&quot;</span></span></div>
+<div class="cl" data-k="fp:58"><span class="no">58</span><span class="tx">        );</span></div>
+<div class="cl" data-k="fp:59"><span class="no">59</span><span class="tx">      } <span class="t-k">else</span> {</span></div>
+<div class="cl" data-k="fp:60"><span class="no">60</span><span class="tx">        <span class="t-c">// Always show success, even if email doesn&#x27;t exist (security best practice)</span></span></div>
+<div class="cl" data-k="fp:61"><span class="no">61</span><span class="tx">        setMessage(</span></div>
+<div class="cl" data-k="fp:62"><span class="no">62</span><span class="tx">          <span class="t-s">&quot;If an account exists with this email, a password reset link has been sent. Please check your inbox and spam folder.&quot;</span></span></div>
+<div class="cl" data-k="fp:63"><span class="no">63</span><span class="tx">        );</span></div>
+<div class="cl" data-k="fp:64"><span class="no">64</span><span class="tx">        setEmailSent(<span class="t-k">true</span>);</span></div>
+<div class="cl" data-k="fp:65"><span class="no">65</span><span class="tx">      }</span></div>
+<div class="cl" data-k="fp:66"><span class="no">66</span><span class="tx">    } <span class="t-k">catch</span> {</span></div>
+<div class="cl" data-k="fp:67"><span class="no">67</span><span class="tx">      setError(<span class="t-s">&quot;An error occurred. Please try again or contact support.&quot;</span>);</span></div>
+<div class="cl" data-k="fp:68"><span class="no">68</span><span class="tx">    }</span></div>
+<div class="cl" data-k="fp:69"><span class="no">69</span><span class="tx"> </span></div>
+<div class="cl" data-k="fp:70"><span class="no">70</span><span class="tx">    setLoading(<span class="t-k">false</span>);</span></div>
+<div class="cl" data-k="fp:71"><span class="no">71</span><span class="tx">  };</span></div>
+<div class="file">lib/validation/passwordSchema.ts</div>
+<div class="cl" data-k="pw:23"><span class="no">23</span><span class="tx"><span class="t-k">export</span> <span class="t-k">const</span> ResetPasswordSchema = z</span></div>
+<div class="cl" data-k="pw:24"><span class="no">24</span><span class="tx">  .object({</span></div>
+<div class="cl" data-k="pw:25"><span class="no">25</span><span class="tx">    password: passwordValidation,</span></div>
+<div class="cl" data-k="pw:26"><span class="no">26</span><span class="tx">    confirmPassword: z.string().min(<span class="t-n">1</span>, <span class="t-s">&quot;Please confirm your password&quot;</span>),</span></div>
+<div class="cl" data-k="pw:27"><span class="no">27</span><span class="tx">  })</span></div>
+<div class="cl" data-k="pw:28"><span class="no">28</span><span class="tx">  .refine((data) =&gt; data.password === data.confirmPassword, {</span></div>
+<div class="cl" data-k="pw:29"><span class="no">29</span><span class="tx">    message: <span class="t-s">&quot;Passwords do not match&quot;</span>,</span></div>
+<div class="cl" data-k="pw:30"><span class="no">30</span><span class="tx">    path: [<span class="t-s">&quot;confirmPassword&quot;</span>],</span></div>
+<div class="cl" data-k="pw:31"><span class="no">31</span><span class="tx">  });</span></div>
+<div class="file">app/reset-password/page.tsx</div>
+<div class="cl" data-k="rp:59"><span class="no">59</span><span class="tx">      &lt;Button</span></div>
+<div class="cl" data-k="rp:60"><span class="no">60</span><span class="tx">        onClick={<span class="t-k">async</span> () =&gt; {</span></div>
+<div class="cl" data-k="rp:61"><span class="no">61</span><span class="tx">          <span class="t-k">await</span> supabase.auth.signOut();</span></div>
+<div class="cl" data-k="rp:62"><span class="no">62</span><span class="tx">          <span class="t-c">// Replace current history entry with home page, then navigate to login</span></span></div>
+<div class="cl" data-k="rp:63"><span class="no">63</span><span class="tx">          <span class="t-c">// This ensures when login calls router.back(), it goes to home instead of reset page</span></span></div>
+<div class="cl" data-k="rp:64"><span class="no">64</span><span class="tx">          window.history.replaceState(<span class="t-k">null</span>, <span class="t-s">&quot;&quot;</span>, <span class="t-s">&quot;/&quot;</span>);</span></div>
+<div class="cl" data-k="rp:65"><span class="no">65</span><span class="tx">          window.location.href = <span class="t-s">&quot;/login&quot;</span>;</span></div>
+<div class="cl" data-k="rp:66"><span class="no">66</span><span class="tx">        }}</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="rp:196"><span class="no">196</span><span class="tx">  <span class="t-c">// Verify token and establish session on mount</span></span></div>
+<div class="cl" data-k="rp:197"><span class="no">197</span><span class="tx">  useEffect(() =&gt; {</span></div>
+<div class="cl" data-k="rp:198"><span class="no">198</span><span class="tx">    <span class="t-k">const</span> verifyTokenAndEstablishSession = <span class="t-k">async</span> () =&gt; {</span></div>
+<div class="cl" data-k="rp:199"><span class="no">199</span><span class="tx">      <span class="t-k">const</span> hash = searchParams.get(<span class="t-s">&quot;token_hash&quot;</span>);</span></div>
+<div class="cl" data-k="rp:200"><span class="no">200</span><span class="tx"> </span></div>
+<div class="cl" data-k="rp:201"><span class="no">201</span><span class="tx">      <span class="t-k">if</span> (!hash) {</span></div>
+<div class="cl" data-k="rp:202"><span class="no">202</span><span class="tx">        setError(<span class="t-s">&quot;Invalid reset link. Please request a new password reset.&quot;</span>);</span></div>
+<div class="cl" data-k="rp:203"><span class="no">203</span><span class="tx">        setVerifyingToken(<span class="t-k">false</span>);</span></div>
+<div class="cl" data-k="rp:204"><span class="no">204</span><span class="tx">        <span class="t-k">return</span>;</span></div>
+<div class="cl" data-k="rp:205"><span class="no">205</span><span class="tx">      }</span></div>
+<div class="cl" data-k="rp:206"><span class="no">206</span><span class="tx"> </span></div>
+<div class="cl" data-k="rp:207"><span class="no">207</span><span class="tx">      <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="rp:208"><span class="no">208</span><span class="tx">        <span class="t-k">const</span> { error } = <span class="t-k">await</span> supabase.auth.verifyOtp({</span></div>
+<div class="cl" data-k="rp:209"><span class="no">209</span><span class="tx">          token_hash: hash,</span></div>
+<div class="cl" data-k="rp:210"><span class="no">210</span><span class="tx">          <span class="t-k">type</span>: <span class="t-s">&quot;email&quot;</span>,</span></div>
+<div class="cl" data-k="rp:211"><span class="no">211</span><span class="tx">        });</span></div>
+<div class="cl" data-k="rp:212"><span class="no">212</span><span class="tx"> </span></div>
+<div class="cl" data-k="rp:213"><span class="no">213</span><span class="tx">        <span class="t-k">if</span> (error) {</span></div>
+<div class="cl" data-k="rp:214"><span class="no">214</span><span class="tx">          setError(error.message);</span></div>
+<div class="cl" data-k="rp:215"><span class="no">215</span><span class="tx">          setVerifyingToken(<span class="t-k">false</span>);</span></div>
+<div class="cl" data-k="rp:216"><span class="no">216</span><span class="tx">          <span class="t-k">return</span>;</span></div>
+<div class="cl" data-k="rp:217"><span class="no">217</span><span class="tx">        }</span></div>
+<div class="cl" data-k="rp:218"><span class="no">218</span><span class="tx"> </span></div>
+<div class="cl" data-k="rp:219"><span class="no">219</span><span class="tx">        setSessionEstablished(<span class="t-k">true</span>);</span></div>
+<div class="cl" data-k="rp:220"><span class="no">220</span><span class="tx">        setVerifyingToken(<span class="t-k">false</span>);</span></div>
+<div class="cl" data-k="rp:221"><span class="no">221</span><span class="tx">      } <span class="t-k">catch</span> {</span></div>
+<div class="cl" data-k="rp:222"><span class="no">222</span><span class="tx">        setError(</span></div>
+<div class="cl" data-k="rp:223"><span class="no">223</span><span class="tx">          <span class="t-s">&quot;Failed to verify reset token. Please request a new password reset.&quot;</span></span></div>
+<div class="cl" data-k="rp:224"><span class="no">224</span><span class="tx">        );</span></div>
+<div class="cl" data-k="rp:225"><span class="no">225</span><span class="tx">        setVerifyingToken(<span class="t-k">false</span>);</span></div>
+<div class="cl" data-k="rp:226"><span class="no">226</span><span class="tx">      }</span></div>
+<div class="cl" data-k="rp:227"><span class="no">227</span><span class="tx">    };</span></div>
+<div class="cl" data-k="rp:228"><span class="no">228</span><span class="tx"> </span></div>
+<div class="cl" data-k="rp:229"><span class="no">229</span><span class="tx">    verifyTokenAndEstablishSession();</span></div>
+<div class="cl" data-k="rp:230"><span class="no">230</span><span class="tx">  }, [searchParams]);</span></div>
+<div class="cl" data-k="rp:231"><span class="no">231</span><span class="tx"> </span></div>
+<div class="cl" data-k="rp:232"><span class="no">232</span><span class="tx">  <span class="t-c">// Handle password update</span></span></div>
+<div class="cl" data-k="rp:233"><span class="no">233</span><span class="tx">  <span class="t-k">const</span> handleSubmit = <span class="t-k">async</span> (values: ResetPasswordFormValues) =&gt; {</span></div>
+<div class="cl" data-k="rp:234"><span class="no">234</span><span class="tx">    setError(<span class="t-k">null</span>);</span></div>
+<div class="cl" data-k="rp:235"><span class="no">235</span><span class="tx">    setMessage(<span class="t-k">null</span>);</span></div>
+<div class="cl" data-k="rp:236"><span class="no">236</span><span class="tx">    setLoading(<span class="t-k">true</span>);</span></div>
+<div class="cl" data-k="rp:237"><span class="no">237</span><span class="tx"> </span></div>
+<div class="cl" data-k="rp:238"><span class="no">238</span><span class="tx">    <span class="t-k">if</span> (!sessionEstablished) {</span></div>
+<div class="cl" data-k="rp:239"><span class="no">239</span><span class="tx">      setError(<span class="t-s">&quot;Session not established. Please request a new password reset.&quot;</span>);</span></div>
+<div class="cl" data-k="rp:240"><span class="no">240</span><span class="tx">      setLoading(<span class="t-k">false</span>);</span></div>
+<div class="cl" data-k="rp:241"><span class="no">241</span><span class="tx">      <span class="t-k">return</span>;</span></div>
+<div class="cl" data-k="rp:242"><span class="no">242</span><span class="tx">    }</span></div>
+<div class="cl" data-k="rp:243"><span class="no">243</span><span class="tx"> </span></div>
+<div class="cl" data-k="rp:244"><span class="no">244</span><span class="tx">    <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="rp:245"><span class="no">245</span><span class="tx">      <span class="t-k">const</span> { error: updateError } = <span class="t-k">await</span> supabase.auth.updateUser({</span></div>
+<div class="cl" data-k="rp:246"><span class="no">246</span><span class="tx">        password: values.password,</span></div>
+<div class="cl" data-k="rp:247"><span class="no">247</span><span class="tx">      });</span></div>
+<div class="cl" data-k="rp:248"><span class="no">248</span><span class="tx"> </span></div>
+<div class="cl" data-k="rp:249"><span class="no">249</span><span class="tx">      <span class="t-k">if</span> (updateError) {</span></div>
+<div class="cl" data-k="rp:250"><span class="no">250</span><span class="tx">        setError(updateError.message);</span></div>
+<div class="cl" data-k="rp:251"><span class="no">251</span><span class="tx">      } <span class="t-k">else</span> {</span></div>
+<div class="cl" data-k="rp:252"><span class="no">252</span><span class="tx">        setPasswordResetSuccess(<span class="t-k">true</span>);</span></div>
+<div class="cl" data-k="rp:253"><span class="no">253</span><span class="tx">      }</span></div>
+<div class="cl" data-k="rp:254"><span class="no">254</span><span class="tx">    } <span class="t-k">catch</span> {</span></div>
+<div class="cl" data-k="rp:255"><span class="no">255</span><span class="tx">      setError(</span></div>
+<div class="cl" data-k="rp:256"><span class="no">256</span><span class="tx">        <span class="t-s">&quot;An unexpected error occurred. Please try again or contact support&quot;</span></span></div>
+<div class="cl" data-k="rp:257"><span class="no">257</span><span class="tx">      );</span></div>
+<div class="cl" data-k="rp:258"><span class="no">258</span><span class="tx">    }</span></div>
+<div class="cl" data-k="rp:259"><span class="no">259</span><span class="tx"> </span></div>
+<div class="cl" data-k="rp:260"><span class="no">260</span><span class="tx">    setLoading(<span class="t-k">false</span>);</span></div>
+<div class="cl" data-k="rp:261"><span class="no">261</span><span class="tx">  };</span></div></div></div>
+    <div class="flowcol"><ol class="flow"><li class="step k-write">
+  <button type="button" class="box" data-hl="fp:39-52">
+    <span class="tag">Supabase Auth</span>
+    <span class="q">Ask Supabase to email a reset link</span>
+    <code class="sb">supabase.auth.resetPasswordForEmail(email, { redirectTo: origin + &quot;/reset-password&quot; })</code>
+    
+  </button>
+  
+</li><li class="step k-done">
+  <button type="button" class="box" data-hl="fp:54-65">
+    <span class="tag">Result</span>
+    <span class="q">Always say "if an account exists…"</span>
+    
+    <p class="note">The same message whether or not the email has an account, so the dialog can't be used to find out who's registered.</p>
+  </button>
+  <div class="fail"><span class="st">—</span> generic "Unable to send reset email"</div>
+</li><li class="step k-ask">
+  <button type="button" class="box" data-hl="fp:44-52">
+    <span class="tag">Open question</span>
+    <span class="q">Does this still work with captcha protection on?</span>
+    
+    <p class="note">Supabase's captcha setting also covers password-reset emails. Login and sign-up send a captcha token. This call doesn't. If the setting is on, every request would fail with the generic error. Worth one test, or a look at Auth → Attack Protection in the Supabase dashboard.</p>
+  </button>
+  
+</li><li class="step k-write">
+  <button type="button" class="box" data-hl="rp:196-230">
+    <span class="tag">Supabase Auth</span>
+    <span class="q">Reset page: check the link's token, which logs the user in</span>
+    <code class="sb">supabase.auth.verifyOtp({ token_hash, type: &quot;email&quot; })</code>
+    <p class="note">Like Confirming the email, on this device or another, this needs the Supabase email template to put <b>token_hash</b> in the query string.</p>
+  </button>
+  <div class="fail"><span class="st">—</span> "Invalid reset link" or Supabase's message</div>
+</li><li class="step k-gate">
+  <button type="button" class="box" data-hl="pw:23-31">
+    <span class="tag">Check</span>
+    <span class="q">Same password rules as sign-up, and both boxes match</span>
+    
+    
+  </button>
+  <div class="fail"><span class="st">—</span> message under the field</div>
+</li><li class="step k-write">
+  <button type="button" class="box" data-hl="rp:232-261">
+    <span class="tag">Supabase Auth</span>
+    <span class="q">Save the new password</span>
+    <code class="sb">supabase.auth.updateUser({ password })</code>
+    
+  </button>
+  <div class="fail"><span class="st">—</span> Supabase's message, e.g. same as the old password</div>
+</li><li class="step k-done">
+  <button type="button" class="box" data-hl="rp:59-66">
+    <span class="tag">Result</span>
+    <span class="q">Log out, then go to the login page</span>
+    
+    <p class="note">The history entry is swapped for <b>/</b> first, so the login page's "go back" (see User logs in) doesn't return to the reset page.</p>
+  </button>
+  
+</li></ol></div>
+  </div>
+  <div class="incode"><b>In the code</b>Opening the reset link logs the user in. If they leave without setting a new password, they stay logged in with the old one.</div>
+</section>
+<p class="foot">Added Oct 25, 2026, and updated Dec 14, 2026 to the master branch as of commit 6795955 (Dec 11, 2026). Line numbers match those files. Notes marked <b>In the code</b> were worked out by reading the source. None of it was run against Supabase or a live database.</p>
+</div>
+<div class="gg-rel"><h2 class="gg-rel-h">Related pages</h2><div class="gg-chips"><a class="gg-chip" href="signup.html">The sign-up route and trigger</a><a class="gg-chip" href="finalize.html">Confirming their name during onboarding</a><a class="gg-chip" href="profile.html">Loading a user&#x27;s profile</a><a class="gg-chip" href="../concepts/around-tanstack.html#auth">Where user.id and the login token come from</a><a class="gg-chip" href="../foundations/functions-triggers.html#auth">The sign-up trigger the migrations leave out</a><a class="gg-chip" href="../foundations/rls.html">Row-level security (auth_sessions)</a><a class="gg-chip" href="../platform/agreements.html">Agreement versions and the consent rules</a></div></div><div class="gg-rel"><h2 class="gg-rel-h">Everything in the same area</h2><div class="gg-chips"><a class="gg-chip gg-chip-area" href="../index.html#area-sign-up-profiles-and-settings">Sign-up, profiles and settings</a></div></div>
+<nav class="gg-pager" aria-label="Previous and next"><a class="gg-prev" href="../flows/signup.html"><small>Previous</small>New user signs up and gets a profile</a><a class="gg-next" href="../flows/finalize.html"><small>Next</small>User confirms their name during onboarding</a></nav>
+</main>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/flows.js"></script>
+</body>
+</html>

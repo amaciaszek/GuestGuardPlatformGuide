@@ -1,0 +1,528 @@
+!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Messaging Hooks · GuestGuard Guide</title>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/guide.css"><link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="gg-p-hooks">
+<div class="gg-shell">
+<aside class="gg-side" id="gg-side">
+<div class="gg-brand"><a href="../index.html"><span class="gg-brand-name">GuestGuard</span><span class="gg-brand-sub">Platform guide</span></a><button class="gg-menu-btn" type="button" id="gg-menu-btn" aria-expanded="false" aria-controls="gg-tree">Menu</button></div>
+<div class="gg-search gg-search-side"><label class="gg-sr" for="gg-q-side">Search the guide</label><input type="search" id="gg-q-side" data-gg-search="gg-res-side" placeholder="Search  ( / )" autocomplete="off"><div class="gg-results gg-results-pop" id="gg-res-side" hidden></div></div>
+<nav class="gg-tree" id="gg-tree" aria-label="Guide">
+<a class="gg-home" href="../index.html">Start here</a>
+<details class="gg-sec"><summary><span>Concepts</span><span class="gg-cnt">18 topics</span></summary>
+<a class="gg-ov" href="../concepts/index.html">Overview</a>
+<a class="gg-gl" href="../concepts/tanstack.html">TanStack</a>
+<ol>
+<li><a class="" href="../concepts/tanstack.html#where"><span>Where TanStack sits</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#sim"><span>Try the cache</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#pattern"><span>The use… hook pattern</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#card"><span>Host property card: &quot;Next inspection&quot;</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#types"><span>Job types and joins</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/access.html">Access</a>
+<ol>
+<li><a class="" href="../concepts/access.html#keys"><span>Keys and row-level security</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/stripe.html">Stripe</a>
+<ol>
+<li><a class="" href="../concepts/stripe.html#modes"><span>Test mode and live mode</span></a></li>
+<li><a class="" href="../concepts/stripe.html#prices"><span>Products, prices and discounts</span></a></li>
+<li><a class="" href="../concepts/stripe.html#money"><span>How money moves (Stripe Connect)</span></a></li>
+<li><a class="" href="../concepts/stripe.html#webhook"><span>The payment webhook, step by step</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/host-tasks.html">Host tasks</a>
+<ol>
+<li><a class="" href="../concepts/host-tasks.html#tasks"><span>A host task&#x27;s life</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-tanstack.html">Around TanStack</a>
+<ol>
+<li><a class="" href="../concepts/around-tanstack.html#auth"><span>Where user.id and the login token come from</span></a></li>
+<li><a class="" href="../concepts/around-tanstack.html#refresh"><span>What refreshes what</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-stripe.html">Around Stripe</a>
+<ol>
+<li><a class="" href="../concepts/around-stripe.html#connect"><span>How a company sets up payouts</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#holds"><span>Payout holds and issue reports</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#practice"><span>Jobs that skip payment</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/shared.html">Shared by both</a>
+<ol>
+<li><a class="" href="../concepts/shared.html#callers"><span>How outside callers prove who they are</span></a></li>
+<li><a class="" href="../concepts/shared.html#env"><span>The settings these pieces need</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Supabase flows</span><span class="gg-cnt">27 pages</span></summary>
+<a class="gg-ov" href="../flows/index.html">Overview</a>
+<a class="gg-gl" href="../flows/index.html#g-jobs">Jobs</a>
+<ol>
+<li><a class="" href="../flows/schedule.html"><span>Host schedules an inspection</span></a></li>
+<li><a class="" href="../flows/company.html"><span>How a job gets a company</span></a></li>
+<li><a class="" href="../flows/assign.html"><span>Manager assigns a job to an inspector</span></a></li>
+<li><a class="" href="../flows/accept.html"><span>Inspector accepts a job</span></a></li>
+<li><a class="" href="../flows/read.html"><span>Reading an inspector&#x27;s jobs</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-pay">Payments</a>
+<ol>
+<li><a class="" href="../flows/checkout.html"><span>Host pays for an inspection</span></a></li>
+<li><a class="" href="../flows/webhook.html"><span>Stripe confirms the payment</span></a></li>
+<li><a class="" href="../flows/payout.html"><span>Company gets paid out</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-promo">Promo codes</a>
+<ol>
+<li><a class="" href="../flows/promovalidate.html"><span>Host checks a promo code</span></a></li>
+<li><a class="" href="../flows/promocreate.html"><span>Admin creates a promo code</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-profiles">Profiles and sign-up</a>
+<ol>
+<li><a class="" href="../flows/signup.html"><span>New user signs up and gets a profile</span></a></li><li><a class="" href="../flows/signin.html"><span>Logging in, email confirmation and password reset</span></a></li>
+<li><a class="" href="../flows/finalize.html"><span>User confirms their name during onboarding</span></a></li>
+<li><a class="" href="../flows/profile.html"><span>Loading a user&#x27;s profile</span></a></li>
+<li><a class="" href="../flows/favorite.html"><span>Guest favorites a property</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-props">Properties</a>
+<ol>
+<li><a class="" href="../flows/addprop.html"><span>Host adds a property</span></a></li>
+<li><a class="" href="../flows/editprop.html"><span>Host edits a property</span></a></li>
+<li><a class="" href="../flows/visibility.html"><span>Host shows or hides a property</span></a></li>
+<li><a class="" href="../flows/search.html"><span>Guest portal property search</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-companies">Companies</a>
+<ol>
+<li><a class="" href="../flows/createco.html"><span>Inspector creates a company</span></a></li>
+<li><a class="" href="../flows/joinco.html"><span>Inspector asks to join a company</span></a></li>
+<li><a class="" href="../flows/approveco.html"><span>Manager approves a join request</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-insp">Inspections and remediations</a>
+<ol>
+<li><a class="" href="../flows/inspdone.html"><span>Inspector submits an inspection</span></a></li>
+<li><a class="" href="../flows/remsubmit.html"><span>Host submits a remediation</span></a></li>
+<li><a class="" href="../flows/remapprove.html"><span>Admin approves a remediation</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-msg">Messaging</a>
+<ol>
+<li><a class="" href="../flows/messages.html"><span>Starting a thread and sending messages</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-email">Emails</a>
+<ol>
+<li><a class="" href="../flows/emails.html"><span>How emails get sent</span></a></li>
+</ol>
+</details>
+<details class="gg-sec" open><summary><span>Async hooks</span><span class="gg-cnt">133</span></summary>
+<a class="gg-ov" href="../hooks/index.html">Overview: Every use… hook, searchable</a>
+<ol>
+<li><a class="" href="../hooks/companies.html"><span>Companies</span></a></li>
+<li><a class="" href="../hooks/inspections.html"><span>Inspections</span></a></li>
+<li><a class="" href="../hooks/jobs.html"><span>Jobs</span></a></li>
+<li><a class="on" href="../hooks/messaging.html" aria-current="page"><span>Messaging</span></a></li>
+<li><a class="" href="../hooks/products.html"><span>Products</span></a></li>
+<li><a class="" href="../hooks/profiles.html"><span>Profiles</span></a></li>
+<li><a class="" href="../hooks/properties.html"><span>Properties</span></a></li>
+<li><a class="" href="../hooks/remediations.html"><span>Remediations</span></a></li>
+<li><a class="" href="../hooks/tasks.html"><span>Host tasks</span></a></li>
+<li><a class="" href="../hooks/verification.html"><span>Verification</span></a></li>
+<li><a class="" href="../hooks/admin-promo-codes.html"><span>Promo codes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Cards</span><span class="gg-cnt">18 cards</span></summary>
+<a class="gg-ov" href="../cards/index.html">Overview</a>
+<span class="gg-gl">Guests and properties</span>
+<ol>
+<li><a class="" href="../cards/gcard.html"><span>Guest property card</span></a></li>
+<li><a class="" href="../cards/titlecard.html"><span>Property page title card</span></a></li>
+</ol>
+<span class="gg-gl">Inspector portal</span>
+<ol>
+<li><a class="" href="../cards/portal.html"><span>Inspector portal cards</span></a></li>
+<li><a class="" href="../cards/roadmap.html"><span>Qualification roadmap</span></a></li>
+<li><a class="" href="../cards/training.html"><span>Training card</span></a></li>
+</ol>
+<span class="gg-gl">Company page</span>
+<ol>
+<li><a class="" href="../cards/cotiers.html"><span>Info, contact and compliance</span></a></li>
+<li><a class="" href="../cards/licenses.html"><span>Licenses</span></a></li>
+<li><a class="" href="../cards/team.html"><span>Team members</span></a></li>
+<li><a class="" href="../cards/invites.html"><span>Invitation card</span></a></li>
+</ol>
+<span class="gg-gl">Inspections</span>
+<ol>
+<li><a class="" href="../cards/start.html"><span>Inspection start cards</span></a></li>
+<li><a class="" href="../cards/room.html"><span>Room inspection card</span></a></li>
+<li><a class="" href="../cards/status.html"><span>Inspection status card</span></a></li>
+</ol>
+<span class="gg-gl">Settings</span>
+<ol>
+<li><a class="" href="../cards/setname.html"><span>Name card</span></a></li>
+<li><a class="" href="../cards/photo.html"><span>Profile photo card</span></a></li>
+<li><a class="" href="../cards/verify.html"><span>Verification and companies</span></a></li>
+<li><a class="" href="../cards/legal.html"><span>Legal agreements card</span></a></li>
+</ol>
+<span class="gg-gl">Everything else</span>
+<ol>
+<li><a class="" href="../cards/product.html"><span>Store product card</span></a></li>
+<li><a class="" href="../cards/simple.html"><span>The rest of the cards</span></a></li>
+</ol>
+</details>
+</nav></aside>
+<main class="gg-main" id="main">
+<nav class="gg-crumbs" aria-label="Breadcrumb"><a href="../index.html">Guide</a><span class="gg-sep">/</span><a href="../hooks/index.html">Async hooks</a><span class="gg-sep">/</span><span aria-current="page">Messaging</span></nav>
+<div class="wrap" id="top">
+<section class="c gg-hookpage"><h1 class="gg-h1">Messaging hooks</h1>
+<p class="gg-note">Part of <a href="index.html">Async hooks</a>, every async pair. Open any row to see what it talks to, its cache key, what it refreshes, where it's used, and the real code of both halves.</p>
+<div class="cat-ctrl" role="search">
+      <label class="cat-search"><span class="sr">Search hooks</span><input type="search" id="cat-q" placeholder="Search by name, table, route or key…" autocomplete="off"></label>
+      <div class="cat-filters">
+      <div class="btns" role="group" aria-label="Kind">
+        <button class="btn on" type="button" data-kind="all">All</button>
+        <button class="btn" type="button" data-kind="query">Queries</button>
+        <button class="btn" type="button" data-kind="mutation">Mutations</button>
+      </div>
+      <div class="btns" role="group" aria-label="Talks to">
+        <button class="btn on" type="button" data-via="all">Anything</button>
+        <button class="btn" type="button" data-via="direct">Supabase directly</button>
+        <button class="btn" type="button" data-via="route">Server route</button>
+        <button class="btn" type="button" data-via="storage">Storage</button>
+        <button class="btn" type="button" data-via="edge">Edge Function</button>
+      </div>
+      <div class="btns" role="group" aria-label="Other filters">
+        <button class="btn" type="button" data-flag="used" aria-pressed="false">Hide unused</button>
+        <button class="btn" type="button" data-flag="bw" aria-pressed="false">Only browser writes</button>
+        <button class="btn ghost" type="button" id="cat-open">Expand all shown</button>
+      </div>
+      </div>
+      <p class="cat-count" id="cat-count" aria-live="polite"></p>
+    </div>
+<div class="cat-group" data-g="messaging"><h4 class="cat-h">Messaging <span class="muted">10</span></h4><p class="muted cat-gi">Host and inspector conversations, plus the email queue.</p>
+<details class="hk" id="hook-useMessages" data-kind="query" data-via="direct" data-unused="1" data-bw="0" data-s="usemessages list all messages to or from a user. api-clientside/messaging/messages.ts [&quot;messages&quot;, userid] messages table select">
+<summary><span class="hk-top"><code class="hk-name">useMessages</code><span class="pill p-fetch">query</span><span class="pill p-unused">not used yet</span></span><span class="hk-desc">List all messages to or from a user.</span><span class="hk-via"><span class="vchip v-direct" title="table">messages · read</span></span></summary>
+<div class="hk-body"><dl class="hk-dl"><dt>File</dt><dd><code>api-clientside/messaging/messages.ts</code></dd><dt>The two halves</dt><dd><code>fetchMessages()</code> wrapped by <code>useMessages</code></dd><dt>Cache key</dt><dd><code>[&quot;messages&quot;, userID]</code></dd><dt>Used in</dt><dd>Nothing imports it yet.</dd></dl>
+<div class="code cat-code"><div class="file">api-clientside/messaging/messages.ts</div>
+<div class="cl"><span class="mk0"></span><span class="no">11</span><span class="tx"><span class="t-k">async</span> <span class="t-k">function</span> fetchMessages(userID: string): Promise&lt;Message[]&gt; {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">12</span><span class="tx">  <span class="t-k">const</span> { data, error } = <span class="t-k">await</span> supabase</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">13</span><span class="tx">    <span class="t-m">.from</span>(<span class="t-s">&quot;messages&quot;</span>)</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">14</span><span class="tx">    <span class="t-m">.select</span>(<span class="t-s">&quot;*,profiles!messages_sender_fkey(first_name, last_name)&quot;</span>)</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">15</span><span class="tx">    <span class="t-m">.eq</span>(<span class="t-s">&quot;recipient&quot;</span>, userID)</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">16</span><span class="tx">    <span class="t-m">.order</span>(<span class="t-s">&quot;created_at&quot;</span>, { ascending: false });</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">17</span><span class="tx"> </span></div>
+<div class="cl"><span class="mk0"></span><span class="no">18</span><span class="tx">  <span class="t-k">if</span> (error) {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">19</span><span class="tx">    <span class="t-k">throw</span> <span class="t-k">new</span> Error(error.message);</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">20</span><span class="tx">  }</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">21</span><span class="tx"> </span></div>
+<div class="cl"><span class="mk0"></span><span class="no">22</span><span class="tx">  <span class="t-k">return</span> data as Message[];</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">23</span><span class="tx">}</span></div>
+<div class="gap">⋮</div>
+<div class="cl"><span class="mk0"></span><span class="no">25</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> useMessages(userID: string) {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">26</span><span class="tx">  <span class="t-k">return</span> <span class="t-m">useQuery</span>&lt;Message[], Error&gt;({</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">27</span><span class="tx">    queryKey: [<span class="t-s">&quot;messages&quot;</span>, userID],</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">28</span><span class="tx">    queryFn: () =&gt; fetchMessages(userID),</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">29</span><span class="tx">  });</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">30</span><span class="tx">}</span></div></div>
+</div></details>
+<details class="hk" id="hook-useSendMessage" data-kind="mutation" data-via="direct" data-unused="0" data-bw="1" data-s="usesendmessage send a message in a thread, straight from the browser. api-clientside/messaging/messages.ts  messages table insert">
+<summary><span class="hk-top"><code class="hk-name">useSendMessage</code><span class="pill p-stale">mutation</span><span class="pill p-bw">browser write</span></span><span class="hk-desc">Send a message in a thread, straight from the browser.</span><span class="hk-via"><span class="vchip v-direct" title="table">messages · insert</span></span></summary>
+<div class="hk-body"><dl class="hk-dl"><dt>File</dt><dd><code>api-clientside/messaging/messages.ts</code></dd><dt>The two halves</dt><dd><code>sendMessage()</code> wrapped by <code>useSendMessage</code></dd><dt>Cache key</dt><dd>None. Mutations aren't cached.</dd><dt>Refreshes after</dt><dd>Nothing inside the hook. Where a refresh is needed, the component calling it does it.</dd><dt>Used in</dt><dd><code>components/messaging/Inbox/EmailReplyForm.tsx</code></dd><dt class="gg-add">Explained in</dt><dd class="gg-add"><a href="../flows/messages.html">Starting a thread and sending messages: Starting a thread and sending messages</a></dd></dl>
+<div class="code cat-code"><div class="file">api-clientside/messaging/messages.ts</div>
+<div class="cl"><span class="mk0"></span><span class="no">32</span><span class="tx"><span class="t-k">async</span> <span class="t-k">function</span> sendMessage({</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">33</span><span class="tx">  recipient,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">34</span><span class="tx">  sender,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">35</span><span class="tx">  content,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">36</span><span class="tx">  thread_id,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">37</span><span class="tx">}: SendMessageArgs): Promise&lt;void&gt; {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">38</span><span class="tx">  <span class="t-k">const</span> { error } = <span class="t-k">await</span> supabase<span class="t-m">.from</span>(<span class="t-s">&quot;messages&quot;</span>)<span class="t-m">.insert</span>({</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">39</span><span class="tx">    recipient,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">40</span><span class="tx">    sender,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">41</span><span class="tx">    content,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">42</span><span class="tx">    thread_id,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">43</span><span class="tx">    is_read: false,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">44</span><span class="tx">  });</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">45</span><span class="tx"> </span></div>
+<div class="cl"><span class="mk0"></span><span class="no">46</span><span class="tx">  <span class="t-k">if</span> (error) {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">47</span><span class="tx">    <span class="t-k">throw</span> <span class="t-k">new</span> Error(error.message);</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">48</span><span class="tx">  }</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">49</span><span class="tx">}</span></div>
+<div class="gap">⋮</div>
+<div class="cl"><span class="mk0"></span><span class="no">51</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> useSendMessage() {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">52</span><span class="tx">  <span class="t-k">return</span> <span class="t-m">useMutation</span>({</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">53</span><span class="tx">    mutationFn: sendMessage,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">54</span><span class="tx">  });</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">55</span><span class="tx">}</span></div></div>
+</div></details>
+<details class="hk" id="hook-useMarkMessageAsRead" data-kind="mutation" data-via="direct" data-unused="0" data-bw="1" data-s="usemarkmessageasread mark a thread&#x27;s messages to me as read. api-clientside/messaging/messages.ts  messages table update">
+<summary><span class="hk-top"><code class="hk-name">useMarkMessageAsRead</code><span class="pill p-stale">mutation</span><span class="pill p-bw">browser write</span></span><span class="hk-desc">Mark a thread&#x27;s messages to me as read.</span><span class="hk-via"><span class="vchip v-direct" title="table">messages · update</span></span></summary>
+<div class="hk-body"><dl class="hk-dl"><dt>File</dt><dd><code>api-clientside/messaging/messages.ts</code></dd><dt>The two halves</dt><dd><code>markMessageAsRead()</code> wrapped by <code>useMarkMessageAsRead</code></dd><dt>Cache key</dt><dd>None. Mutations aren't cached.</dd><dt>Refreshes after</dt><dd>Nothing inside the hook. Where a refresh is needed, the component calling it does it.</dd><dt>Used in</dt><dd><code>components/messaging/Inbox/EmailDialogBox.tsx</code></dd><dt class="gg-add">Explained in</dt><dd class="gg-add"><a href="../flows/messages.html">Starting a thread and sending messages: Starting a thread and sending messages</a></dd></dl>
+<div class="code cat-code"><div class="file">api-clientside/messaging/messages.ts</div>
+<div class="cl"><span class="mk0"></span><span class="no">57</span><span class="tx"><span class="t-k">async</span> <span class="t-k">function</span> markMessageAsRead({</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">58</span><span class="tx">  userId,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">59</span><span class="tx">  threadId,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">60</span><span class="tx">}: MarkMessageAsReadArgs): Promise&lt;void&gt; {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">61</span><span class="tx">  <span class="t-k">const</span> { error } = <span class="t-k">await</span> supabase</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">62</span><span class="tx">    <span class="t-m">.from</span>(<span class="t-s">&quot;messages&quot;</span>)</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">63</span><span class="tx">    <span class="t-m">.update</span>({ is_read: true })</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">64</span><span class="tx">    <span class="t-m">.eq</span>(<span class="t-s">&quot;recipient&quot;</span>, userId)</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">65</span><span class="tx">    <span class="t-m">.eq</span>(<span class="t-s">&quot;thread_id&quot;</span>, threadId);</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">66</span><span class="tx"> </span></div>
+<div class="cl"><span class="mk0"></span><span class="no">67</span><span class="tx">  <span class="t-k">if</span> (error) {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">68</span><span class="tx">    <span class="t-k">throw</span> <span class="t-k">new</span> Error(error.message);</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">69</span><span class="tx">  }</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">70</span><span class="tx">}</span></div>
+<div class="gap">⋮</div>
+<div class="cl"><span class="mk0"></span><span class="no">72</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> useMarkMessageAsRead() {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">73</span><span class="tx">  <span class="t-k">return</span> <span class="t-m">useMutation</span>({</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">74</span><span class="tx">    mutationFn: markMessageAsRead,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">75</span><span class="tx">  });</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">76</span><span class="tx">}</span></div></div>
+</div></details>
+<details class="hk" id="hook-useAddScheduledEmail" data-kind="mutation" data-via="direct" data-unused="1" data-bw="1" data-s="useaddscheduledemail insert an email into the send queue from the browser. api-clientside/messaging/sendscheduledemail.ts  scheduled_emails table insert">
+<summary><span class="hk-top"><code class="hk-name">useAddScheduledEmail</code><span class="pill p-stale">mutation</span><span class="pill p-unused">not used yet</span><span class="pill p-bw">browser write</span></span><span class="hk-desc">Insert an email into the send queue from the browser.</span><span class="hk-via"><span class="vchip v-direct" title="table">scheduled_emails · insert</span></span></summary>
+<div class="hk-body"><dl class="hk-dl"><dt>File</dt><dd><code>api-clientside/messaging/sendScheduledEmail.ts</code></dd><dt>The two halves</dt><dd><code>addScheduledEmail()</code> wrapped by <code>useAddScheduledEmail</code></dd><dt>Cache key</dt><dd>None. Mutations aren't cached.</dd><dt>Refreshes after</dt><dd>Nothing inside the hook. Where a refresh is needed, the component calling it does it.</dd><dt>Used in</dt><dd>Nothing imports it yet.</dd></dl>
+<div class="code cat-code"><div class="file">api-clientside/messaging/sendScheduledEmail.ts</div>
+<div class="cl"><span class="mk0"></span><span class="no">5</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> addScheduledEmail(email: ScheduledEmail) {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">6</span><span class="tx">  <span class="t-k">const</span> { data, error } = <span class="t-k">await</span> supabase</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">7</span><span class="tx">    <span class="t-m">.from</span>(<span class="t-s">&quot;scheduled_emails&quot;</span>)</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">8</span><span class="tx">    <span class="t-m">.insert</span>([email])</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">9</span><span class="tx">    <span class="t-m">.select</span>();</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">10</span><span class="tx"> </span></div>
+<div class="cl"><span class="mk0"></span><span class="no">11</span><span class="tx">  <span class="t-k">if</span> (error) <span class="t-k">throw</span> error;</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">12</span><span class="tx">  <span class="t-k">return</span> data;</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">13</span><span class="tx">}</span></div>
+<div class="gap">⋮</div>
+<div class="cl"><span class="mk0"></span><span class="no">17</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> useAddScheduledEmail() {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">18</span><span class="tx">  <span class="t-k">return</span> <span class="t-m">useMutation</span>&lt;any[], Error, ScheduledEmail&gt;({</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">19</span><span class="tx">    mutationFn: addScheduledEmail,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">20</span><span class="tx">  });</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">21</span><span class="tx">}</span></div></div>
+</div></details>
+<details class="hk" id="hook-useThreadsWithMessages" data-kind="query" data-via="direct" data-unused="1" data-bw="0" data-s="usethreadswithmessages list a user&#x27;s threads with their messages. api-clientside/messaging/threads.ts [&quot;threads&quot;, userid] threads table select">
+<summary><span class="hk-top"><code class="hk-name">useThreadsWithMessages</code><span class="pill p-fetch">query</span><span class="pill p-unused">not used yet</span></span><span class="hk-desc">List a user&#x27;s threads with their messages.</span><span class="hk-via"><span class="vchip v-direct" title="table">threads · read</span></span></summary>
+<div class="hk-body"><dl class="hk-dl"><dt>File</dt><dd><code>api-clientside/messaging/threads.ts</code></dd><dt>The two halves</dt><dd><code>fetchThreadsWithMessages()</code> wrapped by <code>useThreadsWithMessages</code></dd><dt>Cache key</dt><dd><code>[&quot;threads&quot;, userID]</code></dd><dt>Used in</dt><dd>Nothing imports it yet.</dd><dt>Note</dt><dd>Uses the same key as <b>useThreadsWithReadStatus</b> (<code>["threads", userID]</code>) but returns a different shape. Because this one isn't used anywhere yet, nothing breaks. If both were on screen at once they would overwrite each other's cache entry.</dd></dl>
+<div class="code cat-code"><div class="file">api-clientside/messaging/threads.ts</div>
+<div class="cl"><span class="mk0"></span><span class="no">11</span><span class="tx"><span class="t-k">async</span> <span class="t-k">function</span> fetchThreadsWithMessages(</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">12</span><span class="tx">  userID: string</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">13</span><span class="tx">): Promise&lt;ThreadWithMessages[]&gt; {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">14</span><span class="tx">  <span class="t-k">const</span> { data, error } = <span class="t-k">await</span> supabase</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">15</span><span class="tx">    <span class="t-m">.from</span>(<span class="t-s">&quot;threads&quot;</span>)</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">16</span><span class="tx">    <span class="t-m">.select</span>(</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">17</span><span class="tx">      <span class="t-s">&quot;*,sender:sender(id, first_name, last_name, use_profile_photo), recipient:recipient(id, first_name, last_name, use_profile_photo), messages(*, profiles1!messages_sender_fkey(first_name, last_name), profiles2!messages_recipient_fkey(first_name, last_name), properties(address))&quot;</span></span></div>
+<div class="cl"><span class="mk0"></span><span class="no">18</span><span class="tx">    ) <span class="t-c">//probably need to fix this query</span></span></div>
+<div class="cl"><span class="mk0"></span><span class="no">19</span><span class="tx">    .or(<span class="t-s">`sender.eq.${userID},recipient.eq.${userID}`</span>)</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">20</span><span class="tx">    <span class="t-m">.order</span>(<span class="t-s">&quot;created_at&quot;</span>, { ascending: false });</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">21</span><span class="tx"> </span></div>
+<div class="cl"><span class="mk0"></span><span class="no">22</span><span class="tx">  <span class="t-k">if</span> (error) {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">23</span><span class="tx">    <span class="t-k">throw</span> <span class="t-k">new</span> Error(error.message);</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">24</span><span class="tx">  }</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">25</span><span class="tx"> </span></div>
+<div class="cl"><span class="mk0"></span><span class="no">26</span><span class="tx">  <span class="t-k">return</span> data as ThreadWithMessages[];</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">27</span><span class="tx">}</span></div>
+<div class="gap">⋮</div>
+<div class="cl"><span class="mk0"></span><span class="no">29</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> useThreadsWithMessages(userID: string) {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">30</span><span class="tx">  <span class="t-k">return</span> <span class="t-m">useQuery</span>&lt;ThreadWithMessages[], Error&gt;({</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">31</span><span class="tx">    queryKey: [<span class="t-s">&quot;threads&quot;</span>, userID],</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">32</span><span class="tx">    queryFn: () =&gt; fetchThreadsWithMessages(userID),</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">33</span><span class="tx">  });</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">34</span><span class="tx">}</span></div></div>
+</div></details>
+<details class="hk" id="hook-useThreadsWithReadStatus" data-kind="query" data-via="direct" data-unused="0" data-bw="0" data-s="usethreadswithreadstatus list a user&#x27;s threads with unread counts for the inbox. re-checks every 30 seconds. api-clientside/messaging/threads.ts [&quot;threads&quot;, userid] threads table select messages table select">
+<summary><span class="hk-top"><code class="hk-name">useThreadsWithReadStatus</code><span class="pill p-fetch">query</span></span><span class="hk-desc">List a user&#x27;s threads with unread counts for the inbox. Re-checks every 30 seconds.</span><span class="hk-via"><span class="vchip v-direct" title="table">threads · read</span><span class="vchip v-direct" title="table">messages · read</span></span></summary>
+<div class="hk-body"><dl class="hk-dl"><dt>File</dt><dd><code>api-clientside/messaging/threads.ts</code></dd><dt>The two halves</dt><dd><code>fetchThreadsWithReadStatus()</code> wrapped by <code>useThreadsWithReadStatus</code></dd><dt>Cache key</dt><dd><code>[&quot;threads&quot;, userID]</code></dd><dt>Options</dt><dd><code>refetchInterval: 30000</code></dd><dt>Used in</dt><dd><code>components/messaging/Inbox/Inbox.tsx</code></dd><dt>Note</dt><dd>Shares its key with the unused <b>useThreadsWithMessages</b>. See the note on that hook.</dd></dl>
+<div class="code cat-code"><div class="file">api-clientside/messaging/threads.ts</div>
+<div class="cl"><span class="mk0"></span><span class="no">36</span><span class="tx"><span class="t-k">async</span> <span class="t-k">function</span> fetchThreadsWithReadStatus(</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">37</span><span class="tx">  userID: string</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">38</span><span class="tx">): Promise&lt;ThreadWithReadStatus[]&gt; {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">39</span><span class="tx">  <span class="t-k">const</span> { data, error } = <span class="t-k">await</span> supabase</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">40</span><span class="tx">    <span class="t-m">.from</span>(<span class="t-s">&quot;threads&quot;</span>)</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">41</span><span class="tx">    <span class="t-m">.select</span>(</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">42</span><span class="tx">      <span class="t-s">&quot;*, sender:sender(id, first_name, last_name, use_profile_photo), recipient:recipient(id, first_name, last_name, use_profile_photo), properties(address)&quot;</span></span></div>
+<div class="cl"><span class="mk0"></span><span class="no">43</span><span class="tx">    )</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">44</span><span class="tx">    .or(<span class="t-s">`sender.eq.${userID},recipient.eq.${userID}`</span>)</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">45</span><span class="tx">    <span class="t-m">.order</span>(<span class="t-s">&quot;created_at&quot;</span>, { ascending: false });</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">46</span><span class="tx"> </span></div>
+<div class="cl"><span class="mk0"></span><span class="no">47</span><span class="tx">  <span class="t-k">if</span> (error) {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">48</span><span class="tx">    <span class="t-k">throw</span> <span class="t-k">new</span> Error(error.message);</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">49</span><span class="tx">  }</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">50</span><span class="tx"> </span></div>
+<div class="cl"><span class="mk0"></span><span class="no">51</span><span class="tx">  <span class="t-c">// Add read status to each thread based on the messages</span></span></div>
+<div class="cl"><span class="mk0"></span><span class="no">52</span><span class="tx">  <span class="t-k">const</span> threadsWithReadStatus = <span class="t-k">await</span> Promise.all(</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">53</span><span class="tx">    (data || []).map(<span class="t-k">async</span> (thread: ThreadWithProfiles) =&gt; {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">54</span><span class="tx">      <span class="t-k">const</span> is_read = !(<span class="t-k">await</span> hasUnreadMessages(userID, thread.id));</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">55</span><span class="tx">      <span class="t-k">return</span> { ...thread, is_read };</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">56</span><span class="tx">    })</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">57</span><span class="tx">  );</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">58</span><span class="tx">  <span class="t-k">return</span> threadsWithReadStatus as ThreadWithReadStatus[];</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">59</span><span class="tx">}</span></div>
+<div class="gap">⋮</div>
+<div class="cl"><span class="mk0"></span><span class="no">61</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> useThreadsWithReadStatus(userID: string) {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">62</span><span class="tx">  <span class="t-k">return</span> <span class="t-m">useQuery</span>&lt;ThreadWithReadStatus[], Error&gt;({</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">63</span><span class="tx">    queryKey: [<span class="t-s">&quot;threads&quot;</span>, userID],</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">64</span><span class="tx">    queryFn: () =&gt; fetchThreadsWithReadStatus(userID),</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">65</span><span class="tx">    refetchInterval: <span class="t-n">30000</span>, <span class="t-c">// Refetch every 30 seconds</span></span></div>
+<div class="cl"><span class="mk0"></span><span class="no">66</span><span class="tx">  });</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">67</span><span class="tx">}</span></div></div>
+</div></details>
+<details class="hk" id="hook-useMessagesForThread" data-kind="query" data-via="direct" data-unused="0" data-bw="0" data-s="usemessagesforthread load the messages in one thread. re-checks every 30 seconds. api-clientside/messaging/threads.ts [&quot;messages&quot;, threadid] messages table select">
+<summary><span class="hk-top"><code class="hk-name">useMessagesForThread</code><span class="pill p-fetch">query</span></span><span class="hk-desc">Load the messages in one thread. Re-checks every 30 seconds.</span><span class="hk-via"><span class="vchip v-direct" title="table">messages · read</span></span></summary>
+<div class="hk-body"><dl class="hk-dl"><dt>File</dt><dd><code>api-clientside/messaging/threads.ts</code></dd><dt>The two halves</dt><dd><code>fetchMessagesForThread()</code> wrapped by <code>useMessagesForThread</code></dd><dt>Cache key</dt><dd><code>[&quot;messages&quot;, threadID]</code></dd><dt>Options</dt><dd><code>refetchInterval: 30000</code></dd><dt>Used in</dt><dd><code>components/messaging/Inbox/EmailDialogBox.tsx</code></dd></dl>
+<div class="code cat-code"><div class="file">api-clientside/messaging/threads.ts</div>
+<div class="cl"><span class="mk0"></span><span class="no">69</span><span class="tx"><span class="t-k">async</span> <span class="t-k">function</span> fetchMessagesForThread(threadID: string): Promise&lt;Message[]&gt; {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">70</span><span class="tx">  <span class="t-k">const</span> { data, error } = <span class="t-k">await</span> supabase</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">71</span><span class="tx">    <span class="t-m">.from</span>(<span class="t-s">&quot;messages&quot;</span>)</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">72</span><span class="tx">    <span class="t-m">.select</span>(<span class="t-s">&quot;*, profiles!messages_sender_fkey(first_name, last_name)&quot;</span>)</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">73</span><span class="tx">    <span class="t-m">.eq</span>(<span class="t-s">&quot;thread_id&quot;</span>, threadID)</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">74</span><span class="tx">    <span class="t-m">.order</span>(<span class="t-s">&quot;created_at&quot;</span>, { ascending: true });</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">75</span><span class="tx"> </span></div>
+<div class="cl"><span class="mk0"></span><span class="no">76</span><span class="tx">  <span class="t-k">if</span> (error) {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">77</span><span class="tx">    <span class="t-k">throw</span> <span class="t-k">new</span> Error(error.message);</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">78</span><span class="tx">  }</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">79</span><span class="tx"> </span></div>
+<div class="cl"><span class="mk0"></span><span class="no">80</span><span class="tx">  <span class="t-k">return</span> data as Message[];</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">81</span><span class="tx">}</span></div>
+<div class="gap">⋮</div>
+<div class="cl"><span class="mk0"></span><span class="no">83</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> useMessagesForThread(threadID: string) {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">84</span><span class="tx">  <span class="t-k">return</span> <span class="t-m">useQuery</span>&lt;Message[], Error&gt;({</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">85</span><span class="tx">    queryKey: [<span class="t-s">&quot;messages&quot;</span>, threadID],</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">86</span><span class="tx">    queryFn: () =&gt; fetchMessagesForThread(threadID),</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">87</span><span class="tx">    refetchInterval: <span class="t-n">30000</span>, <span class="t-c">// Refetch every 30 seconds</span></span></div>
+<div class="cl"><span class="mk0"></span><span class="no">88</span><span class="tx">  });</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">89</span><span class="tx">}</span></div></div>
+</div></details>
+<details class="hk" id="hook-useHasUnreadMessages" data-kind="query" data-via="direct" data-unused="1" data-bw="0" data-s="usehasunreadmessages does this thread have unread messages for me? api-clientside/messaging/threads.ts [&quot;unreadmessages&quot;, userid, threadid] messages table select">
+<summary><span class="hk-top"><code class="hk-name">useHasUnreadMessages</code><span class="pill p-fetch">query</span><span class="pill p-unused">not used yet</span></span><span class="hk-desc">Does this thread have unread messages for me?</span><span class="hk-via"><span class="vchip v-direct" title="table">messages · read</span></span></summary>
+<div class="hk-body"><dl class="hk-dl"><dt>File</dt><dd><code>api-clientside/messaging/threads.ts</code></dd><dt>The two halves</dt><dd><code>hasUnreadMessages()</code> wrapped by <code>useHasUnreadMessages</code></dd><dt>Cache key</dt><dd><code>[&quot;unreadMessages&quot;, userID, threadID]</code></dd><dt>Used in</dt><dd>Nothing imports it yet.</dd></dl>
+<div class="code cat-code"><div class="file">api-clientside/messaging/threads.ts</div>
+<div class="cl"><span class="mk0"></span><span class="no">91</span><span class="tx"><span class="t-k">async</span> <span class="t-k">function</span> hasUnreadMessages(</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">92</span><span class="tx">  userID: string,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">93</span><span class="tx">  threadID: number | string</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">94</span><span class="tx">): Promise&lt;boolean&gt; {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">95</span><span class="tx">  <span class="t-c">// Check if there are any unread messages for the user in the specified thread</span></span></div>
+<div class="cl"><span class="mk0"></span><span class="no">96</span><span class="tx">  <span class="t-k">const</span> { data, error } = <span class="t-k">await</span> supabase</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">97</span><span class="tx">    <span class="t-m">.from</span>(<span class="t-s">&quot;messages&quot;</span>)</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">98</span><span class="tx">    <span class="t-m">.select</span>(<span class="t-s">&quot;id&quot;</span>)</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">99</span><span class="tx">    <span class="t-m">.eq</span>(<span class="t-s">&quot;recipient&quot;</span>, userID)</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">100</span><span class="tx">    <span class="t-m">.eq</span>(<span class="t-s">&quot;thread_id&quot;</span>, threadID)</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">101</span><span class="tx">    <span class="t-m">.eq</span>(<span class="t-s">&quot;is_read&quot;</span>, false);</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">102</span><span class="tx"> </span></div>
+<div class="cl"><span class="mk0"></span><span class="no">103</span><span class="tx">  <span class="t-k">if</span> (error) {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">104</span><span class="tx">    <span class="t-k">throw</span> <span class="t-k">new</span> Error(error.message);</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">105</span><span class="tx">  }</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">106</span><span class="tx">  <span class="t-c">// If data is not empty, it means there are unread messages</span></span></div>
+<div class="cl"><span class="mk0"></span><span class="no">107</span><span class="tx">  <span class="t-k">return</span> data?.length &gt; <span class="t-n">0</span>;</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">108</span><span class="tx">}</span></div>
+<div class="gap">⋮</div>
+<div class="cl"><span class="mk0"></span><span class="no">110</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> useHasUnreadMessages(userID: string, threadID: number) {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">111</span><span class="tx">  <span class="t-k">return</span> <span class="t-m">useQuery</span>&lt;boolean, Error&gt;({</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">112</span><span class="tx">    queryKey: [<span class="t-s">&quot;unreadMessages&quot;</span>, userID, threadID],</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">113</span><span class="tx">    queryFn: () =&gt; hasUnreadMessages(userID, threadID),</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">114</span><span class="tx">  });</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">115</span><span class="tx">}</span></div></div>
+</div></details>
+<details class="hk" id="hook-useCreateThread" data-kind="mutation" data-via="direct" data-unused="0" data-bw="1" data-s="usecreatethread find or start a conversation between two people about a property. api-clientside/messaging/threads.ts  threads table insert threads table select messages table select">
+<summary><span class="hk-top"><code class="hk-name">useCreateThread</code><span class="pill p-stale">mutation</span><span class="pill p-bw">browser write</span></span><span class="hk-desc">Find or start a conversation between two people about a property.</span><span class="hk-via"><span class="vchip v-direct" title="table">threads · insert</span><span class="vchip v-direct" title="table">threads · read</span><span class="vchip v-direct" title="table">messages · read</span></span></summary>
+<div class="hk-body"><dl class="hk-dl"><dt>File</dt><dd><code>api-clientside/messaging/threads.ts</code></dd><dt>The two halves</dt><dd><code>createThread()</code> wrapped by <code>useCreateThread</code></dd><dt>Cache key</dt><dd>None. Mutations aren't cached.</dd><dt>Refreshes after</dt><dd>Nothing inside the hook. Where a refresh is needed, the component calling it does it.</dd><dt>Used in</dt><dd><code>app/host-portal/_components/PropertiesDisplay/InspectionInfoDialog.tsx</code><br><code>app/inspector-portal/my-inspections/_components/MyInspectionsContent.tsx</code></dd><dt class="gg-add">Explained in</dt><dd class="gg-add"><a href="../flows/messages.html">Starting a thread and sending messages: Starting a thread and sending messages</a></dd></dl>
+<div class="code cat-code"><div class="file">api-clientside/messaging/threads.ts</div>
+<div class="cl"><span class="mk0"></span><span class="no">145</span><span class="tx"><span class="t-k">async</span> <span class="t-k">function</span> createThread(</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">146</span><span class="tx">  subject: string,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">147</span><span class="tx">  sender: string,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">148</span><span class="tx">  recipient: string,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">149</span><span class="tx">  property_id?: string | null</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">150</span><span class="tx">): Promise&lt;ThreadWithReadStatus&gt; {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">151</span><span class="tx">  <span class="t-c">// Check for an existing thread first</span></span></div>
+<div class="cl"><span class="mk0"></span><span class="no">152</span><span class="tx">  <span class="t-k">const</span> existingThreadId = <span class="t-k">await</span> getExistingThread(</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">153</span><span class="tx">    sender,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">154</span><span class="tx">    recipient,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">155</span><span class="tx">    subject,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">156</span><span class="tx">    property_id</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">157</span><span class="tx">  );</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">158</span><span class="tx"> </span></div>
+<div class="cl"><span class="mk0"></span><span class="no">159</span><span class="tx">  <span class="t-c">// If an existing thread is found, fetch it with read status</span></span></div>
+<div class="cl"><span class="mk0"></span><span class="no">160</span><span class="tx">  <span class="t-k">if</span> (existingThreadId) {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">161</span><span class="tx">    <span class="t-k">return</span> fetchThreadWithReadStatus(sender, existingThreadId);</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">162</span><span class="tx">  }</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">163</span><span class="tx"> </span></div>
+<div class="cl"><span class="mk0"></span><span class="no">164</span><span class="tx">  <span class="t-c">// If no existing thread, create a new one</span></span></div>
+<div class="cl"><span class="mk0"></span><span class="no">165</span><span class="tx">  <span class="t-k">const</span> { data, error } = <span class="t-k">await</span> supabase</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">166</span><span class="tx">    <span class="t-m">.from</span>(<span class="t-s">&quot;threads&quot;</span>)</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">167</span><span class="tx">    <span class="t-m">.insert</span>([</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">168</span><span class="tx">      {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">169</span><span class="tx">        subject,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">170</span><span class="tx">        sender,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">171</span><span class="tx">        recipient,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">172</span><span class="tx">        property_id,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">173</span><span class="tx">      },</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">174</span><span class="tx">    ])</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">175</span><span class="tx">    <span class="t-m">.select</span>(<span class="t-s">&quot;id&quot;</span>)</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">176</span><span class="tx">    <span class="t-m">.single</span>();</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">177</span><span class="tx"> </span></div>
+<div class="cl"><span class="mk0"></span><span class="no">178</span><span class="tx">  <span class="t-k">if</span> (error) {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">179</span><span class="tx">    <span class="t-k">throw</span> <span class="t-k">new</span> Error(error.message);</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">180</span><span class="tx">  }</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">181</span><span class="tx">  <span class="t-c">// Fetch the newly created thread with read status</span></span></div>
+<div class="cl"><span class="mk0"></span><span class="no">182</span><span class="tx">  <span class="t-k">return</span> fetchThreadWithReadStatus(sender, data.id);</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">183</span><span class="tx">}</span></div>
+<div class="gap">⋮</div>
+<div class="cl"><span class="mk0"></span><span class="no">185</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> useCreateThread() {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">186</span><span class="tx">  <span class="t-k">return</span> <span class="t-m">useMutation</span>({</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">187</span><span class="tx">    mutationFn: ({</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">188</span><span class="tx">      subject,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">189</span><span class="tx">      sender,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">190</span><span class="tx">      recipient,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">191</span><span class="tx">      property_id,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">192</span><span class="tx">    }: {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">193</span><span class="tx">      subject: string;</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">194</span><span class="tx">      sender: string;</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">195</span><span class="tx">      recipient: string;</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">196</span><span class="tx">      property_id?: string | null;</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">197</span><span class="tx">    }) =&gt; createThread(subject, sender, recipient, property_id),</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">198</span><span class="tx">  });</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">199</span><span class="tx">}</span></div></div>
+</div></details>
+<details class="hk" id="hook-useThreadWithReadStatus" data-kind="query" data-via="direct" data-unused="1" data-bw="0" data-s="usethreadwithreadstatus load one thread with its unread count. api-clientside/messaging/threads.ts [&quot;threadwithreadstatus&quot;, userid, threadid] threads table select messages table select">
+<summary><span class="hk-top"><code class="hk-name">useThreadWithReadStatus</code><span class="pill p-fetch">query</span><span class="pill p-unused">not used yet</span></span><span class="hk-desc">Load one thread with its unread count.</span><span class="hk-via"><span class="vchip v-direct" title="table">threads · read</span><span class="vchip v-direct" title="table">messages · read</span></span></summary>
+<div class="hk-body"><dl class="hk-dl"><dt>File</dt><dd><code>api-clientside/messaging/threads.ts</code></dd><dt>The two halves</dt><dd><code>fetchThreadWithReadStatus()</code> wrapped by <code>useThreadWithReadStatus</code></dd><dt>Cache key</dt><dd><code>[&quot;threadWithReadStatus&quot;, userID, threadID]</code></dd><dt>Options</dt><dd><code>enabled: !!userID &amp;&amp; !!threadID</code>, <code>refetchInterval: 30000</code></dd><dt>Used in</dt><dd>Nothing imports it yet.</dd></dl>
+<div class="code cat-code"><div class="file">api-clientside/messaging/threads.ts</div>
+<div class="cl"><span class="mk0"></span><span class="no">201</span><span class="tx"><span class="t-k">async</span> <span class="t-k">function</span> fetchThreadWithReadStatus(</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">202</span><span class="tx">  userID: string,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">203</span><span class="tx">  threadID: number</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">204</span><span class="tx">): Promise&lt;ThreadWithReadStatus&gt; {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">205</span><span class="tx">  <span class="t-c">// Fetch the thread details along with sender and recipient profiles</span></span></div>
+<div class="cl"><span class="mk0"></span><span class="no">206</span><span class="tx">  <span class="t-c">// and check if there are any unread messages for the user in this thread.</span></span></div>
+<div class="cl"><span class="mk0"></span><span class="no">207</span><span class="tx">  <span class="t-k">const</span> { data, error } = <span class="t-k">await</span> supabase</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">208</span><span class="tx">    <span class="t-m">.from</span>(<span class="t-s">&quot;threads&quot;</span>)</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">209</span><span class="tx">    <span class="t-m">.select</span>(</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">210</span><span class="tx">      <span class="t-s">&quot;*, sender:sender(id, first_name, last_name, use_profile_photo), recipient:recipient(id, first_name, last_name, use_profile_photo), properties(address)&quot;</span></span></div>
+<div class="cl"><span class="mk0"></span><span class="no">211</span><span class="tx">    )</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">212</span><span class="tx">    <span class="t-m">.eq</span>(<span class="t-s">&quot;id&quot;</span>, threadID)</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">213</span><span class="tx">    <span class="t-m">.single</span>();</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">214</span><span class="tx"> </span></div>
+<div class="cl"><span class="mk0"></span><span class="no">215</span><span class="tx">  <span class="t-k">if</span> (error) {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">216</span><span class="tx">    <span class="t-k">throw</span> <span class="t-k">new</span> Error(error.message);</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">217</span><span class="tx">  }</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">218</span><span class="tx">  <span class="t-c">// Check if the thread has any unread messages for the user</span></span></div>
+<div class="cl"><span class="mk0"></span><span class="no">219</span><span class="tx">  <span class="t-k">const</span> is_read = !(<span class="t-k">await</span> hasUnreadMessages(userID, threadID));</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">220</span><span class="tx">  <span class="t-c">// Return the thread with read status</span></span></div>
+<div class="cl"><span class="mk0"></span><span class="no">221</span><span class="tx">  <span class="t-k">return</span> { ...data, is_read } as ThreadWithReadStatus;</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">222</span><span class="tx">}</span></div>
+<div class="gap">⋮</div>
+<div class="cl"><span class="mk0"></span><span class="no">224</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> useThreadWithReadStatus(userID: string, threadID: number) {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">225</span><span class="tx">  <span class="t-k">return</span> <span class="t-m">useQuery</span>&lt;ThreadWithReadStatus | null, Error&gt;({</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">226</span><span class="tx">    queryKey: [<span class="t-s">&quot;threadWithReadStatus&quot;</span>, userID, threadID],</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">227</span><span class="tx">    queryFn: () =&gt; fetchThreadWithReadStatus(userID, threadID),</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">228</span><span class="tx">    enabled: !!userID &amp;&amp; !!threadID,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">229</span><span class="tx">    refetchInterval: <span class="t-n">30000</span>,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">230</span><span class="tx">  });</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">231</span><span class="tx">}</span></div></div>
+</div></details>
+</div>
+<p class="muted" id="cat-empty" hidden>No hooks match. Try a shorter search or reset the filters.</p>
+<a class="top" href="#top">↑ Back to the top</a></section>
+</div>
+<div class="gg-rel"><h2 class="gg-rel-h">Everything in the same area</h2><div class="gg-chips"><a class="gg-chip gg-chip-area" href="../index.html#area-messaging-and-email">Messaging and email</a></div></div>
+<nav class="gg-pager" aria-label="Previous and next"><a class="gg-prev" href="../hooks/jobs.html"><small>Previous</small>Jobs hooks</a><a class="gg-next" href="../hooks/products.html"><small>Next</small>Products hooks</a></nav>
+</main>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/guide.js"></script>
+</body>
+</html>

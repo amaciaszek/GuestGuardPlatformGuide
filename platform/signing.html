@@ -1,0 +1,946 @@
+!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Signing an agreement · GuestGuard Portals and services</title>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/flows.css"><link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="gg-p-flows">
+<div class="gg-shell">
+
+<aside class="gg-side" id="gg-side">
+<div class="gg-brand"><a href="../index.html"><span class="gg-brand-name">GuestGuard</span><span class="gg-brand-sub">Platform guide</span></a><button class="gg-menu-btn" type="button" id="gg-menu-btn" aria-expanded="false" aria-controls="gg-tree">Menu</button></div>
+<div class="gg-search gg-search-side"><label class="gg-sr" for="gg-q-side">Search the guide</label><input type="search" id="gg-q-side" data-gg-search="gg-res-side" placeholder="Search  ( / )" autocomplete="off"><div class="gg-results gg-results-pop" id="gg-res-side" hidden></div></div>
+<nav class="gg-tree" id="gg-tree" aria-label="Guide">
+<a class="gg-home" href="../index.html">Start here</a>
+<details class="gg-sec"><summary><span>Concepts</span><span class="gg-cnt">18 topics</span></summary>
+<a class="gg-ov" href="../concepts/index.html">Overview</a>
+<a class="gg-gl" href="../concepts/tanstack.html">TanStack</a>
+<ol>
+<li><a class="" href="../concepts/tanstack.html#where"><span>Where TanStack sits</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#sim"><span>Try the cache</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#pattern"><span>The use… hook pattern</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#card"><span>Host property card: &quot;Next inspection&quot;</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#types"><span>Job types and joins</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/access.html">Access</a>
+<ol>
+<li><a class="" href="../concepts/access.html#keys"><span>Keys and row-level security</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/stripe.html">Stripe</a>
+<ol>
+<li><a class="" href="../concepts/stripe.html#modes"><span>Test mode and live mode</span></a></li>
+<li><a class="" href="../concepts/stripe.html#prices"><span>Products, prices and discounts</span></a></li>
+<li><a class="" href="../concepts/stripe.html#money"><span>How money moves (Stripe Connect)</span></a></li>
+<li><a class="" href="../concepts/stripe.html#webhook"><span>The payment webhook, step by step</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/host-tasks.html">Host tasks</a>
+<ol>
+<li><a class="" href="../concepts/host-tasks.html#tasks"><span>A host task&#x27;s life</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-tanstack.html">Around TanStack</a>
+<ol>
+<li><a class="" href="../concepts/around-tanstack.html#auth"><span>Where user.id and the login token come from</span></a></li>
+<li><a class="" href="../concepts/around-tanstack.html#refresh"><span>What refreshes what</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-stripe.html">Around Stripe</a>
+<ol>
+<li><a class="" href="../concepts/around-stripe.html#connect"><span>How a company sets up payouts</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#holds"><span>Payout holds and issue reports</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#practice"><span>Jobs that skip payment</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/shared.html">Shared by both</a>
+<ol>
+<li><a class="" href="../concepts/shared.html#callers"><span>How outside callers prove who they are</span></a></li>
+<li><a class="" href="../concepts/shared.html#env"><span>The settings these pieces need</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Supabase flows</span><span class="gg-cnt">27 pages</span></summary>
+<a class="gg-ov" href="../flows/index.html">Overview</a>
+<a class="gg-gl" href="../flows/index.html#g-jobs">Jobs</a>
+<ol>
+<li><a class="" href="../flows/schedule.html"><span>Host schedules an inspection</span></a></li>
+<li><a class="" href="../flows/company.html"><span>How a job gets a company</span></a></li>
+<li><a class="" href="../flows/assign.html"><span>Manager assigns a job to an inspector</span></a></li>
+<li><a class="" href="../flows/accept.html"><span>Inspector accepts a job</span></a></li>
+<li><a class="" href="../flows/read.html"><span>Reading an inspector&#x27;s jobs</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-pay">Payments</a>
+<ol>
+<li><a class="" href="../flows/checkout.html"><span>Host pays for an inspection</span></a></li>
+<li><a class="" href="../flows/webhook.html"><span>Stripe confirms the payment</span></a></li>
+<li><a class="" href="../flows/payout.html"><span>Company gets paid out</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-promo">Promo codes</a>
+<ol>
+<li><a class="" href="../flows/promovalidate.html"><span>Host checks a promo code</span></a></li>
+<li><a class="" href="../flows/promocreate.html"><span>Admin creates a promo code</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-profiles">Profiles and sign-up</a>
+<ol>
+<li><a class="" href="../flows/signup.html"><span>New user signs up and gets a profile</span></a></li><li><a class="" href="../flows/signin.html"><span>Logging in, email confirmation and password reset</span></a></li>
+<li><a class="" href="../flows/finalize.html"><span>User confirms their name during onboarding</span></a></li>
+<li><a class="" href="../flows/profile.html"><span>Loading a user&#x27;s profile</span></a></li>
+<li><a class="" href="../flows/favorite.html"><span>Guest favorites a property</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-props">Properties</a>
+<ol>
+<li><a class="" href="../flows/addprop.html"><span>Host adds a property</span></a></li>
+<li><a class="" href="../flows/editprop.html"><span>Host edits a property</span></a></li>
+<li><a class="" href="../flows/visibility.html"><span>Host shows or hides a property</span></a></li>
+<li><a class="" href="../flows/search.html"><span>Guest portal property search</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-companies">Companies</a>
+<ol>
+<li><a class="" href="../flows/createco.html"><span>Inspector creates a company</span></a></li>
+<li><a class="" href="../flows/joinco.html"><span>Inspector asks to join a company</span></a></li>
+<li><a class="" href="../flows/approveco.html"><span>Manager approves a join request</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-insp">Inspections and remediations</a>
+<ol>
+<li><a class="" href="../flows/inspdone.html"><span>Inspector submits an inspection</span></a></li>
+<li><a class="" href="../flows/remsubmit.html"><span>Host submits a remediation</span></a></li>
+<li><a class="" href="../flows/remapprove.html"><span>Admin approves a remediation</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-msg">Messaging</a>
+<ol>
+<li><a class="" href="../flows/messages.html"><span>Starting a thread and sending messages</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-email">Emails</a>
+<ol>
+<li><a class="" href="../flows/emails.html"><span>How emails get sent</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Inspections</span><span class="gg-cnt">12 pages</span></summary>
+<a class="gg-ov" href="../inspect/index.html">Overview</a>
+<a class="gg-gl" href="../inspect/index.html#g-run">Running an inspection</a>
+<ol>
+<li><a class="" href="../inspect/init.html"><span>Inspector starts a new inspection</span></a></li>
+<li><a class="" href="../inspect/autosave.html"><span>The inspection form and autosave</span></a></li>
+<li><a class="" href="../inspect/conditional.html"><span>Conditional questions</span></a></li>
+<li><a class="" href="../inspect/scoring.html"><span>Scoring, badges and certification</span></a></li>
+<li><a class="" href="../inspect/rubric.html"><span>Rubric versions</span></a></li>
+<li><a class="" href="../inspect/media.html"><span>Photo and video uploads</span></a></li>
+<li><a class="" href="../inspect/report-cache.html"><span>Report caches: badges and room-by-room</span></a></li>
+<li><a class="" href="../inspect/edit-requests.html"><span>Edit requests: correcting a submitted inspection</span></a></li>
+<li><a class="" href="../inspect/pages.html"><span>The other inspection pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../inspect/index.html#g-review">Review and remediation</a>
+<ol>
+<li><a class="" href="../inspect/review.html"><span>The review page and a single remediation</span></a></li>
+<li><a class="" href="../inspect/products.html"><span>Product recommendations on a remediation</span></a></li>
+<li><a class="" href="../inspect/disapprove.html"><span>Admin disapproves a remediation</span></a></li>
+</ol>
+</details>
+<details class="gg-sec" open><summary><span>Portals and services</span><span class="gg-cnt">21 pages</span></summary>
+<a class="gg-ov" href="../platform/index.html">Overview</a>
+<a class="gg-gl" href="../platform/index.html#g-inspector">Inspector portal</a>
+<ol>
+<li><a class="" href="../platform/my-inspections.html"><span>My Inspections: the list, the dialog and the map</span></a></li>
+<li><a class="" href="../platform/management.html"><span>The Management page</span></a></li>
+<li><a class="" href="../platform/job-stages.html"><span>Job Stages and Company Roles</span></a></li>
+<li><a class="" href="../platform/admin-pages.html"><span>Admin screens: Create Job, Outstanding Remediations, Promo Codes</span></a></li>
+<li><a class="" href="../platform/legacy.html"><span>What&#x27;s left in inspector-portal/legacy</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-host">Host portal and properties</a>
+<ol>
+<li><a class="" href="../platform/host-portal.html"><span>The host portal page: sorting, paging and the task count</span></a></li>
+<li><a class="" href="../platform/property-form.html"><span>Adding and editing a property: the form and Google address lookup</span></a></li>
+<li><a class="" href="../platform/property-photos.html"><span>Uploading property photos</span></a></li>
+<li><a class="" href="../platform/service-area.html"><span>The service-area check</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-guest">Guest portal</a>
+<ol>
+<li><a class="" href="../platform/guest-search.html"><span>The guest search screen: filters and sorting</span></a></li>
+<li><a class="" href="../platform/guest-map.html"><span>The guest map, clustering and mapBounds</span></a></li>
+<li><a class="" href="../platform/link-search.html"><span>Searching by a pasted Airbnb or VRBO link</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-legal">Legal agreements</a>
+<ol>
+<li><a class="" href="../platform/agreements.html"><span>Agreement versions and the consent rules</span></a></li>
+<li><a class="on" href="../platform/signing.html" aria-current="page"><span>Signing an agreement</span></a></li>
+<li><a class="" href="../platform/legal-pages.html"><span>The agreements banner and the terms, privacy and confidentiality pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-email">Email</a>
+<ol>
+<li><a class="" href="../platform/email-templates.html"><span>What each email says, and how it reaches SES</span></a></li>
+<li><a class="" href="../platform/reminders.html"><span>Daily reminders and the test route</span></a></li>
+<li><a class="" href="../platform/unsubscribe.html"><span>The unsubscribe page and the referral bonus email</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-verify">ID verification and training sign-in</a>
+<ol>
+<li><a class="" href="../platform/verification.html"><span>Persona ID verification, start to finish</span></a></li>
+<li><a class="" href="../platform/training-signin.html"><span>Signing in to the training sites</span></a></li>
+<li><a class="" href="../platform/training-progress.html"><span>Training progress and completion routes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Data and foundations</span><span class="gg-cnt">18 pages</span></summary>
+<a class="gg-ov" href="../foundations/index.html">Overview</a>
+<a class="gg-gl" href="../foundations/index.html#g-stripe">Stripe extras</a>
+<ol>
+<li><a class="" href="../foundations/connect-status.html"><span>Stripe Connect status</span></a></li>
+<li><a class="" href="../foundations/old-checkouts.html"><span>The older checkouts: subscription, per-property, billing portal</span></a></li>
+<li><a class="" href="../foundations/pricing.html"><span>Where the inspection price comes from</span></a></li>
+<li><a class="" href="../foundations/referrals.html"><span>How referral bonuses work</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-admin">Admin API routes</a>
+<ol>
+<li><a class="" href="../foundations/admin-routes.html"><span>The admin API routes not shown elsewhere</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-db">Database (Supabase)</a>
+<ol>
+<li><a class="" href="../foundations/schema-map.html"><span>Schema map: the 29 tables and how they connect</span></a></li>
+<li><a class="" href="../foundations/views.html"><span>The three views and what they join</span></a></li>
+<li><a class="" href="../foundations/functions-triggers.html"><span>Database functions and triggers</span></a></li>
+<li><a class="" href="../foundations/rls.html"><span>Row-level security, table by table</span></a></li>
+<li><a class="" href="../foundations/buckets.html"><span>Storage buckets and who can read or write each</span></a></li>
+<li><a class="" href="../foundations/migrations.html"><span>Migrations: adding one, applying it, and what they leave out</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-mongo">MongoDB</a>
+<ol>
+<li><a class="" href="../foundations/mongo-connection.html"><span>The MongoDB connection</span></a></li>
+<li><a class="" href="../foundations/mongo-models.html"><span>The MongoDB data models</span></a></li>
+<li><a class="" href="../foundations/inspection-document.html"><span>What an inspection document looks like</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-shell">App shell and UI system</a>
+<ol>
+<li><a class="" href="../foundations/app-layout.html"><span>App-wide setup: providers, header, navigation, footer, 404</span></a></li>
+<li><a class="" href="../foundations/theming.html"><span>Look and feel: theming, CSS variables, shadcn/ui and the search dialog</span></a></li>
+<li><a class="" href="../foundations/shared-habits.html"><span>Shared habits: toasts, ConfirmDialog, tooltips, hooks and utils</span></a></li>
+<li><a class="" href="../foundations/types-constants.html"><span>Types and constants</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Async hooks</span><span class="gg-cnt">133</span></summary>
+<a class="gg-ov" href="../hooks/index.html">Overview: Every use… hook, searchable</a>
+<ol>
+<li><a class="" href="../hooks/companies.html"><span>Companies</span></a></li>
+<li><a class="" href="../hooks/inspections.html"><span>Inspections</span></a></li>
+<li><a class="" href="../hooks/jobs.html"><span>Jobs</span></a></li>
+<li><a class="" href="../hooks/messaging.html"><span>Messaging</span></a></li>
+<li><a class="" href="../hooks/products.html"><span>Products</span></a></li>
+<li><a class="" href="../hooks/profiles.html"><span>Profiles</span></a></li>
+<li><a class="" href="../hooks/properties.html"><span>Properties</span></a></li>
+<li><a class="" href="../hooks/remediations.html"><span>Remediations</span></a></li>
+<li><a class="" href="../hooks/tasks.html"><span>Host tasks</span></a></li>
+<li><a class="" href="../hooks/verification.html"><span>Verification</span></a></li>
+<li><a class="" href="../hooks/admin-promo-codes.html"><span>Promo codes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Cards</span><span class="gg-cnt">18 cards</span></summary>
+<a class="gg-ov" href="../cards/index.html">Overview</a>
+<span class="gg-gl">Guests and properties</span>
+<ol>
+<li><a class="" href="../cards/gcard.html"><span>Guest property card</span></a></li>
+<li><a class="" href="../cards/titlecard.html"><span>Property page title card</span></a></li>
+</ol>
+<span class="gg-gl">Inspector portal</span>
+<ol>
+<li><a class="" href="../cards/portal.html"><span>Inspector portal cards</span></a></li>
+<li><a class="" href="../cards/roadmap.html"><span>Qualification roadmap</span></a></li>
+<li><a class="" href="../cards/training.html"><span>Training card</span></a></li>
+</ol>
+<span class="gg-gl">Company page</span>
+<ol>
+<li><a class="" href="../cards/cotiers.html"><span>Info, contact and compliance</span></a></li>
+<li><a class="" href="../cards/licenses.html"><span>Licenses</span></a></li>
+<li><a class="" href="../cards/team.html"><span>Team members</span></a></li>
+<li><a class="" href="../cards/invites.html"><span>Invitation card</span></a></li>
+</ol>
+<span class="gg-gl">Inspections</span>
+<ol>
+<li><a class="" href="../cards/start.html"><span>Inspection start cards</span></a></li>
+<li><a class="" href="../cards/room.html"><span>Room inspection card</span></a></li>
+<li><a class="" href="../cards/status.html"><span>Inspection status card</span></a></li>
+</ol>
+<span class="gg-gl">Settings</span>
+<ol>
+<li><a class="" href="../cards/setname.html"><span>Name card</span></a></li>
+<li><a class="" href="../cards/photo.html"><span>Profile photo card</span></a></li>
+<li><a class="" href="../cards/verify.html"><span>Verification and companies</span></a></li>
+<li><a class="" href="../cards/legal.html"><span>Legal agreements card</span></a></li>
+</ol>
+<span class="gg-gl">Everything else</span>
+<ol>
+<li><a class="" href="../cards/product.html"><span>Store product card</span></a></li>
+<li><a class="" href="../cards/simple.html"><span>The rest of the cards</span></a></li>
+</ol>
+</details>
+</nav></aside>
+
+<main class="gg-main" id="main">
+
+<nav class="gg-crumbs" aria-label="Breadcrumb"><a href="../index.html">Guide</a><span class="gg-sep">/</span><a href="../platform/index.html">Portals and services</a><span class="gg-sep">/</span><a href="../platform/index.html#g-legal">Legal agreements</a><span class="gg-sep">/</span><span aria-current="page"><a href="signing.html">Signing an agreement</a></span></nav>
+
+<div class="wrap" id="top">
+
+<details class="gg-legend"><summary>Key: step types and status codes</summary><div class="legend">
+    <div>
+      <h3>Step types</h3>
+      <div class="chips">
+        <span class="tag k-gate">Check</span>
+        <span class="tag k-read">Supabase read</span>
+        <span class="tag k-write">Supabase write</span>
+        <span class="tag k-side">Outside service / side effect</span>
+        <span class="tag k-trig">Database trigger</span>
+        <span class="tag k-ask">Open question</span>
+        <span class="tag k-ui">Screen / TanStack / Result</span>
+      </div>
+    </div>
+    <div>
+      <h3>When a check fails, the route returns</h3>
+      <div class="codes">
+        <span>400</span><span>request is missing something or is in the wrong state</span>
+        <span>401</span><span>not logged in, bad secret or bad signature</span>
+        <span>403</span><span>logged in, but not allowed</span>
+        <span>404</span><span>the thing asked for doesn't exist</span>
+        <span>500</span><span>a database write failed, or a setting is missing</span>
+      </div>
+    </div>
+    <div>
+      <h3>Outside services</h3>
+      <p class="note" style="margin:0">This section talks to services outside Supabase: <b>Google Maps / Places</b> (maps, address lookup), <b>Persona</b> (ID checks), <b>Amazon SES</b> (email) and the two <b>training sites</b> on Cloudflare Workers. Their steps are tagged as side effects. Nothing here was run against them.</p>
+    </div>
+  </div></details>
+
+
+<section class="panel" id="sign">
+  <header class="ph">
+    <span class="num">Page → server route · /legal/sign-inspector-msa → POST /api/legal/sign/inspector_msa</span>
+    <h3>From the signing page to a user_consents row</h3>
+    <p class="lede">The two MSA pages are near copies: the company one passes <b>companyId</b> and asks for a title, the inspector one asks for an address. Both render the full agreement with the company's details filled in, a change summary for people re-signing, and either the signing form or, with <b>?consentId=</b>, the stored signature.</p>
+    <div class="files"><span>Files</span><ul><li><code>app/legal/sign-inspector-msa/page.tsx</code></li><li><code>components/legal/AgreementChangeSummary.tsx</code></li><li><code>components/legal/AgreementSigner.tsx</code></li><li><code>app/api/legal/sign/[agreementKey]/route.ts</code></li><li><code>lib/utils/requestMetadata.server.ts</code></li><li><code>components/legal/AgreementSignatureView.tsx</code></li><li><code>components/legal/ExportPDFButton.tsx</code></li></ul></div>
+    
+    <a class="totop" href="index.html#index">↑ Index</a>
+  </header>
+  <div class="split">
+    <div class="codecol"><div class="code" tabindex="0" aria-label="Source code for From the signing page to a user_consents row"><div class="file">app/legal/sign-inspector-msa/page.tsx</div>
+<div class="cl" data-k="sp:24"><span class="no">24</span><span class="tx"><span class="t-k">function</span> formatEffectiveDate(): string {</span></div>
+<div class="cl" data-k="sp:25"><span class="no">25</span><span class="tx">  <span class="t-k">return</span> <span class="t-k">new</span> Date().toLocaleDateString(<span class="t-s">&quot;en-US&quot;</span>, {</span></div>
+<div class="cl" data-k="sp:26"><span class="no">26</span><span class="tx">    month: <span class="t-s">&quot;long&quot;</span>,</span></div>
+<div class="cl" data-k="sp:27"><span class="no">27</span><span class="tx">    day: <span class="t-s">&quot;numeric&quot;</span>,</span></div>
+<div class="cl" data-k="sp:28"><span class="no">28</span><span class="tx">    year: <span class="t-s">&quot;numeric&quot;</span>,</span></div>
+<div class="cl" data-k="sp:29"><span class="no">29</span><span class="tx">  });</span></div>
+<div class="cl" data-k="sp:30"><span class="no">30</span><span class="tx">}</span></div>
+<div class="cl" data-k="sp:31"><span class="no">31</span><span class="tx"> </span></div>
+<div class="cl" data-k="sp:32"><span class="no">32</span><span class="tx"><span class="t-k">export</span> <span class="t-k">default</span> <span class="t-k">function</span> SignInspectorMSAPage() {</span></div>
+<div class="cl" data-k="sp:33"><span class="no">33</span><span class="tx">  <span class="t-k">const</span> router = useRouter();</span></div>
+<div class="cl" data-k="sp:34"><span class="no">34</span><span class="tx">  <span class="t-k">const</span> searchParams = useSearchParams();</span></div>
+<div class="cl" data-k="sp:35"><span class="no">35</span><span class="tx">  <span class="t-k">const</span> companyId = searchParams.get(<span class="t-s">&quot;companyId&quot;</span>) ?? <span class="t-s">&quot;&quot;</span>;</span></div>
+<div class="cl" data-k="sp:36"><span class="no">36</span><span class="tx">  <span class="t-k">const</span> consentId = searchParams.get(<span class="t-s">&quot;consentId&quot;</span>) ?? <span class="t-k">undefined</span>;</span></div>
+<div class="cl" data-k="sp:37"><span class="no">37</span><span class="tx">  <span class="t-k">const</span> returnTo = searchParams.get(<span class="t-s">&quot;returnTo&quot;</span>) ?? <span class="t-s">&quot;/inspector-portal&quot;</span>;</span></div>
+<div class="cl" data-k="sp:38"><span class="no">38</span><span class="tx"> </span></div>
+<div class="cl" data-k="sp:39"><span class="no">39</span><span class="tx">  <span class="t-k">const</span> { user } = useAuth();</span></div>
+<div class="cl" data-k="sp:40"><span class="no">40</span><span class="tx">  <span class="t-k">const</span> { data: companyData, isLoading: isLoadingCompany } =</span></div>
+<div class="cl" data-k="sp:41"><span class="no">41</span><span class="tx">    useCompany(companyId);</span></div>
+<div class="cl" data-k="sp:42"><span class="no">42</span><span class="tx">  <span class="t-k">const</span> company = companyData?.company;</span></div>
+<div class="cl" data-k="sp:43"><span class="no">43</span><span class="tx">  <span class="t-k">const</span> { data: profile, isLoading: isLoadingProfile } = useUserProfile(</span></div>
+<div class="cl" data-k="sp:44"><span class="no">44</span><span class="tx">    user?.id ?? <span class="t-s">&quot;&quot;</span>,</span></div>
+<div class="cl" data-k="sp:45"><span class="no">45</span><span class="tx">  );</span></div>
+<div class="cl" data-k="sp:46"><span class="no">46</span><span class="tx">  <span class="t-k">const</span> { data: signedRecord, isLoading: isLoadingRecord } =</span></div>
+<div class="cl" data-k="sp:47"><span class="no">47</span><span class="tx">    useLegalConsentDetail(consentId);</span></div>
+<div class="cl" data-k="sp:48"><span class="no">48</span><span class="tx">  <span class="t-k">const</span> { data: consents } = useUserConsents();</span></div>
+<div class="cl" data-k="sp:49"><span class="no">49</span><span class="tx"> </span></div>
+<div class="cl" data-k="sp:50"><span class="no">50</span><span class="tx">  <span class="t-k">const</span> priorConsent = getAgreementConsent(consents, <span class="t-s">&quot;inspector_msa&quot;</span>);</span></div>
+<div class="cl" data-k="sp:51"><span class="no">51</span><span class="tx">  <span class="t-k">const</span> showChangelog = isAgreementStale(consents, <span class="t-s">&quot;inspector_msa&quot;</span>);</span></div>
+<div class="cl" data-k="sp:52"><span class="no">52</span><span class="tx"> </span></div>
+<div class="cl" data-k="sp:53"><span class="no">53</span><span class="tx">  useEffect(() =&gt; {</span></div>
+<div class="cl" data-k="sp:54"><span class="no">54</span><span class="tx">    <span class="t-k">if</span> (!user) router.push(<span class="t-s">&quot;/login&quot;</span>);</span></div>
+<div class="cl" data-k="sp:55"><span class="no">55</span><span class="tx">  }, [user, router]);</span></div>
+<div class="cl" data-k="sp:56"><span class="no">56</span><span class="tx"> </span></div>
+<div class="cl" data-k="sp:57"><span class="no">57</span><span class="tx">  <span class="t-k">if</span> (</span></div>
+<div class="cl" data-k="sp:58"><span class="no">58</span><span class="tx">    isLoadingCompany ||</span></div>
+<div class="cl" data-k="sp:59"><span class="no">59</span><span class="tx">    isLoadingProfile ||</span></div>
+<div class="cl" data-k="sp:60"><span class="no">60</span><span class="tx">    !company ||</span></div>
+<div class="cl" data-k="sp:61"><span class="no">61</span><span class="tx">    (consentId &amp;&amp; isLoadingRecord)</span></div>
+<div class="cl" data-k="sp:62"><span class="no">62</span><span class="tx">  ) {</span></div>
+<div class="cl" data-k="sp:63"><span class="no">63</span><span class="tx">    <span class="t-k">return</span> (</span></div>
+<div class="cl" data-k="sp:64"><span class="no">64</span><span class="tx">      &lt;div className=<span class="t-s">&quot;min-h-screen flex items-center justify-center&quot;</span>&gt;</span></div>
+<div class="cl" data-k="sp:65"><span class="no">65</span><span class="tx">        &lt;Loader2 className=<span class="t-s">&quot;h-8 w-8 animate-spin text-primary&quot;</span> /&gt;</span></div>
+<div class="cl" data-k="sp:66"><span class="no">66</span><span class="tx">      &lt;/div&gt;</span></div>
+<div class="cl" data-k="sp:67"><span class="no">67</span><span class="tx">    );</span></div>
+<div class="cl" data-k="sp:68"><span class="no">68</span><span class="tx">  }</span></div>
+<div class="cl" data-k="sp:69"><span class="no">69</span><span class="tx"> </span></div>
+<div class="cl" data-k="sp:70"><span class="no">70</span><span class="tx">  <span class="t-k">const</span> effectiveDate = formatEffectiveDate();</span></div>
+<div class="cl" data-k="sp:71"><span class="no">71</span><span class="tx">  <span class="t-k">const</span> inspectorName =</span></div>
+<div class="cl" data-k="sp:72"><span class="no">72</span><span class="tx">    profile?.legal_first_name &amp;&amp; profile?.legal_last_name</span></div>
+<div class="cl" data-k="sp:73"><span class="no">73</span><span class="tx">      ? <span class="t-s">`${profile.legal_first_name} ${profile.legal_last_name}`</span></span></div>
+<div class="cl" data-k="sp:74"><span class="no">74</span><span class="tx">      : profile?.first_name &amp;&amp; profile?.last_name</span></div>
+<div class="cl" data-k="sp:75"><span class="no">75</span><span class="tx">        ? <span class="t-s">`${profile.first_name} ${profile.last_name}`</span></span></div>
+<div class="cl" data-k="sp:76"><span class="no">76</span><span class="tx">        : <span class="t-s">&quot;&quot;</span>;</span></div>
+<div class="cl" data-k="sp:77"><span class="no">77</span><span class="tx"> </span></div>
+<div class="cl" data-k="sp:78"><span class="no">78</span><span class="tx">  <span class="t-k">const</span> signerName =</span></div>
+<div class="cl" data-k="sp:79"><span class="no">79</span><span class="tx">    profile?.legal_first_name &amp;&amp; profile?.legal_last_name</span></div>
+<div class="cl" data-k="sp:80"><span class="no">80</span><span class="tx">      ? <span class="t-s">`${profile.legal_first_name} ${profile.legal_last_name}`</span></span></div>
+<div class="cl" data-k="sp:81"><span class="no">81</span><span class="tx">      : <span class="t-k">undefined</span>;</span></div>
+<div class="cl" data-k="sp:82"><span class="no">82</span><span class="tx"> </span></div>
+<div class="cl" data-k="sp:83"><span class="no">83</span><span class="tx">  <span class="t-k">return</span> (</span></div>
+<div class="cl" data-k="sp:84"><span class="no">84</span><span class="tx">    &lt;HeaderWrapper&gt;</span></div>
+<div class="cl" data-k="sp:85"><span class="no">85</span><span class="tx">      &lt;style&gt;{<span class="t-s">`@media print { header, nav { display: none !important; } }`</span>}&lt;/style&gt;</span></div>
+<div class="cl" data-k="sp:86"><span class="no">86</span><span class="tx">      &lt;div className=<span class="t-s">&quot;max-w-3xl mx-auto px-6 py-12 text-foreground mt-5&quot;</span>&gt;</span></div>
+<div class="cl" data-k="sp:87"><span class="no">87</span><span class="tx">        {/* &lt;Button</span></div>
+<div class="cl" data-k="sp:88"><span class="no">88</span><span class="tx">          variant=<span class="t-s">&quot;ghost&quot;</span></span></div>
+<div class="cl" data-k="sp:89"><span class="no">89</span><span class="tx">          onClick={() =&gt; router.push(returnTo)}</span></div>
+<div class="cl" data-k="sp:90"><span class="no">90</span><span class="tx">          className=<span class="t-s">&quot;mb-4 -ml-3 print:hidden&quot;</span></span></div>
+<div class="cl" data-k="sp:91"><span class="no">91</span><span class="tx">        &gt;</span></div>
+<div class="cl" data-k="sp:92"><span class="no">92</span><span class="tx">          &lt;ArrowLeft className=<span class="t-s">&quot;mr-2 h-4 w-4&quot;</span> /&gt;</span></div>
+<div class="cl" data-k="sp:93"><span class="no">93</span><span class="tx">          Back</span></div>
+<div class="cl" data-k="sp:94"><span class="no">94</span><span class="tx">        &lt;/Button&gt; */}</span></div>
+<div class="cl" data-k="sp:95"><span class="no">95</span><span class="tx"> </span></div>
+<div class="cl" data-k="sp:96"><span class="no">96</span><span class="tx">        &lt;h1 className=<span class="t-s">&quot;text-3xl font-bold mb-2&quot;</span>&gt;Master Services Agreement&lt;/h1&gt;</span></div>
+<div class="cl" data-k="sp:97"><span class="no">97</span><span class="tx">        &lt;div className=<span class="t-s">&quot;flex items-center justify-between mb-8&quot;</span>&gt;</span></div>
+<div class="cl" data-k="sp:98"><span class="no">98</span><span class="tx">          &lt;p className=<span class="t-s">&quot;text-lg text-muted-foreground&quot;</span>&gt;</span></div>
+<div class="cl" data-k="sp:99"><span class="no">99</span><span class="tx">            {consentId</span></div>
+<div class="cl" data-k="sp:100"><span class="no">100</span><span class="tx">              ? <span class="t-s">&quot;Viewing a previously signed agreement.&quot;</span></span></div>
+<div class="cl" data-k="sp:101"><span class="no">101</span><span class="tx">              : <span class="t-s">&quot;Review and sign the agreement below to begin receiving work through GuestGuard.&quot;</span>}</span></div>
+<div class="cl" data-k="sp:102"><span class="no">102</span><span class="tx">          &lt;/p&gt;</span></div>
+<div class="cl" data-k="sp:103"><span class="no">103</span><span class="tx">          &lt;ExportPDFButton</span></div>
+<div class="cl" data-k="sp:104"><span class="no">104</span><span class="tx">            className=<span class="t-s">&quot;ml-4 shrink-0 print:hidden&quot;</span></span></div>
+<div class="cl" data-k="sp:105"><span class="no">105</span><span class="tx">            documentTitle=<span class="t-s">&quot;GuestGuard Inspector MSA&quot;</span></span></div>
+<div class="cl" data-k="sp:106"><span class="no">106</span><span class="tx">          /&gt;</span></div>
+<div class="cl" data-k="sp:107"><span class="no">107</span><span class="tx">        &lt;/div&gt;</span></div>
+<div class="cl" data-k="sp:108"><span class="no">108</span><span class="tx"> </span></div>
+<div class="cl" data-k="sp:109"><span class="no">109</span><span class="tx">        {!consentId &amp;&amp; showChangelog &amp;&amp; (</span></div>
+<div class="cl" data-k="sp:110"><span class="no">110</span><span class="tx">          &lt;AgreementChangeSummary</span></div>
+<div class="cl" data-k="sp:111"><span class="no">111</span><span class="tx">            changes={AGREEMENTS.inspector_msa.changelog}</span></div>
+<div class="cl" data-k="sp:112"><span class="no">112</span><span class="tx">            previousVersionLabel={priorConsent?.version}</span></div>
+<div class="cl" data-k="sp:113"><span class="no">113</span><span class="tx">          /&gt;</span></div>
+<div class="cl" data-k="sp:114"><span class="no">114</span><span class="tx">        )}</span></div>
+<div class="cl" data-k="sp:115"><span class="no">115</span><span class="tx"> </span></div>
+<div class="cl" data-k="sp:116"><span class="no">116</span><span class="tx">        {/* Inspector name derived <span class="t-k">from</span> verified legal identity; document only</span></div>
+<div class="cl" data-k="sp:117"><span class="no">117</span><span class="tx">            needs the inspection company context, no residence input required */}</span></div>
+<div class="cl" data-k="sp:118"><span class="no">118</span><span class="tx">        &lt;InspectorMSA</span></div>
+<div class="cl" data-k="sp:119"><span class="no">119</span><span class="tx">          inspectorName={inspectorName}</span></div>
+<div class="cl" data-k="sp:120"><span class="no">120</span><span class="tx">          inspectionCompanyName={company.legal_name}</span></div>
+<div class="cl" data-k="sp:121"><span class="no">121</span><span class="tx">          inspectionCompanyEntityType={company.entity_type ?? <span class="t-s">&quot;&quot;</span>}</span></div>
+<div class="cl" data-k="sp:122"><span class="no">122</span><span class="tx">          inspectionCompanyState={company.state}</span></div>
+<div class="cl" data-k="sp:123"><span class="no">123</span><span class="tx">          effectiveDate={effectiveDate}</span></div>
+<div class="cl" data-k="sp:124"><span class="no">124</span><span class="tx">          signature={</span></div>
+<div class="cl" data-k="sp:125"><span class="no">125</span><span class="tx">            signedRecord</span></div>
+<div class="cl" data-k="sp:126"><span class="no">126</span><span class="tx">              ? {</span></div>
+<div class="cl" data-k="sp:127"><span class="no">127</span><span class="tx">                  name: signedRecord.signer_name ?? inspectorName,</span></div>
+<div class="cl" data-k="sp:128"><span class="no">128</span><span class="tx">                  title: signedRecord.signer_title,</span></div>
+<div class="cl" data-k="sp:129"><span class="no">129</span><span class="tx">                  address: signedRecord.signer_address,</span></div>
+<div class="cl" data-k="sp:130"><span class="no">130</span><span class="tx">                }</span></div>
+<div class="cl" data-k="sp:131"><span class="no">131</span><span class="tx">              : <span class="t-k">undefined</span></span></div>
+<div class="cl" data-k="sp:132"><span class="no">132</span><span class="tx">          }</span></div>
+<div class="cl" data-k="sp:133"><span class="no">133</span><span class="tx">        /&gt;</span></div>
+<div class="cl" data-k="sp:134"><span class="no">134</span><span class="tx"> </span></div>
+<div class="cl" data-k="sp:135"><span class="no">135</span><span class="tx">        {signedRecord ? (</span></div>
+<div class="cl" data-k="sp:136"><span class="no">136</span><span class="tx">          &lt;AgreementSignatureView</span></div>
+<div class="cl" data-k="sp:137"><span class="no">137</span><span class="tx">            signerName={signedRecord.signer_name ?? <span class="t-s">&quot;Unknown&quot;</span>}</span></div>
+<div class="cl" data-k="sp:138"><span class="no">138</span><span class="tx">            signerAddress={signedRecord.signer_address}</span></div>
+<div class="cl" data-k="sp:139"><span class="no">139</span><span class="tx">            signedAt={signedRecord.accepted_at}</span></div>
+<div class="cl" data-k="sp:140"><span class="no">140</span><span class="tx">          /&gt;</span></div>
+<div class="cl" data-k="sp:141"><span class="no">141</span><span class="tx">        ) : (</span></div>
+<div class="cl" data-k="sp:142"><span class="no">142</span><span class="tx">          &lt;div className=<span class="t-s">&quot;print:hidden&quot;</span>&gt;</span></div>
+<div class="cl" data-k="sp:143"><span class="no">143</span><span class="tx">            &lt;AgreementSigner</span></div>
+<div class="cl" data-k="sp:144"><span class="no">144</span><span class="tx">              apiUrl=<span class="t-s">&quot;/api/legal/sign/inspector_msa&quot;</span></span></div>
+<div class="cl" data-k="sp:145"><span class="no">145</span><span class="tx">              signerName={signerName}</span></div>
+<div class="cl" data-k="sp:146"><span class="no">146</span><span class="tx">              collectAddress</span></div>
+<div class="cl" data-k="sp:147"><span class="no">147</span><span class="tx">              effectiveDate={effectiveDate}</span></div>
+<div class="cl" data-k="sp:148"><span class="no">148</span><span class="tx">              onSuccess={() =&gt; {</span></div>
+<div class="cl" data-k="sp:149"><span class="no">149</span><span class="tx">                toast.success(<span class="t-s">&quot;Agreement signed successfully!&quot;</span>);</span></div>
+<div class="cl" data-k="sp:150"><span class="no">150</span><span class="tx">                router.push(returnTo);</span></div>
+<div class="cl" data-k="sp:151"><span class="no">151</span><span class="tx">              }}</span></div>
+<div class="cl" data-k="sp:152"><span class="no">152</span><span class="tx">            /&gt;</span></div>
+<div class="cl" data-k="sp:153"><span class="no">153</span><span class="tx">          &lt;/div&gt;</span></div>
+<div class="cl" data-k="sp:154"><span class="no">154</span><span class="tx">        )}</span></div>
+<div class="cl" data-k="sp:155"><span class="no">155</span><span class="tx">      &lt;/div&gt;</span></div>
+<div class="cl" data-k="sp:156"><span class="no">156</span><span class="tx">    &lt;/HeaderWrapper&gt;</span></div>
+<div class="cl" data-k="sp:157"><span class="no">157</span><span class="tx">  );</span></div>
+<div class="cl" data-k="sp:158"><span class="no">158</span><span class="tx">}</span></div>
+<div class="file">components/legal/AgreementChangeSummary.tsx</div>
+<div class="cl" data-k="cs:8"><span class="no">8</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> AgreementChangeSummary({</span></div>
+<div class="cl" data-k="cs:9"><span class="no">9</span><span class="tx">  changes,</span></div>
+<div class="cl" data-k="cs:10"><span class="no">10</span><span class="tx">  previousVersionLabel,</span></div>
+<div class="cl" data-k="cs:11"><span class="no">11</span><span class="tx">}: AgreementChangeSummaryProps) {</span></div>
+<div class="cl" data-k="cs:12"><span class="no">12</span><span class="tx">  <span class="t-k">if</span> (changes.length === <span class="t-n">0</span>) <span class="t-k">return</span> <span class="t-k">null</span>;</span></div>
+<div class="cl" data-k="cs:13"><span class="no">13</span><span class="tx"> </span></div>
+<div class="cl" data-k="cs:14"><span class="no">14</span><span class="tx">  <span class="t-k">return</span> (</span></div>
+<div class="cl" data-k="cs:15"><span class="no">15</span><span class="tx">    &lt;div className=<span class="t-s">&quot;mb-8 p-4 border border-border rounded-md bg-muted/40&quot;</span>&gt;</span></div>
+<div class="cl" data-k="cs:16"><span class="no">16</span><span class="tx">      &lt;div className=<span class="t-s">&quot;flex items-center gap-2 mb-2&quot;</span>&gt;</span></div>
+<div class="cl" data-k="cs:17"><span class="no">17</span><span class="tx">        &lt;ListChecks className=<span class="t-s">&quot;h-4 w-4 text-primary&quot;</span> /&gt;</span></div>
+<div class="cl" data-k="cs:18"><span class="no">18</span><span class="tx">        &lt;p className=<span class="t-s">&quot;text-sm font-medium&quot;</span>&gt;</span></div>
+<div class="cl" data-k="cs:19"><span class="no">19</span><span class="tx">          Key changes</span></div>
+<div class="cl" data-k="cs:20"><span class="no">20</span><span class="tx">          {previousVersionLabel ? <span class="t-s">` since you last signed:`</span> : <span class="t-s">&quot;:&quot;</span>}</span></div>
+<div class="cl" data-k="cs:21"><span class="no">21</span><span class="tx">        &lt;/p&gt;</span></div>
+<div class="cl" data-k="cs:22"><span class="no">22</span><span class="tx">      &lt;/div&gt;</span></div>
+<div class="cl" data-k="cs:23"><span class="no">23</span><span class="tx">      &lt;ul className=<span class="t-s">&quot;list-disc list-inside text-sm text-muted-foreground space-y-1&quot;</span>&gt;</span></div>
+<div class="cl" data-k="cs:24"><span class="no">24</span><span class="tx">        {changes.map((change, i) =&gt; (</span></div>
+<div class="cl" data-k="cs:25"><span class="no">25</span><span class="tx">          &lt;li key={i}&gt;{change}&lt;/li&gt;</span></div>
+<div class="cl" data-k="cs:26"><span class="no">26</span><span class="tx">        ))}</span></div>
+<div class="cl" data-k="cs:27"><span class="no">27</span><span class="tx">      &lt;/ul&gt;</span></div>
+<div class="cl" data-k="cs:28"><span class="no">28</span><span class="tx">      &lt;p className=<span class="t-s">&quot;mt-3 text-xs text-muted-foreground&quot;</span>&gt;</span></div>
+<div class="cl" data-k="cs:29"><span class="no">29</span><span class="tx">        This summary is provided <span class="t-k">for</span> convenience only. It is not part <span class="t-k">of</span> the</span></div>
+<div class="cl" data-k="cs:30"><span class="no">30</span><span class="tx">        agreement, may not describe every change, and does not modify or</span></div>
+<div class="cl" data-k="cs:31"><span class="no">31</span><span class="tx">        interpret any term. You remain responsible <span class="t-k">for</span> reading and understanding</span></div>
+<div class="cl" data-k="cs:32"><span class="no">32</span><span class="tx">        the full agreement below before signing.</span></div>
+<div class="cl" data-k="cs:33"><span class="no">33</span><span class="tx">      &lt;/p&gt;</span></div>
+<div class="cl" data-k="cs:34"><span class="no">34</span><span class="tx">    &lt;/div&gt;</span></div>
+<div class="cl" data-k="cs:35"><span class="no">35</span><span class="tx">  );</span></div>
+<div class="cl" data-k="cs:36"><span class="no">36</span><span class="tx">}</span></div>
+<div class="file">components/legal/AgreementSigner.tsx</div>
+<div class="cl" data-k="as:28"><span class="no">28</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> AgreementSigner({</span></div>
+<div class="cl" data-k="as:29"><span class="no">29</span><span class="tx">  apiUrl,</span></div>
+<div class="cl" data-k="as:30"><span class="no">30</span><span class="tx">  effectiveDate,</span></div>
+<div class="cl" data-k="as:31"><span class="no">31</span><span class="tx">  onSuccess,</span></div>
+<div class="cl" data-k="as:32"><span class="no">32</span><span class="tx">  organizationName,</span></div>
+<div class="cl" data-k="as:33"><span class="no">33</span><span class="tx">  signerName,</span></div>
+<div class="cl" data-k="as:34"><span class="no">34</span><span class="tx">  collectTitle = <span class="t-k">false</span>,</span></div>
+<div class="cl" data-k="as:35"><span class="no">35</span><span class="tx">  collectAddress = <span class="t-k">false</span>,</span></div>
+<div class="cl" data-k="as:36"><span class="no">36</span><span class="tx">  buttonLabel = <span class="t-s">&quot;Sign Agreement &amp; Continue&quot;</span>,</span></div>
+<div class="cl" data-k="as:37"><span class="no">37</span><span class="tx">  extraBody,</span></div>
+<div class="cl" data-k="as:38"><span class="no">38</span><span class="tx">}: AgreementSignerProps) {</span></div>
+<div class="cl" data-k="as:39"><span class="no">39</span><span class="tx">  <span class="t-k">const</span> [typedName, setTypedName] = useState(<span class="t-s">&quot;&quot;</span>);</span></div>
+<div class="cl" data-k="as:40"><span class="no">40</span><span class="tx">  <span class="t-k">const</span> [title, setTitle] = useState(<span class="t-s">&quot;&quot;</span>);</span></div>
+<div class="cl" data-k="as:41"><span class="no">41</span><span class="tx">  <span class="t-k">const</span> [address, setAddress] = useState(<span class="t-s">&quot;&quot;</span>);</span></div>
+<div class="cl" data-k="as:42"><span class="no">42</span><span class="tx">  <span class="t-k">const</span> [accepted, setAccepted] = useState(<span class="t-k">false</span>);</span></div>
+<div class="cl" data-k="as:43"><span class="no">43</span><span class="tx">  <span class="t-k">const</span> [isSigning, setIsSigning] = useState(<span class="t-k">false</span>);</span></div>
+<div class="cl" data-k="as:44"><span class="no">44</span><span class="tx">  <span class="t-k">const</span> queryClient = useQueryClient();</span></div>
+<div class="cl" data-k="as:45"><span class="no">45</span><span class="tx"> </span></div>
+<div class="cl" data-k="as:46"><span class="no">46</span><span class="tx">  <span class="t-k">const</span> nameMatches =</span></div>
+<div class="cl" data-k="as:47"><span class="no">47</span><span class="tx">    !signerName ||</span></div>
+<div class="cl" data-k="as:48"><span class="no">48</span><span class="tx">    typedName.trim().toLowerCase() === signerName.trim().toLowerCase();</span></div>
+<div class="cl" data-k="as:49"><span class="no">49</span><span class="tx"> </span></div>
+<div class="cl" data-k="as:50"><span class="no">50</span><span class="tx">  <span class="t-k">const</span> canSign =</span></div>
+<div class="cl" data-k="as:51"><span class="no">51</span><span class="tx">    typedName.trim().length &gt; <span class="t-n">0</span> &amp;&amp;</span></div>
+<div class="cl" data-k="as:52"><span class="no">52</span><span class="tx">    nameMatches &amp;&amp;</span></div>
+<div class="cl" data-k="as:53"><span class="no">53</span><span class="tx">    accepted &amp;&amp;</span></div>
+<div class="cl" data-k="as:54"><span class="no">54</span><span class="tx">    (!collectTitle || title.trim().length &gt; <span class="t-n">0</span>) &amp;&amp;</span></div>
+<div class="cl" data-k="as:55"><span class="no">55</span><span class="tx">    (!collectAddress || address.trim().length &gt; <span class="t-n">0</span>);</span></div>
+<div class="cl" data-k="as:56"><span class="no">56</span><span class="tx"> </span></div>
+<div class="cl" data-k="as:57"><span class="no">57</span><span class="tx">  <span class="t-k">async</span> <span class="t-k">function</span> handleSign() {</span></div>
+<div class="cl" data-k="as:58"><span class="no">58</span><span class="tx">    <span class="t-k">if</span> (!canSign) <span class="t-k">return</span>;</span></div>
+<div class="cl" data-k="as:59"><span class="no">59</span><span class="tx">    setIsSigning(<span class="t-k">true</span>);</span></div>
+<div class="cl" data-k="as:60"><span class="no">60</span><span class="tx">    <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="as:61"><span class="no">61</span><span class="tx">      <span class="t-k">const</span> token = <span class="t-k">await</span> getAuthToken();</span></div>
+<div class="cl" data-k="as:62"><span class="no">62</span><span class="tx">      <span class="t-k">const</span> res = <span class="t-k">await</span> fetch(apiUrl, {</span></div>
+<div class="cl" data-k="as:63"><span class="no">63</span><span class="tx">        method: <span class="t-s">&quot;POST&quot;</span>,</span></div>
+<div class="cl" data-k="as:64"><span class="no">64</span><span class="tx">        headers: {</span></div>
+<div class="cl" data-k="as:65"><span class="no">65</span><span class="tx">          Authorization: <span class="t-s">`Bearer ${token}`</span>,</span></div>
+<div class="cl" data-k="as:66"><span class="no">66</span><span class="tx">          <span class="t-s">&quot;Content-Type&quot;</span>: <span class="t-s">&quot;application/json&quot;</span>,</span></div>
+<div class="cl" data-k="as:67"><span class="no">67</span><span class="tx">        },</span></div>
+<div class="cl" data-k="as:68"><span class="no">68</span><span class="tx">        body: JSON.stringify({</span></div>
+<div class="cl" data-k="as:69"><span class="no">69</span><span class="tx">          signerName: typedName.trim(),</span></div>
+<div class="cl" data-k="as:70"><span class="no">70</span><span class="tx">          ...(collectTitle &amp;&amp; { signerTitle: title.trim() }),</span></div>
+<div class="cl" data-k="as:71"><span class="no">71</span><span class="tx">          ...(collectAddress &amp;&amp; { signerAddress: address.trim() }),</span></div>
+<div class="cl" data-k="as:72"><span class="no">72</span><span class="tx">          ...extraBody,</span></div>
+<div class="cl" data-k="as:73"><span class="no">73</span><span class="tx">        }),</span></div>
+<div class="cl" data-k="as:74"><span class="no">74</span><span class="tx">      });</span></div>
+<div class="cl" data-k="as:75"><span class="no">75</span><span class="tx">      <span class="t-k">if</span> (!res.ok) {</span></div>
+<div class="cl" data-k="as:76"><span class="no">76</span><span class="tx">        <span class="t-k">const</span> body = <span class="t-k">await</span> res.json();</span></div>
+<div class="cl" data-k="as:77"><span class="no">77</span><span class="tx">        <span class="t-k">throw</span> <span class="t-k">new</span> Error(body.error ?? <span class="t-s">&quot;Failed to sign agreement&quot;</span>);</span></div>
+<div class="cl" data-k="as:78"><span class="no">78</span><span class="tx">      }</span></div>
+<div class="cl" data-k="as:79"><span class="no">79</span><span class="tx">      <span class="t-c">// Refresh any cached consent status so banners/roadmaps relying on it</span></span></div>
+<div class="cl" data-k="as:80"><span class="no">80</span><span class="tx">      <span class="t-c">// stop showing the agreement as stale/unsigned without a full reload.</span></span></div>
+<div class="cl" data-k="as:81"><span class="no">81</span><span class="tx">      <span class="t-k">await</span> queryClient.invalidateQueries({ queryKey: [<span class="t-s">&quot;userConsents&quot;</span>] });</span></div>
+<div class="cl" data-k="as:82"><span class="no">82</span><span class="tx">      <span class="t-k">await</span> queryClient.invalidateQueries({</span></div>
+<div class="cl" data-k="as:83"><span class="no">83</span><span class="tx">        queryKey: [<span class="t-s">&quot;legalConsentHistory&quot;</span>],</span></div>
+<div class="cl" data-k="as:84"><span class="no">84</span><span class="tx">      });</span></div>
+<div class="cl" data-k="as:85"><span class="no">85</span><span class="tx">      onSuccess();</span></div>
+<div class="cl" data-k="as:86"><span class="no">86</span><span class="tx">    } <span class="t-k">catch</span> (err) {</span></div>
+<div class="cl" data-k="as:87"><span class="no">87</span><span class="tx">      toast.error(err <span class="t-k">instanceof</span> Error ? err.message : <span class="t-s">&quot;Something went wrong&quot;</span>);</span></div>
+<div class="cl" data-k="as:88"><span class="no">88</span><span class="tx">    } <span class="t-k">finally</span> {</span></div>
+<div class="cl" data-k="as:89"><span class="no">89</span><span class="tx">      setIsSigning(<span class="t-k">false</span>);</span></div>
+<div class="cl" data-k="as:90"><span class="no">90</span><span class="tx">    }</span></div>
+<div class="cl" data-k="as:91"><span class="no">91</span><span class="tx">  }</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="as:93"><span class="no">93</span><span class="tx">  <span class="t-k">return</span> (</span></div>
+<div class="cl" data-k="as:94"><span class="no">94</span><span class="tx">    &lt;div className=<span class="t-s">&quot;mt-10 pt-6 border-t border-border space-y-6&quot;</span>&gt;</span></div>
+<div class="cl" data-k="as:95"><span class="no">95</span><span class="tx">      {/* Typed signature */}</span></div>
+<div class="cl" data-k="as:96"><span class="no">96</span><span class="tx">      &lt;div className=<span class="t-s">&quot;space-y-2&quot;</span>&gt;</span></div>
+<div class="cl" data-k="as:97"><span class="no">97</span><span class="tx">        &lt;Label htmlFor=<span class="t-s">&quot;signature-input&quot;</span> className=<span class="t-s">&quot;text-sm font-medium&quot;</span>&gt;</span></div>
+<div class="cl" data-k="as:98"><span class="no">98</span><span class="tx">          {signerName ? (</span></div>
+<div class="cl" data-k="as:99"><span class="no">99</span><span class="tx">            &lt;&gt;</span></div>
+<div class="cl" data-k="as:100"><span class="no">100</span><span class="tx">              Type your name to sign (must match your legal name:{<span class="t-s">&quot; &quot;</span>}</span></div>
+<div class="cl" data-k="as:101"><span class="no">101</span><span class="tx">              &lt;strong className=<span class="t-s">&quot;hidden md:inline&quot;</span>&gt;{signerName}&lt;/strong&gt;)</span></div>
+<div class="cl" data-k="as:102"><span class="no">102</span><span class="tx">            &lt;/&gt;</span></div>
+<div class="cl" data-k="as:103"><span class="no">103</span><span class="tx">          ) : organizationName ? (</span></div>
+<div class="cl" data-k="as:104"><span class="no">104</span><span class="tx">            <span class="t-s">&quot;Your full legal name (authorized signatory)&quot;</span></span></div>
+<div class="cl" data-k="as:105"><span class="no">105</span><span class="tx">          ) : (</span></div>
+<div class="cl" data-k="as:106"><span class="no">106</span><span class="tx">            <span class="t-s">&quot;Type your full legal name to sign&quot;</span></span></div>
+<div class="cl" data-k="as:107"><span class="no">107</span><span class="tx">          )}</span></div>
+<div class="cl" data-k="as:108"><span class="no">108</span><span class="tx">        &lt;/Label&gt;</span></div>
+<div class="cl" data-k="as:109"><span class="no">109</span><span class="tx">        &lt;Input</span></div>
+<div class="cl" data-k="as:110"><span class="no">110</span><span class="tx">          id=<span class="t-s">&quot;signature-input&quot;</span></span></div>
+<div class="cl" data-k="as:111"><span class="no">111</span><span class="tx">          value={typedName}</span></div>
+<div class="cl" data-k="as:112"><span class="no">112</span><span class="tx">          onChange={(e) =&gt; setTypedName(e.target.value)}</span></div>
+<div class="cl" data-k="as:113"><span class="no">113</span><span class="tx">          placeholder={signerName ?? <span class="t-s">&quot;Full name&quot;</span>}</span></div>
+<div class="cl" data-k="as:114"><span class="no">114</span><span class="tx">          disabled={isSigning}</span></div>
+<div class="cl" data-k="as:115"><span class="no">115</span><span class="tx">          autoComplete=<span class="t-s">&quot;name&quot;</span></span></div>
+<div class="cl" data-k="as:116"><span class="no">116</span><span class="tx">        /&gt;</span></div>
+<div class="cl" data-k="as:117"><span class="no">117</span><span class="tx">        {signerName &amp;&amp; typedName.trim().length &gt; <span class="t-n">0</span> &amp;&amp; !nameMatches &amp;&amp; (</span></div>
+<div class="cl" data-k="as:118"><span class="no">118</span><span class="tx">          &lt;p className=<span class="t-s">&quot;text-xs text-destructive&quot;</span>&gt;</span></div>
+<div class="cl" data-k="as:119"><span class="no">119</span><span class="tx">            Name does not match your legal name.</span></div>
+<div class="cl" data-k="as:120"><span class="no">120</span><span class="tx">          &lt;/p&gt;</span></div>
+<div class="cl" data-k="as:121"><span class="no">121</span><span class="tx">        )}</span></div>
+<div class="cl" data-k="as:122"><span class="no">122</span><span class="tx">        {/* Live cursive preview */}</span></div>
+<div class="cl" data-k="as:123"><span class="no">123</span><span class="tx">        &lt;div className=<span class="t-s">&quot;min-h-[56px] border-b-2 border-foreground px-2 pt-1 pb-0 flex items-end&quot;</span>&gt;</span></div>
+<div class="cl" data-k="as:124"><span class="no">124</span><span class="tx">          &lt;span</span></div>
+<div class="cl" data-k="as:125"><span class="no">125</span><span class="tx">            className=<span class="t-s">&quot;text-foreground transition-opacity duration-200&quot;</span></span></div>
+<div class="cl" data-k="as:126"><span class="no">126</span><span class="tx">            style={{</span></div>
+<div class="cl" data-k="as:127"><span class="no">127</span><span class="tx">              fontFamily: <span class="t-s">&quot;&#x27;Brush Script MT&#x27;, &#x27;Dancing Script&#x27;, cursive&quot;</span>,</span></div>
+<div class="cl" data-k="as:128"><span class="no">128</span><span class="tx">              fontSize: <span class="t-s">&quot;2rem&quot;</span>,</span></div>
+<div class="cl" data-k="as:129"><span class="no">129</span><span class="tx">              lineHeight: <span class="t-n">1</span>,</span></div>
+<div class="cl" data-k="as:130"><span class="no">130</span><span class="tx">              opacity: typedName ? <span class="t-n">1</span> : <span class="t-n">0</span>,</span></div>
+<div class="cl" data-k="as:131"><span class="no">131</span><span class="tx">            }}</span></div>
+<div class="cl" data-k="as:132"><span class="no">132</span><span class="tx">          &gt;</span></div>
+<div class="cl" data-k="as:133"><span class="no">133</span><span class="tx">            {typedName || <span class="t-s">&quot;\u00a0&quot;</span>}</span></div>
+<div class="cl" data-k="as:134"><span class="no">134</span><span class="tx">          &lt;/span&gt;</span></div>
+<div class="cl" data-k="as:135"><span class="no">135</span><span class="tx">        &lt;/div&gt;</span></div>
+<div class="cl" data-k="as:136"><span class="no">136</span><span class="tx">        &lt;p className=<span class="t-s">&quot;text-xs text-muted-foreground&quot;</span>&gt;Signature&lt;/p&gt;</span></div>
+<div class="cl" data-k="as:137"><span class="no">137</span><span class="tx">      &lt;/div&gt;</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="as:171"><span class="no">171</span><span class="tx">      {/* Acceptance checkbox */}</span></div>
+<div class="cl" data-k="as:172"><span class="no">172</span><span class="tx">      &lt;label</span></div>
+<div class="cl" data-k="as:173"><span class="no">173</span><span class="tx">        htmlFor=<span class="t-s">&quot;agreement-accept&quot;</span></span></div>
+<div class="cl" data-k="as:174"><span class="no">174</span><span class="tx">        className=<span class="t-s">&quot;flex items-start gap-3 cursor-pointer&quot;</span></span></div>
+<div class="cl" data-k="as:175"><span class="no">175</span><span class="tx">      &gt;</span></div>
+<div class="cl" data-k="as:176"><span class="no">176</span><span class="tx">        &lt;Checkbox</span></div>
+<div class="cl" data-k="as:177"><span class="no">177</span><span class="tx">          id=<span class="t-s">&quot;agreement-accept&quot;</span></span></div>
+<div class="cl" data-k="as:178"><span class="no">178</span><span class="tx">          checked={accepted}</span></div>
+<div class="cl" data-k="as:179"><span class="no">179</span><span class="tx">          onCheckedChange={(v) =&gt; setAccepted(v === <span class="t-k">true</span>)}</span></div>
+<div class="cl" data-k="as:180"><span class="no">180</span><span class="tx">          disabled={isSigning}</span></div>
+<div class="cl" data-k="as:181"><span class="no">181</span><span class="tx">          className=<span class="t-s">&quot;mt-0.5 shrink-0&quot;</span></span></div>
+<div class="cl" data-k="as:182"><span class="no">182</span><span class="tx">        /&gt;</span></div>
+<div class="cl" data-k="as:183"><span class="no">183</span><span class="tx">        &lt;span className=<span class="t-s">&quot;text-sm leading-normal&quot;</span>&gt;</span></div>
+<div class="cl" data-k="as:184"><span class="no">184</span><span class="tx">          I have read, understood, and agree to all terms <span class="t-k">of</span> this agreement</span></div>
+<div class="cl" data-k="as:185"><span class="no">185</span><span class="tx">          {organizationName ? (</span></div>
+<div class="cl" data-k="as:186"><span class="no">186</span><span class="tx">            &lt;&gt;</span></div>
+<div class="cl" data-k="as:187"><span class="no">187</span><span class="tx">              {<span class="t-s">&quot; &quot;</span>}</span></div>
+<div class="cl" data-k="as:188"><span class="no">188</span><span class="tx">              on behalf <span class="t-k">of</span> &lt;strong&gt;{organizationName}&lt;/strong&gt;</span></div>
+<div class="cl" data-k="as:189"><span class="no">189</span><span class="tx">            &lt;/&gt;</span></div>
+<div class="cl" data-k="as:190"><span class="no">190</span><span class="tx">          ) : <span class="t-k">null</span>}</span></div>
+<div class="cl" data-k="as:191"><span class="no">191</span><span class="tx">          , effective {effectiveDate}.</span></div>
+<div class="cl" data-k="as:192"><span class="no">192</span><span class="tx">        &lt;/span&gt;</span></div>
+<div class="cl" data-k="as:193"><span class="no">193</span><span class="tx">      &lt;/label&gt;</span></div>
+<div class="file">app/api/legal/sign/[agreementKey]/route.ts</div>
+<div class="cl" data-k="sr:12"><span class="no">12</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> POST(</span></div>
+<div class="cl" data-k="sr:13"><span class="no">13</span><span class="tx">  request: NextRequest,</span></div>
+<div class="cl" data-k="sr:14"><span class="no">14</span><span class="tx">  { params }: { params: Promise&lt;{ agreementKey: string }&gt; },</span></div>
+<div class="cl" data-k="sr:15"><span class="no">15</span><span class="tx">) {</span></div>
+<div class="cl" data-k="sr:16"><span class="no">16</span><span class="tx">  <span class="t-k">const</span> { agreementKey } = <span class="t-k">await</span> params;</span></div>
+<div class="cl" data-k="sr:17"><span class="no">17</span><span class="tx">  <span class="t-k">const</span> config = AGREEMENTS[agreementKey <span class="t-k">as</span> AgreementKey];</span></div>
+<div class="cl" data-k="sr:18"><span class="no">18</span><span class="tx"> </span></div>
+<div class="cl" data-k="sr:19"><span class="no">19</span><span class="tx">  <span class="t-k">if</span> (!config) {</span></div>
+<div class="cl" data-k="sr:20"><span class="no">20</span><span class="tx">    <span class="t-k">return</span> NextResponse.json({ error: <span class="t-s">&quot;Unknown agreement&quot;</span> }, { status: <span class="t-n">404</span> });</span></div>
+<div class="cl" data-k="sr:21"><span class="no">21</span><span class="tx">  }</span></div>
+<div class="cl" data-k="sr:22"><span class="no">22</span><span class="tx"> </span></div>
+<div class="cl" data-k="sr:23"><span class="no">23</span><span class="tx">  <span class="t-k">const</span> auth = <span class="t-k">await</span> authenticateApiRequest(request);</span></div>
+<div class="cl" data-k="sr:24"><span class="no">24</span><span class="tx">  <span class="t-k">if</span> (!auth.success) <span class="t-k">return</span> auth.response;</span></div>
+<div class="cl" data-k="sr:25"><span class="no">25</span><span class="tx"> </span></div>
+<div class="cl" data-k="sr:26"><span class="no">26</span><span class="tx">  <span class="t-k">const</span> body = (<span class="t-k">await</span> request.json().<span class="t-k">catch</span>(() =&gt; ({}))) <span class="t-k">as</span> {</span></div>
+<div class="cl" data-k="sr:27"><span class="no">27</span><span class="tx">    companyId?: string;</span></div>
+<div class="cl" data-k="sr:28"><span class="no">28</span><span class="tx">    signerName?: string;</span></div>
+<div class="cl" data-k="sr:29"><span class="no">29</span><span class="tx">    signerTitle?: string;</span></div>
+<div class="cl" data-k="sr:30"><span class="no">30</span><span class="tx">    signerAddress?: string;</span></div>
+<div class="cl" data-k="sr:31"><span class="no">31</span><span class="tx">  };</span></div>
+<div class="cl" data-k="sr:32"><span class="no">32</span><span class="tx"> </span></div>
+<div class="cl" data-k="sr:33"><span class="no">33</span><span class="tx">  <span class="t-k">const</span> companyId = config.scope === <span class="t-s">&quot;company&quot;</span> ? body.companyId : <span class="t-k">undefined</span>;</span></div>
+<div class="cl" data-k="sr:34"><span class="no">34</span><span class="tx">  <span class="t-k">const</span> signerIp = getClientIpAddress(request.headers);</span></div>
+<div class="cl" data-k="sr:35"><span class="no">35</span><span class="tx">  <span class="t-k">const</span> signerUserAgent = request.headers.get(<span class="t-s">&quot;user-agent&quot;</span>);</span></div>
+<div class="cl" data-k="sr:36"><span class="no">36</span><span class="tx"> </span></div>
+<div class="cl" data-k="sr:37"><span class="no">37</span><span class="tx">  <span class="t-k">if</span> (config.scope === <span class="t-s">&quot;company&quot;</span>) {</span></div>
+<div class="cl" data-k="sr:38"><span class="no">38</span><span class="tx">    <span class="t-k">if</span> (!companyId) {</span></div>
+<div class="cl" data-k="sr:39"><span class="no">39</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="sr:40"><span class="no">40</span><span class="tx">        { error: <span class="t-s">&quot;companyId is required&quot;</span> },</span></div>
+<div class="cl" data-k="sr:41"><span class="no">41</span><span class="tx">        { status: <span class="t-n">400</span> },</span></div>
+<div class="cl" data-k="sr:42"><span class="no">42</span><span class="tx">      );</span></div>
+<div class="cl" data-k="sr:43"><span class="no">43</span><span class="tx">    }</span></div>
+<div class="cl" data-k="sr:44"><span class="no">44</span><span class="tx"> </span></div>
+<div class="cl" data-k="sr:45"><span class="no">45</span><span class="tx">    <span class="t-c">// Only the company admin may sign company-scoped agreements</span></span></div>
+<div class="cl" data-k="sr:46"><span class="no">46</span><span class="tx">    <span class="t-k">const</span> { data: company, error: companyError } = <span class="t-k">await</span> supabaseAdmin</span></div>
+<div class="cl" data-k="sr:47"><span class="no">47</span><span class="tx">      <span class="t-m">.from</span>(<span class="t-s">&quot;inspection_companies&quot;</span>)</span></div>
+<div class="cl" data-k="sr:48"><span class="no">48</span><span class="tx">      <span class="t-m">.select</span>(<span class="t-s">&quot;admin_id&quot;</span>)</span></div>
+<div class="cl" data-k="sr:49"><span class="no">49</span><span class="tx">      <span class="t-m">.eq</span>(<span class="t-s">&quot;id&quot;</span>, companyId)</span></div>
+<div class="cl" data-k="sr:50"><span class="no">50</span><span class="tx">      <span class="t-m">.single</span>();</span></div>
+<div class="cl" data-k="sr:51"><span class="no">51</span><span class="tx"> </span></div>
+<div class="cl" data-k="sr:52"><span class="no">52</span><span class="tx">    <span class="t-k">if</span> (companyError || !company) {</span></div>
+<div class="cl" data-k="sr:53"><span class="no">53</span><span class="tx">      <span class="t-k">return</span> NextResponse.json({ error: <span class="t-s">&quot;Company not found&quot;</span> }, { status: <span class="t-n">404</span> });</span></div>
+<div class="cl" data-k="sr:54"><span class="no">54</span><span class="tx">    }</span></div>
+<div class="cl" data-k="sr:55"><span class="no">55</span><span class="tx"> </span></div>
+<div class="cl" data-k="sr:56"><span class="no">56</span><span class="tx">    <span class="t-k">if</span> (company.admin_id !== auth.user.id) {</span></div>
+<div class="cl" data-k="sr:57"><span class="no">57</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="sr:58"><span class="no">58</span><span class="tx">        { error: <span class="t-s">&quot;Only the company admin can sign this agreement&quot;</span> },</span></div>
+<div class="cl" data-k="sr:59"><span class="no">59</span><span class="tx">        { status: <span class="t-n">403</span> },</span></div>
+<div class="cl" data-k="sr:60"><span class="no">60</span><span class="tx">      );</span></div>
+<div class="cl" data-k="sr:61"><span class="no">61</span><span class="tx">    }</span></div>
+<div class="cl" data-k="sr:62"><span class="no">62</span><span class="tx">  }</span></div>
+<div class="cl" data-k="sr:63"><span class="no">63</span><span class="tx"> </span></div>
+<div class="cl" data-k="sr:64"><span class="no">64</span><span class="tx">  <span class="t-c">// Idempotent for this exact version — but a new version is always logged,</span></span></div>
+<div class="cl" data-k="sr:65"><span class="no">65</span><span class="tx">  <span class="t-c">// even if an older version was previously signed.</span></span></div>
+<div class="cl" data-k="sr:66"><span class="no">66</span><span class="tx">  <span class="t-k">let</span> existingQuery = supabaseAdmin</span></div>
+<div class="cl" data-k="sr:67"><span class="no">67</span><span class="tx">    <span class="t-m">.from</span>(<span class="t-s">&quot;user_consents&quot;</span>)</span></div>
+<div class="cl" data-k="sr:68"><span class="no">68</span><span class="tx">    <span class="t-m">.select</span>(<span class="t-s">&quot;id&quot;</span>)</span></div>
+<div class="cl" data-k="sr:69"><span class="no">69</span><span class="tx">    <span class="t-m">.eq</span>(<span class="t-s">&quot;user_id&quot;</span>, auth.user.id)</span></div>
+<div class="cl" data-k="sr:70"><span class="no">70</span><span class="tx">    <span class="t-m">.eq</span>(<span class="t-s">&quot;consent_type&quot;</span>, config.consentType)</span></div>
+<div class="cl" data-k="sr:71"><span class="no">71</span><span class="tx">    <span class="t-m">.eq</span>(<span class="t-s">&quot;version&quot;</span>, config.version);</span></div>
+<div class="cl" data-k="sr:72"><span class="no">72</span><span class="tx">  <span class="t-k">if</span> (companyId) {</span></div>
+<div class="cl" data-k="sr:73"><span class="no">73</span><span class="tx">    existingQuery = existingQuery<span class="t-m">.eq</span>(<span class="t-s">&quot;company_id&quot;</span>, companyId);</span></div>
+<div class="cl" data-k="sr:74"><span class="no">74</span><span class="tx">  }</span></div>
+<div class="cl" data-k="sr:75"><span class="no">75</span><span class="tx">  <span class="t-k">const</span> { data: existing } = <span class="t-k">await</span> existingQuery<span class="t-m">.maybeSingle</span>();</span></div>
+<div class="cl" data-k="sr:76"><span class="no">76</span><span class="tx"> </span></div>
+<div class="cl" data-k="sr:77"><span class="no">77</span><span class="tx">  <span class="t-k">if</span> (existing) {</span></div>
+<div class="cl" data-k="sr:78"><span class="no">78</span><span class="tx">    <span class="t-k">await</span> syncInspectorLifecycle(auth.user.id);</span></div>
+<div class="cl" data-k="sr:79"><span class="no">79</span><span class="tx">    <span class="t-k">return</span> NextResponse.json({ success: <span class="t-k">true</span> });</span></div>
+<div class="cl" data-k="sr:80"><span class="no">80</span><span class="tx">  }</span></div>
+<div class="cl" data-k="sr:81"><span class="no">81</span><span class="tx"> </span></div>
+<div class="cl" data-k="sr:82"><span class="no">82</span><span class="tx">  <span class="t-k">const</span> { error: insertError } = <span class="t-k">await</span> supabaseAdmin</span></div>
+<div class="cl" data-k="sr:83"><span class="no">83</span><span class="tx">    <span class="t-m">.from</span>(<span class="t-s">&quot;user_consents&quot;</span>)</span></div>
+<div class="cl" data-k="sr:84"><span class="no">84</span><span class="tx">    <span class="t-m">.insert</span>({</span></div>
+<div class="cl" data-k="sr:85"><span class="no">85</span><span class="tx">      user_id: auth.user.id,</span></div>
+<div class="cl" data-k="sr:86"><span class="no">86</span><span class="tx">      consent_type: config.consentType,</span></div>
+<div class="cl" data-k="sr:87"><span class="no">87</span><span class="tx">      version: config.version,</span></div>
+<div class="cl" data-k="sr:88"><span class="no">88</span><span class="tx">      ...(companyId &amp;&amp; { company_id: companyId }),</span></div>
+<div class="cl" data-k="sr:89"><span class="no">89</span><span class="tx">      ...(body.signerName &amp;&amp; { signer_name: body.signerName }),</span></div>
+<div class="cl" data-k="sr:90"><span class="no">90</span><span class="tx">      ...(body.signerTitle &amp;&amp; { signer_title: body.signerTitle }),</span></div>
+<div class="cl" data-k="sr:91"><span class="no">91</span><span class="tx">      ...(body.signerAddress &amp;&amp; { signer_address: body.signerAddress }),</span></div>
+<div class="cl" data-k="sr:92"><span class="no">92</span><span class="tx">      ...(signerIp &amp;&amp; { signer_ip: signerIp }),</span></div>
+<div class="cl" data-k="sr:93"><span class="no">93</span><span class="tx">      ...(signerUserAgent &amp;&amp; { signer_user_agent: signerUserAgent }),</span></div>
+<div class="cl" data-k="sr:94"><span class="no">94</span><span class="tx">    });</span></div>
+<div class="cl" data-k="sr:95"><span class="no">95</span><span class="tx"> </span></div>
+<div class="cl" data-k="sr:96"><span class="no">96</span><span class="tx">  <span class="t-k">if</span> (insertError) {</span></div>
+<div class="cl" data-k="sr:97"><span class="no">97</span><span class="tx">    console.error(</span></div>
+<div class="cl" data-k="sr:98"><span class="no">98</span><span class="tx">      <span class="t-s">`[SIGN_AGREEMENT:${agreementKey}] Insert error:`</span>,</span></div>
+<div class="cl" data-k="sr:99"><span class="no">99</span><span class="tx">      insertError,</span></div>
+<div class="cl" data-k="sr:100"><span class="no">100</span><span class="tx">    );</span></div>
+<div class="cl" data-k="sr:101"><span class="no">101</span><span class="tx">    <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="sr:102"><span class="no">102</span><span class="tx">      { error: <span class="t-s">&quot;Failed to record agreement acceptance&quot;</span> },</span></div>
+<div class="cl" data-k="sr:103"><span class="no">103</span><span class="tx">      { status: <span class="t-n">500</span> },</span></div>
+<div class="cl" data-k="sr:104"><span class="no">104</span><span class="tx">    );</span></div>
+<div class="cl" data-k="sr:105"><span class="no">105</span><span class="tx">  }</span></div>
+<div class="cl" data-k="sr:106"><span class="no">106</span><span class="tx"> </span></div>
+<div class="cl" data-k="sr:107"><span class="no">107</span><span class="tx">  <span class="t-k">await</span> syncInspectorLifecycle(auth.user.id);</span></div>
+<div class="cl" data-k="sr:108"><span class="no">108</span><span class="tx">  <span class="t-k">return</span> NextResponse.json({ success: <span class="t-k">true</span> });</span></div>
+<div class="cl" data-k="sr:109"><span class="no">109</span><span class="tx">}</span></div>
+<div class="file">lib/utils/requestMetadata.server.ts</div>
+<div class="cl" data-k="rm:1"><span class="no">1</span><span class="tx">/** Extracts the originating client IP from standard reverse-proxy headers. */</span></div>
+<div class="cl" data-k="rm:2"><span class="no">2</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> getClientIpAddress(headers: Headers): string | <span class="t-k">null</span> {</span></div>
+<div class="cl" data-k="rm:3"><span class="no">3</span><span class="tx">  <span class="t-k">const</span> forwardedFor = headers.get(<span class="t-s">&quot;x-forwarded-for&quot;</span>);</span></div>
+<div class="cl" data-k="rm:4"><span class="no">4</span><span class="tx">  <span class="t-k">if</span> (forwardedFor) <span class="t-k">return</span> forwardedFor.split(<span class="t-s">&quot;,&quot;</span>)[<span class="t-n">0</span>].trim() || <span class="t-k">null</span>;</span></div>
+<div class="cl" data-k="rm:5"><span class="no">5</span><span class="tx"> </span></div>
+<div class="cl" data-k="rm:6"><span class="no">6</span><span class="tx">  <span class="t-k">return</span> headers.get(<span class="t-s">&quot;x-real-ip&quot;</span>) ?? headers.get(<span class="t-s">&quot;cf-connecting-ip&quot;</span>);</span></div>
+<div class="cl" data-k="rm:7"><span class="no">7</span><span class="tx">}</span></div>
+<div class="file">components/legal/AgreementSignatureView.tsx</div>
+<div class="cl" data-k="sv:14"><span class="no">14</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> AgreementSignatureView({</span></div>
+<div class="cl" data-k="sv:15"><span class="no">15</span><span class="tx">  signerName,</span></div>
+<div class="cl" data-k="sv:16"><span class="no">16</span><span class="tx">  signerTitle,</span></div>
+<div class="cl" data-k="sv:17"><span class="no">17</span><span class="tx">  signerAddress,</span></div>
+<div class="cl" data-k="sv:18"><span class="no">18</span><span class="tx">  signedAt,</span></div>
+<div class="cl" data-k="sv:19"><span class="no">19</span><span class="tx">  organizationName,</span></div>
+<div class="cl" data-k="sv:20"><span class="no">20</span><span class="tx">}: AgreementSignatureViewProps) {</span></div>
+<div class="cl" data-k="sv:21"><span class="no">21</span><span class="tx">  <span class="t-k">return</span> (</span></div>
+<div class="cl" data-k="sv:22"><span class="no">22</span><span class="tx">    &lt;div className=<span class="t-s">&quot;mt-10 pt-6 border-t border-border space-y-4 print:hidden&quot;</span>&gt;</span></div>
+<div class="cl" data-k="sv:23"><span class="no">23</span><span class="tx">      &lt;div className=<span class="t-s">&quot;space-y-2&quot;</span>&gt;</span></div>
+<div class="cl" data-k="sv:24"><span class="no">24</span><span class="tx">        &lt;p className=<span class="t-s">&quot;text-sm font-medium text-muted-foreground&quot;</span>&gt;Signature&lt;/p&gt;</span></div>
+<div class="cl" data-k="sv:25"><span class="no">25</span><span class="tx">        &lt;div className=<span class="t-s">&quot;min-h-[56px] border-b-2 border-foreground px-2 pt-1 pb-0 flex items-end&quot;</span>&gt;</span></div>
+<div class="cl" data-k="sv:26"><span class="no">26</span><span class="tx">          &lt;span</span></div>
+<div class="cl" data-k="sv:27"><span class="no">27</span><span class="tx">            style={{</span></div>
+<div class="cl" data-k="sv:28"><span class="no">28</span><span class="tx">              fontFamily: <span class="t-s">&quot;&#x27;Brush Script MT&#x27;, &#x27;Dancing Script&#x27;, cursive&quot;</span>,</span></div>
+<div class="cl" data-k="sv:29"><span class="no">29</span><span class="tx">              fontSize: <span class="t-s">&quot;2rem&quot;</span>,</span></div>
+<div class="cl" data-k="sv:30"><span class="no">30</span><span class="tx">              lineHeight: <span class="t-n">1</span>,</span></div>
+<div class="cl" data-k="sv:31"><span class="no">31</span><span class="tx">            }}</span></div>
+<div class="cl" data-k="sv:32"><span class="no">32</span><span class="tx">          &gt;</span></div>
+<div class="cl" data-k="sv:33"><span class="no">33</span><span class="tx">            {signerName}</span></div>
+<div class="cl" data-k="sv:34"><span class="no">34</span><span class="tx">          &lt;/span&gt;</span></div>
+<div class="cl" data-k="sv:35"><span class="no">35</span><span class="tx">        &lt;/div&gt;</span></div>
+<div class="cl" data-k="sv:36"><span class="no">36</span><span class="tx">      &lt;/div&gt;</span></div>
+<div class="cl" data-k="sv:37"><span class="no">37</span><span class="tx"> </span></div>
+<div class="cl" data-k="sv:38"><span class="no">38</span><span class="tx">      &lt;div className=<span class="t-s">&quot;text-sm text-muted-foreground space-y-1&quot;</span>&gt;</span></div>
+<div class="cl" data-k="sv:39"><span class="no">39</span><span class="tx">        &lt;p&gt;</span></div>
+<div class="cl" data-k="sv:40"><span class="no">40</span><span class="tx">          Signed by{<span class="t-s">&quot; &quot;</span>}</span></div>
+<div class="cl" data-k="sv:41"><span class="no">41</span><span class="tx">          &lt;span className=<span class="t-s">&quot;font-medium text-foreground&quot;</span>&gt;{signerName}&lt;/span&gt;</span></div>
+<div class="cl" data-k="sv:42"><span class="no">42</span><span class="tx">          {signerTitle &amp;&amp; &lt;&gt; ({signerTitle})&lt;/&gt;}</span></div>
+<div class="cl" data-k="sv:43"><span class="no">43</span><span class="tx">          {organizationName &amp;&amp; (</span></div>
+<div class="cl" data-k="sv:44"><span class="no">44</span><span class="tx">            &lt;&gt;</span></div>
+<div class="cl" data-k="sv:45"><span class="no">45</span><span class="tx">              {<span class="t-s">&quot; &quot;</span>}</span></div>
+<div class="cl" data-k="sv:46"><span class="no">46</span><span class="tx">              on behalf <span class="t-k">of</span>{<span class="t-s">&quot; &quot;</span>}</span></div>
+<div class="cl" data-k="sv:47"><span class="no">47</span><span class="tx">              &lt;span className=<span class="t-s">&quot;font-medium text-foreground&quot;</span>&gt;</span></div>
+<div class="cl" data-k="sv:48"><span class="no">48</span><span class="tx">                {organizationName}</span></div>
+<div class="cl" data-k="sv:49"><span class="no">49</span><span class="tx">              &lt;/span&gt;</span></div>
+<div class="cl" data-k="sv:50"><span class="no">50</span><span class="tx">            &lt;/&gt;</span></div>
+<div class="cl" data-k="sv:51"><span class="no">51</span><span class="tx">          )}</span></div>
+<div class="cl" data-k="sv:52"><span class="no">52</span><span class="tx">        &lt;/p&gt;</span></div>
+<div class="cl" data-k="sv:53"><span class="no">53</span><span class="tx">        {signerAddress &amp;&amp; &lt;p&gt;Address: {signerAddress}&lt;/p&gt;}</span></div>
+<div class="cl" data-k="sv:54"><span class="no">54</span><span class="tx">        &lt;p&gt;</span></div>
+<div class="cl" data-k="sv:55"><span class="no">55</span><span class="tx">          Signed on{<span class="t-s">&quot; &quot;</span>}</span></div>
+<div class="cl" data-k="sv:56"><span class="no">56</span><span class="tx">          {<span class="t-k">new</span> Date(signedAt).toLocaleDateString(<span class="t-s">&quot;en-US&quot;</span>, {</span></div>
+<div class="cl" data-k="sv:57"><span class="no">57</span><span class="tx">            month: <span class="t-s">&quot;long&quot;</span>,</span></div>
+<div class="cl" data-k="sv:58"><span class="no">58</span><span class="tx">            day: <span class="t-s">&quot;numeric&quot;</span>,</span></div>
+<div class="cl" data-k="sv:59"><span class="no">59</span><span class="tx">            year: <span class="t-s">&quot;numeric&quot;</span>,</span></div>
+<div class="cl" data-k="sv:60"><span class="no">60</span><span class="tx">          })}</span></div>
+<div class="cl" data-k="sv:61"><span class="no">61</span><span class="tx">        &lt;/p&gt;</span></div>
+<div class="cl" data-k="sv:62"><span class="no">62</span><span class="tx">      &lt;/div&gt;</span></div>
+<div class="cl" data-k="sv:63"><span class="no">63</span><span class="tx">    &lt;/div&gt;</span></div>
+<div class="cl" data-k="sv:64"><span class="no">64</span><span class="tx">  );</span></div>
+<div class="cl" data-k="sv:65"><span class="no">65</span><span class="tx">}</span></div>
+<div class="file">components/legal/ExportPDFButton.tsx</div>
+<div class="cl" data-k="ep:12"><span class="no">12</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> ExportPDFButton({</span></div>
+<div class="cl" data-k="ep:13"><span class="no">13</span><span class="tx">  label = <span class="t-s">&quot;Export to PDF&quot;</span>,</span></div>
+<div class="cl" data-k="ep:14"><span class="no">14</span><span class="tx">  className,</span></div>
+<div class="cl" data-k="ep:15"><span class="no">15</span><span class="tx">  documentTitle,</span></div>
+<div class="cl" data-k="ep:16"><span class="no">16</span><span class="tx">}: ExportPDFButtonProps) {</span></div>
+<div class="cl" data-k="ep:17"><span class="no">17</span><span class="tx">  <span class="t-k">function</span> handlePrint() {</span></div>
+<div class="cl" data-k="ep:18"><span class="no">18</span><span class="tx">    <span class="t-k">const</span> original = document.title;</span></div>
+<div class="cl" data-k="ep:19"><span class="no">19</span><span class="tx">    <span class="t-k">if</span> (documentTitle) {</span></div>
+<div class="cl" data-k="ep:20"><span class="no">20</span><span class="tx">      document.title = documentTitle;</span></div>
+<div class="cl" data-k="ep:21"><span class="no">21</span><span class="tx">      window.addEventListener(</span></div>
+<div class="cl" data-k="ep:22"><span class="no">22</span><span class="tx">        <span class="t-s">&quot;afterprint&quot;</span>,</span></div>
+<div class="cl" data-k="ep:23"><span class="no">23</span><span class="tx">        () =&gt; {</span></div>
+<div class="cl" data-k="ep:24"><span class="no">24</span><span class="tx">          document.title = original;</span></div>
+<div class="cl" data-k="ep:25"><span class="no">25</span><span class="tx">        },</span></div>
+<div class="cl" data-k="ep:26"><span class="no">26</span><span class="tx">        { once: <span class="t-k">true</span> },</span></div>
+<div class="cl" data-k="ep:27"><span class="no">27</span><span class="tx">      );</span></div>
+<div class="cl" data-k="ep:28"><span class="no">28</span><span class="tx">    }</span></div>
+<div class="cl" data-k="ep:29"><span class="no">29</span><span class="tx">    window.print();</span></div>
+<div class="cl" data-k="ep:30"><span class="no">30</span><span class="tx">  }</span></div>
+<div class="cl" data-k="ep:31"><span class="no">31</span><span class="tx">  <span class="t-k">return</span> (</span></div>
+<div class="cl" data-k="ep:32"><span class="no">32</span><span class="tx">    &lt;Button</span></div>
+<div class="cl" data-k="ep:33"><span class="no">33</span><span class="tx">      variant=<span class="t-s">&quot;outline&quot;</span></span></div>
+<div class="cl" data-k="ep:34"><span class="no">34</span><span class="tx">      size=<span class="t-s">&quot;sm&quot;</span></span></div>
+<div class="cl" data-k="ep:35"><span class="no">35</span><span class="tx">      onClick={handlePrint}</span></div>
+<div class="cl" data-k="ep:36"><span class="no">36</span><span class="tx">      className={className}</span></div>
+<div class="cl" data-k="ep:37"><span class="no">37</span><span class="tx">    &gt;</span></div>
+<div class="cl" data-k="ep:38"><span class="no">38</span><span class="tx">      &lt;Download className=<span class="t-s">&quot;mr-2 h-4 w-4&quot;</span> /&gt;</span></div>
+<div class="cl" data-k="ep:39"><span class="no">39</span><span class="tx">      {label}</span></div>
+<div class="cl" data-k="ep:40"><span class="no">40</span><span class="tx">    &lt;/Button&gt;</span></div>
+<div class="cl" data-k="ep:41"><span class="no">41</span><span class="tx">  );</span></div>
+<div class="cl" data-k="ep:42"><span class="no">42</span><span class="tx">}</span></div></div></div>
+    <div class="flowcol"><ol class="flow"><li class="step k-read">
+  <button type="button" class="box" data-hl="sp:32-68">
+    <span class="tag">Supabase read</span>
+    <span class="q">Load the company, the profile, the user's consents, and a signed record if one was asked for</span>
+    <code class="sb">useCompany(companyId) · useUserProfile · useUserConsents · useLegalConsentDetail(consentId)</code>
+    
+  </button>
+  
+</li><li class="step k-ui">
+  <button type="button" class="box" data-hl="sp:96-114,cs:8-36">
+    <span class="tag">Screen</span>
+    <span class="q">Re-signing? Show what changed since the version on file</span>
+    <code class="sb">isAgreementStale(consents, &quot;inspector_msa&quot;) → &lt;AgreementChangeSummary changes={changelog} /&gt;</code>
+    
+  </button>
+  
+</li><li class="step k-ui">
+  <button type="button" class="box" data-hl="sp:70-82,sp:116-133">
+    <span class="tag">Screen</span>
+    <span class="q">The agreement itself, with names filled in</span>
+    <code class="sb">&lt;InspectorMSA inspectorName companyName entityType state effectiveDate={today} /&gt;</code>
+    
+  </button>
+  
+</li><li class="step k-gate">
+  <button type="button" class="box" data-hl="as:28-56,as:93-137,as:171-193">
+    <span class="tag">Form</span>
+    <span class="q">Typed name must match the legal name from ID verification. Checkbox. Address</span>
+    <code class="sb">typedName.trim().toLowerCase() === signerName.trim().toLowerCase()</code>
+    <p class="note"><b>signerName</b> is the Persona legal name (<a href="verification.html">Persona ID verification, start to finish</a>). Without one, any name is accepted.</p>
+  </button>
+  
+</li><li class="step k-cache">
+  <button type="button" class="box" data-hl="as:57-78,sp:141-154">
+    <span class="tag">Request</span>
+    <span class="q">POST the typed details</span>
+    <code class="sb">POST /api/legal/sign/inspector_msa  { signerName, signerAddress }  (company: + signerTitle, companyId)</code>
+    
+  </button>
+  
+</li><li class="step k-gate">
+  <button type="button" class="box" data-hl="sr:12-24">
+    <span class="tag">Check</span>
+    <span class="q">Known agreement key, and logged in?</span>
+    
+    
+  </button>
+  <div class="fail"><span class="st">404 / 401</span> unknown agreement, or not logged in</div>
+</li><li class="step k-side">
+  <button type="button" class="box" data-hl="sr:26-35,rm:1-7">
+    <span class="tag">Request metadata</span>
+    <span class="q">Note the IP and user agent from the request headers</span>
+    <code class="sb">x-forwarded-for (first entry) ?? x-real-ip ?? cf-connecting-ip  ·  user-agent</code>
+    
+  </button>
+  
+</li><li class="step k-gate">
+  <button type="button" class="box" data-hl="sr:37-62">
+    <span class="tag">Check</span>
+    <span class="q">Company agreement: company exists and the caller is its admin?</span>
+    
+    
+  </button>
+  <div class="fail"><span class="st">400 / 404 / 403</span> no companyId, no company, or not the admin</div>
+</li><li class="step k-read">
+  <button type="button" class="box" data-hl="sr:64-80">
+    <span class="tag">Supabase read</span>
+    <span class="q">Already signed this exact version? Then just say success</span>
+    
+    
+  </button>
+  
+</li><li class="step k-write">
+  <button type="button" class="box" data-hl="sr:82-109">
+    <span class="tag">Supabase write</span>
+    <span class="q">Insert the consent row</span>
+    <code class="sb">user_consents.insert({ user_id, consent_type, version, company_id?, signer_name?, signer_title?, signer_address?, signer_ip?, signer_user_agent? })</code>
+    
+  </button>
+  <div class="fail"><span class="st">500</span> insert failed</div>
+</li><li class="step k-side">
+  <button type="button" class="box" data-hl="sr:107,sr:78">
+    <span class="tag">Lifecycle</span>
+    <span class="q">Reconcile the signer&#x27;s referral codes and HubSpot status</span>
+    <code class="sb">syncInspectorLifecycle(auth.user.id)</code>
+    <p class="note">Runs after a new signature and on the already-signed path. Signing the MSA can be the last requirement an inspector needs. Can create the inspector&#x27;s referral codes and updates their HubSpot journey status (see Automatic inspector referral codes). An error from the code generator is not caught here, so the route would answer 500 after its own change was saved.</p>
+  </button>
+  
+</li><li class="step k-done">
+  <button type="button" class="box" data-hl="as:79-91,sp:148-151">
+    <span class="tag">TanStack</span>
+    <span class="q">Refresh consents and history, then go to returnTo</span>
+    <code class="sb">invalidate [&quot;userConsents&quot;], [&quot;legalConsentHistory&quot;]  ·  router.push(returnTo)</code>
+    
+  </button>
+  
+</li><li class="step k-ui">
+  <button type="button" class="box" data-hl="sp:135-141,sv:14-65">
+    <span class="tag">View</span>
+    <span class="q">With ?consentId=, show the stored signature instead of the form</span>
+    
+    
+  </button>
+  
+</li><li class="step k-ui">
+  <button type="button" class="box" data-hl="ep:12-42,sp:84-86">
+    <span class="tag">PDF</span>
+    <span class="q">Export to PDF is the browser's print dialog with a temporary title</span>
+    <code class="sb">document.title = &quot;GuestGuard Inspector MSA&quot;; window.print()</code>
+    
+  </button>
+  
+</li></ol></div>
+  </div>
+  <div class="incode"><b>In the code</b>The name check is only in the browser. The route stores whatever <code>signerName</code> it's sent, or none at all if it's left out.</div><div class="incode"><b>In the code</b>Viewing a signed record shows today's agreement text with today's date as the effective date, not the version that was signed or the day it was signed (that only appears in the “Signed on” line). For someone who signed an older version, the page and its PDF show words they didn't sign.</div><div class="incode"><b>In the code</b><code>getClientIpAddress</code> trusts the first <code>x-forwarded-for</code> entry. On Vercel the platform sets that header, so it's the real client. Behind a proxy that appends instead, a client could supply its own value.</div><div class="incode"><b>In the code</b>Deleting a company deletes its Company MSA rows (<code>company_id … on delete cascade</code>), and deleting a user deletes all theirs, so the audit trail doesn't outlive the account.</div><div class="incode"><b>In the code</b>Without <code>companyId</code> in the URL the inspector page waits for a company forever. The banner and roadmap always add one. A bare <code>/legal/sign-inspector-msa</code> link spins. <code>returnTo</code> is pushed as given after signing.</div><div class="xnote"><h4>What one signature stores in <code>user_consents</code></h4>
+<table class="mtable"><thead><tr><th>Column</th><th>From</th><th>Added in</th></tr></thead><tbody>
+<tr><td><code>user_id</code>, <code>consent_type</code>, <code>version</code>, <code>accepted_at</code></td><td>the login token, the registry, the database clock</td><td><code>20260601000000</code></td></tr>
+<tr><td><code>company_id</code></td><td>request body, company-scoped agreements only</td><td><code>20260810000000</code> (FK, <b>on delete cascade</b>)</td></tr>
+<tr><td><code>signer_name</code>, <code>signer_title</code>, <code>signer_address</code></td><td>what was typed in the form</td><td><code>20260812000000</code></td></tr>
+<tr><td><code>signer_ip</code>, <code>signer_user_agent</code></td><td>request headers, read on the server</td><td><code>20260914000000</code></td></tr>
+</tbody></table>
+<p>Not stored: the agreement text, a hash of it, or the “effective date” shown in the form. The record points at a version string. The words for that version live in <code>components/legal/documents/*.tsx</code> and change with the code. <code>20260910000000</code> renamed old <code>msa</code> rows to <code>company_msa</code>.</p></div>
+</section>
+
+<p class="foot">Built from the guestguard-platform-next snapshot dated Sep 24, 2026, the same one as the rest of the guide, and updated Dec 14, 2026 to the master branch as of commit 6795955 (Dec 11, 2026). Line numbers match those files. Notes marked <b>In the code</b> were worked out by reading the source. None of it was run against a live database.</p>
+</div>
+
+<div class="gg-rel"><h2 class="gg-rel-h">Related pages</h2><div class="gg-chips"><a class="gg-chip" href="agreements.html">Versions and rules</a><a class="gg-chip" href="../cards/legal.html">Settings: legal agreements card (see Legal agreements card)</a><a class="gg-chip" href="verification.html">Where legal_first_name comes from</a><a class="gg-chip" href="../hooks/profiles.html#hook-useLegalConsentDetail">useLegalConsentDetail</a></div></div>
+<div class="gg-rel"><h2 class="gg-rel-h">Everything in the same area</h2><div class="gg-chips"><a class="gg-chip gg-chip-area" href="../index.html#area-sign-up-profiles-and-settings">Sign-up, profiles and settings</a></div></div>
+<nav class="gg-pager" aria-label="Previous and next"><a class="gg-prev" href="../platform/agreements.html"><small>Previous</small>Agreement versions and the consent rules</a><a class="gg-next" href="../platform/legal-pages.html"><small>Next</small>The agreements banner and the terms, privacy and confidentiality pages</a></nav>
+</main>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/flows.js"></script>
+</body>
+</html>

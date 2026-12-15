@@ -1,0 +1,707 @@
+!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What an inspection document looks like · GuestGuard Data and foundations</title>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/flows.css"><link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="gg-p-flows">
+<div class="gg-shell">
+
+<aside class="gg-side" id="gg-side">
+<div class="gg-brand"><a href="../index.html"><span class="gg-brand-name">GuestGuard</span><span class="gg-brand-sub">Platform guide</span></a><button class="gg-menu-btn" type="button" id="gg-menu-btn" aria-expanded="false" aria-controls="gg-tree">Menu</button></div>
+<div class="gg-search gg-search-side"><label class="gg-sr" for="gg-q-side">Search the guide</label><input type="search" id="gg-q-side" data-gg-search="gg-res-side" placeholder="Search  ( / )" autocomplete="off"><div class="gg-results gg-results-pop" id="gg-res-side" hidden></div></div>
+<nav class="gg-tree" id="gg-tree" aria-label="Guide">
+<a class="gg-home" href="../index.html">Start here</a>
+<details class="gg-sec"><summary><span>Concepts</span><span class="gg-cnt">18 topics</span></summary>
+<a class="gg-ov" href="../concepts/index.html">Overview</a>
+<a class="gg-gl" href="../concepts/tanstack.html">TanStack</a>
+<ol>
+<li><a class="" href="../concepts/tanstack.html#where"><span>Where TanStack sits</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#sim"><span>Try the cache</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#pattern"><span>The use… hook pattern</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#card"><span>Host property card: &quot;Next inspection&quot;</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#types"><span>Job types and joins</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/access.html">Access</a>
+<ol>
+<li><a class="" href="../concepts/access.html#keys"><span>Keys and row-level security</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/stripe.html">Stripe</a>
+<ol>
+<li><a class="" href="../concepts/stripe.html#modes"><span>Test mode and live mode</span></a></li>
+<li><a class="" href="../concepts/stripe.html#prices"><span>Products, prices and discounts</span></a></li>
+<li><a class="" href="../concepts/stripe.html#money"><span>How money moves (Stripe Connect)</span></a></li>
+<li><a class="" href="../concepts/stripe.html#webhook"><span>The payment webhook, step by step</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/host-tasks.html">Host tasks</a>
+<ol>
+<li><a class="" href="../concepts/host-tasks.html#tasks"><span>A host task&#x27;s life</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-tanstack.html">Around TanStack</a>
+<ol>
+<li><a class="" href="../concepts/around-tanstack.html#auth"><span>Where user.id and the login token come from</span></a></li>
+<li><a class="" href="../concepts/around-tanstack.html#refresh"><span>What refreshes what</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-stripe.html">Around Stripe</a>
+<ol>
+<li><a class="" href="../concepts/around-stripe.html#connect"><span>How a company sets up payouts</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#holds"><span>Payout holds and issue reports</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#practice"><span>Jobs that skip payment</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/shared.html">Shared by both</a>
+<ol>
+<li><a class="" href="../concepts/shared.html#callers"><span>How outside callers prove who they are</span></a></li>
+<li><a class="" href="../concepts/shared.html#env"><span>The settings these pieces need</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Supabase flows</span><span class="gg-cnt">27 pages</span></summary>
+<a class="gg-ov" href="../flows/index.html">Overview</a>
+<a class="gg-gl" href="../flows/index.html#g-jobs">Jobs</a>
+<ol>
+<li><a class="" href="../flows/schedule.html"><span>Host schedules an inspection</span></a></li>
+<li><a class="" href="../flows/company.html"><span>How a job gets a company</span></a></li>
+<li><a class="" href="../flows/assign.html"><span>Manager assigns a job to an inspector</span></a></li>
+<li><a class="" href="../flows/accept.html"><span>Inspector accepts a job</span></a></li>
+<li><a class="" href="../flows/read.html"><span>Reading an inspector&#x27;s jobs</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-pay">Payments</a>
+<ol>
+<li><a class="" href="../flows/checkout.html"><span>Host pays for an inspection</span></a></li>
+<li><a class="" href="../flows/webhook.html"><span>Stripe confirms the payment</span></a></li>
+<li><a class="" href="../flows/payout.html"><span>Company gets paid out</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-promo">Promo codes</a>
+<ol>
+<li><a class="" href="../flows/promovalidate.html"><span>Host checks a promo code</span></a></li>
+<li><a class="" href="../flows/promocreate.html"><span>Admin creates a promo code</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-profiles">Profiles and sign-up</a>
+<ol>
+<li><a class="" href="../flows/signup.html"><span>New user signs up and gets a profile</span></a></li><li><a class="" href="../flows/signin.html"><span>Logging in, email confirmation and password reset</span></a></li>
+<li><a class="" href="../flows/finalize.html"><span>User confirms their name during onboarding</span></a></li>
+<li><a class="" href="../flows/profile.html"><span>Loading a user&#x27;s profile</span></a></li>
+<li><a class="" href="../flows/favorite.html"><span>Guest favorites a property</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-props">Properties</a>
+<ol>
+<li><a class="" href="../flows/addprop.html"><span>Host adds a property</span></a></li>
+<li><a class="" href="../flows/editprop.html"><span>Host edits a property</span></a></li>
+<li><a class="" href="../flows/visibility.html"><span>Host shows or hides a property</span></a></li>
+<li><a class="" href="../flows/search.html"><span>Guest portal property search</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-companies">Companies</a>
+<ol>
+<li><a class="" href="../flows/createco.html"><span>Inspector creates a company</span></a></li>
+<li><a class="" href="../flows/joinco.html"><span>Inspector asks to join a company</span></a></li>
+<li><a class="" href="../flows/approveco.html"><span>Manager approves a join request</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-insp">Inspections and remediations</a>
+<ol>
+<li><a class="" href="../flows/inspdone.html"><span>Inspector submits an inspection</span></a></li>
+<li><a class="" href="../flows/remsubmit.html"><span>Host submits a remediation</span></a></li>
+<li><a class="" href="../flows/remapprove.html"><span>Admin approves a remediation</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-msg">Messaging</a>
+<ol>
+<li><a class="" href="../flows/messages.html"><span>Starting a thread and sending messages</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-email">Emails</a>
+<ol>
+<li><a class="" href="../flows/emails.html"><span>How emails get sent</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Inspections</span><span class="gg-cnt">12 pages</span></summary>
+<a class="gg-ov" href="../inspect/index.html">Overview</a>
+<a class="gg-gl" href="../inspect/index.html#g-run">Running an inspection</a>
+<ol>
+<li><a class="" href="../inspect/init.html"><span>Inspector starts a new inspection</span></a></li>
+<li><a class="" href="../inspect/autosave.html"><span>The inspection form and autosave</span></a></li>
+<li><a class="" href="../inspect/conditional.html"><span>Conditional questions</span></a></li>
+<li><a class="" href="../inspect/scoring.html"><span>Scoring, badges and certification</span></a></li>
+<li><a class="" href="../inspect/rubric.html"><span>Rubric versions</span></a></li>
+<li><a class="" href="../inspect/media.html"><span>Photo and video uploads</span></a></li>
+<li><a class="" href="../inspect/report-cache.html"><span>Report caches: badges and room-by-room</span></a></li>
+<li><a class="" href="../inspect/edit-requests.html"><span>Edit requests: correcting a submitted inspection</span></a></li>
+<li><a class="" href="../inspect/pages.html"><span>The other inspection pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../inspect/index.html#g-review">Review and remediation</a>
+<ol>
+<li><a class="" href="../inspect/review.html"><span>The review page and a single remediation</span></a></li>
+<li><a class="" href="../inspect/products.html"><span>Product recommendations on a remediation</span></a></li>
+<li><a class="" href="../inspect/disapprove.html"><span>Admin disapproves a remediation</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Portals and services</span><span class="gg-cnt">21 pages</span></summary>
+<a class="gg-ov" href="../platform/index.html">Overview</a>
+<a class="gg-gl" href="../platform/index.html#g-inspector">Inspector portal</a>
+<ol>
+<li><a class="" href="../platform/my-inspections.html"><span>My Inspections: the list, the dialog and the map</span></a></li>
+<li><a class="" href="../platform/management.html"><span>The Management page</span></a></li>
+<li><a class="" href="../platform/job-stages.html"><span>Job Stages and Company Roles</span></a></li>
+<li><a class="" href="../platform/admin-pages.html"><span>Admin screens: Create Job, Outstanding Remediations, Promo Codes</span></a></li>
+<li><a class="" href="../platform/legacy.html"><span>What&#x27;s left in inspector-portal/legacy</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-host">Host portal and properties</a>
+<ol>
+<li><a class="" href="../platform/host-portal.html"><span>The host portal page: sorting, paging and the task count</span></a></li>
+<li><a class="" href="../platform/property-form.html"><span>Adding and editing a property: the form and Google address lookup</span></a></li>
+<li><a class="" href="../platform/property-photos.html"><span>Uploading property photos</span></a></li>
+<li><a class="" href="../platform/service-area.html"><span>The service-area check</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-guest">Guest portal</a>
+<ol>
+<li><a class="" href="../platform/guest-search.html"><span>The guest search screen: filters and sorting</span></a></li>
+<li><a class="" href="../platform/guest-map.html"><span>The guest map, clustering and mapBounds</span></a></li>
+<li><a class="" href="../platform/link-search.html"><span>Searching by a pasted Airbnb or VRBO link</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-legal">Legal agreements</a>
+<ol>
+<li><a class="" href="../platform/agreements.html"><span>Agreement versions and the consent rules</span></a></li>
+<li><a class="" href="../platform/signing.html"><span>Signing an agreement</span></a></li>
+<li><a class="" href="../platform/legal-pages.html"><span>The agreements banner and the terms, privacy and confidentiality pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-email">Email</a>
+<ol>
+<li><a class="" href="../platform/email-templates.html"><span>What each email says, and how it reaches SES</span></a></li>
+<li><a class="" href="../platform/reminders.html"><span>Daily reminders and the test route</span></a></li>
+<li><a class="" href="../platform/unsubscribe.html"><span>The unsubscribe page and the referral bonus email</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-verify">ID verification and training sign-in</a>
+<ol>
+<li><a class="" href="../platform/verification.html"><span>Persona ID verification, start to finish</span></a></li>
+<li><a class="" href="../platform/training-signin.html"><span>Signing in to the training sites</span></a></li>
+<li><a class="" href="../platform/training-progress.html"><span>Training progress and completion routes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec" open><summary><span>Data and foundations</span><span class="gg-cnt">18 pages</span></summary>
+<a class="gg-ov" href="../foundations/index.html">Overview</a>
+<a class="gg-gl" href="../foundations/index.html#g-stripe">Stripe extras</a>
+<ol>
+<li><a class="" href="../foundations/connect-status.html"><span>Stripe Connect status</span></a></li>
+<li><a class="" href="../foundations/old-checkouts.html"><span>The older checkouts: subscription, per-property, billing portal</span></a></li>
+<li><a class="" href="../foundations/pricing.html"><span>Where the inspection price comes from</span></a></li>
+<li><a class="" href="../foundations/referrals.html"><span>How referral bonuses work</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-admin">Admin API routes</a>
+<ol>
+<li><a class="" href="../foundations/admin-routes.html"><span>The admin API routes not shown elsewhere</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-db">Database (Supabase)</a>
+<ol>
+<li><a class="" href="../foundations/schema-map.html"><span>Schema map: the 29 tables and how they connect</span></a></li>
+<li><a class="" href="../foundations/views.html"><span>The three views and what they join</span></a></li>
+<li><a class="" href="../foundations/functions-triggers.html"><span>Database functions and triggers</span></a></li>
+<li><a class="" href="../foundations/rls.html"><span>Row-level security, table by table</span></a></li>
+<li><a class="" href="../foundations/buckets.html"><span>Storage buckets and who can read or write each</span></a></li>
+<li><a class="" href="../foundations/migrations.html"><span>Migrations: adding one, applying it, and what they leave out</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-mongo">MongoDB</a>
+<ol>
+<li><a class="" href="../foundations/mongo-connection.html"><span>The MongoDB connection</span></a></li>
+<li><a class="" href="../foundations/mongo-models.html"><span>The MongoDB data models</span></a></li>
+<li><a class="on" href="../foundations/inspection-document.html" aria-current="page"><span>What an inspection document looks like</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-shell">App shell and UI system</a>
+<ol>
+<li><a class="" href="../foundations/app-layout.html"><span>App-wide setup: providers, header, navigation, footer, 404</span></a></li>
+<li><a class="" href="../foundations/theming.html"><span>Look and feel: theming, CSS variables, shadcn/ui and the search dialog</span></a></li>
+<li><a class="" href="../foundations/shared-habits.html"><span>Shared habits: toasts, ConfirmDialog, tooltips, hooks and utils</span></a></li>
+<li><a class="" href="../foundations/types-constants.html"><span>Types and constants</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Async hooks</span><span class="gg-cnt">133</span></summary>
+<a class="gg-ov" href="../hooks/index.html">Overview: Every use… hook, searchable</a>
+<ol>
+<li><a class="" href="../hooks/companies.html"><span>Companies</span></a></li>
+<li><a class="" href="../hooks/inspections.html"><span>Inspections</span></a></li>
+<li><a class="" href="../hooks/jobs.html"><span>Jobs</span></a></li>
+<li><a class="" href="../hooks/messaging.html"><span>Messaging</span></a></li>
+<li><a class="" href="../hooks/products.html"><span>Products</span></a></li>
+<li><a class="" href="../hooks/profiles.html"><span>Profiles</span></a></li>
+<li><a class="" href="../hooks/properties.html"><span>Properties</span></a></li>
+<li><a class="" href="../hooks/remediations.html"><span>Remediations</span></a></li>
+<li><a class="" href="../hooks/tasks.html"><span>Host tasks</span></a></li>
+<li><a class="" href="../hooks/verification.html"><span>Verification</span></a></li>
+<li><a class="" href="../hooks/admin-promo-codes.html"><span>Promo codes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Cards</span><span class="gg-cnt">18 cards</span></summary>
+<a class="gg-ov" href="../cards/index.html">Overview</a>
+<span class="gg-gl">Guests and properties</span>
+<ol>
+<li><a class="" href="../cards/gcard.html"><span>Guest property card</span></a></li>
+<li><a class="" href="../cards/titlecard.html"><span>Property page title card</span></a></li>
+</ol>
+<span class="gg-gl">Inspector portal</span>
+<ol>
+<li><a class="" href="../cards/portal.html"><span>Inspector portal cards</span></a></li>
+<li><a class="" href="../cards/roadmap.html"><span>Qualification roadmap</span></a></li>
+<li><a class="" href="../cards/training.html"><span>Training card</span></a></li>
+</ol>
+<span class="gg-gl">Company page</span>
+<ol>
+<li><a class="" href="../cards/cotiers.html"><span>Info, contact and compliance</span></a></li>
+<li><a class="" href="../cards/licenses.html"><span>Licenses</span></a></li>
+<li><a class="" href="../cards/team.html"><span>Team members</span></a></li>
+<li><a class="" href="../cards/invites.html"><span>Invitation card</span></a></li>
+</ol>
+<span class="gg-gl">Inspections</span>
+<ol>
+<li><a class="" href="../cards/start.html"><span>Inspection start cards</span></a></li>
+<li><a class="" href="../cards/room.html"><span>Room inspection card</span></a></li>
+<li><a class="" href="../cards/status.html"><span>Inspection status card</span></a></li>
+</ol>
+<span class="gg-gl">Settings</span>
+<ol>
+<li><a class="" href="../cards/setname.html"><span>Name card</span></a></li>
+<li><a class="" href="../cards/photo.html"><span>Profile photo card</span></a></li>
+<li><a class="" href="../cards/verify.html"><span>Verification and companies</span></a></li>
+<li><a class="" href="../cards/legal.html"><span>Legal agreements card</span></a></li>
+</ol>
+<span class="gg-gl">Everything else</span>
+<ol>
+<li><a class="" href="../cards/product.html"><span>Store product card</span></a></li>
+<li><a class="" href="../cards/simple.html"><span>The rest of the cards</span></a></li>
+</ol>
+</details>
+</nav></aside>
+
+<main class="gg-main" id="main">
+
+<nav class="gg-crumbs" aria-label="Breadcrumb"><a href="../index.html">Guide</a><span class="gg-sep">/</span><a href="../foundations/index.html">Data and foundations</a><span class="gg-sep">/</span><a href="../foundations/index.html#g-mongo">MongoDB</a><span class="gg-sep">/</span><span aria-current="page"><a href="inspection-document.html">What an inspection document looks like</a></span></nav>
+
+<div class="wrap" id="top">
+
+<details class="gg-legend"><summary>Key: step types and status codes</summary><div class="legend">
+    <div>
+      <h3>Step types</h3>
+      <div class="chips">
+        <span class="tag k-gate">Check</span>
+        <span class="tag k-read">Supabase read</span>
+        <span class="tag k-write">Supabase write</span>
+        <span class="tag k-side">Outside service / side effect</span>
+        <span class="tag k-trig">Database trigger</span>
+        <span class="tag k-ask">Open question</span>
+        <span class="tag k-ui">Screen / TanStack / Result</span>
+      </div>
+    </div>
+    <div>
+      <h3>When a check fails, the route returns</h3>
+      <div class="codes">
+        <span>400</span><span>request is missing something or is in the wrong state</span>
+        <span>401</span><span>not logged in, bad secret or bad signature</span>
+        <span>403</span><span>logged in, but not allowed</span>
+        <span>404</span><span>the thing asked for doesn't exist</span>
+        <span>500</span><span>a database write failed, or a setting is missing</span>
+      </div>
+    </div>
+    <div>
+      <h3>Outside services</h3>
+      <p class="note" style="margin:0">This section talks to services outside Supabase: <b>Google Maps / Places</b> (maps, address lookup), <b>Persona</b> (ID checks), <b>Amazon SES</b> (email) and the two <b>training sites</b> on Cloudflare Workers. Their steps are tagged as side effects. Nothing here was run against them.</p>
+    </div>
+  </div></details>
+
+
+<section class="panel" id="doc">
+  <header class="ph">
+    <span class="num">MongoDB document · inspections</span>
+    <h3>One inspection, field by field</h3>
+    <p class="lede">Everything an inspector records lives in one document: a list of rooms, each holding a map of <b>question ID → answer</b> plus the inspector's notes and photos for failed questions. The server scores it from the answers and its rubric on completion, and again when an edit is applied or a remediation is approved. The display cache is a pre-digested copy for the report pages.</p>
+    <div class="files"><span>Files</span><ul><li><code>components/inspection/types.ts</code></li><li><code>components/inspection/hooks/inspectionHelpers.ts</code></li><li><code>app/inspection/start/page.tsx</code></li><li><code>app/api/inspections/mongoInspectionScoring.ts</code></li><li><code>lib/types/inspectionDisplay.ts</code></li><li><code>components/inspection/config.ts</code></li></ul></div>
+    <div class="xnote wide"><h4>A completed inspection, abridged</h4>
+<p>Built from the schema and types with real question IDs from <code>components/inspection/config.ts</code>. The values are made up. The comments say where each part comes from.</p></div>
+<pre class="docjson" aria-label="Example MongoDB inspection document">{
+  <span class="k">&quot;_id&quot;</span>: ObjectId(&quot;6712f0c4e1a2b3c4d5e6f701&quot;),  <span class="c">   // the Mongo ID used in /inspection?id=… URLs</span>
+  <span class="k">&quot;propertyId&quot;</span>: &quot;12&quot;,                           <span class="c">   // Supabase properties.id, as a string</span>
+  <span class="k">&quot;inspectorId&quot;</span>: &quot;4f1c2d9e-…&quot;,                  <span class="c">   // Supabase profiles.id</span>
+  <span class="k">&quot;jobId&quot;</span>: &quot;57&quot;,                                <span class="c">   // Supabase jobs.id, as a string</span>
+  <span class="k">&quot;supabaseInspectionId&quot;</span>: 31,                   <span class="c">   // Supabase inspections.id; also the first folder of every media path</span>
+  <span class="k">&quot;status&quot;</span>: &quot;completed&quot;,                        <span class="c">   // draft → in-progress (first room added) → completed</span>
+  <span class="k">&quot;startTime&quot;</span>: ISODate(&quot;2026-09-02T14:05:11Z&quot;),
+  <span class="k">&quot;endTime&quot;</span>: ISODate(&quot;2026-09-02T16:40:03Z&quot;),
+  <span class="k">&quot;excludedAudits&quot;</span>: [&quot;Pet Friendliness Audit&quot;], <span class="c">   // picked on the start page; the host&#x27;s paid add-ons are locked in</span>
+  <span class="k">&quot;inspectionVersion&quot;</span>: &quot;1.0&quot;,
+  <span class="k">&quot;rubricVersionId&quot;</span>: ObjectId(&quot;66f0a1b2c3d4e5f6a7b8c9d0&quot;),
+  <span class="k">&quot;rooms&quot;</span>: [
+    {
+      <span class="k">&quot;id&quot;</span>: &quot;room-1725285911000&quot;,               <span class="c">   // &quot;room-&quot; + Date.now() when the room was added</span>
+      <span class="k">&quot;roomType&quot;</span>: &quot;exterior&quot;,                   <span class="c">   // a key of ROOM_TYPES</span>
+      <span class="k">&quot;roomName&quot;</span>: &quot;Exterior&quot;,
+      <span class="k">&quot;completed&quot;</span>: true,
+      <span class="k">&quot;answers&quot;</span>: {                              <span class="c">   // question ID → answer</span>
+        &quot;05a07ba9-1a3a-42bf-a127-e310c060cff9&quot;: true,   <span class="c">   // boolean: has a lockbox or coded lock</span>
+        &quot;d46722ff-9cf9-47df-a642-1ae701144ec6&quot;: [       <span class="c">   // image: shown only because the answer above is true</span>
+          &quot;https://&lt;project&gt;.supabase.co/storage/v1/object/public/inspection-media/31/room-1725285911000/d46722ff-…/inspector_photo_2026-09-02_14-21-07-123.jpg&quot;
+        ],
+        &quot;c72bdcc3-34f9-48b2-bfab-43e8b67c423f&quot;: false,  <span class="c">   // boolean, failed: walkways unobstructed and signed</span>
+        &quot;0dba0b5f-b3e5-4fae-8fc2-77cf2b887b1b&quot;: 36,     <span class="c">   // number: pool fence height</span>
+        &quot;…&quot;: null                                       <span class="c">   // N/A on a question that allows it; left out of scoring</span>
+      },
+      <span class="k">&quot;remediations&quot;</span>: {                         <span class="c">   // question ID → what the inspector wrote for the host</span>
+        &quot;c72bdcc3-34f9-48b2-bfab-43e8b67c423f&quot;: &quot;Bikes block the path to the back gate; no exit sign.&quot;
+      },
+      <span class="k">&quot;remediationImages&quot;</span>: {                    <span class="c">   // question ID → the inspector&#x27;s photos of the problem</span>
+        &quot;c72bdcc3-34f9-48b2-bfab-43e8b67c423f&quot;: [&quot;https://…/inspection-media/31/room-1725285911000/c72bdcc3-…/inspector_photo_….jpg&quot;]
+      },
+      <span class="k">&quot;score&quot;</span>: { &quot;core&quot;: false, &quot;allstar&quot;: false, &quot;accessibility&quot;: false, &quot;solo_traveler&quot;: true,
+                 <span class="k">&quot;pet_friendly&quot;</span>: false, &quot;amenities&quot;: true, &quot;completionPercentage&quot;: 100,
+                 <span class="k">&quot;totalQuestions&quot;</span>: 18, &quot;answeredSuccessfully&quot;: 15, &quot;requiredUnanswered&quot;: 0,
+                 <span class="k">&quot;recommendedUnanswered&quot;</span>: 1, &quot;totalRequired&quot;: 14, &quot;totalRecommended&quot;: 4 }
+    },
+    { &quot;id&quot;: &quot;room-1725286034000&quot;, &quot;roomType&quot;: &quot;bedroom&quot;, &quot;roomName&quot;: &quot;Bedroom 1&quot;, … },
+    { &quot;id&quot;: &quot;room-1725285900000&quot;, &quot;roomType&quot;: &quot;overall&quot;, &quot;roomName&quot;: &quot;Overall&quot;, … }<span class="c">   // can&#x27;t be removed</span>
+  ],
+  <span class="k">&quot;score&quot;</span>: { &quot;core&quot;: false, &quot;allstar&quot;: false, …, &quot;completionPercentage&quot;: 97 },   <span class="c">   // whole-inspection badges</span>
+  <span class="k">&quot;displayCache&quot;</span>: {                             <span class="c">   // written on completion; what report pages read</span>
+    <span class="k">&quot;badgeCriteria&quot;</span>: { &quot;core&quot;: { &quot;Emergency Evacuation&quot;: [ { &quot;displayName&quot;: &quot;…&quot;, &quot;answer&quot;: false, &quot;isSuccess&quot;: false, … } ] }, … },
+    <span class="k">&quot;badgeStats&quot;</span>: { &quot;core&quot;: { &quot;passCount&quot;: 41, &quot;failCount&quot;: 3, &quot;totalCount&quot;: 44, &quot;percentage&quot;: 93.18 }, … },
+    <span class="k">&quot;badgeOrder&quot;</span>: [&quot;core&quot;, &quot;solo_traveler&quot;, &quot;amenities&quot;, &quot;allstar&quot;, &quot;accessibility&quot;, &quot;pet_friendly&quot;],
+    <span class="k">&quot;processedRooms&quot;</span>: [ { &quot;roomId&quot;: &quot;room-1725285911000&quot;, &quot;categories&quot;: [ { &quot;categoryName&quot;: &quot;Emergency Evacuation&quot;, &quot;questions&quot;: [ … ] } ] } ],
+    <span class="k">&quot;computedAt&quot;</span>: 1725295203000,
+    <span class="k">&quot;configVersion&quot;</span>: &quot;20260122&quot;,
+    <span class="k">&quot;rubricVersionId&quot;</span>: &quot;66f0a1b2c3d4e5f6a7b8c9d0&quot;
+  },
+  <span class="k">&quot;createdAt&quot;</span>: ISODate(&quot;2026-09-02T14:05:11Z&quot;),
+  <span class="k">&quot;updatedAt&quot;</span>: ISODate(&quot;2026-09-02T16:41:20Z&quot;),
+  <span class="k">&quot;__v&quot;</span>: 0
+}</pre>
+    <a class="totop" href="index.html#index">↑ Index</a>
+  </header>
+  <div class="split">
+    <div class="codecol"><div class="code" tabindex="0" aria-label="Source code for One inspection, field by field"><div class="file">components/inspection/types.ts</div>
+<div class="cl" data-k="ty:4"><span class="no">4</span><span class="tx"><span class="t-c">// Union type for all possible answer values</span></span></div>
+<div class="cl" data-k="ty:5"><span class="no">5</span><span class="tx"><span class="t-k">export</span> <span class="t-k">type</span> AnswerValue =</span></div>
+<div class="cl" data-k="ty:6"><span class="no">6</span><span class="tx">  | string</span></div>
+<div class="cl" data-k="ty:7"><span class="no">7</span><span class="tx">  | boolean</span></div>
+<div class="cl" data-k="ty:8"><span class="no">8</span><span class="tx">  | string[]</span></div>
+<div class="cl" data-k="ty:9"><span class="no">9</span><span class="tx">  | number</span></div>
+<div class="cl" data-k="ty:10"><span class="no">10</span><span class="tx">  | File</span></div>
+<div class="cl" data-k="ty:11"><span class="no">11</span><span class="tx">  | File[]</span></div>
+<div class="cl" data-k="ty:12"><span class="no">12</span><span class="tx">  | Date</span></div>
+<div class="cl" data-k="ty:13"><span class="no">13</span><span class="tx">  | <span class="t-k">null</span></span></div>
+<div class="cl" data-k="ty:14"><span class="no">14</span><span class="tx">  | <span class="t-k">undefined</span>;</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="ty:69"><span class="no">69</span><span class="tx">  id: string;</span></div>
+<div class="cl" data-k="ty:70"><span class="no">70</span><span class="tx">  question: string;</span></div>
+<div class="cl" data-k="ty:71"><span class="no">71</span><span class="tx">  description?: string; <span class="t-c">// For tooltips from Excel</span></span></div>
+<div class="cl" data-k="ty:72"><span class="no">72</span><span class="tx">  <span class="t-k">type</span>:</span></div>
+<div class="cl" data-k="ty:73"><span class="no">73</span><span class="tx">    | <span class="t-s">&quot;boolean&quot;</span></span></div>
+<div class="cl" data-k="ty:74"><span class="no">74</span><span class="tx">    | <span class="t-s">&quot;text&quot;</span></span></div>
+<div class="cl" data-k="ty:75"><span class="no">75</span><span class="tx">    | <span class="t-s">&quot;textbox&quot;</span></span></div>
+<div class="cl" data-k="ty:76"><span class="no">76</span><span class="tx">    | <span class="t-s">&quot;number&quot;</span></span></div>
+<div class="cl" data-k="ty:77"><span class="no">77</span><span class="tx">    | <span class="t-s">&quot;image&quot;</span></span></div>
+<div class="cl" data-k="ty:78"><span class="no">78</span><span class="tx">    | <span class="t-s">&quot;video&quot;</span></span></div>
+<div class="cl" data-k="ty:79"><span class="no">79</span><span class="tx">    | <span class="t-s">&quot;date&quot;</span></span></div>
+<div class="cl" data-k="ty:80"><span class="no">80</span><span class="tx">    | <span class="t-s">&quot;select&quot;</span></span></div>
+<div class="cl" data-k="ty:81"><span class="no">81</span><span class="tx">    | <span class="t-s">&quot;multiselect&quot;</span>;</span></div>
+<div class="cl" data-k="ty:82"><span class="no">82</span><span class="tx">  options?: string[];</span></div>
+<div class="cl" data-k="ty:83"><span class="no">83</span><span class="tx">  required: boolean;</span></div>
+<div class="cl" data-k="ty:84"><span class="no">84</span><span class="tx">  allowNA?: boolean; <span class="t-c">// For boolean questions: allows N/A as valid answer (null value). N/A answers are excluded from scoring.</span></span></div>
+<div class="cl" data-k="ty:85"><span class="no">85</span><span class="tx">  category: string;</span></div>
+<div class="cl" data-k="ty:86"><span class="no">86</span><span class="tx">  auditType: string;</span></div>
+<div class="cl" data-k="ty:87"><span class="no">87</span><span class="tx">  requiredFor?: string;</span></div>
+<div class="cl" data-k="ty:88"><span class="no">88</span><span class="tx">  successPoints: number; <span class="t-c">// Points for &quot;yes&quot; answers</span></span></div>
+<div class="cl" data-k="ty:89"><span class="no">89</span><span class="tx">  failPoints: number; <span class="t-c">// Points for &quot;no&quot; answers</span></span></div>
+<div class="cl" data-k="ty:90"><span class="no">90</span><span class="tx">  successCondition?: ConditionalRule | ConditionalRuleSet; <span class="t-c">// Self-referencing rule to determine successful answer</span></span></div>
+<div class="cl" data-k="ty:91"><span class="no">91</span><span class="tx">  conditional?: ConditionalRule | ConditionalRuleSet; <span class="t-c">// Optional conditional logic for when this question should be shown</span></span></div>
+<div class="cl" data-k="ty:92"><span class="no">92</span><span class="tx">  displaySetting: <span class="t-s">&quot;0&quot;</span> | <span class="t-s">&quot;1&quot;</span> | <span class="t-s">&quot;2&quot;</span> | <span class="t-s">&quot;3&quot;</span>; <span class="t-c">// 0: never show to guests, 1: show if answer was successful, 2: always show, 3: show if unsuccessful</span></span></div>
+<div class="cl" data-k="ty:93"><span class="no">93</span><span class="tx">  displayName?: string; <span class="t-c">// Optional display name for UI purposes</span></span></div>
+<div class="cl" data-k="ty:94"><span class="no">94</span><span class="tx">  displayDescription?: string; <span class="t-c">// Optional display description for UI purposes</span></span></div>
+<div class="cl" data-k="ty:95"><span class="no">95</span><span class="tx">  remediationTitle: string; <span class="t-c">// Title for remediation steps</span></span></div>
+<div class="cl" data-k="ty:96"><span class="no">96</span><span class="tx">  remediationText: string; <span class="t-c">// Optional description for remediation steps</span></span></div>
+<div class="cl" data-k="ty:97"><span class="no">97</span><span class="tx">  thirdPartyRemediation?: boolean; <span class="t-c">// Whether remediation requires remediation by a third party</span></span></div>
+<div class="cl" data-k="ty:98"><span class="no">98</span><span class="tx">  unit?: string; <span class="t-c">// Optional unit for number type questions</span></span></div>
+<div class="cl" data-k="ty:99"><span class="no">99</span><span class="tx">  infoOnly?: boolean; <span class="t-c">// Whether this question is for informational purposes only (pass/fail or success determination)</span></span></div>
+<div class="cl" data-k="ty:100"><span class="no">100</span><span class="tx">}</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="ty:116"><span class="no">116</span><span class="tx"><span class="t-k">export</span> <span class="t-k">interface</span> Score {</span></div>
+<div class="cl" data-k="ty:117"><span class="no">117</span><span class="tx">  allstar: boolean;</span></div>
+<div class="cl" data-k="ty:118"><span class="no">118</span><span class="tx">  core: boolean;</span></div>
+<div class="cl" data-k="ty:119"><span class="no">119</span><span class="tx">  accessibility: boolean;</span></div>
+<div class="cl" data-k="ty:120"><span class="no">120</span><span class="tx">  solo_traveler: boolean;</span></div>
+<div class="cl" data-k="ty:121"><span class="no">121</span><span class="tx">  pet_friendly: boolean;</span></div>
+<div class="cl" data-k="ty:122"><span class="no">122</span><span class="tx">  amenities: boolean;</span></div>
+<div class="cl" data-k="ty:123"><span class="no">123</span><span class="tx">  completionPercentage: number;</span></div>
+<div class="cl" data-k="ty:124"><span class="no">124</span><span class="tx">  <span class="t-c">// Progress bar breakdown (counts, not percentages)</span></span></div>
+<div class="cl" data-k="ty:125"><span class="no">125</span><span class="tx">  totalQuestions: number;</span></div>
+<div class="cl" data-k="ty:126"><span class="no">126</span><span class="tx">  answeredSuccessfully: number;</span></div>
+<div class="cl" data-k="ty:127"><span class="no">127</span><span class="tx">  requiredUnanswered: number;</span></div>
+<div class="cl" data-k="ty:128"><span class="no">128</span><span class="tx">  recommendedUnanswered: number;</span></div>
+<div class="cl" data-k="ty:129"><span class="no">129</span><span class="tx">  totalRequired: number;</span></div>
+<div class="cl" data-k="ty:130"><span class="no">130</span><span class="tx">  totalRecommended: number;</span></div>
+<div class="cl" data-k="ty:131"><span class="no">131</span><span class="tx">}</span></div>
+<div class="cl" data-k="ty:132"><span class="no">132</span><span class="tx"> </span></div>
+<div class="cl" data-k="ty:133"><span class="no">133</span><span class="tx"><span class="t-k">export</span> <span class="t-k">interface</span> RoomInspection {</span></div>
+<div class="cl" data-k="ty:134"><span class="no">134</span><span class="tx">  id: string;</span></div>
+<div class="cl" data-k="ty:135"><span class="no">135</span><span class="tx">  roomType: string;</span></div>
+<div class="cl" data-k="ty:136"><span class="no">136</span><span class="tx">  roomName: string;</span></div>
+<div class="cl" data-k="ty:137"><span class="no">137</span><span class="tx">  answers: Record&lt;string, AnswerValue&gt;;</span></div>
+<div class="cl" data-k="ty:138"><span class="no">138</span><span class="tx">  remediations?: Record&lt;string, string&gt;; <span class="t-c">// questionId -&gt; inspector written remediation text</span></span></div>
+<div class="cl" data-k="ty:139"><span class="no">139</span><span class="tx">  remediationImages?: Record&lt;string, string[]&gt;; <span class="t-c">// questionId -&gt; array of inspector photo URLs</span></span></div>
+<div class="cl" data-k="ty:140"><span class="no">140</span><span class="tx">  notes?: string; <span class="t-c">// Optional notes about the room</span></span></div>
+<div class="cl" data-k="ty:141"><span class="no">141</span><span class="tx">  completed: boolean;</span></div>
+<div class="cl" data-k="ty:142"><span class="no">142</span><span class="tx">  score?: Score;</span></div>
+<div class="cl" data-k="ty:143"><span class="no">143</span><span class="tx">}</span></div>
+<div class="cl" data-k="ty:144"><span class="no">144</span><span class="tx"> </span></div>
+<div class="cl" data-k="ty:145"><span class="no">145</span><span class="tx"><span class="t-k">export</span> <span class="t-k">interface</span> InspectionData {</span></div>
+<div class="cl" data-k="ty:146"><span class="no">146</span><span class="tx">  id: string;</span></div>
+<div class="cl" data-k="ty:147"><span class="no">147</span><span class="tx">  propertyId: string; <span class="t-c">// Required - references Supabase properties table (UUID)</span></span></div>
+<div class="cl" data-k="ty:148"><span class="no">148</span><span class="tx">  inspectorId: string; <span class="t-c">// Required - references Supabase profiles table</span></span></div>
+<div class="cl" data-k="ty:149"><span class="no">149</span><span class="tx">  jobId: string; <span class="t-c">// Required - references Supabase jobs table</span></span></div>
+<div class="cl" data-k="ty:150"><span class="no">150</span><span class="tx">  supabaseInspectionId?: number; <span class="t-c">// Cache of Supabase inspections.id to avoid repeated lookups</span></span></div>
+<div class="cl" data-k="ty:151"><span class="no">151</span><span class="tx">  startTime: Date;</span></div>
+<div class="cl" data-k="ty:152"><span class="no">152</span><span class="tx">  endTime?: Date;</span></div>
+<div class="cl" data-k="ty:153"><span class="no">153</span><span class="tx">  rooms: RoomInspection[];</span></div>
+<div class="cl" data-k="ty:154"><span class="no">154</span><span class="tx">  notes?: string;</span></div>
+<div class="cl" data-k="ty:155"><span class="no">155</span><span class="tx">  score?: Score;</span></div>
+<div class="cl" data-k="ty:156"><span class="no">156</span><span class="tx">  status: <span class="t-s">&quot;draft&quot;</span> | <span class="t-s">&quot;in-progress&quot;</span> | <span class="t-s">&quot;completed&quot;</span>;</span></div>
+<div class="cl" data-k="ty:157"><span class="no">157</span><span class="tx">  inspectionVersion: string;</span></div>
+<div class="cl" data-k="ty:158"><span class="no">158</span><span class="tx">  excludedAudits?: string[]; <span class="t-c">// Array of audit types to exclude (e.g., [&quot;Accessibility Audit&quot;, &quot;Pet Friendliness Audit&quot;])</span></span></div>
+<div class="cl" data-k="ty:159"><span class="no">159</span><span class="tx">  rubricVersionId: string; <span class="t-c">// References rubric_versions collection — ensures scoring/display uses the same rubric</span></span></div>
+<div class="cl" data-k="ty:160"><span class="no">160</span><span class="tx">  displayCache?: PrecomputedDisplayData; <span class="t-c">// Server-computed display data for performance optimization</span></span></div>
+<div class="cl" data-k="ty:161"><span class="no">161</span><span class="tx">}</span></div>
+<div class="file">components/inspection/hooks/inspectionHelpers.ts</div>
+<div class="cl" data-k="cr:33"><span class="no">33</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> createNewRoom(</span></div>
+<div class="cl" data-k="cr:34"><span class="no">34</span><span class="tx">  roomType: string,</span></div>
+<div class="cl" data-k="cr:35"><span class="no">35</span><span class="tx">  roomName: string,</span></div>
+<div class="cl" data-k="cr:36"><span class="no">36</span><span class="tx">): RoomInspection {</span></div>
+<div class="cl" data-k="cr:37"><span class="no">37</span><span class="tx">  <span class="t-k">return</span> {</span></div>
+<div class="cl" data-k="cr:38"><span class="no">38</span><span class="tx">    id: <span class="t-s">`room-${Date.now()}`</span>,</span></div>
+<div class="cl" data-k="cr:39"><span class="no">39</span><span class="tx">    roomType,</span></div>
+<div class="cl" data-k="cr:40"><span class="no">40</span><span class="tx">    roomName,</span></div>
+<div class="cl" data-k="cr:41"><span class="no">41</span><span class="tx">    answers: {},</span></div>
+<div class="cl" data-k="cr:42"><span class="no">42</span><span class="tx">    completed: <span class="t-k">false</span>,</span></div>
+<div class="cl" data-k="cr:43"><span class="no">43</span><span class="tx">  };</span></div>
+<div class="cl" data-k="cr:44"><span class="no">44</span><span class="tx">}</span></div>
+<div class="file">components/inspection/config.ts</div>
+<div class="cl" data-k="cf:1"><span class="no">1</span><span class="tx"><span class="t-k">import</span> { RoomTypeConfig } <span class="t-k">from</span> <span class="t-s">&quot;./types&quot;</span>;</span></div>
+<div class="cl" data-k="cf:2"><span class="no">2</span><span class="tx"> </span></div>
+<div class="cl" data-k="cf:3"><span class="no">3</span><span class="tx"><span class="t-k">export</span> <span class="t-k">const</span> INSPECTION_VERSION = <span class="t-s">&quot;1.0&quot;</span>;</span></div>
+<div class="cl" data-k="cf:4"><span class="no">4</span><span class="tx"> </span></div>
+<div class="cl" data-k="cf:5"><span class="no">5</span><span class="tx"><span class="t-c">// Automatically generated room types and their questions</span></span></div>
+<div class="cl" data-k="cf:6"><span class="no">6</span><span class="tx"><span class="t-k">export</span> <span class="t-k">const</span> ROOM_TYPES: Record&lt;string, RoomTypeConfig&gt; = {</span></div>
+<div class="cl" data-k="cf:7"><span class="no">7</span><span class="tx">  exterior: {</span></div>
+<div class="cl" data-k="cf:8"><span class="no">8</span><span class="tx">    name: <span class="t-s">&quot;exterior&quot;</span>,</span></div>
+<div class="cl" data-k="cf:9"><span class="no">9</span><span class="tx">    label: <span class="t-s">&quot;Exterior&quot;</span>,</span></div>
+<div class="cl" data-k="cf:10"><span class="no">10</span><span class="tx">    category: <span class="t-s">&quot;exterior&quot;</span>,</span></div>
+<div class="cl" data-k="cf:11"><span class="no">11</span><span class="tx">    description: <span class="t-s">&quot;Questions related to the exterior of the property&quot;</span>,</span></div>
+<div class="cl" data-k="cf:12"><span class="no">12</span><span class="tx">    questions: [</span></div>
+<div class="cl" data-k="cf:13"><span class="no">13</span><span class="tx">      {</span></div>
+<div class="cl" data-k="cf:14"><span class="no">14</span><span class="tx">        id: <span class="t-s">&quot;c72bdcc3-34f9-48b2-bfab-43e8b67c423f&quot;</span>,</span></div>
+<div class="cl" data-k="cf:15"><span class="no">15</span><span class="tx">        question: <span class="t-s">&quot;Walkways are unobstructed and marked with clear signage&quot;</span>,</span></div>
+<div class="cl" data-k="cf:16"><span class="no">16</span><span class="tx">        <span class="t-k">type</span>: <span class="t-s">&quot;boolean&quot;</span>,</span></div>
+<div class="cl" data-k="cf:17"><span class="no">17</span><span class="tx">        required: <span class="t-k">true</span>,</span></div>
+<div class="cl" data-k="cf:18"><span class="no">18</span><span class="tx">        category: <span class="t-s">&quot;Emergency Evacuation&quot;</span>,</span></div>
+<div class="cl" data-k="cf:19"><span class="no">19</span><span class="tx">        auditType: <span class="t-s">&quot;Fire Safety&quot;</span>,</span></div>
+<div class="cl" data-k="cf:20"><span class="no">20</span><span class="tx">        requiredFor: <span class="t-s">&quot;core&quot;</span>,</span></div>
+<div class="cl" data-k="cf:21"><span class="no">21</span><span class="tx">        successPoints: <span class="t-n">1</span>,</span></div>
+<div class="cl" data-k="cf:22"><span class="no">22</span><span class="tx">        failPoints: <span class="t-n">0</span>,</span></div>
+<div class="cl" data-k="cf:23"><span class="no">23</span><span class="tx">        description: <span class="t-s">&quot;Help host install signs if they are missing&quot;</span>,</span></div>
+<div class="cl" data-k="cf:24"><span class="no">24</span><span class="tx">        displaySetting: <span class="t-s">&quot;0&quot;</span>,</span></div>
+<div class="cl" data-k="cf:25"><span class="no">25</span><span class="tx">        remediationTitle: <span class="t-s">&quot;Emergency Exit&quot;</span>,</span></div>
+<div class="cl" data-k="cf:26"><span class="no">26</span><span class="tx">        remediationText: <span class="t-s">&quot;Clear all obstructions from emergency exit pathways and install proper signage to mark escape routes&quot;</span></span></div>
+<div class="cl" data-k="cf:27"><span class="no">27</span><span class="tx">      },</span></div>
+<div class="file">app/inspection/start/page.tsx</div>
+<div class="cl" data-k="st:42"><span class="no">42</span><span class="tx">  <span class="t-k">const</span> accessibilityLockedByHost = useMemo(</span></div>
+<div class="cl" data-k="st:43"><span class="no">43</span><span class="tx">    () =&gt; jobData?.include_accessibility_audit === <span class="t-k">true</span>,</span></div>
+<div class="cl" data-k="st:44"><span class="no">44</span><span class="tx">    [jobData],</span></div>
+<div class="cl" data-k="st:45"><span class="no">45</span><span class="tx">  );</span></div>
+<div class="cl" data-k="st:46"><span class="no">46</span><span class="tx">  <span class="t-k">const</span> petFriendlinessLockedByHost = useMemo(</span></div>
+<div class="cl" data-k="st:47"><span class="no">47</span><span class="tx">    () =&gt; jobData?.include_pet_friendliness_audit === <span class="t-k">true</span>,</span></div>
+<div class="cl" data-k="st:48"><span class="no">48</span><span class="tx">    [jobData],</span></div>
+<div class="cl" data-k="st:49"><span class="no">49</span><span class="tx">  );</span></div>
+<div class="cl" data-k="st:50"><span class="no">50</span><span class="tx"> </span></div>
+<div class="cl" data-k="st:51"><span class="no">51</span><span class="tx">  <span class="t-c">// Manual state for inspector picks (used when badge is NOT locked by host)</span></span></div>
+<div class="cl" data-k="st:52"><span class="no">52</span><span class="tx">  <span class="t-k">const</span> [manualAccessibility, setManualAccessibility] = useState&lt;</span></div>
+<div class="cl" data-k="st:53"><span class="no">53</span><span class="tx">    boolean | <span class="t-k">null</span></span></div>
+<div class="cl" data-k="st:54"><span class="no">54</span><span class="tx">  &gt;(<span class="t-k">null</span>);</span></div>
+<div class="cl" data-k="st:55"><span class="no">55</span><span class="tx">  <span class="t-k">const</span> [manualPetFriendliness, setManualPetFriendliness] = useState&lt;</span></div>
+<div class="cl" data-k="st:56"><span class="no">56</span><span class="tx">    boolean | <span class="t-k">null</span></span></div>
+<div class="cl" data-k="st:57"><span class="no">57</span><span class="tx">  &gt;(<span class="t-k">null</span>);</span></div>
+<div class="cl" data-k="st:58"><span class="no">58</span><span class="tx"> </span></div>
+<div class="cl" data-k="st:59"><span class="no">59</span><span class="tx">  <span class="t-c">// Final values: locked badges are always true, others use manual state</span></span></div>
+<div class="cl" data-k="st:60"><span class="no">60</span><span class="tx">  <span class="t-c">// When job exists and host didn&#x27;t select, default to false (exclude) but allow override</span></span></div>
+<div class="cl" data-k="st:61"><span class="no">61</span><span class="tx">  <span class="t-k">const</span> accessibilityChoice = accessibilityLockedByHost</span></div>
+<div class="cl" data-k="st:62"><span class="no">62</span><span class="tx">    ? <span class="t-k">true</span></span></div>
+<div class="cl" data-k="st:63"><span class="no">63</span><span class="tx">    : jobData &amp;&amp; !accessibilityLockedByHost</span></div>
+<div class="cl" data-k="st:64"><span class="no">64</span><span class="tx">      ? (manualAccessibility ?? <span class="t-k">false</span>)</span></div>
+<div class="cl" data-k="st:65"><span class="no">65</span><span class="tx">      : manualAccessibility;</span></div>
+<div class="cl" data-k="st:66"><span class="no">66</span><span class="tx">  <span class="t-k">const</span> petFriendlinessChoice = petFriendlinessLockedByHost</span></div>
+<div class="cl" data-k="st:67"><span class="no">67</span><span class="tx">    ? <span class="t-k">true</span></span></div>
+<div class="cl" data-k="st:68"><span class="no">68</span><span class="tx">    : jobData &amp;&amp; !petFriendlinessLockedByHost</span></div>
+<div class="cl" data-k="st:69"><span class="no">69</span><span class="tx">      ? (manualPetFriendliness ?? <span class="t-k">false</span>)</span></div>
+<div class="cl" data-k="st:70"><span class="no">70</span><span class="tx">      : manualPetFriendliness;</span></div>
+<div class="cl" data-k="st:71"><span class="no">71</span><span class="tx"> </span></div>
+<div class="cl" data-k="st:72"><span class="no">72</span><span class="tx">  <span class="t-k">const</span> [selectedInspectionId, setSelectedInspectionId] = useState&lt;</span></div>
+<div class="cl" data-k="st:73"><span class="no">73</span><span class="tx">    string | <span class="t-k">null</span></span></div>
+<div class="cl" data-k="st:74"><span class="no">74</span><span class="tx">  &gt;(<span class="t-k">null</span>);</span></div>
+<div class="cl" data-k="st:75"><span class="no">75</span><span class="tx">  <span class="t-k">const</span> [showValidation, setShowValidation] = useState(<span class="t-k">false</span>);</span></div>
+<div class="cl" data-k="st:76"><span class="no">76</span><span class="tx"> </span></div>
+<div class="cl" data-k="st:77"><span class="no">77</span><span class="tx">  <span class="t-c">// Compute excluded audits based on explicit choices</span></span></div>
+<div class="cl" data-k="st:78"><span class="no">78</span><span class="tx">  <span class="t-k">const</span> excludedAudits: string[] = [];</span></div>
+<div class="cl" data-k="st:79"><span class="no">79</span><span class="tx">  <span class="t-k">if</span> (accessibilityChoice === <span class="t-k">false</span>) excludedAudits.push(<span class="t-s">&quot;Accessibility Audit&quot;</span>);</span></div>
+<div class="cl" data-k="st:80"><span class="no">80</span><span class="tx">  <span class="t-k">if</span> (petFriendlinessChoice === <span class="t-k">false</span>)</span></div>
+<div class="cl" data-k="st:81"><span class="no">81</span><span class="tx">    excludedAudits.push(<span class="t-s">&quot;Pet Friendliness Audit&quot;</span>);</span></div>
+<div class="file">app/api/inspections/mongoInspectionScoring.ts</div>
+<div class="cl" data-k="sc:39"><span class="no">39</span><span class="tx">/**</span></div>
+<div class="cl" data-k="sc:40"><span class="no">40</span><span class="tx"> * Map of audit types to their corresponding badges</span></div>
+<div class="cl" data-k="sc:41"><span class="no">41</span><span class="tx"> */</span></div>
+<div class="cl" data-k="sc:42"><span class="no">42</span><span class="tx"><span class="t-k">const</span> AUDIT_TO_BADGE_MAP: Record&lt;string, BadgeType&gt; = {</span></div>
+<div class="cl" data-k="sc:43"><span class="no">43</span><span class="tx">  <span class="t-s">&quot;Accessibility Audit&quot;</span>: <span class="t-s">&quot;accessibility&quot;</span>,</span></div>
+<div class="cl" data-k="sc:44"><span class="no">44</span><span class="tx">  <span class="t-s">&quot;Pet Friendliness Audit&quot;</span>: <span class="t-s">&quot;pet_friendly&quot;</span>,</span></div>
+<div class="cl" data-k="sc:45"><span class="no">45</span><span class="tx">};</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="sc:74"><span class="no">74</span><span class="tx">  <span class="t-c">// Extract excluded audits (defaults to empty array for backward compatibility)</span></span></div>
+<div class="cl" data-k="sc:75"><span class="no">75</span><span class="tx">  <span class="t-k">const</span> excludedAudits = inspection.excludedAudits ?? [];</span></div>
+<div class="cl" data-k="sc:76"><span class="no">76</span><span class="tx"> </span></div>
+<div class="cl" data-k="sc:77"><span class="no">77</span><span class="tx">  <span class="t-c">// Score each room with conditional logic and excluded audit filtering</span></span></div>
+<div class="cl" data-k="sc:78"><span class="no">78</span><span class="tx">  <span class="t-c">// Convert Mongoose documents to plain objects to avoid issues with nested properties</span></span></div>
+<div class="file">lib/types/inspectionDisplay.ts</div>
+<div class="cl" data-k="dc:96"><span class="no">96</span><span class="tx"><span class="t-k">export</span> <span class="t-k">interface</span> PrecomputedDisplayData {</span></div>
+<div class="cl" data-k="dc:97"><span class="no">97</span><span class="tx">  /**</span></div>
+<div class="cl" data-k="dc:98"><span class="no">98</span><span class="tx">   * Badge criteria grouped by badge type, then by subcategory</span></div>
+<div class="cl" data-k="dc:99"><span class="no">99</span><span class="tx">   * Structure: { badgeType: { subcategory: [criteria items] } }</span></div>
+<div class="cl" data-k="dc:100"><span class="no">100</span><span class="tx">   */</span></div>
+<div class="cl" data-k="dc:101"><span class="no">101</span><span class="tx">  badgeCriteria: Record&lt;BadgeType, Record&lt;string, DisplayCriteriaItem[]&gt;&gt;;</span></div>
+<div class="cl" data-k="dc:102"><span class="no">102</span><span class="tx"> </span></div>
+<div class="cl" data-k="dc:103"><span class="no">103</span><span class="tx">  /**</span></div>
+<div class="cl" data-k="dc:104"><span class="no">104</span><span class="tx">   * Pre-calculated statistics for each badge</span></div>
+<div class="cl" data-k="dc:105"><span class="no">105</span><span class="tx">   */</span></div>
+<div class="cl" data-k="dc:106"><span class="no">106</span><span class="tx">  badgeStats: Record&lt;BadgeType, BadgeStats&gt;;</span></div>
+<div class="cl" data-k="dc:107"><span class="no">107</span><span class="tx"> </span></div>
+<div class="cl" data-k="dc:108"><span class="no">108</span><span class="tx">  /**</span></div>
+<div class="cl" data-k="dc:109"><span class="no">109</span><span class="tx">   * Pre-sorted badge display order</span></div>
+<div class="cl" data-k="dc:110"><span class="no">110</span><span class="tx">   * Sorted by: core first, then by completion % (highest to lowest), unassessed last</span></div>
+<div class="cl" data-k="dc:111"><span class="no">111</span><span class="tx">   */</span></div>
+<div class="cl" data-k="dc:112"><span class="no">112</span><span class="tx">  badgeOrder: BadgeType[];</span></div>
+<div class="cl" data-k="dc:113"><span class="no">113</span><span class="tx"> </span></div>
+<div class="cl" data-k="dc:114"><span class="no">114</span><span class="tx">  /**</span></div>
+<div class="cl" data-k="dc:115"><span class="no">115</span><span class="tx">   * Processed rooms with questions for room-by-room display</span></div>
+<div class="cl" data-k="dc:116"><span class="no">116</span><span class="tx">   */</span></div>
+<div class="cl" data-k="dc:117"><span class="no">117</span><span class="tx">  processedRooms: ProcessedRoom[];</span></div>
+<div class="cl" data-k="dc:118"><span class="no">118</span><span class="tx"> </span></div>
+<div class="cl" data-k="dc:119"><span class="no">119</span><span class="tx">  /**</span></div>
+<div class="cl" data-k="dc:120"><span class="no">120</span><span class="tx">   * Timestamp when this data was computed (Unix timestamp in ms)</span></div>
+<div class="cl" data-k="dc:121"><span class="no">121</span><span class="tx">   */</span></div>
+<div class="cl" data-k="dc:122"><span class="no">122</span><span class="tx">  computedAt: number;</span></div>
+<div class="cl" data-k="dc:123"><span class="no">123</span><span class="tx"> </span></div>
+<div class="cl" data-k="dc:124"><span class="no">124</span><span class="tx">  /**</span></div>
+<div class="cl" data-k="dc:125"><span class="no">125</span><span class="tx">   * Version of the ROOM_TYPES config used to compute this data</span></div>
+<div class="cl" data-k="dc:126"><span class="no">126</span><span class="tx">   * Format: &quot;YYYYMMDD&quot; or semantic version</span></div>
+<div class="cl" data-k="dc:127"><span class="no">127</span><span class="tx">   * Used to invalidate cache if config changes</span></div>
+<div class="cl" data-k="dc:128"><span class="no">128</span><span class="tx">   */</span></div>
+<div class="cl" data-k="dc:129"><span class="no">129</span><span class="tx">  configVersion: string;</span></div>
+<div class="cl" data-k="dc:130"><span class="no">130</span><span class="tx"> </span></div>
+<div class="cl" data-k="dc:131"><span class="no">131</span><span class="tx">  /**</span></div>
+<div class="cl" data-k="dc:132"><span class="no">132</span><span class="tx">   * MongoDB ObjectId of the rubric version used to compute this data.</span></div>
+<div class="cl" data-k="dc:133"><span class="no">133</span><span class="tx">   * Useful for debugging which rubric was applied.</span></div>
+<div class="cl" data-k="dc:134"><span class="no">134</span><span class="tx">   */</span></div>
+<div class="cl" data-k="dc:135"><span class="no">135</span><span class="tx">  rubricVersionId?: string;</span></div>
+<div class="cl" data-k="dc:136"><span class="no">136</span><span class="tx">}</span></div></div></div>
+    <div class="flowcol"><ol class="flow"><li class="step k-ui">
+  <button type="button" class="box" data-hl="cr:33-44">
+    <span class="tag">Room</span>
+    <span class="q">A new room is just an ID, a type, a name and empty answers</span>
+    <code class="sb">id: `room-${Date.now()}`</code>
+    
+  </button>
+  
+</li><li class="step k-side">
+  <button type="button" class="box" data-hl="cf:1-27,ty:69-100">
+    <span class="tag">Answers</span>
+    <span class="q">Answers are keyed by the question's UUID from the rubric</span>
+    
+    
+  </button>
+  
+</li><li class="step k-side">
+  <button type="button" class="box" data-hl="ty:4-14">
+    <span class="tag">Answers</span>
+    <span class="q">Any of these value types. File only exists in the browser before upload</span>
+    
+    
+  </button>
+  
+</li><li class="step k-side">
+  <button type="button" class="box" data-hl="ty:133-143">
+    <span class="tag">Room</span>
+    <span class="q">Per room: answers, the inspector's remediation text and photos, completed, score</span>
+    
+    
+  </button>
+  
+</li><li class="step k-side">
+  <button type="button" class="box" data-hl="ty:116-131">
+    <span class="tag">Score</span>
+    <span class="q">Six badge flags plus counts for the progress bar</span>
+    
+    
+  </button>
+  
+</li><li class="step k-ui">
+  <button type="button" class="box" data-hl="st:42-81">
+    <span class="tag">Scope</span>
+    <span class="q">Excluded audits: the host's paid add-ons are locked in, anything else is the inspector's call</span>
+    <code class="sb">accessibility off → &quot;Accessibility Audit&quot; · pet-friendliness off → &quot;Pet Friendliness Audit&quot;</code>
+    
+  </button>
+  
+</li><li class="step k-gate">
+  <button type="button" class="box" data-hl="sc:39-45,sc:74-78">
+    <span class="tag">Scoring</span>
+    <span class="q">Questions of an excluded audit type are skipped, and its badge isn't awarded</span>
+    
+    
+  </button>
+  
+</li><li class="step k-side">
+  <button type="button" class="box" data-hl="ty:145-161">
+    <span class="tag">Document</span>
+    <span class="q">The whole document: Supabase links, status, rooms, score, rubric, cache</span>
+    
+    
+  </button>
+  
+</li><li class="step k-side">
+  <button type="button" class="box" data-hl="dc:96-136">
+    <span class="tag">Cache</span>
+    <span class="q">The display cache: criteria per badge, badge stats and order, rooms grouped by category</span>
+    
+    
+  </button>
+  
+</li></ol></div>
+  </div>
+  <div class="incode"><b>In the code</b>The comment on <code>InspectionData.propertyId</code> calls it a UUID. It's the numeric <code>properties.id</code> as a string.</div><div class="incode"><b>In the code</b>Room IDs are timestamps from the inspector's device. Two rooms added in the same millisecond, or a device with a wrong clock reusing a value, would collide, and media paths include the room ID.</div><div class="xnote wide"><h4>Where each part ends up in Supabase</h4>
+<table class="mtable"><thead><tr><th>In the document</th><th>Copied to</th><th>When</th></tr></thead><tbody>
+<tr><td><code>score</code> badges and the category totals</td><td><code>inspections</code> row: <code>*_badge</code>, <code>certified</code>, <code>safety_tier</code>, <code>total_score</code></td><td>on completion (<a href="../inspect/scoring.html">Scoring, badges and certification</a>)</td></tr>
+<tr><td>each non-empty <code>remediations[q]</code> note, with <code>remediationImages[q]</code></td><td>one <code>remediations</code> row each: room, question, title from the rubric, the note as <code>inspector_comments</code>, the photos as <code>inspector_photos</code></td><td>on completion. Skipped for questions that already have a row</td></tr>
+<tr><td><code>_id</code></td><td><code>inspections.inspection_id_mongo</code></td><td>when the Supabase row is made (eagerly, on the first save that lacks it)</td></tr>
+<tr><td><code>displayCache</code></td><td>nothing. Report pages read it from MongoDB through API routes</td><td>on completion and on cache rebuilds (<a href="../inspect/report-cache.html">Report caches: badges and room-by-room</a>)</td></tr>
+</tbody></table>
+<h4>Answers by question type</h4>
+<table class="mtable"><thead><tr><th>Question type</th><th>Stored answer</th></tr></thead><tbody>
+<tr><td><code>boolean</code></td><td><code>true</code> / <code>false</code>, or <code>null</code> for N/A when <code>allowNA</code> is set</td></tr>
+<tr><td><code>number</code></td><td>a number, in the question's <code>unit</code></td></tr>
+<tr><td><code>text</code>, <code>textbox</code>, <code>select</code>, <code>date</code></td><td>a string</td></tr>
+<tr><td><code>multiselect</code></td><td>an array of strings</td></tr>
+<tr><td><code>image</code>, <code>video</code></td><td>an array of full storage URLs (public-style, turned into signed URLs to display, <a href="../inspect/media.html">Photo and video uploads</a>)</td></tr>
+</tbody></table>
+<p>A question hidden by its <code>conditional</code> rule keeps whatever answer it had. Scoring skips it because the rule is false, not because the answer is cleared (<a href="../inspect/conditional.html">Conditional questions</a>).</p></div>
+</section>
+
+<p class="foot">Built from the guestguard-platform-next snapshot dated Sep 24, 2026, the same one as the rest of the guide, and updated Dec 14, 2026 to the master branch as of commit 6795955 (Dec 11, 2026). Line numbers match those files. Notes marked <b>In the code</b> were worked out by reading the source. None of it was run against a live database.</p>
+</div>
+
+<div class="gg-rel"><h2 class="gg-rel-h">Related pages</h2><div class="gg-chips"><a class="gg-chip" href="mongo-models.html">The schema behind it</a><a class="gg-chip" href="../inspect/init.html">How a document is created</a><a class="gg-chip" href="../inspect/autosave.html">How it&#x27;s saved</a><a class="gg-chip" href="../inspect/scoring.html">Scoring</a><a class="gg-chip" href="../inspect/report-cache.html">The display cache</a></div></div>
+<div class="gg-rel"><h2 class="gg-rel-h">Everything in the same area</h2><div class="gg-chips"><a class="gg-chip gg-chip-area" href="../index.html#area-inspections-and-remediations">Inspections and remediations</a></div></div>
+<nav class="gg-pager" aria-label="Previous and next"><a class="gg-prev" href="../foundations/mongo-models.html"><small>Previous</small>The MongoDB data models</a><a class="gg-next" href="../foundations/app-layout.html"><small>Next</small>App-wide setup: providers, header, navigation, footer, 404</a></nav>
+</main>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/flows.js"></script>
+</body>
+</html>

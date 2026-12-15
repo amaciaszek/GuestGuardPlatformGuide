@@ -1,0 +1,652 @@
+!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Product recommendations on a remediation · GuestGuard Inspections</title>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/flows.css"><link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="gg-p-flows">
+<div class="gg-shell">
+
+<aside class="gg-side" id="gg-side">
+<div class="gg-brand"><a href="../index.html"><span class="gg-brand-name">GuestGuard</span><span class="gg-brand-sub">Platform guide</span></a><button class="gg-menu-btn" type="button" id="gg-menu-btn" aria-expanded="false" aria-controls="gg-tree">Menu</button></div>
+<div class="gg-search gg-search-side"><label class="gg-sr" for="gg-q-side">Search the guide</label><input type="search" id="gg-q-side" data-gg-search="gg-res-side" placeholder="Search  ( / )" autocomplete="off"><div class="gg-results gg-results-pop" id="gg-res-side" hidden></div></div>
+<nav class="gg-tree" id="gg-tree" aria-label="Guide">
+<a class="gg-home" href="../index.html">Start here</a>
+<details class="gg-sec"><summary><span>Concepts</span><span class="gg-cnt">18 topics</span></summary>
+<a class="gg-ov" href="../concepts/index.html">Overview</a>
+<a class="gg-gl" href="../concepts/tanstack.html">TanStack</a>
+<ol>
+<li><a class="" href="../concepts/tanstack.html#where"><span>Where TanStack sits</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#sim"><span>Try the cache</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#pattern"><span>The use… hook pattern</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#card"><span>Host property card: &quot;Next inspection&quot;</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#types"><span>Job types and joins</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/access.html">Access</a>
+<ol>
+<li><a class="" href="../concepts/access.html#keys"><span>Keys and row-level security</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/stripe.html">Stripe</a>
+<ol>
+<li><a class="" href="../concepts/stripe.html#modes"><span>Test mode and live mode</span></a></li>
+<li><a class="" href="../concepts/stripe.html#prices"><span>Products, prices and discounts</span></a></li>
+<li><a class="" href="../concepts/stripe.html#money"><span>How money moves (Stripe Connect)</span></a></li>
+<li><a class="" href="../concepts/stripe.html#webhook"><span>The payment webhook, step by step</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/host-tasks.html">Host tasks</a>
+<ol>
+<li><a class="" href="../concepts/host-tasks.html#tasks"><span>A host task&#x27;s life</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-tanstack.html">Around TanStack</a>
+<ol>
+<li><a class="" href="../concepts/around-tanstack.html#auth"><span>Where user.id and the login token come from</span></a></li>
+<li><a class="" href="../concepts/around-tanstack.html#refresh"><span>What refreshes what</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-stripe.html">Around Stripe</a>
+<ol>
+<li><a class="" href="../concepts/around-stripe.html#connect"><span>How a company sets up payouts</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#holds"><span>Payout holds and issue reports</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#practice"><span>Jobs that skip payment</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/shared.html">Shared by both</a>
+<ol>
+<li><a class="" href="../concepts/shared.html#callers"><span>How outside callers prove who they are</span></a></li>
+<li><a class="" href="../concepts/shared.html#env"><span>The settings these pieces need</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Supabase flows</span><span class="gg-cnt">27 pages</span></summary>
+<a class="gg-ov" href="../flows/index.html">Overview</a>
+<a class="gg-gl" href="../flows/index.html#g-jobs">Jobs</a>
+<ol>
+<li><a class="" href="../flows/schedule.html"><span>Host schedules an inspection</span></a></li>
+<li><a class="" href="../flows/company.html"><span>How a job gets a company</span></a></li>
+<li><a class="" href="../flows/assign.html"><span>Manager assigns a job to an inspector</span></a></li>
+<li><a class="" href="../flows/accept.html"><span>Inspector accepts a job</span></a></li>
+<li><a class="" href="../flows/read.html"><span>Reading an inspector&#x27;s jobs</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-pay">Payments</a>
+<ol>
+<li><a class="" href="../flows/checkout.html"><span>Host pays for an inspection</span></a></li>
+<li><a class="" href="../flows/webhook.html"><span>Stripe confirms the payment</span></a></li>
+<li><a class="" href="../flows/payout.html"><span>Company gets paid out</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-promo">Promo codes</a>
+<ol>
+<li><a class="" href="../flows/promovalidate.html"><span>Host checks a promo code</span></a></li>
+<li><a class="" href="../flows/promocreate.html"><span>Admin creates a promo code</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-profiles">Profiles and sign-up</a>
+<ol>
+<li><a class="" href="../flows/signup.html"><span>New user signs up and gets a profile</span></a></li><li><a class="" href="../flows/signin.html"><span>Logging in, email confirmation and password reset</span></a></li>
+<li><a class="" href="../flows/finalize.html"><span>User confirms their name during onboarding</span></a></li>
+<li><a class="" href="../flows/profile.html"><span>Loading a user&#x27;s profile</span></a></li>
+<li><a class="" href="../flows/favorite.html"><span>Guest favorites a property</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-props">Properties</a>
+<ol>
+<li><a class="" href="../flows/addprop.html"><span>Host adds a property</span></a></li>
+<li><a class="" href="../flows/editprop.html"><span>Host edits a property</span></a></li>
+<li><a class="" href="../flows/visibility.html"><span>Host shows or hides a property</span></a></li>
+<li><a class="" href="../flows/search.html"><span>Guest portal property search</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-companies">Companies</a>
+<ol>
+<li><a class="" href="../flows/createco.html"><span>Inspector creates a company</span></a></li>
+<li><a class="" href="../flows/joinco.html"><span>Inspector asks to join a company</span></a></li>
+<li><a class="" href="../flows/approveco.html"><span>Manager approves a join request</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-insp">Inspections and remediations</a>
+<ol>
+<li><a class="" href="../flows/inspdone.html"><span>Inspector submits an inspection</span></a></li>
+<li><a class="" href="../flows/remsubmit.html"><span>Host submits a remediation</span></a></li>
+<li><a class="" href="../flows/remapprove.html"><span>Admin approves a remediation</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-msg">Messaging</a>
+<ol>
+<li><a class="" href="../flows/messages.html"><span>Starting a thread and sending messages</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-email">Emails</a>
+<ol>
+<li><a class="" href="../flows/emails.html"><span>How emails get sent</span></a></li>
+</ol>
+</details>
+<details class="gg-sec" open><summary><span>Inspections</span><span class="gg-cnt">12 pages</span></summary>
+<a class="gg-ov" href="../inspect/index.html">Overview</a>
+<a class="gg-gl" href="../inspect/index.html#g-run">Running an inspection</a>
+<ol>
+<li><a class="" href="../inspect/init.html"><span>Inspector starts a new inspection</span></a></li>
+<li><a class="" href="../inspect/autosave.html"><span>The inspection form and autosave</span></a></li>
+<li><a class="" href="../inspect/conditional.html"><span>Conditional questions</span></a></li>
+<li><a class="" href="../inspect/scoring.html"><span>Scoring, badges and certification</span></a></li>
+<li><a class="" href="../inspect/rubric.html"><span>Rubric versions</span></a></li>
+<li><a class="" href="../inspect/media.html"><span>Photo and video uploads</span></a></li>
+<li><a class="" href="../inspect/report-cache.html"><span>Report caches: badges and room-by-room</span></a></li>
+<li><a class="" href="../inspect/edit-requests.html"><span>Edit requests: correcting a submitted inspection</span></a></li>
+<li><a class="" href="../inspect/pages.html"><span>The other inspection pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../inspect/index.html#g-review">Review and remediation</a>
+<ol>
+<li><a class="" href="../inspect/review.html"><span>The review page and a single remediation</span></a></li>
+<li><a class="on" href="../inspect/products.html" aria-current="page"><span>Product recommendations on a remediation</span></a></li>
+<li><a class="" href="../inspect/disapprove.html"><span>Admin disapproves a remediation</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Portals and services</span><span class="gg-cnt">21 pages</span></summary>
+<a class="gg-ov" href="../platform/index.html">Overview</a>
+<a class="gg-gl" href="../platform/index.html#g-inspector">Inspector portal</a>
+<ol>
+<li><a class="" href="../platform/my-inspections.html"><span>My Inspections: the list, the dialog and the map</span></a></li>
+<li><a class="" href="../platform/management.html"><span>The Management page</span></a></li>
+<li><a class="" href="../platform/job-stages.html"><span>Job Stages and Company Roles</span></a></li>
+<li><a class="" href="../platform/admin-pages.html"><span>Admin screens: Create Job, Outstanding Remediations, Promo Codes</span></a></li>
+<li><a class="" href="../platform/legacy.html"><span>What&#x27;s left in inspector-portal/legacy</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-host">Host portal and properties</a>
+<ol>
+<li><a class="" href="../platform/host-portal.html"><span>The host portal page: sorting, paging and the task count</span></a></li>
+<li><a class="" href="../platform/property-form.html"><span>Adding and editing a property: the form and Google address lookup</span></a></li>
+<li><a class="" href="../platform/property-photos.html"><span>Uploading property photos</span></a></li>
+<li><a class="" href="../platform/service-area.html"><span>The service-area check</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-guest">Guest portal</a>
+<ol>
+<li><a class="" href="../platform/guest-search.html"><span>The guest search screen: filters and sorting</span></a></li>
+<li><a class="" href="../platform/guest-map.html"><span>The guest map, clustering and mapBounds</span></a></li>
+<li><a class="" href="../platform/link-search.html"><span>Searching by a pasted Airbnb or VRBO link</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-legal">Legal agreements</a>
+<ol>
+<li><a class="" href="../platform/agreements.html"><span>Agreement versions and the consent rules</span></a></li>
+<li><a class="" href="../platform/signing.html"><span>Signing an agreement</span></a></li>
+<li><a class="" href="../platform/legal-pages.html"><span>The agreements banner and the terms, privacy and confidentiality pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-email">Email</a>
+<ol>
+<li><a class="" href="../platform/email-templates.html"><span>What each email says, and how it reaches SES</span></a></li>
+<li><a class="" href="../platform/reminders.html"><span>Daily reminders and the test route</span></a></li>
+<li><a class="" href="../platform/unsubscribe.html"><span>The unsubscribe page and the referral bonus email</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-verify">ID verification and training sign-in</a>
+<ol>
+<li><a class="" href="../platform/verification.html"><span>Persona ID verification, start to finish</span></a></li>
+<li><a class="" href="../platform/training-signin.html"><span>Signing in to the training sites</span></a></li>
+<li><a class="" href="../platform/training-progress.html"><span>Training progress and completion routes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Data and foundations</span><span class="gg-cnt">18 pages</span></summary>
+<a class="gg-ov" href="../foundations/index.html">Overview</a>
+<a class="gg-gl" href="../foundations/index.html#g-stripe">Stripe extras</a>
+<ol>
+<li><a class="" href="../foundations/connect-status.html"><span>Stripe Connect status</span></a></li>
+<li><a class="" href="../foundations/old-checkouts.html"><span>The older checkouts: subscription, per-property, billing portal</span></a></li>
+<li><a class="" href="../foundations/pricing.html"><span>Where the inspection price comes from</span></a></li>
+<li><a class="" href="../foundations/referrals.html"><span>How referral bonuses work</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-admin">Admin API routes</a>
+<ol>
+<li><a class="" href="../foundations/admin-routes.html"><span>The admin API routes not shown elsewhere</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-db">Database (Supabase)</a>
+<ol>
+<li><a class="" href="../foundations/schema-map.html"><span>Schema map: the 29 tables and how they connect</span></a></li>
+<li><a class="" href="../foundations/views.html"><span>The three views and what they join</span></a></li>
+<li><a class="" href="../foundations/functions-triggers.html"><span>Database functions and triggers</span></a></li>
+<li><a class="" href="../foundations/rls.html"><span>Row-level security, table by table</span></a></li>
+<li><a class="" href="../foundations/buckets.html"><span>Storage buckets and who can read or write each</span></a></li>
+<li><a class="" href="../foundations/migrations.html"><span>Migrations: adding one, applying it, and what they leave out</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-mongo">MongoDB</a>
+<ol>
+<li><a class="" href="../foundations/mongo-connection.html"><span>The MongoDB connection</span></a></li>
+<li><a class="" href="../foundations/mongo-models.html"><span>The MongoDB data models</span></a></li>
+<li><a class="" href="../foundations/inspection-document.html"><span>What an inspection document looks like</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-shell">App shell and UI system</a>
+<ol>
+<li><a class="" href="../foundations/app-layout.html"><span>App-wide setup: providers, header, navigation, footer, 404</span></a></li>
+<li><a class="" href="../foundations/theming.html"><span>Look and feel: theming, CSS variables, shadcn/ui and the search dialog</span></a></li>
+<li><a class="" href="../foundations/shared-habits.html"><span>Shared habits: toasts, ConfirmDialog, tooltips, hooks and utils</span></a></li>
+<li><a class="" href="../foundations/types-constants.html"><span>Types and constants</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Async hooks</span><span class="gg-cnt">133</span></summary>
+<a class="gg-ov" href="../hooks/index.html">Overview: Every use… hook, searchable</a>
+<ol>
+<li><a class="" href="../hooks/companies.html"><span>Companies</span></a></li>
+<li><a class="" href="../hooks/inspections.html"><span>Inspections</span></a></li>
+<li><a class="" href="../hooks/jobs.html"><span>Jobs</span></a></li>
+<li><a class="" href="../hooks/messaging.html"><span>Messaging</span></a></li>
+<li><a class="" href="../hooks/products.html"><span>Products</span></a></li>
+<li><a class="" href="../hooks/profiles.html"><span>Profiles</span></a></li>
+<li><a class="" href="../hooks/properties.html"><span>Properties</span></a></li>
+<li><a class="" href="../hooks/remediations.html"><span>Remediations</span></a></li>
+<li><a class="" href="../hooks/tasks.html"><span>Host tasks</span></a></li>
+<li><a class="" href="../hooks/verification.html"><span>Verification</span></a></li>
+<li><a class="" href="../hooks/admin-promo-codes.html"><span>Promo codes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Cards</span><span class="gg-cnt">18 cards</span></summary>
+<a class="gg-ov" href="../cards/index.html">Overview</a>
+<span class="gg-gl">Guests and properties</span>
+<ol>
+<li><a class="" href="../cards/gcard.html"><span>Guest property card</span></a></li>
+<li><a class="" href="../cards/titlecard.html"><span>Property page title card</span></a></li>
+</ol>
+<span class="gg-gl">Inspector portal</span>
+<ol>
+<li><a class="" href="../cards/portal.html"><span>Inspector portal cards</span></a></li>
+<li><a class="" href="../cards/roadmap.html"><span>Qualification roadmap</span></a></li>
+<li><a class="" href="../cards/training.html"><span>Training card</span></a></li>
+</ol>
+<span class="gg-gl">Company page</span>
+<ol>
+<li><a class="" href="../cards/cotiers.html"><span>Info, contact and compliance</span></a></li>
+<li><a class="" href="../cards/licenses.html"><span>Licenses</span></a></li>
+<li><a class="" href="../cards/team.html"><span>Team members</span></a></li>
+<li><a class="" href="../cards/invites.html"><span>Invitation card</span></a></li>
+</ol>
+<span class="gg-gl">Inspections</span>
+<ol>
+<li><a class="" href="../cards/start.html"><span>Inspection start cards</span></a></li>
+<li><a class="" href="../cards/room.html"><span>Room inspection card</span></a></li>
+<li><a class="" href="../cards/status.html"><span>Inspection status card</span></a></li>
+</ol>
+<span class="gg-gl">Settings</span>
+<ol>
+<li><a class="" href="../cards/setname.html"><span>Name card</span></a></li>
+<li><a class="" href="../cards/photo.html"><span>Profile photo card</span></a></li>
+<li><a class="" href="../cards/verify.html"><span>Verification and companies</span></a></li>
+<li><a class="" href="../cards/legal.html"><span>Legal agreements card</span></a></li>
+</ol>
+<span class="gg-gl">Everything else</span>
+<ol>
+<li><a class="" href="../cards/product.html"><span>Store product card</span></a></li>
+<li><a class="" href="../cards/simple.html"><span>The rest of the cards</span></a></li>
+</ol>
+</details>
+</nav></aside>
+
+<main class="gg-main" id="main">
+
+<nav class="gg-crumbs" aria-label="Breadcrumb"><a href="../index.html">Guide</a><span class="gg-sep">/</span><a href="../inspect/index.html">Inspections</a><span class="gg-sep">/</span><a href="../inspect/index.html#g-review">Review and remediation</a><span class="gg-sep">/</span><span aria-current="page"><a href="products.html">Product recommendations on a remediation</a></span></nav>
+
+<div class="wrap" id="top">
+
+<details class="gg-legend"><summary>Key: step types, status codes and the two databases</summary><div class="legend">
+    <div>
+      <h3>Step types</h3>
+      <div class="chips">
+        <span class="tag k-gate">Check</span>
+        <span class="tag k-read">Supabase read</span>
+        <span class="tag k-write">Supabase write</span>
+        <span class="tag k-side">MongoDB / side effect</span>
+        <span class="tag k-trig">Database trigger</span>
+        <span class="tag k-ask">Open question</span>
+        <span class="tag k-ui">Screen / TanStack / Result</span>
+      </div>
+    </div>
+    <div>
+      <h3>When a check fails, the route returns</h3>
+      <div class="codes">
+        <span>400</span><span>request is missing something or is in the wrong state</span>
+        <span>401</span><span>not logged in (or a bad signature)</span>
+        <span>403</span><span>logged in, but not allowed</span>
+        <span>404</span><span>the inspection, remediation or file doesn't exist</span>
+        <span>409</span><span>the job is already finished, or the version already exists</span>
+        <span>500</span><span>a database write failed</span>
+      </div>
+    </div>
+    <div>
+      <h3>Two databases, two IDs</h3>
+      <p class="note" style="margin:0">Answers, rooms, scores and the report cache live in <b>MongoDB</b> (the <b>inspections</b> collection, a 24-character ObjectId). Supabase keeps a thin <b>inspections</b> row (a number) that jobs, remediations, storage paths and the property views join to. <b>inspection_id_mongo</b> on the Supabase row and <b>supabaseInspectionId</b> on the Mongo document point at each other. URLs use one or the other, so check which one a page expects.</p>
+    </div>
+  </div></details>
+
+
+<section class="panel" id="map">
+  <header class="ph">
+    <span class="num">Static map → server helper → host page</span>
+    <h3>Matching a failed question to products</h3>
+    <p class="lede">There's no matching logic at run time. A hand-maintained list says which store products fix which question. When a remediation row is created, the list's entry for that question is copied onto the row. In this snapshot it covers 31 questions with 41 product links (39 different products).</p>
+    <div class="files"><span>Files</span><ul><li><code>lib/constants/questionProductMap.ts</code></li><li><code>app/api/inspections/inspection-helpers.ts</code></li><li><code>supabase/migrations/20260407400000_products_on_remediations.sql</code></li><li><code>app/review-inspection/remediation/_components/HostRemediationView.tsx</code></li><li><code>app/review-inspection/_components/dialogs/BaseRemediationSections/RemediationProductSection.tsx</code></li><li><code>api-clientside/products/products.ts</code></li></ul></div>
+    
+    <a class="totop" href="index.html#index">↑ Index</a>
+  </header>
+  <div class="split">
+    <div class="codecol"><div class="code" tabindex="0" aria-label="Source code for Matching a failed question to products"><div class="file">lib/constants/questionProductMap.ts</div>
+<div class="cl" data-k="qm:1"><span class="no">1</span><span class="tx">/**</span></div>
+<div class="cl" data-k="qm:2"><span class="no">2</span><span class="tx"> * Static mapping of inspection question IDs to product UUIDs.</span></div>
+<div class="cl" data-k="qm:3"><span class="no">3</span><span class="tx"> * Used at remediation creation time to stamp product_ids onto new remediations.</span></div>
+<div class="cl" data-k="qm:4"><span class="no">4</span><span class="tx"> *</span></div>
+<div class="cl" data-k="qm:5"><span class="no">5</span><span class="tx"> * To update: add/remove entries when products change.</span></div>
+<div class="cl" data-k="qm:6"><span class="no">6</span><span class="tx"> * Keys = question IDs from inspection config (components/inspection/config.ts)</span></div>
+<div class="cl" data-k="qm:7"><span class="no">7</span><span class="tx"> * Values = product UUIDs from the products table in Supabase</span></div>
+<div class="cl" data-k="qm:8"><span class="no">8</span><span class="tx"> */</span></div>
+<div class="cl" data-k="qm:9"><span class="no">9</span><span class="tx"><span class="t-k">export</span> <span class="t-k">const</span> QUESTION_PRODUCT_MAP: Record&lt;string, string[]&gt; = {</span></div>
+<div class="cl" data-k="qm:10"><span class="no">10</span><span class="tx">  <span class="t-s">&quot;42f10b2e-12e8-4eb3-bf8c-69652d9e4998&quot;</span>: [</span></div>
+<div class="cl" data-k="qm:11"><span class="no">11</span><span class="tx">    <span class="t-s">&quot;9697dff4-67e1-4d34-baf3-d915f7d76138&quot;</span>,</span></div>
+<div class="cl" data-k="qm:12"><span class="no">12</span><span class="tx">  ],</span></div>
+<div class="cl" data-k="qm:13"><span class="no">13</span><span class="tx">  <span class="t-s">&quot;f44a9589-5512-414e-9f50-fba5752c5094&quot;</span>: [</span></div>
+<div class="cl" data-k="qm:14"><span class="no">14</span><span class="tx">    <span class="t-s">&quot;aac5e8c7-17e5-4d5e-8b6b-a39fa777a7a4&quot;</span>,</span></div>
+<div class="cl" data-k="qm:15"><span class="no">15</span><span class="tx">  ],</span></div>
+<div class="cl" data-k="qm:16"><span class="no">16</span><span class="tx">  <span class="t-s">&quot;ba2ae2a6-e850-4600-8ef9-1d7111221d25&quot;</span>: [</span></div>
+<div class="cl" data-k="qm:17"><span class="no">17</span><span class="tx">    <span class="t-s">&quot;c5e93793-749d-4ea6-9769-1657856c33c9&quot;</span>,</span></div>
+<div class="cl" data-k="qm:18"><span class="no">18</span><span class="tx">  ],</span></div>
+<div class="cl" data-k="qm:19"><span class="no">19</span><span class="tx">  <span class="t-s">&quot;31e055e9-b423-439e-8bde-f328c702a3a5&quot;</span>: [</span></div>
+<div class="cl" data-k="qm:20"><span class="no">20</span><span class="tx">    <span class="t-s">&quot;fcc786dd-03b5-4a76-8e88-cd361ae5002b&quot;</span>,</span></div>
+<div class="cl" data-k="qm:21"><span class="no">21</span><span class="tx">  ],</span></div>
+<div class="cl" data-k="qm:22"><span class="no">22</span><span class="tx">  <span class="t-s">&quot;bfa81d6d-04a3-4a9a-8ab1-25ad318487e7&quot;</span>: [</span></div>
+<div class="cl" data-k="qm:23"><span class="no">23</span><span class="tx">    <span class="t-s">&quot;9302f287-7cbc-4536-be04-4d76e8361c36&quot;</span>,</span></div>
+<div class="cl" data-k="qm:24"><span class="no">24</span><span class="tx">    <span class="t-s">&quot;fcc786dd-03b5-4a76-8e88-cd361ae5002b&quot;</span>,</span></div>
+<div class="cl" data-k="qm:25"><span class="no">25</span><span class="tx">  ],</span></div>
+<div class="cl" data-k="qm:26"><span class="no">26</span><span class="tx">  <span class="t-s">&quot;f495497a-c56d-4947-b145-f224ec2c83e1&quot;</span>: [</span></div>
+<div class="cl" data-k="qm:27"><span class="no">27</span><span class="tx">    <span class="t-s">&quot;edeea833-ba91-4e51-aae6-03d6908d4879&quot;</span>,</span></div>
+<div class="cl" data-k="qm:28"><span class="no">28</span><span class="tx">  ],</span></div>
+<div class="cl" data-k="qm:29"><span class="no">29</span><span class="tx">  <span class="t-s">&quot;9892fb36-5243-4078-b2bc-886519bd616d&quot;</span>: [</span></div>
+<div class="cl" data-k="qm:30"><span class="no">30</span><span class="tx">    <span class="t-s">&quot;1747ff6e-b53c-4903-a341-73eef329b5a3&quot;</span>,</span></div>
+<div class="cl" data-k="qm:31"><span class="no">31</span><span class="tx">    <span class="t-s">&quot;fd922524-9d76-44de-bace-dcaded83257f&quot;</span>,</span></div>
+<div class="cl" data-k="qm:32"><span class="no">32</span><span class="tx">    <span class="t-s">&quot;f211a32d-1e05-4001-8625-477f565b1350&quot;</span>,</span></div>
+<div class="cl" data-k="qm:33"><span class="no">33</span><span class="tx">  ],</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="qm:100"><span class="no">100</span><span class="tx">  ],</span></div>
+<div class="cl" data-k="qm:101"><span class="no">101</span><span class="tx">  <span class="t-s">&quot;d5c01ccd-eda9-4308-be26-4885d18ec4c0&quot;</span>: [</span></div>
+<div class="cl" data-k="qm:102"><span class="no">102</span><span class="tx">    <span class="t-s">&quot;03b97803-6da6-42eb-946b-1bb1bddb94c1&quot;</span>,</span></div>
+<div class="cl" data-k="qm:103"><span class="no">103</span><span class="tx">  ],</span></div>
+<div class="cl" data-k="qm:104"><span class="no">104</span><span class="tx">  <span class="t-s">&quot;d486f93d-5425-4163-87cb-27742b9001e7&quot;</span>: [</span></div>
+<div class="cl" data-k="qm:105"><span class="no">105</span><span class="tx">    <span class="t-s">&quot;d88aa749-cfa1-4e1b-92d0-4005b06af055&quot;</span>,</span></div>
+<div class="cl" data-k="qm:106"><span class="no">106</span><span class="tx">    <span class="t-s">&quot;0f165d33-9fa9-4f10-90cf-bee81d779f22&quot;</span>,</span></div>
+<div class="cl" data-k="qm:107"><span class="no">107</span><span class="tx">    <span class="t-s">&quot;50108035-d08e-4cb4-894b-59f061f2b4df&quot;</span>,</span></div>
+<div class="cl" data-k="qm:108"><span class="no">108</span><span class="tx">    <span class="t-s">&quot;d0cf2378-1d50-4e56-bd50-41761ce5cdc1&quot;</span>,</span></div>
+<div class="cl" data-k="qm:109"><span class="no">109</span><span class="tx">  ],</span></div>
+<div class="cl" data-k="qm:110"><span class="no">110</span><span class="tx">  <span class="t-s">&quot;cd4423ce-e12c-4306-ac56-0ebccf19ab8e&quot;</span>: [</span></div>
+<div class="cl" data-k="qm:111"><span class="no">111</span><span class="tx">    <span class="t-s">&quot;c5b2c43e-311b-46aa-8a4d-547ce0fb106f&quot;</span>,</span></div>
+<div class="cl" data-k="qm:112"><span class="no">112</span><span class="tx">  ],</span></div>
+<div class="cl" data-k="qm:113"><span class="no">113</span><span class="tx">};</span></div>
+<div class="file">app/api/inspections/inspection-helpers.ts</div>
+<div class="cl" data-k="ih:525"><span class="no">525</span><span class="tx">  <span class="t-c">// Extract remediations from each room</span></span></div>
+<div class="cl" data-k="ih:526"><span class="no">526</span><span class="tx">  <span class="t-k">for</span> (<span class="t-k">const</span> room <span class="t-k">of</span> inspection.rooms) {</span></div>
+<div class="cl" data-k="ih:527"><span class="no">527</span><span class="tx">    <span class="t-k">if</span> (!room.remediations) <span class="t-k">continue</span>;</span></div>
+<div class="cl" data-k="ih:528"><span class="no">528</span><span class="tx"> </span></div>
+<div class="cl" data-k="ih:529"><span class="no">529</span><span class="tx">    <span class="t-c">// Look up question config for this room type from rubric</span></span></div>
+<div class="cl" data-k="ih:530"><span class="no">530</span><span class="tx">    <span class="t-k">const</span> roomConfig = roomTypesConfig?.[room.roomType];</span></div>
+<div class="cl" data-k="ih:531"><span class="no">531</span><span class="tx">    <span class="t-k">const</span> questionMap = <span class="t-k">new</span> Map&lt;string, InspectionQuestion&gt;();</span></div>
+<div class="cl" data-k="ih:532"><span class="no">532</span><span class="tx">    <span class="t-k">if</span> (roomConfig) {</span></div>
+<div class="cl" data-k="ih:533"><span class="no">533</span><span class="tx">      <span class="t-k">for</span> (<span class="t-k">const</span> q <span class="t-k">of</span> roomConfig.questions) {</span></div>
+<div class="cl" data-k="ih:534"><span class="no">534</span><span class="tx">        questionMap.set(q.id, q);</span></div>
+<div class="cl" data-k="ih:535"><span class="no">535</span><span class="tx">      }</span></div>
+<div class="cl" data-k="ih:536"><span class="no">536</span><span class="tx">    }</span></div>
+<div class="cl" data-k="ih:537"><span class="no">537</span><span class="tx"> </span></div>
+<div class="cl" data-k="ih:538"><span class="no">538</span><span class="tx">    <span class="t-k">for</span> (<span class="t-k">const</span> [questionId, remediationText] <span class="t-k">of</span> Object.entries(</span></div>
+<div class="cl" data-k="ih:539"><span class="no">539</span><span class="tx">      room.remediations,</span></div>
+<div class="cl" data-k="ih:540"><span class="no">540</span><span class="tx">    )) {</span></div>
+<div class="cl" data-k="ih:541"><span class="no">541</span><span class="tx">      <span class="t-k">if</span> (!remediationText || remediationText.trim().length === <span class="t-n">0</span>) <span class="t-k">continue</span>;</span></div>
+<div class="cl" data-k="ih:542"><span class="no">542</span><span class="tx"> </span></div>
+<div class="cl" data-k="ih:543"><span class="no">543</span><span class="tx">      <span class="t-c">// If remediation already exists, update inspector_photos if we have any</span></span></div>
+<div class="cl" data-k="ih:544"><span class="no">544</span><span class="tx">      <span class="t-k">if</span> (existingQuestionIds.has(questionId)) {</span></div>
+<div class="cl" data-k="ih:545"><span class="no">545</span><span class="tx">        <span class="t-k">const</span> photos = room.remediationImages?.[questionId];</span></div>
+<div class="cl" data-k="ih:546"><span class="no">546</span><span class="tx">        <span class="t-k">if</span> (photos &amp;&amp; photos.length &gt; <span class="t-n">0</span>) {</span></div>
+<div class="cl" data-k="ih:547"><span class="no">547</span><span class="tx">          <span class="t-k">await</span> supabaseAdmin</span></div>
+<div class="cl" data-k="ih:548"><span class="no">548</span><span class="tx">            <span class="t-m">.from</span>(<span class="t-s">&quot;remediations&quot;</span>)</span></div>
+<div class="cl" data-k="ih:549"><span class="no">549</span><span class="tx">            <span class="t-m">.update</span>({ inspector_photos: photos })</span></div>
+<div class="cl" data-k="ih:550"><span class="no">550</span><span class="tx">            <span class="t-m">.eq</span>(<span class="t-s">&quot;inspection_id&quot;</span>, supabaseInspectionId)</span></div>
+<div class="cl" data-k="ih:551"><span class="no">551</span><span class="tx">            <span class="t-m">.eq</span>(<span class="t-s">&quot;question_id&quot;</span>, questionId)</span></div>
+<div class="cl" data-k="ih:552"><span class="no">552</span><span class="tx">            <span class="t-m">.eq</span>(<span class="t-s">&quot;room_id&quot;</span>, room.id);</span></div>
+<div class="cl" data-k="ih:553"><span class="no">553</span><span class="tx">        }</span></div>
+<div class="cl" data-k="ih:554"><span class="no">554</span><span class="tx">        <span class="t-k">continue</span>;</span></div>
+<div class="cl" data-k="ih:555"><span class="no">555</span><span class="tx">      }</span></div>
+<div class="cl" data-k="ih:556"><span class="no">556</span><span class="tx"> </span></div>
+<div class="cl" data-k="ih:557"><span class="no">557</span><span class="tx">      <span class="t-k">const</span> dueDate = <span class="t-k">new</span> Date();</span></div>
+<div class="cl" data-k="ih:558"><span class="no">558</span><span class="tx">      dueDate.setDate(dueDate.getDate() + daysUntilDue);</span></div>
+<div class="cl" data-k="ih:559"><span class="no">559</span><span class="tx"> </span></div>
+<div class="cl" data-k="ih:560"><span class="no">560</span><span class="tx">      <span class="t-k">const</span> question = questionMap.get(questionId);</span></div>
+<div class="cl" data-k="ih:561"><span class="no">561</span><span class="tx"> </span></div>
+<div class="cl" data-k="ih:562"><span class="no">562</span><span class="tx">      remediations.push({</span></div>
+<div class="cl" data-k="ih:563"><span class="no">563</span><span class="tx">        inspection_id: supabaseInspectionId,</span></div>
+<div class="cl" data-k="ih:564"><span class="no">564</span><span class="tx">        due_date: dueDate.toISOString(),</span></div>
+<div class="cl" data-k="ih:565"><span class="no">565</span><span class="tx">        question_id: questionId,</span></div>
+<div class="cl" data-k="ih:566"><span class="no">566</span><span class="tx">        status: <span class="t-s">&quot;in_progress&quot;</span>,</span></div>
+<div class="cl" data-k="ih:567"><span class="no">567</span><span class="tx">        room_id: room.id,</span></div>
+<div class="cl" data-k="ih:568"><span class="no">568</span><span class="tx">        inspector_comments: remediationText.trim(),</span></div>
+<div class="cl" data-k="ih:569"><span class="no">569</span><span class="tx">        room_name: room.roomName,</span></div>
+<div class="cl" data-k="ih:570"><span class="no">570</span><span class="tx">        room_type: room.roomType,</span></div>
+<div class="cl" data-k="ih:571"><span class="no">571</span><span class="tx">        required_for: question?.requiredFor ?? <span class="t-s">&quot;none&quot;</span>,</span></div>
+<div class="cl" data-k="ih:572"><span class="no">572</span><span class="tx">        remediation_title: question?.remediationTitle ?? <span class="t-s">&quot;Unknown Remediation&quot;</span>,</span></div>
+<div class="cl" data-k="ih:573"><span class="no">573</span><span class="tx">        question_text: question?.question ?? <span class="t-s">&quot;Unknown Question&quot;</span>,</span></div>
+<div class="cl" data-k="ih:574"><span class="no">574</span><span class="tx">        third_party: question?.thirdPartyRemediation ?? <span class="t-k">false</span>,</span></div>
+<div class="cl" data-k="ih:575"><span class="no">575</span><span class="tx">        product_ids: QUESTION_PRODUCT_MAP[questionId] ?? [],</span></div>
+<div class="cl" data-k="ih:576"><span class="no">576</span><span class="tx">        inspector_photos: room.remediationImages?.[questionId] ?? [],</span></div>
+<div class="cl" data-k="ih:577"><span class="no">577</span><span class="tx">      });</span></div>
+<div class="cl" data-k="ih:578"><span class="no">578</span><span class="tx">    }</span></div>
+<div class="file">supabase/migrations/20260407400000_products_on_remediations.sql</div>
+<div class="cl" data-k="mg:1"><span class="no">1</span><span class="tx"><span class="t-c">-- Move product_ids directly onto remediations, drop remediations_lookup table</span></span></div>
+<div class="cl" data-k="mg:2"><span class="no">2</span><span class="tx"> </span></div>
+<div class="cl" data-k="mg:3"><span class="no">3</span><span class="tx"><span class="t-c">-- 1. Add product_ids column to remediations</span></span></div>
+<div class="cl" data-k="mg:4"><span class="no">4</span><span class="tx"><span class="t-k">ALTER</span> <span class="t-k">TABLE</span> <span class="t-s">&quot;public&quot;</span>.<span class="t-s">&quot;remediations&quot;</span></span></div>
+<div class="cl" data-k="mg:5"><span class="no">5</span><span class="tx">  <span class="t-k">ADD</span> <span class="t-k">COLUMN</span> <span class="t-s">&quot;product_ids&quot;</span> uuid[] DEFAULT <span class="t-s">&#x27;{}&#x27;</span>;</span></div>
+<div class="cl" data-k="mg:6"><span class="no">6</span><span class="tx"> </span></div>
+<div class="cl" data-k="mg:7"><span class="no">7</span><span class="tx"><span class="t-c">-- 2. Populate product_ids on existing remediations from the lookup table</span></span></div>
+<div class="cl" data-k="mg:8"><span class="no">8</span><span class="tx"><span class="t-k">UPDATE</span> <span class="t-s">&quot;public&quot;</span>.<span class="t-s">&quot;remediations&quot;</span> r</span></div>
+<div class="cl" data-k="mg:9"><span class="no">9</span><span class="tx"><span class="t-k">SET</span> <span class="t-s">&quot;product_ids&quot;</span> = COALESCE(rl.<span class="t-s">&quot;product_ids&quot;</span>, <span class="t-s">&#x27;{}&#x27;</span>)</span></div>
+<div class="cl" data-k="mg:10"><span class="no">10</span><span class="tx"><span class="t-k">FROM</span> <span class="t-s">&quot;public&quot;</span>.<span class="t-s">&quot;remediations_lookup&quot;</span> rl</span></div>
+<div class="cl" data-k="mg:11"><span class="no">11</span><span class="tx"><span class="t-k">WHERE</span> r.<span class="t-s">&quot;remediation_lookup_id&quot;</span> = rl.<span class="t-s">&quot;id&quot;</span></span></div>
+<div class="cl" data-k="mg:12"><span class="no">12</span><span class="tx">  <span class="t-k">AND</span> rl.<span class="t-s">&quot;product_ids&quot;</span> <span class="t-k">IS</span> <span class="t-k">NOT</span> <span class="t-k">NULL</span></span></div>
+<div class="cl" data-k="mg:13"><span class="no">13</span><span class="tx">  <span class="t-k">AND</span> array_length(rl.<span class="t-s">&quot;product_ids&quot;</span>, <span class="t-n">1</span>) &gt; <span class="t-n">0</span>;</span></div>
+<div class="cl" data-k="mg:14"><span class="no">14</span><span class="tx"> </span></div>
+<div class="cl" data-k="mg:15"><span class="no">15</span><span class="tx"><span class="t-c">-- 3. Drop the FK constraint from remediations → remediations_lookup</span></span></div>
+<div class="cl" data-k="mg:16"><span class="no">16</span><span class="tx"><span class="t-k">ALTER</span> <span class="t-k">TABLE</span> <span class="t-s">&quot;public&quot;</span>.<span class="t-s">&quot;remediations&quot;</span></span></div>
+<div class="cl" data-k="mg:17"><span class="no">17</span><span class="tx">  <span class="t-k">DROP</span> CONSTRAINT <span class="t-k">IF</span> <span class="t-k">EXISTS</span> <span class="t-s">&quot;remediations_remediation_lookup_id_fkey&quot;</span>;</span></div>
+<div class="cl" data-k="mg:18"><span class="no">18</span><span class="tx"> </span></div>
+<div class="cl" data-k="mg:19"><span class="no">19</span><span class="tx"><span class="t-c">-- 4. Drop the remediations_lookup table</span></span></div>
+<div class="cl" data-k="mg:20"><span class="no">20</span><span class="tx"><span class="t-k">DROP</span> <span class="t-k">TABLE</span> <span class="t-k">IF</span> <span class="t-k">EXISTS</span> <span class="t-s">&quot;public&quot;</span>.<span class="t-s">&quot;remediations_lookup&quot;</span>;</span></div>
+<div class="cl" data-k="mg:21"><span class="no">21</span><span class="tx"> </span></div>
+<div class="cl" data-k="mg:22"><span class="no">22</span><span class="tx"><span class="t-k">ALTER</span> <span class="t-k">TABLE</span> <span class="t-s">&quot;public&quot;</span>.<span class="t-s">&quot;remediations&quot;</span></span></div>
+<div class="file">app/review-inspection/remediation/_components/HostRemediationView.tsx</div>
+<div class="cl" data-k="hv:112"><span class="no">112</span><span class="tx">  <span class="t-k">const</span> isInProgress =</span></div>
+<div class="cl" data-k="hv:113"><span class="no">113</span><span class="tx">    remediation.status === <span class="t-s">&quot;in_progress&quot;</span> ||</span></div>
+<div class="cl" data-k="hv:114"><span class="no">114</span><span class="tx">    remediation.status === <span class="t-s">&quot;disapproved&quot;</span>;</span></div>
+<div class="cl" data-k="hv:115"><span class="no">115</span><span class="tx">  <span class="t-k">const</span> statusLabel = remediation.status.replace(<span class="t-s">&quot;_&quot;</span>, <span class="t-s">&quot; &quot;</span>);</span></div>
+<div class="cl" data-k="hv:116"><span class="no">116</span><span class="tx">  <span class="t-k">const</span> hasProducts = (remediation.product_ids?.length ?? <span class="t-n">0</span>) &gt; <span class="t-n">0</span>;</span></div>
+<div class="cl" data-k="hv:117"><span class="no">117</span><span class="tx">  <span class="t-k">const</span> isMultipleProducts = (remediation.product_ids?.length ?? <span class="t-n">0</span>) &gt; <span class="t-n">1</span>;</span></div>
+<div class="cl" data-k="hv:118"><span class="no">118</span><span class="tx">  <span class="t-k">const</span> productOffset = hasProducts ? <span class="t-n">1</span> : <span class="t-n">0</span>;</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="hv:260"><span class="no">260</span><span class="tx">      {/* ─── Action section <span class="t-k">for</span> <span class="t-k">in</span>-progress remediations ─── */}</span></div>
+<div class="cl" data-k="hv:261"><span class="no">261</span><span class="tx">      {isInProgress &amp;&amp; (</span></div>
+<div class="cl" data-k="hv:262"><span class="no">262</span><span class="tx">        &lt;div className=<span class="t-s">&quot;space-y-6 pt-2&quot;</span>&gt;</span></div>
+<div class="cl" data-k="hv:263"><span class="no">263</span><span class="tx">          {/* Step <span class="t-n">1</span> — Purchase product (only <span class="t-k">if</span> products exist) */}</span></div>
+<div class="cl" data-k="hv:264"><span class="no">264</span><span class="tx">          {hasProducts &amp;&amp; (</span></div>
+<div class="cl" data-k="hv:265"><span class="no">265</span><span class="tx">            &lt;StepSection</span></div>
+<div class="cl" data-k="hv:266"><span class="no">266</span><span class="tx">              number={<span class="t-n">1</span>}</span></div>
+<div class="cl" data-k="hv:267"><span class="no">267</span><span class="tx">              title={</span></div>
+<div class="cl" data-k="hv:268"><span class="no">268</span><span class="tx">                isMultipleProducts</span></div>
+<div class="cl" data-k="hv:269"><span class="no">269</span><span class="tx">                  ? <span class="t-s">&quot;Purchase Recommended Products&quot;</span></span></div>
+<div class="cl" data-k="hv:270"><span class="no">270</span><span class="tx">                  : <span class="t-s">&quot;Purchase Recommended Product&quot;</span></span></div>
+<div class="cl" data-k="hv:271"><span class="no">271</span><span class="tx">              }</span></div>
+<div class="cl" data-k="hv:272"><span class="no">272</span><span class="tx">              icon={&lt;ShoppingCart className=<span class="t-s">&quot;h-4 w-4&quot;</span> /&gt;}</span></div>
+<div class="cl" data-k="hv:273"><span class="no">273</span><span class="tx">              description={</span></div>
+<div class="cl" data-k="hv:274"><span class="no">274</span><span class="tx">                isMultipleProducts</span></div>
+<div class="cl" data-k="hv:275"><span class="no">275</span><span class="tx">                  ? <span class="t-s">&quot;Here are our top picks to complete this item! You\u2019re always welcome to purchase equivalent products from another retailer.&quot;</span></span></div>
+<div class="cl" data-k="hv:276"><span class="no">276</span><span class="tx">                  : <span class="t-s">&quot;Here\u2019s our top pick to complete this item! You\u2019re always welcome to purchase an equivalent product from another retailer.&quot;</span></span></div>
+<div class="cl" data-k="hv:277"><span class="no">277</span><span class="tx">              }</span></div>
+<div class="cl" data-k="hv:278"><span class="no">278</span><span class="tx">            &gt;</span></div>
+<div class="cl" data-k="hv:279"><span class="no">279</span><span class="tx">              &lt;RemediationProductSection productIds={remediation.product_ids} /&gt;</span></div>
+<div class="cl" data-k="hv:280"><span class="no">280</span><span class="tx">            &lt;/StepSection&gt;</span></div>
+<div class="cl" data-k="hv:281"><span class="no">281</span><span class="tx">          )}</span></div>
+<div class="file">app/review-inspection/_components/dialogs/BaseRemediationSections/RemediationProductSection.tsx</div>
+<div class="cl" data-k="ps:15"><span class="no">15</span><span class="tx"><span class="t-k">function</span> ProductButton({ productId }: { productId: string }) {</span></div>
+<div class="cl" data-k="ps:16"><span class="no">16</span><span class="tx">  <span class="t-k">const</span> { data: productData } = useFetchProduct(productId);</span></div>
+<div class="cl" data-k="ps:17"><span class="no">17</span><span class="tx">  <span class="t-k">if</span> (!productData?.data) <span class="t-k">return</span> <span class="t-k">null</span>;</span></div>
+<div class="cl" data-k="ps:18"><span class="no">18</span><span class="tx"> </span></div>
+<div class="cl" data-k="ps:19"><span class="no">19</span><span class="tx">  <span class="t-k">const</span> product = productData.data;</span></div>
+<div class="cl" data-k="ps:20"><span class="no">20</span><span class="tx"> </span></div>
+<div class="cl" data-k="ps:21"><span class="no">21</span><span class="tx">  <span class="t-k">return</span> (</span></div>
+<div class="cl" data-k="ps:22"><span class="no">22</span><span class="tx">    &lt;a</span></div>
+<div class="cl" data-k="ps:23"><span class="no">23</span><span class="tx">      href={product.amazon_link}</span></div>
+<div class="cl" data-k="ps:24"><span class="no">24</span><span class="tx">      target=<span class="t-s">&quot;_blank&quot;</span></span></div>
+<div class="cl" data-k="ps:25"><span class="no">25</span><span class="tx">      rel=<span class="t-s">&quot;noopener noreferrer&quot;</span></span></div>
+<div class="cl" data-k="ps:26"><span class="no">26</span><span class="tx">      className=<span class="t-s">&quot;flex items-center gap-3 w-full rounded-lg border border-amber-200 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/40 px-4 py-3 text-left transition-colors hover:bg-amber-100 dark:hover:bg-amber-950/60&quot;</span></span></div>
+<div class="cl" data-k="ps:27"><span class="no">27</span><span class="tx">    &gt;</span></div>
+<div class="cl" data-k="ps:28"><span class="no">28</span><span class="tx">      {/* Left: name, description, prime */}</span></div>
+<div class="cl" data-k="ps:29"><span class="no">29</span><span class="tx">      &lt;div className=<span class="t-s">&quot;flex-1 min-w-0 space-y-1&quot;</span>&gt;</span></div>
+<div class="cl" data-k="ps:30"><span class="no">30</span><span class="tx">        &lt;p className=<span class="t-s">&quot;text-base font-medium truncate&quot;</span>&gt;</span></div>
+<div class="cl" data-k="ps:31"><span class="no">31</span><span class="tx">          {product.name || <span class="t-s">&quot;View Recommended Product&quot;</span>}</span></div>
+<div class="cl" data-k="ps:32"><span class="no">32</span><span class="tx">        &lt;/p&gt;</span></div>
+<div class="cl" data-k="ps:33"><span class="no">33</span><span class="tx">        {product.description &amp;&amp; (</span></div>
+<div class="cl" data-k="ps:34"><span class="no">34</span><span class="tx">          &lt;p className=<span class="t-s">&quot;text-sm text-muted-foreground line-clamp-2&quot;</span>&gt;</span></div>
+<div class="cl" data-k="ps:35"><span class="no">35</span><span class="tx">            {product.description}</span></div>
+<div class="cl" data-k="ps:36"><span class="no">36</span><span class="tx">          &lt;/p&gt;</span></div>
+<div class="cl" data-k="ps:37"><span class="no">37</span><span class="tx">        )}</span></div>
+<div class="cl" data-k="ps:38"><span class="no">38</span><span class="tx">        {product.prime_eligible &amp;&amp; (</span></div>
+<div class="cl" data-k="ps:39"><span class="no">39</span><span class="tx">          &lt;div className=<span class="t-s">&quot;pt-0.5&quot;</span>&gt;</span></div>
+<div class="cl" data-k="ps:40"><span class="no">40</span><span class="tx">            &lt;PrimeBadge /&gt;</span></div>
+<div class="cl" data-k="ps:41"><span class="no">41</span><span class="tx">          &lt;/div&gt;</span></div>
+<div class="cl" data-k="ps:42"><span class="no">42</span><span class="tx">        )}</span></div>
+<div class="cl" data-k="ps:43"><span class="no">43</span><span class="tx">      &lt;/div&gt;</span></div>
+<div class="cl" data-k="ps:44"><span class="no">44</span><span class="tx"> </span></div>
+<div class="cl" data-k="ps:45"><span class="no">45</span><span class="tx">      {/* Right: price + link icon */}</span></div>
+<div class="cl" data-k="ps:46"><span class="no">46</span><span class="tx">      &lt;div className=<span class="t-s">&quot;flex items-center gap-2 flex-shrink-0&quot;</span>&gt;</span></div>
+<div class="cl" data-k="ps:47"><span class="no">47</span><span class="tx">        {product.price != <span class="t-k">null</span> &amp;&amp; (</span></div>
+<div class="cl" data-k="ps:48"><span class="no">48</span><span class="tx">          &lt;span className=<span class="t-s">&quot;text-base font-semibold&quot;</span>&gt;</span></div>
+<div class="cl" data-k="ps:49"><span class="no">49</span><span class="tx">            ${product.price.toFixed(<span class="t-n">2</span>)}</span></div>
+<div class="cl" data-k="ps:50"><span class="no">50</span><span class="tx">          &lt;/span&gt;</span></div>
+<div class="cl" data-k="ps:51"><span class="no">51</span><span class="tx">        )}</span></div>
+<div class="cl" data-k="ps:52"><span class="no">52</span><span class="tx">        &lt;ExternalLink className=<span class="t-s">&quot;h-4 w-4 text-muted-foreground&quot;</span> /&gt;</span></div>
+<div class="cl" data-k="ps:53"><span class="no">53</span><span class="tx">      &lt;/div&gt;</span></div>
+<div class="cl" data-k="ps:54"><span class="no">54</span><span class="tx">    &lt;/a&gt;</span></div>
+<div class="cl" data-k="ps:55"><span class="no">55</span><span class="tx">  );</span></div>
+<div class="cl" data-k="ps:56"><span class="no">56</span><span class="tx">}</span></div>
+<div class="cl" data-k="ps:57"><span class="no">57</span><span class="tx"> </span></div>
+<div class="cl" data-k="ps:58"><span class="no">58</span><span class="tx"><span class="t-k">interface</span> RemediationProductSectionProps {</span></div>
+<div class="cl" data-k="ps:59"><span class="no">59</span><span class="tx">  productIds: string[];</span></div>
+<div class="cl" data-k="ps:60"><span class="no">60</span><span class="tx">}</span></div>
+<div class="cl" data-k="ps:61"><span class="no">61</span><span class="tx"> </span></div>
+<div class="cl" data-k="ps:62"><span class="no">62</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> RemediationProductSection({</span></div>
+<div class="cl" data-k="ps:63"><span class="no">63</span><span class="tx">  productIds,</span></div>
+<div class="cl" data-k="ps:64"><span class="no">64</span><span class="tx">}: RemediationProductSectionProps) {</span></div>
+<div class="cl" data-k="ps:65"><span class="no">65</span><span class="tx">  <span class="t-k">if</span> (productIds.length === <span class="t-n">0</span>) <span class="t-k">return</span> <span class="t-k">null</span>;</span></div>
+<div class="cl" data-k="ps:66"><span class="no">66</span><span class="tx"> </span></div>
+<div class="cl" data-k="ps:67"><span class="no">67</span><span class="tx">  <span class="t-k">return</span> (</span></div>
+<div class="cl" data-k="ps:68"><span class="no">68</span><span class="tx">    &lt;div className=<span class="t-s">&quot;space-y-2&quot;</span>&gt;</span></div>
+<div class="cl" data-k="ps:69"><span class="no">69</span><span class="tx">      {productIds.map((id) =&gt; (</span></div>
+<div class="cl" data-k="ps:70"><span class="no">70</span><span class="tx">        &lt;ProductButton key={id} productId={id} /&gt;</span></div>
+<div class="cl" data-k="ps:71"><span class="no">71</span><span class="tx">      ))}</span></div>
+<div class="cl" data-k="ps:72"><span class="no">72</span><span class="tx">      &lt;p className=<span class="t-s">&quot;text-[11px] text-muted-foreground leading-snug&quot;</span>&gt;</span></div>
+<div class="cl" data-k="ps:73"><span class="no">73</span><span class="tx">        GuestGuard hand-picks products that meet our inspection standards; <span class="t-k">if</span></span></div>
+<div class="cl" data-k="ps:74"><span class="no">74</span><span class="tx">        you purchase through these links, your remediation is guaranteed to be</span></div>
+<div class="cl" data-k="ps:75"><span class="no">75</span><span class="tx">        approved when installed correctly. We earn a small commission <span class="t-k">from</span> these</span></div>
+<div class="cl" data-k="ps:76"><span class="no">76</span><span class="tx">        purchases at no extra cost to you.</span></div>
+<div class="cl" data-k="ps:77"><span class="no">77</span><span class="tx">      &lt;/p&gt;</span></div>
+<div class="cl" data-k="ps:78"><span class="no">78</span><span class="tx">    &lt;/div&gt;</span></div>
+<div class="cl" data-k="ps:79"><span class="no">79</span><span class="tx">  );</span></div>
+<div class="cl" data-k="ps:80"><span class="no">80</span><span class="tx">}</span></div>
+<div class="file">api-clientside/products/products.ts</div>
+<div class="cl" data-k="pf:25"><span class="no">25</span><span class="tx"><span class="t-k">export</span> <span class="t-k">const</span> fetchProductById = <span class="t-k">async</span> (id: string): Promise&lt;Product&gt; =&gt; {</span></div>
+<div class="cl" data-k="pf:26"><span class="no">26</span><span class="tx">  <span class="t-k">const</span> { data, error } = <span class="t-k">await</span> supabase</span></div>
+<div class="cl" data-k="pf:27"><span class="no">27</span><span class="tx">    <span class="t-m">.from</span>(<span class="t-s">&quot;products&quot;</span>)</span></div>
+<div class="cl" data-k="pf:28"><span class="no">28</span><span class="tx">    <span class="t-m">.select</span>(<span class="t-s">&quot;*&quot;</span>)</span></div>
+<div class="cl" data-k="pf:29"><span class="no">29</span><span class="tx">    <span class="t-m">.eq</span>(<span class="t-s">&quot;id&quot;</span>, id)</span></div>
+<div class="cl" data-k="pf:30"><span class="no">30</span><span class="tx">    <span class="t-m">.single</span>();</span></div>
+<div class="cl" data-k="pf:31"><span class="no">31</span><span class="tx"> </span></div>
+<div class="cl" data-k="pf:32"><span class="no">32</span><span class="tx">  <span class="t-k">if</span> (error) {</span></div>
+<div class="cl" data-k="pf:33"><span class="no">33</span><span class="tx">    <span class="t-k">throw</span> <span class="t-k">new</span> Error(<span class="t-s">`Error fetching product: ${error.message}`</span>);</span></div>
+<div class="cl" data-k="pf:34"><span class="no">34</span><span class="tx">  }</span></div>
+<div class="cl" data-k="pf:35"><span class="no">35</span><span class="tx"> </span></div>
+<div class="cl" data-k="pf:36"><span class="no">36</span><span class="tx">  <span class="t-k">return</span> data;</span></div>
+<div class="cl" data-k="pf:37"><span class="no">37</span><span class="tx">};</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="pf:87"><span class="no">87</span><span class="tx"><span class="t-c">// Hook to fetch a single product by ID with images</span></span></div>
+<div class="cl" data-k="pf:88"><span class="no">88</span><span class="tx"><span class="t-k">export</span> <span class="t-k">const</span> useFetchProduct = (id: string) =&gt; {</span></div>
+<div class="cl" data-k="pf:89"><span class="no">89</span><span class="tx">  <span class="t-k">return</span> useQuery({</span></div>
+<div class="cl" data-k="pf:90"><span class="no">90</span><span class="tx">    queryKey: [<span class="t-s">&quot;product&quot;</span>, id],</span></div>
+<div class="cl" data-k="pf:91"><span class="no">91</span><span class="tx">    queryFn: <span class="t-k">async</span> (): Promise&lt;ProductWithImages | <span class="t-k">null</span>&gt; =&gt; {</span></div>
+<div class="cl" data-k="pf:92"><span class="no">92</span><span class="tx">      <span class="t-k">if</span> (!id) <span class="t-k">return</span> <span class="t-k">null</span>;</span></div>
+<div class="cl" data-k="pf:93"><span class="no">93</span><span class="tx"> </span></div>
+<div class="cl" data-k="pf:94"><span class="no">94</span><span class="tx">      <span class="t-c">// Fetch product data and images in parallel</span></span></div>
+<div class="cl" data-k="pf:95"><span class="no">95</span><span class="tx">      <span class="t-k">const</span> [productData, images] = <span class="t-k">await</span> Promise.all([</span></div>
+<div class="cl" data-k="pf:96"><span class="no">96</span><span class="tx">        fetchProductById(id),</span></div>
+<div class="cl" data-k="pf:97"><span class="no">97</span><span class="tx">        getProductImages(id),</span></div>
+<div class="cl" data-k="pf:98"><span class="no">98</span><span class="tx">      ]);</span></div>
+<div class="cl" data-k="pf:99"><span class="no">99</span><span class="tx"> </span></div>
+<div class="cl" data-k="pf:100"><span class="no">100</span><span class="tx">      <span class="t-k">return</span> {</span></div>
+<div class="cl" data-k="pf:101"><span class="no">101</span><span class="tx">        data: productData,</span></div>
+<div class="cl" data-k="pf:102"><span class="no">102</span><span class="tx">        images,</span></div>
+<div class="cl" data-k="pf:103"><span class="no">103</span><span class="tx">      };</span></div>
+<div class="cl" data-k="pf:104"><span class="no">104</span><span class="tx">    },</span></div>
+<div class="cl" data-k="pf:105"><span class="no">105</span><span class="tx">    enabled: !!id,</span></div>
+<div class="cl" data-k="pf:106"><span class="no">106</span><span class="tx">  });</span></div>
+<div class="cl" data-k="pf:107"><span class="no">107</span><span class="tx">};</span></div></div></div>
+    <div class="flowcol"><ol class="flow"><li class="step k-ui">
+  <button type="button" class="box" data-hl="qm:1-33,qm:100-113">
+    <span class="tag">Constant</span>
+    <span class="q">Question ID → list of product IDs</span>
+    <code class="sb">QUESTION_PRODUCT_MAP[&quot;9892fb36-…&quot;] = [&quot;1747ff6e-…&quot;, &quot;fd922524-…&quot;, &quot;f211a32d-…&quot;]</code>
+    <p class="note">Keys are question IDs from the rubric. Values are <b>products.id</b> UUIDs from Supabase. Edited by hand.</p>
+  </button>
+  
+</li><li class="step k-write">
+  <button type="button" class="box" data-hl="ih:560-577">
+    <span class="tag">Supabase write</span>
+    <span class="q">On submit, each new remediation row gets that question's products</span>
+    <code class="sb">product_ids: QUESTION_PRODUCT_MAP[questionId] ?? []</code>
+    <p class="note">Inside <b>createRemediationsFromInspectionData</b> (step 6 of <a href="../flows/inspdone.html">Inspector submits an inspection</a>). The same helper adds rows after an admin edit (<a href="edit-requests.html">Edit requests: correcting a submitted inspection</a>).</p>
+  </button>
+  
+</li><li class="step k-gate">
+  <button type="button" class="box" data-hl="ih:525-555">
+    <span class="tag">Check</span>
+    <span class="q">Row already exists? Only its inspector photos are refreshed</span>
+    
+    <p class="note">So <b>product_ids</b> is fixed at creation.</p>
+  </button>
+  
+</li><li class="step k-write">
+  <button type="button" class="box" data-hl="mg:1-22">
+    <span class="tag">Schema</span>
+    <span class="q">Stored as a uuid array on the remediation</span>
+    
+    <p class="note">Replaced the old <b>remediations_lookup</b> table, which the migration copied from and dropped.</p>
+  </button>
+  
+</li><li class="step k-gate">
+  <button type="button" class="box" data-hl="hv:112-118,hv:260-281">
+    <span class="tag">Host</span>
+    <span class="q">Any products? Then step 1 is “Purchase Recommended Product(s)”</span>
+    <code class="sb">hasProducts = (remediation.product_ids?.length ?? 0) &gt; 0</code>
+    <p class="note">Shown only while the item is in progress or was sent back.</p>
+  </button>
+  
+</li><li class="step k-read">
+  <button type="button" class="box" data-hl="ps:15-17,pf:25-37,pf:87-107">
+    <span class="tag">Supabase read</span>
+    <span class="q">Each product is fetched on its own</span>
+    <code class="sb">useFetchProduct(id)  →  [&quot;product&quot;, id]  →  from(&quot;products&quot;).select(&quot;*&quot;).eq(&quot;id&quot;, id).single()</code>
+    <p class="note">The hook also lists the product's photos from Storage, which this button doesn't use.</p>
+  </button>
+  
+</li><li class="step k-done">
+  <button type="button" class="box" data-hl="ps:18-80">
+    <span class="tag">Screen</span>
+    <span class="q">A button to Amazon with name, price and Prime badge, plus the commission note</span>
+    
+    
+  </button>
+  
+</li></ol></div>
+  </div>
+  <div class="incode"><b>In the code</b>The map is keyed by question ID alone. The same question ID can appear in several room types (the report code keys questions by ID <i>and</i> room type), so it gets the same products in every room.</div><div class="incode"><b>In the code</b>Because the products are copied when the row is created, editing the map only affects future remediations. If a new rubric version replaces a question's ID, that question silently stops getting products until the map is updated.</div><div class="incode"><b>In the code</b>If a product ID in the map no longer exists, <code>fetchProductById</code> throws, the query fails after TanStack's retries, and the button renders nothing. The “Purchase Recommended Product” step still shows, with only the commission note under it.</div><div class="incode"><b>In the code</b><code>RemediationProductRecommendation.tsx</code> in the same folder is an older, unused version that took a full product object.</div>
+</section>
+
+<p class="foot">Built from the guestguard-platform-next snapshot dated Sep 24, 2026, the same one as the rest of the guide, and updated Dec 14, 2026 to the master branch as of commit 6795955 (Dec 11, 2026). Line numbers match those files. Notes marked <b>In the code</b> were worked out by reading the source. None of it was run against a live database.</p>
+</div>
+
+<div class="gg-rel"><h2 class="gg-rel-h">Related pages</h2><div class="gg-chips"><a class="gg-chip" href="../cards/product.html">Store product card (see Store product card)</a><a class="gg-chip" href="../hooks/products.html">Products hooks</a><a class="gg-chip" href="../flows/inspdone.html">Inspector submits an inspection</a><a class="gg-chip" href="review.html#detail">Working on one remediation</a></div></div>
+<div class="gg-rel"><h2 class="gg-rel-h">Everything in the same area</h2><div class="gg-chips"><a class="gg-chip gg-chip-area" href="../index.html#area-inspections-and-remediations">Inspections and remediations</a></div></div>
+<nav class="gg-pager" aria-label="Previous and next"><a class="gg-prev" href="../inspect/review.html"><small>Previous</small>The review page and a single remediation</a><a class="gg-next" href="../inspect/disapprove.html"><small>Next</small>Admin disapproves a remediation</a></nav>
+</main>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/flows.js"></script>
+</body>
+</html>

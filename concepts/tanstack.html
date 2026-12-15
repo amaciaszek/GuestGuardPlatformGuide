@@ -1,0 +1,505 @@
+!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TanStack · GuestGuard Guide</title>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/guide.css"><link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="gg-p-concepts">
+<div class="gg-shell">
+<aside class="gg-side" id="gg-side">
+<div class="gg-brand"><a href="../index.html"><span class="gg-brand-name">GuestGuard</span><span class="gg-brand-sub">Platform guide</span></a><button class="gg-menu-btn" type="button" id="gg-menu-btn" aria-expanded="false" aria-controls="gg-tree">Menu</button></div>
+<div class="gg-search gg-search-side"><label class="gg-sr" for="gg-q-side">Search the guide</label><input type="search" id="gg-q-side" data-gg-search="gg-res-side" placeholder="Search  ( / )" autocomplete="off"><div class="gg-results gg-results-pop" id="gg-res-side" hidden></div></div>
+<nav class="gg-tree" id="gg-tree" aria-label="Guide">
+<a class="gg-home" href="../index.html">Start here</a>
+<details class="gg-sec" open><summary><span>Concepts</span><span class="gg-cnt">18 topics</span></summary>
+<a class="gg-ov" href="../concepts/index.html">Overview</a>
+<a class="gg-gl on" href="../concepts/tanstack.html" aria-current="page">TanStack</a>
+<ol>
+<li><a class="" href="../concepts/tanstack.html#where"><span>Where TanStack sits</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#sim"><span>Try the cache</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#pattern"><span>The use… hook pattern</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#card"><span>Host property card: &quot;Next inspection&quot;</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#types"><span>Job types and joins</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/access.html">Access</a>
+<ol>
+<li><a class="" href="../concepts/access.html#keys"><span>Keys and row-level security</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/stripe.html">Stripe</a>
+<ol>
+<li><a class="" href="../concepts/stripe.html#modes"><span>Test mode and live mode</span></a></li>
+<li><a class="" href="../concepts/stripe.html#prices"><span>Products, prices and discounts</span></a></li>
+<li><a class="" href="../concepts/stripe.html#money"><span>How money moves (Stripe Connect)</span></a></li>
+<li><a class="" href="../concepts/stripe.html#webhook"><span>The payment webhook, step by step</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/host-tasks.html">Host tasks</a>
+<ol>
+<li><a class="" href="../concepts/host-tasks.html#tasks"><span>A host task&#x27;s life</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-tanstack.html">Around TanStack</a>
+<ol>
+<li><a class="" href="../concepts/around-tanstack.html#auth"><span>Where user.id and the login token come from</span></a></li>
+<li><a class="" href="../concepts/around-tanstack.html#refresh"><span>What refreshes what</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-stripe.html">Around Stripe</a>
+<ol>
+<li><a class="" href="../concepts/around-stripe.html#connect"><span>How a company sets up payouts</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#holds"><span>Payout holds and issue reports</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#practice"><span>Jobs that skip payment</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/shared.html">Shared by both</a>
+<ol>
+<li><a class="" href="../concepts/shared.html#callers"><span>How outside callers prove who they are</span></a></li>
+<li><a class="" href="../concepts/shared.html#env"><span>The settings these pieces need</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Supabase flows</span><span class="gg-cnt">27 pages</span></summary>
+<a class="gg-ov" href="../flows/index.html">Overview</a>
+<a class="gg-gl" href="../flows/index.html#g-jobs">Jobs</a>
+<ol>
+<li><a class="" href="../flows/schedule.html"><span>Host schedules an inspection</span></a></li>
+<li><a class="" href="../flows/company.html"><span>How a job gets a company</span></a></li>
+<li><a class="" href="../flows/assign.html"><span>Manager assigns a job to an inspector</span></a></li>
+<li><a class="" href="../flows/accept.html"><span>Inspector accepts a job</span></a></li>
+<li><a class="" href="../flows/read.html"><span>Reading an inspector&#x27;s jobs</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-pay">Payments</a>
+<ol>
+<li><a class="" href="../flows/checkout.html"><span>Host pays for an inspection</span></a></li>
+<li><a class="" href="../flows/webhook.html"><span>Stripe confirms the payment</span></a></li>
+<li><a class="" href="../flows/payout.html"><span>Company gets paid out</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-promo">Promo codes</a>
+<ol>
+<li><a class="" href="../flows/promovalidate.html"><span>Host checks a promo code</span></a></li>
+<li><a class="" href="../flows/promocreate.html"><span>Admin creates a promo code</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-profiles">Profiles and sign-up</a>
+<ol>
+<li><a class="" href="../flows/signup.html"><span>New user signs up and gets a profile</span></a></li><li><a class="" href="../flows/signin.html"><span>Logging in, email confirmation and password reset</span></a></li>
+<li><a class="" href="../flows/finalize.html"><span>User confirms their name during onboarding</span></a></li>
+<li><a class="" href="../flows/profile.html"><span>Loading a user&#x27;s profile</span></a></li>
+<li><a class="" href="../flows/favorite.html"><span>Guest favorites a property</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-props">Properties</a>
+<ol>
+<li><a class="" href="../flows/addprop.html"><span>Host adds a property</span></a></li>
+<li><a class="" href="../flows/editprop.html"><span>Host edits a property</span></a></li>
+<li><a class="" href="../flows/visibility.html"><span>Host shows or hides a property</span></a></li>
+<li><a class="" href="../flows/search.html"><span>Guest portal property search</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-companies">Companies</a>
+<ol>
+<li><a class="" href="../flows/createco.html"><span>Inspector creates a company</span></a></li>
+<li><a class="" href="../flows/joinco.html"><span>Inspector asks to join a company</span></a></li>
+<li><a class="" href="../flows/approveco.html"><span>Manager approves a join request</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-insp">Inspections and remediations</a>
+<ol>
+<li><a class="" href="../flows/inspdone.html"><span>Inspector submits an inspection</span></a></li>
+<li><a class="" href="../flows/remsubmit.html"><span>Host submits a remediation</span></a></li>
+<li><a class="" href="../flows/remapprove.html"><span>Admin approves a remediation</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-msg">Messaging</a>
+<ol>
+<li><a class="" href="../flows/messages.html"><span>Starting a thread and sending messages</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-email">Emails</a>
+<ol>
+<li><a class="" href="../flows/emails.html"><span>How emails get sent</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Inspections</span><span class="gg-cnt">12 pages</span></summary>
+<a class="gg-ov" href="../inspect/index.html">Overview</a>
+<a class="gg-gl" href="../inspect/index.html#g-run">Running an inspection</a>
+<ol>
+<li><a class="" href="../inspect/init.html"><span>Inspector starts a new inspection</span></a></li>
+<li><a class="" href="../inspect/autosave.html"><span>The inspection form and autosave</span></a></li>
+<li><a class="" href="../inspect/conditional.html"><span>Conditional questions</span></a></li>
+<li><a class="" href="../inspect/scoring.html"><span>Scoring, badges and certification</span></a></li>
+<li><a class="" href="../inspect/rubric.html"><span>Rubric versions</span></a></li>
+<li><a class="" href="../inspect/media.html"><span>Photo and video uploads</span></a></li>
+<li><a class="" href="../inspect/report-cache.html"><span>Report caches: badges and room-by-room</span></a></li>
+<li><a class="" href="../inspect/edit-requests.html"><span>Edit requests: correcting a submitted inspection</span></a></li>
+<li><a class="" href="../inspect/pages.html"><span>The other inspection pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../inspect/index.html#g-review">Review and remediation</a>
+<ol>
+<li><a class="" href="../inspect/review.html"><span>The review page and a single remediation</span></a></li>
+<li><a class="" href="../inspect/products.html"><span>Product recommendations on a remediation</span></a></li>
+<li><a class="" href="../inspect/disapprove.html"><span>Admin disapproves a remediation</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Portals and services</span><span class="gg-cnt">21 pages</span></summary>
+<a class="gg-ov" href="../platform/index.html">Overview</a>
+<a class="gg-gl" href="../platform/index.html#g-inspector">Inspector portal</a>
+<ol>
+<li><a class="" href="../platform/my-inspections.html"><span>My Inspections: the list, the dialog and the map</span></a></li>
+<li><a class="" href="../platform/management.html"><span>The Management page</span></a></li>
+<li><a class="" href="../platform/job-stages.html"><span>Job Stages and Company Roles</span></a></li>
+<li><a class="" href="../platform/admin-pages.html"><span>Admin screens: Create Job, Outstanding Remediations, Promo Codes</span></a></li>
+<li><a class="" href="../platform/legacy.html"><span>What&#x27;s left in inspector-portal/legacy</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-host">Host portal and properties</a>
+<ol>
+<li><a class="" href="../platform/host-portal.html"><span>The host portal page: sorting, paging and the task count</span></a></li>
+<li><a class="" href="../platform/property-form.html"><span>Adding and editing a property: the form and Google address lookup</span></a></li>
+<li><a class="" href="../platform/property-photos.html"><span>Uploading property photos</span></a></li>
+<li><a class="" href="../platform/service-area.html"><span>The service-area check</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-guest">Guest portal</a>
+<ol>
+<li><a class="" href="../platform/guest-search.html"><span>The guest search screen: filters and sorting</span></a></li>
+<li><a class="" href="../platform/guest-map.html"><span>The guest map, clustering and mapBounds</span></a></li>
+<li><a class="" href="../platform/link-search.html"><span>Searching by a pasted Airbnb or VRBO link</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-legal">Legal agreements</a>
+<ol>
+<li><a class="" href="../platform/agreements.html"><span>Agreement versions and the consent rules</span></a></li>
+<li><a class="" href="../platform/signing.html"><span>Signing an agreement</span></a></li>
+<li><a class="" href="../platform/legal-pages.html"><span>The agreements banner and the terms, privacy and confidentiality pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-email">Email</a>
+<ol>
+<li><a class="" href="../platform/email-templates.html"><span>What each email says, and how it reaches SES</span></a></li>
+<li><a class="" href="../platform/reminders.html"><span>Daily reminders and the test route</span></a></li>
+<li><a class="" href="../platform/unsubscribe.html"><span>The unsubscribe page and the referral bonus email</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-verify">ID verification and training sign-in</a>
+<ol>
+<li><a class="" href="../platform/verification.html"><span>Persona ID verification, start to finish</span></a></li>
+<li><a class="" href="../platform/training-signin.html"><span>Signing in to the training sites</span></a></li>
+<li><a class="" href="../platform/training-progress.html"><span>Training progress and completion routes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Data and foundations</span><span class="gg-cnt">18 pages</span></summary>
+<a class="gg-ov" href="../foundations/index.html">Overview</a>
+<a class="gg-gl" href="../foundations/index.html#g-stripe">Stripe extras</a>
+<ol>
+<li><a class="" href="../foundations/connect-status.html"><span>Stripe Connect status</span></a></li>
+<li><a class="" href="../foundations/old-checkouts.html"><span>The older checkouts: subscription, per-property, billing portal</span></a></li>
+<li><a class="" href="../foundations/pricing.html"><span>Where the inspection price comes from</span></a></li>
+<li><a class="" href="../foundations/referrals.html"><span>How referral bonuses work</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-admin">Admin API routes</a>
+<ol>
+<li><a class="" href="../foundations/admin-routes.html"><span>The admin API routes not shown elsewhere</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-db">Database (Supabase)</a>
+<ol>
+<li><a class="" href="../foundations/schema-map.html"><span>Schema map: the 29 tables and how they connect</span></a></li>
+<li><a class="" href="../foundations/views.html"><span>The three views and what they join</span></a></li>
+<li><a class="" href="../foundations/functions-triggers.html"><span>Database functions and triggers</span></a></li>
+<li><a class="" href="../foundations/rls.html"><span>Row-level security, table by table</span></a></li>
+<li><a class="" href="../foundations/buckets.html"><span>Storage buckets and who can read or write each</span></a></li>
+<li><a class="" href="../foundations/migrations.html"><span>Migrations: adding one, applying it, and what they leave out</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-mongo">MongoDB</a>
+<ol>
+<li><a class="" href="../foundations/mongo-connection.html"><span>The MongoDB connection</span></a></li>
+<li><a class="" href="../foundations/mongo-models.html"><span>The MongoDB data models</span></a></li>
+<li><a class="" href="../foundations/inspection-document.html"><span>What an inspection document looks like</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-shell">App shell and UI system</a>
+<ol>
+<li><a class="" href="../foundations/app-layout.html"><span>App-wide setup: providers, header, navigation, footer, 404</span></a></li>
+<li><a class="" href="../foundations/theming.html"><span>Look and feel: theming, CSS variables, shadcn/ui and the search dialog</span></a></li>
+<li><a class="" href="../foundations/shared-habits.html"><span>Shared habits: toasts, ConfirmDialog, tooltips, hooks and utils</span></a></li>
+<li><a class="" href="../foundations/types-constants.html"><span>Types and constants</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Async hooks</span><span class="gg-cnt">133</span></summary>
+<a class="gg-ov" href="../hooks/index.html">Overview: Every use… hook, searchable</a>
+<ol>
+<li><a class="" href="../hooks/companies.html"><span>Companies</span></a></li>
+<li><a class="" href="../hooks/inspections.html"><span>Inspections</span></a></li>
+<li><a class="" href="../hooks/jobs.html"><span>Jobs</span></a></li>
+<li><a class="" href="../hooks/messaging.html"><span>Messaging</span></a></li>
+<li><a class="" href="../hooks/products.html"><span>Products</span></a></li>
+<li><a class="" href="../hooks/profiles.html"><span>Profiles</span></a></li>
+<li><a class="" href="../hooks/properties.html"><span>Properties</span></a></li>
+<li><a class="" href="../hooks/remediations.html"><span>Remediations</span></a></li>
+<li><a class="" href="../hooks/tasks.html"><span>Host tasks</span></a></li>
+<li><a class="" href="../hooks/verification.html"><span>Verification</span></a></li>
+<li><a class="" href="../hooks/admin-promo-codes.html"><span>Promo codes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Cards</span><span class="gg-cnt">18 cards</span></summary>
+<a class="gg-ov" href="../cards/index.html">Overview</a>
+<span class="gg-gl">Guests and properties</span>
+<ol>
+<li><a class="" href="../cards/gcard.html"><span>Guest property card</span></a></li>
+<li><a class="" href="../cards/titlecard.html"><span>Property page title card</span></a></li>
+</ol>
+<span class="gg-gl">Inspector portal</span>
+<ol>
+<li><a class="" href="../cards/portal.html"><span>Inspector portal cards</span></a></li>
+<li><a class="" href="../cards/roadmap.html"><span>Qualification roadmap</span></a></li>
+<li><a class="" href="../cards/training.html"><span>Training card</span></a></li>
+</ol>
+<span class="gg-gl">Company page</span>
+<ol>
+<li><a class="" href="../cards/cotiers.html"><span>Info, contact and compliance</span></a></li>
+<li><a class="" href="../cards/licenses.html"><span>Licenses</span></a></li>
+<li><a class="" href="../cards/team.html"><span>Team members</span></a></li>
+<li><a class="" href="../cards/invites.html"><span>Invitation card</span></a></li>
+</ol>
+<span class="gg-gl">Inspections</span>
+<ol>
+<li><a class="" href="../cards/start.html"><span>Inspection start cards</span></a></li>
+<li><a class="" href="../cards/room.html"><span>Room inspection card</span></a></li>
+<li><a class="" href="../cards/status.html"><span>Inspection status card</span></a></li>
+</ol>
+<span class="gg-gl">Settings</span>
+<ol>
+<li><a class="" href="../cards/setname.html"><span>Name card</span></a></li>
+<li><a class="" href="../cards/photo.html"><span>Profile photo card</span></a></li>
+<li><a class="" href="../cards/verify.html"><span>Verification and companies</span></a></li>
+<li><a class="" href="../cards/legal.html"><span>Legal agreements card</span></a></li>
+</ol>
+<span class="gg-gl">Everything else</span>
+<ol>
+<li><a class="" href="../cards/product.html"><span>Store product card</span></a></li>
+<li><a class="" href="../cards/simple.html"><span>The rest of the cards</span></a></li>
+</ol>
+</details>
+</nav></aside>
+<main class="gg-main" id="main">
+<nav class="gg-crumbs" aria-label="Breadcrumb"><a href="../index.html">Guide</a><span class="gg-sep">/</span><a href="../concepts/index.html">Concepts</a><span class="gg-sep">/</span><span aria-current="page">TanStack</span></nav>
+<div class="wrap" id="top">
+<h2 class="part">TanStack</h2>
+<section class="c" id="where">
+    <h3>Where TanStack sits</h3>
+    <p>Components never talk to Supabase directly. They call a <code class="i">use…</code> hook from <code class="i">api-clientside/</code>. TanStack Query sits inside that hook: it checks its cache first and only runs the real request when the answer is missing or out of date.</p>
+    <div class="dia"><div class="arch">
+      <div class="node n-ui">Component<small>e.g. HostPropertyCard</small></div>
+      <div class="arr">calls the hook</div>
+      <div class="node n-cache">use… hook + TanStack cache<small>e.g. useNextAcceptedJobByPropertyID</small>
+        <div class="hit">Already cached and fresh? Hand back the saved answer. No request.</div></div>
+      <div class="arr">only if missing or stale</div>
+      <div class="lanes">
+        <div class="lane">
+          <div class="lane-label">Reads: straight to Supabase</div>
+          <div class="node">private async function<small>fetchNext…()</small></div><div class="arr"></div>
+          <div class="node">supabase client<small>public key + the user's login</small></div><div class="arr"></div>
+          <div class="node n-db">Supabase<small>row-level security applies</small></div>
+        </div>
+        <div class="lane">
+          <div class="lane-label">Writes and sensitive reads: through a server route</div>
+          <div class="node">private async function<small>fetch("/api/…") with Bearer token</small></div><div class="arr"></div>
+          <div class="node n-srv">API route<small>checks the user, uses supabaseAdmin</small></div><div class="arr"></div>
+          <div class="node n-db">Supabase<small>secret key, skips row-level security</small></div>
+        </div>
+      </div>
+    </div></div>
+    <p class="muted">Big responses are where the cache helps most: inspection data and property photo lists can be large. Images shown with Next.js's <code class="i">&lt;Image&gt;</code> component get their own separate caching.</p>
+    <div class="files"><b>Files</b> <code class="i">lib/ReactQueryProvider.tsx</code> <code class="i">api-clientside/*</code></div>
+  </section>
+<section class="c" id="sim">
+    <h3>Try the cache</h3>
+    <p>A small model of the My Inspections list, which uses the key <code class="i">["jobsByInspector", inspectorId]</code>. Press the buttons and watch when Supabase actually gets called.</p>
+    <div class="dia"><div class="sim">
+      <div class="sim-ctrl">
+        <div class="screen"><span class="lbl">On screen</span><div class="val" id="sim-screen">Page not open</div><div class="clock" id="sim-clock">t = 0s</div></div>
+        <span class="grp">Do something</span>
+        <div class="btns">
+          <button class="btn" id="b-open" type="button">Open My Inspections</button>
+          <button class="btn" id="b-close" type="button">Leave the page</button>
+          <button class="btn" id="b-focus" type="button">Come back to the tab</button>
+          <button class="btn" id="b-switch" type="button">Log in as the other inspector</button>
+          <button class="btn" id="b-accept" type="button">Accept a job (mutation)</button>
+        </div>
+        <span class="grp">Let time pass</span>
+        <div class="btns">
+          <button class="btn" id="b-w10" type="button">Wait 10 s</button>
+          <button class="btn" id="b-w60" type="button">Wait 1 min</button>
+          <button class="btn" id="b-w300" type="button">Wait 5 min</button>
+        </div>
+        <span class="grp">staleTime setting</span>
+        <div class="btns" role="group" aria-label="staleTime">
+          <button class="btn on" id="s-0" type="button">0 (default, what jobs use)</button>
+          <button class="btn" id="s-30" type="button">30 seconds</button>
+        </div>
+        <button class="btn ghost" id="b-reset" type="button">Reset</button>
+      </div>
+      <div style="min-width:0">
+        <table class="cache"><thead><tr><th>Cache key</th><th>Age</th><th>State</th><th>Used by</th></tr></thead><tbody id="sim-cache"></tbody></table>
+        <div class="why" id="sim-why">Start with <b>Open My Inspections</b>.</div>
+        <ul class="log" id="sim-log" aria-live="polite"></ul>
+      </div>
+    </div></div>
+    <div class="incode"><b>In the code</b>The query client is created with TanStack's defaults (<code class="i">new QueryClient()</code> in <code class="i">lib/ReactQueryProvider.tsx</code>). The default <b>staleTime is 0</b>, not a second or two: data counts as stale right away, but it's still shown instantly from the cache while a fresh copy loads in the background. Unused entries are removed after 5 minutes (<b>gcTime</b>). Jobs queries have no timer, so they refresh when a screen opens, when you return to the tab, or when something invalidates them. Only messaging refreshes on a timer: every 30 seconds for inbox threads and every 5 seconds for company messages. Nothing in the code uses Supabase's real-time subscriptions.</div>
+  </section>
+<section class="c" id="pattern">
+    <h3>The use… hook pattern</h3>
+    <p>Every file in <code class="i">api-clientside/</code> repeats the same two-part shape: a private <b>async function</b> that does the work, and an exported <b>use…</b> hook that wraps it for TanStack. Queries read. Mutations change things.</p>
+    <h4 style="margin:18px 0 0">A query: useNextUnacceptedJobByPropertyID</h4>
+    <div class="cn"><div class="code"><div class="file">api-clientside/jobs/jobs.ts</div>
+<div class="cl" data-sid="q" data-n="295"><span class="mk" data-m="1">1</span><span class="no">295</span><span class="tx"><span class="t-k">async</span> <span class="t-k">function</span> fetchNextUnacceptedJobByPropertyID(</span></div>
+<div class="cl" data-sid="q" data-n="296"><span class="mk0"></span><span class="no">296</span><span class="tx">  propertyID: string,</span></div>
+<div class="cl" data-sid="q" data-n="297"><span class="mk0"></span><span class="no">297</span><span class="tx">): Promise&lt;Job | null&gt; {</span></div>
+<div class="cl" data-sid="q" data-n="298"><span class="mk0"></span><span class="no">298</span><span class="tx">  <span class="t-k">const</span> { data, error } = <span class="t-k">await</span> supabase</span></div>
+<div class="cl" data-sid="q" data-n="299"><span class="mk0"></span><span class="no">299</span><span class="tx">    <span class="t-m">.from</span>(<span class="t-s">&quot;jobs&quot;</span>)</span></div>
+<div class="cl" data-sid="q" data-n="300"><span class="mk" data-m="2">2</span><span class="no">300</span><span class="tx">    <span class="t-m">.select</span>(<span class="t-s">&quot;*, proposed_dates(date)&quot;</span>)</span></div>
+<div class="cl" data-sid="q" data-n="301"><span class="mk0"></span><span class="no">301</span><span class="tx">    <span class="t-m">.eq</span>(<span class="t-s">&quot;property_id&quot;</span>, propertyID)</span></div>
+<div class="cl" data-sid="q" data-n="302"><span class="mk0"></span><span class="no">302</span><span class="tx">    <span class="t-m">.in</span>(<span class="t-s">&quot;status&quot;</span>, [<span class="t-s">&quot;open&quot;</span>, <span class="t-s">&quot;assigned&quot;</span>])</span></div>
+<div class="cl" data-sid="q" data-n="303"><span class="mk0"></span><span class="no">303</span><span class="tx">    <span class="t-m">.order</span>(<span class="t-s">&quot;created_at&quot;</span>, { ascending: true })</span></div>
+<div class="cl" data-sid="q" data-n="304"><span class="mk" data-m="3">3</span><span class="no">304</span><span class="tx">    <span class="t-m">.limit</span>(<span class="t-n">1</span>)</span></div>
+<div class="cl" data-sid="q" data-n="305"><span class="mk" data-m="4">4</span><span class="no">305</span><span class="tx">    <span class="t-m">.maybeSingle</span>();</span></div>
+<div class="cl" data-sid="q" data-n="306"><span class="mk0"></span><span class="no">306</span><span class="tx"> </span></div>
+<div class="cl" data-sid="q" data-n="307"><span class="mk0"></span><span class="no">307</span><span class="tx">  <span class="t-k">if</span> (error) {</span></div>
+<div class="cl" data-sid="q" data-n="308"><span class="mk0"></span><span class="no">308</span><span class="tx">    <span class="t-k">if</span> (error.code === <span class="t-s">&quot;PGRST116&quot;</span>) {</span></div>
+<div class="cl" data-sid="q" data-n="309"><span class="mk0"></span><span class="no">309</span><span class="tx">      <span class="t-k">return</span> null;</span></div>
+<div class="cl" data-sid="q" data-n="310"><span class="mk0"></span><span class="no">310</span><span class="tx">    }</span></div>
+<div class="cl" data-sid="q" data-n="311"><span class="mk0"></span><span class="no">311</span><span class="tx">    <span class="t-k">throw</span> <span class="t-k">new</span> Error(error.message);</span></div>
+<div class="cl" data-sid="q" data-n="312"><span class="mk0"></span><span class="no">312</span><span class="tx">  }</span></div>
+<div class="cl" data-sid="q" data-n="313"><span class="mk0"></span><span class="no">313</span><span class="tx"> </span></div>
+<div class="cl" data-sid="q" data-n="314"><span class="mk0"></span><span class="no">314</span><span class="tx">  <span class="t-k">return</span> data || null;</span></div>
+<div class="cl" data-sid="q" data-n="315"><span class="mk0"></span><span class="no">315</span><span class="tx">}</span></div>
+<div class="cl" data-sid="q" data-n="316"><span class="mk0"></span><span class="no">316</span><span class="tx"> </span></div>
+<div class="cl" data-sid="q" data-n="317"><span class="mk" data-m="5">5</span><span class="no">317</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> useNextUnacceptedJobByPropertyID(propertyID: string) {</span></div>
+<div class="cl" data-sid="q" data-n="318"><span class="mk" data-m="6">6</span><span class="no">318</span><span class="tx">  <span class="t-k">return</span> <span class="t-m">useQuery</span>&lt;Job | null, Error&gt;({</span></div>
+<div class="cl" data-sid="q" data-n="319"><span class="mk" data-m="7">7</span><span class="no">319</span><span class="tx">    queryKey: [<span class="t-s">&quot;nextUnacceptedJob&quot;</span>, propertyID],</span></div>
+<div class="cl" data-sid="q" data-n="320"><span class="mk" data-m="8">8</span><span class="no">320</span><span class="tx">    queryFn: () =&gt; fetchNextUnacceptedJobByPropertyID(propertyID),</span></div>
+<div class="cl" data-sid="q" data-n="321"><span class="mk0"></span><span class="no">321</span><span class="tx">  });</span></div>
+<div class="cl" data-sid="q" data-n="322"><span class="mk0"></span><span class="no">322</span><span class="tx">}</span></div></div><ol class="notes"><li><button type="button" class="note-btn" data-sid="q" data-lines="295-297"><span class="mk">1</span><span><b>The plain async function</b><span class="nt">Does the actual Supabase call. It's <b>not exported</b>, so nothing outside this file calls it directly.</span></span></button></li><li><button type="button" class="note-btn" data-sid="q" data-lines="298-302"><span class="mk">2</span><span><b>The query</b><span class="nt">Read from jobs, include the proposed dates, only this property, only jobs waiting for an inspector or a time.</span></span></button></li><li><button type="button" class="note-btn" data-sid="q" data-lines="303-304"><span class="mk">3</span><span><b>Oldest first, only one</b><span class="nt"><b>.limit(1)</b> asks for a single row.</span></span></button></li><li><button type="button" class="note-btn" data-sid="q" data-lines="305"><span class="mk">4</span><span><b>.maybeSingle()</b><span class="nt">Zero or one row is fine. <b>.single()</b> would error on zero rows. This returns <b>null</b> instead.</span></span></button></li><li><button type="button" class="note-btn" data-sid="q" data-lines="317"><span class="mk">5</span><span><b>The exported use… hook</b><span class="nt">This is what components import. The <b>use</b> name is the React convention for hooks, which TanStack follows.</span></span></button></li><li><button type="button" class="note-btn" data-sid="q" data-lines="318"><span class="mk">6</span><span><b>useQuery&lt;Data, Error&gt;</b><span class="nt">Read-only. The angle brackets say what comes back: a <b>Job</b> or <b>null</b>, or an <b>Error</b>.</span></span></button></li><li><button type="button" class="note-btn" data-sid="q" data-lines="319"><span class="mk">7</span><span><b>The query key</b><span class="nt">The cache label: a fixed part (<b>"nextUnacceptedJob"</b>) plus the part that changes (<b>propertyID</b>). Same key = same cache entry.</span></span></button></li><li><button type="button" class="note-btn" data-sid="q" data-lines="320"><span class="mk">8</span><span><b>queryFn</b><span class="nt">What TanStack runs when it decides it needs fresh data: the private function from step 1.</span></span></button></li></ol></div>
+    <h4 style="margin:22px 0 0">A mutation: useAddJobAndDates</h4>
+    <div class="cn"><div class="code"><div class="file">api-clientside/jobs/jobs.ts</div>
+<div class="cl" data-sid="m" data-n="249"><span class="mk" data-m="1">1</span><span class="no">249</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> useAddJobAndDates() {</span></div>
+<div class="cl" data-sid="m" data-n="250"><span class="mk" data-m="2">2</span><span class="no">250</span><span class="tx">  <span class="t-k">return</span> <span class="t-m">useMutation</span>&lt;</span></div>
+<div class="cl" data-sid="m" data-n="251"><span class="mk" data-m="3">3</span><span class="no">251</span><span class="tx">    { job: Job; paid_via_promo: boolean },</span></div>
+<div class="cl" data-sid="m" data-n="252"><span class="mk" data-m="4">4</span><span class="no">252</span><span class="tx">    Error,</span></div>
+<div class="cl" data-sid="m" data-n="253"><span class="mk" data-m="5">5</span><span class="no">253</span><span class="tx">    {</span></div>
+<div class="cl" data-sid="m" data-n="254"><span class="mk0"></span><span class="no">254</span><span class="tx">      job: Omit&lt;</span></div>
+<div class="cl" data-sid="m" data-n="255"><span class="mk0"></span><span class="no">255</span><span class="tx">        Job,</span></div>
+<div class="cl" data-sid="m" data-n="256"><span class="mk0"></span><span class="no">256</span><span class="tx">        | <span class="t-s">&quot;id&quot;</span></span></div>
+<div class="cl" data-sid="m" data-n="257"><span class="mk0"></span><span class="no">257</span><span class="tx">        | <span class="t-s">&quot;created_at&quot;</span></span></div>
+<div class="cl" data-sid="m" data-n="258"><span class="mk0"></span><span class="no">258</span><span class="tx">        | <span class="t-s">&quot;properties&quot;</span></span></div>
+<div class="cl" data-sid="m" data-n="259"><span class="mk0"></span><span class="no">259</span><span class="tx">        | <span class="t-s">&quot;proposed_dates&quot;</span></span></div>
+<div class="cl" data-sid="m" data-n="260"><span class="mk0"></span><span class="no">260</span><span class="tx">        | <span class="t-s">&quot;is_paid&quot;</span></span></div>
+<div class="cl" data-sid="m" data-n="261"><span class="mk0"></span><span class="no">261</span><span class="tx">        | <span class="t-s">&quot;status&quot;</span></span></div>
+<div class="cl" data-sid="m" data-n="262"><span class="mk0"></span><span class="no">262</span><span class="tx">      &gt;;</span></div>
+<div class="cl" data-sid="m" data-n="263"><span class="mk0"></span><span class="no">263</span><span class="tx">      proposedDates: string[];</span></div>
+<div class="cl" data-sid="m" data-n="264"><span class="mk0"></span><span class="no">264</span><span class="tx">      taskId?: string;</span></div>
+<div class="cl" data-sid="m" data-n="265"><span class="mk0"></span><span class="no">265</span><span class="tx">      promoCode?: string;</span></div>
+<div class="cl" data-sid="m" data-n="266"><span class="mk0"></span><span class="no">266</span><span class="tx">    }</span></div>
+<div class="cl" data-sid="m" data-n="267"><span class="mk0"></span><span class="no">267</span><span class="tx">  &gt;({</span></div>
+<div class="cl" data-sid="m" data-n="268"><span class="mk" data-m="6">6</span><span class="no">268</span><span class="tx">    mutationFn: ({ job, proposedDates, taskId, promoCode }) =&gt;</span></div>
+<div class="cl" data-sid="m" data-n="269"><span class="mk0"></span><span class="no">269</span><span class="tx">      addJobAndDates(job, proposedDates, taskId, promoCode),</span></div>
+<div class="cl" data-sid="m" data-n="270"><span class="mk0"></span><span class="no">270</span><span class="tx">  });</span></div>
+<div class="cl" data-sid="m" data-n="271"><span class="mk0"></span><span class="no">271</span><span class="tx">}</span></div></div><ol class="notes"><li><button type="button" class="note-btn" data-sid="m" data-lines="249"><span class="mk">1</span><span><b>Exported use… hook</b><span class="nt">Same naming pattern as queries.</span></span></button></li><li><button type="button" class="note-btn" data-sid="m" data-lines="250"><span class="mk">2</span><span><b>useMutation</b><span class="nt">For anything that changes data: create, update, delete. It doesn't run on its own. It runs when you call <b>.mutate()</b> or <b>.mutateAsync()</b>.</span></span></button></li><li><button type="button" class="note-btn" data-sid="m" data-lines="251"><span class="mk">3</span><span><b>1st type: what comes back</b><span class="nt">The created job, and whether a free promo code paid for it.</span></span></button></li><li><button type="button" class="note-btn" data-sid="m" data-lines="252"><span class="mk">4</span><span><b>2nd type: the error</b><span class="nt"></span></span></button></li><li><button type="button" class="note-btn" data-sid="m" data-lines="253-266"><span class="mk">5</span><span><b>3rd type: what you pass in</b><span class="nt">The job fields (<b>Omit</b> removes the ones the server fills in), the dates, and optional task and promo code.</span></span></button></li><li><button type="button" class="note-btn" data-sid="m" data-lines="268-269"><span class="mk">6</span><span><b>mutationFn</b><span class="nt">A small arrow function: take what was passed in and hand it to the private <b>addJobAndDates()</b>, which POSTs to the server route.</span></span></button></li></ol></div>
+    <div class="dia"><div class="row">
+      <div class="node"><span class="pill p-fetch">useQuery</span><small>Runs on its own when the component appears. Cached under its key. Returns <b>data</b>, <b>isLoading</b>, <b>isError</b>.</small></div>
+      <div class="node"><span class="pill p-stale">useMutation</span><small>Runs only when you call <b>mutate()</b> or <b>mutateAsync()</b>. Not cached. Usually ends with <b>invalidateQueries</b> so related queries refetch.</small></div>
+    </div></div>
+    <p class="muted">Adding a new one? Copy an existing pair in the same file, rename both functions, change the query (or the route it calls) and the key.</p>
+  </section>
+<section class="c" id="card">
+    <h3>Host property card: "Next inspection"</h3>
+    <p>Each card on the host portal runs its own queries for its property, then the header decides what to show.</p>
+    <div class="dia">
+      <div class="hooks">
+        <div class="node n-cache">useNextAcceptedJobByPropertyID<small>key <code>["nextAcceptedJob", id]</code><br>status accepted or in_progress, has a date, earliest first, one row, joined with the inspector's profile</small></div>
+        <div class="node n-cache">useNextUnacceptedJobByPropertyID<small>key <code>["nextUnacceptedJob", id]</code><br>status open or assigned, oldest first, one row</small></div>
+        <div class="node n-cache">useMostRecentInspectionIdByProperty<small>for the safety info and report link</small></div>
+      </div>
+      <div class="decide">
+        <div class="node n-gate"><span class="q">Has an accepted date?</span>Show the date as a link → inspection details dialog with the inspector's name</div>
+        <div class="node n-gate"><span class="q">Otherwise, a request?</span>Show <b>Request Submitted</b> → pending request dialog</div>
+        <div class="node n-gate"><span class="q">Otherwise</span>Show a <b>Schedule Inspection</b> button → scheduling page</div>
+      </div>
+    </div>
+    <p>Each query asks for at most one row because a host property should only ever have one upcoming inspection. More than one would point to a bug.</p>
+    <div class="cn"><div class="code"><div class="file">app/host-portal/_components/PropertiesDisplay/HostPropertyCard.tsx</div>
+<div class="cl" data-sid="c" data-n="148"><span class="mk0"></span><span class="no">148</span><span class="tx"><span class="t-k">export</span> default <span class="t-k">function</span> HostPropertyCard({ property }: PropertyCardProps) {</span></div>
+<div class="cl" data-sid="c" data-n="149"><span class="mk" data-m="1">1</span><span class="no">149</span><span class="tx">  <span class="t-k">const</span> { data: nextAcceptedJob } = useNextAcceptedJobByPropertyID(property.id);</span></div>
+<div class="cl" data-sid="c" data-n="150"><span class="mk" data-m="2">2</span><span class="no">150</span><span class="tx">  <span class="t-k">const</span> { data: nextUnacceptedJob } = useNextUnacceptedJobByPropertyID(</span></div>
+<div class="cl" data-sid="c" data-n="151"><span class="mk0"></span><span class="no">151</span><span class="tx">    property.id,</span></div>
+<div class="cl" data-sid="c" data-n="152"><span class="mk0"></span><span class="no">152</span><span class="tx">  );</span></div>
+<div class="cl" data-sid="c" data-n="153"><span class="mk0"></span><span class="no">153</span><span class="tx">  <span class="t-k">const</span> { data: mostRecentInspectionId } = useMostRecentInspectionIdByProperty(</span></div>
+<div class="cl" data-sid="c" data-n="154"><span class="mk0"></span><span class="no">154</span><span class="tx">    property.id,</span></div>
+<div class="cl" data-sid="c" data-n="155"><span class="mk0"></span><span class="no">155</span><span class="tx">  );</span></div>
+<div class="cl" data-sid="c" data-n="156"><span class="mk0"></span><span class="no">156</span><span class="tx">  <span class="t-k">const</span> [isAcceptedDialogOpen, setIsAcceptedDialogOpen] = useState(false);</span></div>
+<div class="cl" data-sid="c" data-n="157"><span class="mk0"></span><span class="no">157</span><span class="tx">  <span class="t-k">const</span> [isPendingDialogOpen, setIsPendingDialogOpen] = useState(false);</span></div>
+<div class="cl" data-sid="c" data-n="158"><span class="mk0"></span><span class="no">158</span><span class="tx"> </span></div>
+<div class="cl" data-sid="c" data-n="159"><span class="mk0"></span><span class="no">159</span><span class="tx">  <span class="t-c">// Open the correct dialog based on which job type exists</span></span></div>
+<div class="cl" data-sid="c" data-n="160"><span class="mk" data-m="3">3</span><span class="no">160</span><span class="tx">  <span class="t-k">const</span> setIsDialogOpen = (open: boolean) =&gt; {</span></div>
+<div class="cl" data-sid="c" data-n="161"><span class="mk0"></span><span class="no">161</span><span class="tx">    <span class="t-k">if</span> (nextAcceptedJob?.accepted_date) {</span></div>
+<div class="cl" data-sid="c" data-n="162"><span class="mk0"></span><span class="no">162</span><span class="tx">      setIsAcceptedDialogOpen(open);</span></div>
+<div class="cl" data-sid="c" data-n="163"><span class="mk0"></span><span class="no">163</span><span class="tx">    } else <span class="t-k">if</span> (nextUnacceptedJob) {</span></div>
+<div class="cl" data-sid="c" data-n="164"><span class="mk0"></span><span class="no">164</span><span class="tx">      setIsPendingDialogOpen(open);</span></div>
+<div class="cl" data-sid="c" data-n="165"><span class="mk0"></span><span class="no">165</span><span class="tx">    }</span></div>
+<div class="cl" data-sid="c" data-n="166"><span class="mk0"></span><span class="no">166</span><span class="tx">  };</span></div></div><div class="code"><div class="file">app/host-portal/_components/PropertiesDisplay/HostPropertyCardComponents.tsx</div>
+<div class="cl" data-sid="c" data-n="56"><span class="mk0"></span><span class="no">56</span><span class="tx">      &lt;p className=<span class="t-s">&quot;text-sm text-[var(--text-content)] mt-2&quot;</span>&gt;</span></div>
+<div class="cl" data-sid="c" data-n="57"><span class="mk0"></span><span class="no">57</span><span class="tx">        Next inspection:{<span class="t-s">&quot; &quot;</span>}</span></div>
+<div class="cl" data-sid="c" data-n="58"><span class="mk" data-m="4">4</span><span class="no">58</span><span class="tx">        {nextAcceptedJob?.accepted_date ? (</span></div>
+<div class="cl" data-sid="c" data-n="59"><span class="mk0"></span><span class="no">59</span><span class="tx">          &lt;button</span></div>
+<div class="cl" data-sid="c" data-n="60"><span class="mk0"></span><span class="no">60</span><span class="tx">            onClick={() =&gt; setIsDialogOpen(true)}</span></div>
+<div class="cl" data-sid="c" data-n="61"><span class="mk0"></span><span class="no">61</span><span class="tx">            className=<span class="t-s">&quot;text-[var(--ggSecondary)] font-bold underline hover:text-[var(--ggPrimary)]&quot;</span></span></div>
+<div class="cl" data-sid="c" data-n="62"><span class="mk0"></span><span class="no">62</span><span class="tx">          &gt;</span></div>
+<div class="cl" data-sid="c" data-n="63"><span class="mk0"></span><span class="no">63</span><span class="tx">            {<span class="t-k">new</span> Date(nextAcceptedJob.accepted_date).toLocaleDateString(</span></div>
+<div class="cl" data-sid="c" data-n="64"><span class="mk0"></span><span class="no">64</span><span class="tx">              <span class="t-s">&quot;en-US&quot;</span>,</span></div>
+<div class="cl" data-sid="c" data-n="65"><span class="mk0"></span><span class="no">65</span><span class="tx">              {</span></div>
+<div class="cl" data-sid="c" data-n="66"><span class="mk0"></span><span class="no">66</span><span class="tx">                year: <span class="t-s">&quot;numeric&quot;</span>,</span></div>
+<div class="cl" data-sid="c" data-n="67"><span class="mk0"></span><span class="no">67</span><span class="tx">                month: <span class="t-s">&quot;2-digit&quot;</span>,</span></div>
+<div class="cl" data-sid="c" data-n="68"><span class="mk0"></span><span class="no">68</span><span class="tx">                day: <span class="t-s">&quot;2-digit&quot;</span>,</span></div>
+<div class="cl" data-sid="c" data-n="69"><span class="mk0"></span><span class="no">69</span><span class="tx">                hour: <span class="t-s">&quot;numeric&quot;</span>,</span></div>
+<div class="cl" data-sid="c" data-n="70"><span class="mk0"></span><span class="no">70</span><span class="tx">              },</span></div>
+<div class="cl" data-sid="c" data-n="71"><span class="mk0"></span><span class="no">71</span><span class="tx">            )}</span></div>
+<div class="cl" data-sid="c" data-n="72"><span class="mk0"></span><span class="no">72</span><span class="tx">          &lt;/button&gt;</span></div>
+<div class="cl" data-sid="c" data-n="73"><span class="mk" data-m="5">5</span><span class="no">73</span><span class="tx">        ) : nextUnacceptedJob ? (</span></div>
+<div class="cl" data-sid="c" data-n="74"><span class="mk0"></span><span class="no">74</span><span class="tx">          &lt;button</span></div>
+<div class="cl" data-sid="c" data-n="75"><span class="mk0"></span><span class="no">75</span><span class="tx">            onClick={() =&gt; setIsDialogOpen(true)}</span></div>
+<div class="cl" data-sid="c" data-n="76"><span class="mk0"></span><span class="no">76</span><span class="tx">            className=<span class="t-s">&quot;text-[var(--ggSecondary)] font-bold underline hover:text-[var(--ggPrimary)]&quot;</span></span></div>
+<div class="cl" data-sid="c" data-n="77"><span class="mk0"></span><span class="no">77</span><span class="tx">          &gt;</span></div>
+<div class="cl" data-sid="c" data-n="78"><span class="mk0"></span><span class="no">78</span><span class="tx">            Request Submitted</span></div>
+<div class="cl" data-sid="c" data-n="79"><span class="mk0"></span><span class="no">79</span><span class="tx">          &lt;/button&gt;</span></div>
+<div class="cl" data-sid="c" data-n="80"><span class="mk" data-m="6">6</span><span class="no">80</span><span class="tx">        ) : (</span></div>
+<div class="cl" data-sid="c" data-n="81"><span class="mk0"></span><span class="no">81</span><span class="tx">          &lt;Button</span></div>
+<div class="cl" data-sid="c" data-n="82"><span class="mk0"></span><span class="no">82</span><span class="tx">            onClick={() =&gt;</span></div>
+<div class="cl" data-sid="c" data-n="83"><span class="mk0"></span><span class="no">83</span><span class="tx">              router.push(<span class="t-s">`/schedule-inspection?propertyId=${property.id}`</span>)</span></div>
+<div class="cl" data-sid="c" data-n="84"><span class="mk0"></span><span class="no">84</span><span class="tx">            }</span></div>
+<div class="cl" data-sid="c" data-n="85"><span class="mk0"></span><span class="no">85</span><span class="tx">            className=<span class="t-s">&quot;gap-2 ml-2 bg-[var(--ggSecondary)] text-white font-semibold hover:bg-[var(--ggSecondary)]/85 cursor-pointer shadow-sm transition-colors animate-pulse&quot;</span></span></div>
+<div class="cl" data-sid="c" data-n="86"><span class="mk0"></span><span class="no">86</span><span class="tx">            size=<span class="t-s">&quot;sm&quot;</span></span></div>
+<div class="cl" data-sid="c" data-n="87"><span class="mk0"></span><span class="no">87</span><span class="tx">          &gt;</span></div>
+<div class="cl" data-sid="c" data-n="88"><span class="mk0"></span><span class="no">88</span><span class="tx">            &lt;CalendarPlus className=<span class="t-s">&quot;size-4&quot;</span> /&gt;</span></div>
+<div class="cl" data-sid="c" data-n="89"><span class="mk0"></span><span class="no">89</span><span class="tx">            Schedule Inspection</span></div>
+<div class="cl" data-sid="c" data-n="90"><span class="mk0"></span><span class="no">90</span><span class="tx">          &lt;/Button&gt;</span></div>
+<div class="cl" data-sid="c" data-n="91"><span class="mk0"></span><span class="no">91</span><span class="tx">        )}</span></div>
+<div class="cl" data-sid="c" data-n="92"><span class="mk0"></span><span class="no">92</span><span class="tx">      &lt;/p&gt;</span></div></div><ol class="notes"><li><button type="button" class="note-btn" data-sid="c" data-lines="149"><span class="mk">1</span><span><b>Next accepted job</b><span class="nt"><b>{ data: nextAcceptedJob }</b> pulls just the result out of what the hook returns (it also has isLoading, isError and more).</span></span></button></li><li><button type="button" class="note-btn" data-sid="c" data-lines="150-152"><span class="mk">2</span><span><b>Next unaccepted job</b><span class="nt">A second, separate query and cache entry for the same property.</span></span></button></li><li><button type="button" class="note-btn" data-sid="c" data-lines="159-166"><span class="mk">3</span><span><b>Which dialog opens</b><span class="nt">If there's an accepted date, the inspection details dialog. Otherwise the pending-request dialog.</span></span></button></li><li><button type="button" class="note-btn" data-sid="c" data-lines="58-72"><span class="mk">4</span><span><b>Has a date → show it</b><span class="nt">The date is a button that opens the details dialog. Inspector name and photo come from the profiles join.</span></span></button></li><li><button type="button" class="note-btn" data-sid="c" data-lines="73-79"><span class="mk">5</span><span><b>No date but a request → &quot;Request Submitted&quot;</b><span class="nt"></span></span></button></li><li><button type="button" class="note-btn" data-sid="c" data-lines="80-91"><span class="mk">6</span><span><b>Nothing → &quot;Schedule Inspection&quot;</b><span class="nt">Sends the host to the scheduling page for this property.</span></span></button></li></ol></div>
+  </section>
+<section class="c" id="types">
+    <h3>Job types and joins</h3>
+    <p>The types in <code class="i">lib/types/</code> mirror the Supabase tables, one file per table. When a query joins another table, the result gets a bigger type that <b>extends</b> the base one.</p>
+    <div class="dia"><div class="tree">
+      <div class="node base">Job<div class="fieldlist">id, property_id, job_type, status, accepted_date, inspector_id, company_id, is_paid, payment_waived, source_transaction, transfer_id, payout_hold, promo_code_id, completed_at, …</div><small>One row of the jobs table. A <b>?</b> after a field name means it can be missing.</small></div>
+      <div class="node n-cache">FullJob = Job + properties<small>from <code>.select("*, properties(*)")</code></small></div>
+      <div class="node n-cache">JobWithProfile = Job + profiles<small>from <code>.select("*, profiles!inner(…)")</code>. <b>!inner</b> drops jobs with no matching profile, so only jobs with an inspector come back.</small></div>
+    </div></div>
+    <div class="cn"><div class="code"><div class="file">lib/types/jobs.ts</div>
+<div class="cl" data-sid="t" data-n="62"><span class="mk" data-m="1">1</span><span class="no">62</span><span class="tx"><span class="t-k">export</span> <span class="t-k">interface</span> FullJob <span class="t-k">extends</span> Job {</span></div>
+<div class="cl" data-sid="t" data-n="63"><span class="mk0"></span><span class="no">63</span><span class="tx">  properties: PropertySupabase;</span></div>
+<div class="cl" data-sid="t" data-n="64"><span class="mk0"></span><span class="no">64</span><span class="tx">}</span></div>
+<div class="cl" data-sid="t" data-n="65"><span class="mk0"></span><span class="no">65</span><span class="tx"> </span></div>
+<div class="cl" data-sid="t" data-n="66"><span class="mk" data-m="2">2</span><span class="no">66</span><span class="tx"><span class="t-k">export</span> <span class="t-k">interface</span> JobWithProfile <span class="t-k">extends</span> Job {</span></div>
+<div class="cl" data-sid="t" data-n="67"><span class="mk" data-m="3">3</span><span class="no">67</span><span class="tx">  profiles: {</span></div>
+<div class="cl" data-sid="t" data-n="68"><span class="mk0"></span><span class="no">68</span><span class="tx">    id: string;</span></div>
+<div class="cl" data-sid="t" data-n="69"><span class="mk0"></span><span class="no">69</span><span class="tx">    first_name: string;</span></div>
+<div class="cl" data-sid="t" data-n="70"><span class="mk0"></span><span class="no">70</span><span class="tx">    last_name: string;</span></div>
+<div class="cl" data-sid="t" data-n="71"><span class="mk0"></span><span class="no">71</span><span class="tx">    use_profile_photo: boolean;</span></div>
+<div class="cl" data-sid="t" data-n="72"><span class="mk0"></span><span class="no">72</span><span class="tx">  };</span></div>
+<div class="cl" data-sid="t" data-n="73"><span class="mk0"></span><span class="no">73</span><span class="tx">}</span></div></div><ol class="notes"><li><button type="button" class="note-btn" data-sid="t" data-lines="62-64"><span class="mk">1</span><span><b>FullJob</b><span class="nt">A Job plus the <b>whole</b> property, for queries that use <b>properties(*)</b>.</span></span></button></li><li><button type="button" class="note-btn" data-sid="t" data-lines="66"><span class="mk">2</span><span><b>JobWithProfile extends Job</b><span class="nt"><b>extends</b> means: everything a Job has, plus more.</span></span></button></li><li><button type="button" class="note-btn" data-sid="t" data-lines="67-72"><span class="mk">3</span><span><b>…plus a profiles object</b><span class="nt">Matches what <b>profiles!inner(id, first_name, last_name, use_profile_photo)</b> returns: Supabase nests joined rows as an object named after the table.</span></span></button></li></ol></div>
+    <div class="incode"><b>In the code</b>The types are written by hand, so they can drift from the database. For example, <code class="i">property_id</code> is typed as text but is an integer in the database, and <code class="i">is_paid</code> is optional in the type but required in the table. When you add a column in Supabase, update the matching file in <code class="i">lib/types/</code> too.</div>
+  </section>
+</div>
+<div class="gg-rel"><h2 class="gg-rel-h">Hooks on this page</h2><div class="gg-chips"><a class="gg-chip" href="../hooks/jobs.html#hook-useNextAcceptedJobByPropertyID"><code>useNextAcceptedJobByPropertyID</code></a><a class="gg-chip" href="../hooks/jobs.html#hook-useNextUnacceptedJobByPropertyID"><code>useNextUnacceptedJobByPropertyID</code></a><a class="gg-chip" href="../hooks/jobs.html#hook-useAddJobAndDates"><code>useAddJobAndDates</code></a><a class="gg-chip" href="../hooks/inspections.html#hook-useMostRecentInspectionIdByProperty"><code>useMostRecentInspectionIdByProperty</code></a></div></div><div class="gg-rel"><h2 class="gg-rel-h">Data and foundations</h2><div class="gg-chips"><a class="gg-chip" href="../foundations/app-layout.html#providers">The QueryClient's defaults</a></div></div><div class="gg-rel"><h2 class="gg-rel-h">Everything in the same area</h2><div class="gg-chips"><a class="gg-chip gg-chip-area" href="../index.html#area-how-the-data-layer-works">How the data layer works</a></div></div><div class="gg-rel"><h2 class="gg-rel-h">Everything in the same area</h2><div class="gg-chips"><a class="gg-chip gg-chip-area" href="../index.html#area-jobs-and-scheduling">Jobs and scheduling</a><a class="gg-chip gg-chip-area" href="../index.html#area-properties">Properties</a></div></div><div class="gg-rel"><h2 class="gg-rel-h">Everything in the same area</h2><div class="gg-chips"><a class="gg-chip gg-chip-area" href="../index.html#area-how-the-data-layer-works">How the data layer works</a><a class="gg-chip gg-chip-area" href="../index.html#area-jobs-and-scheduling">Jobs and scheduling</a></div></div>
+<nav class="gg-pager" aria-label="Previous and next"><a class="gg-prev" href="../concepts/index.html"><small>Previous</small>Concepts</a><a class="gg-next" href="../concepts/access.html"><small>Next</small>6. Access</a></nav>
+</main>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/guide.js"></script>
+</body>
+</html>

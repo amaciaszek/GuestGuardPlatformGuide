@@ -1,0 +1,764 @@
+!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What each email says, and how it reaches SES · GuestGuard Portals and services</title>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/flows.css"><link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="gg-p-flows">
+<div class="gg-shell">
+
+<aside class="gg-side" id="gg-side">
+<div class="gg-brand"><a href="../index.html"><span class="gg-brand-name">GuestGuard</span><span class="gg-brand-sub">Platform guide</span></a><button class="gg-menu-btn" type="button" id="gg-menu-btn" aria-expanded="false" aria-controls="gg-tree">Menu</button></div>
+<div class="gg-search gg-search-side"><label class="gg-sr" for="gg-q-side">Search the guide</label><input type="search" id="gg-q-side" data-gg-search="gg-res-side" placeholder="Search  ( / )" autocomplete="off"><div class="gg-results gg-results-pop" id="gg-res-side" hidden></div></div>
+<nav class="gg-tree" id="gg-tree" aria-label="Guide">
+<a class="gg-home" href="../index.html">Start here</a>
+<details class="gg-sec"><summary><span>Concepts</span><span class="gg-cnt">18 topics</span></summary>
+<a class="gg-ov" href="../concepts/index.html">Overview</a>
+<a class="gg-gl" href="../concepts/tanstack.html">TanStack</a>
+<ol>
+<li><a class="" href="../concepts/tanstack.html#where"><span>Where TanStack sits</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#sim"><span>Try the cache</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#pattern"><span>The use… hook pattern</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#card"><span>Host property card: &quot;Next inspection&quot;</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#types"><span>Job types and joins</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/access.html">Access</a>
+<ol>
+<li><a class="" href="../concepts/access.html#keys"><span>Keys and row-level security</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/stripe.html">Stripe</a>
+<ol>
+<li><a class="" href="../concepts/stripe.html#modes"><span>Test mode and live mode</span></a></li>
+<li><a class="" href="../concepts/stripe.html#prices"><span>Products, prices and discounts</span></a></li>
+<li><a class="" href="../concepts/stripe.html#money"><span>How money moves (Stripe Connect)</span></a></li>
+<li><a class="" href="../concepts/stripe.html#webhook"><span>The payment webhook, step by step</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/host-tasks.html">Host tasks</a>
+<ol>
+<li><a class="" href="../concepts/host-tasks.html#tasks"><span>A host task&#x27;s life</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-tanstack.html">Around TanStack</a>
+<ol>
+<li><a class="" href="../concepts/around-tanstack.html#auth"><span>Where user.id and the login token come from</span></a></li>
+<li><a class="" href="../concepts/around-tanstack.html#refresh"><span>What refreshes what</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-stripe.html">Around Stripe</a>
+<ol>
+<li><a class="" href="../concepts/around-stripe.html#connect"><span>How a company sets up payouts</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#holds"><span>Payout holds and issue reports</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#practice"><span>Jobs that skip payment</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/shared.html">Shared by both</a>
+<ol>
+<li><a class="" href="../concepts/shared.html#callers"><span>How outside callers prove who they are</span></a></li>
+<li><a class="" href="../concepts/shared.html#env"><span>The settings these pieces need</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Supabase flows</span><span class="gg-cnt">27 pages</span></summary>
+<a class="gg-ov" href="../flows/index.html">Overview</a>
+<a class="gg-gl" href="../flows/index.html#g-jobs">Jobs</a>
+<ol>
+<li><a class="" href="../flows/schedule.html"><span>Host schedules an inspection</span></a></li>
+<li><a class="" href="../flows/company.html"><span>How a job gets a company</span></a></li>
+<li><a class="" href="../flows/assign.html"><span>Manager assigns a job to an inspector</span></a></li>
+<li><a class="" href="../flows/accept.html"><span>Inspector accepts a job</span></a></li>
+<li><a class="" href="../flows/read.html"><span>Reading an inspector&#x27;s jobs</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-pay">Payments</a>
+<ol>
+<li><a class="" href="../flows/checkout.html"><span>Host pays for an inspection</span></a></li>
+<li><a class="" href="../flows/webhook.html"><span>Stripe confirms the payment</span></a></li>
+<li><a class="" href="../flows/payout.html"><span>Company gets paid out</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-promo">Promo codes</a>
+<ol>
+<li><a class="" href="../flows/promovalidate.html"><span>Host checks a promo code</span></a></li>
+<li><a class="" href="../flows/promocreate.html"><span>Admin creates a promo code</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-profiles">Profiles and sign-up</a>
+<ol>
+<li><a class="" href="../flows/signup.html"><span>New user signs up and gets a profile</span></a></li><li><a class="" href="../flows/signin.html"><span>Logging in, email confirmation and password reset</span></a></li>
+<li><a class="" href="../flows/finalize.html"><span>User confirms their name during onboarding</span></a></li>
+<li><a class="" href="../flows/profile.html"><span>Loading a user&#x27;s profile</span></a></li>
+<li><a class="" href="../flows/favorite.html"><span>Guest favorites a property</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-props">Properties</a>
+<ol>
+<li><a class="" href="../flows/addprop.html"><span>Host adds a property</span></a></li>
+<li><a class="" href="../flows/editprop.html"><span>Host edits a property</span></a></li>
+<li><a class="" href="../flows/visibility.html"><span>Host shows or hides a property</span></a></li>
+<li><a class="" href="../flows/search.html"><span>Guest portal property search</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-companies">Companies</a>
+<ol>
+<li><a class="" href="../flows/createco.html"><span>Inspector creates a company</span></a></li>
+<li><a class="" href="../flows/joinco.html"><span>Inspector asks to join a company</span></a></li>
+<li><a class="" href="../flows/approveco.html"><span>Manager approves a join request</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-insp">Inspections and remediations</a>
+<ol>
+<li><a class="" href="../flows/inspdone.html"><span>Inspector submits an inspection</span></a></li>
+<li><a class="" href="../flows/remsubmit.html"><span>Host submits a remediation</span></a></li>
+<li><a class="" href="../flows/remapprove.html"><span>Admin approves a remediation</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-msg">Messaging</a>
+<ol>
+<li><a class="" href="../flows/messages.html"><span>Starting a thread and sending messages</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-email">Emails</a>
+<ol>
+<li><a class="" href="../flows/emails.html"><span>How emails get sent</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Inspections</span><span class="gg-cnt">12 pages</span></summary>
+<a class="gg-ov" href="../inspect/index.html">Overview</a>
+<a class="gg-gl" href="../inspect/index.html#g-run">Running an inspection</a>
+<ol>
+<li><a class="" href="../inspect/init.html"><span>Inspector starts a new inspection</span></a></li>
+<li><a class="" href="../inspect/autosave.html"><span>The inspection form and autosave</span></a></li>
+<li><a class="" href="../inspect/conditional.html"><span>Conditional questions</span></a></li>
+<li><a class="" href="../inspect/scoring.html"><span>Scoring, badges and certification</span></a></li>
+<li><a class="" href="../inspect/rubric.html"><span>Rubric versions</span></a></li>
+<li><a class="" href="../inspect/media.html"><span>Photo and video uploads</span></a></li>
+<li><a class="" href="../inspect/report-cache.html"><span>Report caches: badges and room-by-room</span></a></li>
+<li><a class="" href="../inspect/edit-requests.html"><span>Edit requests: correcting a submitted inspection</span></a></li>
+<li><a class="" href="../inspect/pages.html"><span>The other inspection pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../inspect/index.html#g-review">Review and remediation</a>
+<ol>
+<li><a class="" href="../inspect/review.html"><span>The review page and a single remediation</span></a></li>
+<li><a class="" href="../inspect/products.html"><span>Product recommendations on a remediation</span></a></li>
+<li><a class="" href="../inspect/disapprove.html"><span>Admin disapproves a remediation</span></a></li>
+</ol>
+</details>
+<details class="gg-sec" open><summary><span>Portals and services</span><span class="gg-cnt">21 pages</span></summary>
+<a class="gg-ov" href="../platform/index.html">Overview</a>
+<a class="gg-gl" href="../platform/index.html#g-inspector">Inspector portal</a>
+<ol>
+<li><a class="" href="../platform/my-inspections.html"><span>My Inspections: the list, the dialog and the map</span></a></li>
+<li><a class="" href="../platform/management.html"><span>The Management page</span></a></li>
+<li><a class="" href="../platform/job-stages.html"><span>Job Stages and Company Roles</span></a></li>
+<li><a class="" href="../platform/admin-pages.html"><span>Admin screens: Create Job, Outstanding Remediations, Promo Codes</span></a></li>
+<li><a class="" href="../platform/legacy.html"><span>What&#x27;s left in inspector-portal/legacy</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-host">Host portal and properties</a>
+<ol>
+<li><a class="" href="../platform/host-portal.html"><span>The host portal page: sorting, paging and the task count</span></a></li>
+<li><a class="" href="../platform/property-form.html"><span>Adding and editing a property: the form and Google address lookup</span></a></li>
+<li><a class="" href="../platform/property-photos.html"><span>Uploading property photos</span></a></li>
+<li><a class="" href="../platform/service-area.html"><span>The service-area check</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-guest">Guest portal</a>
+<ol>
+<li><a class="" href="../platform/guest-search.html"><span>The guest search screen: filters and sorting</span></a></li>
+<li><a class="" href="../platform/guest-map.html"><span>The guest map, clustering and mapBounds</span></a></li>
+<li><a class="" href="../platform/link-search.html"><span>Searching by a pasted Airbnb or VRBO link</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-legal">Legal agreements</a>
+<ol>
+<li><a class="" href="../platform/agreements.html"><span>Agreement versions and the consent rules</span></a></li>
+<li><a class="" href="../platform/signing.html"><span>Signing an agreement</span></a></li>
+<li><a class="" href="../platform/legal-pages.html"><span>The agreements banner and the terms, privacy and confidentiality pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-email">Email</a>
+<ol>
+<li><a class="on" href="../platform/email-templates.html" aria-current="page"><span>What each email says, and how it reaches SES</span></a></li>
+<li><a class="" href="../platform/reminders.html"><span>Daily reminders and the test route</span></a></li>
+<li><a class="" href="../platform/unsubscribe.html"><span>The unsubscribe page and the referral bonus email</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-verify">ID verification and training sign-in</a>
+<ol>
+<li><a class="" href="../platform/verification.html"><span>Persona ID verification, start to finish</span></a></li>
+<li><a class="" href="../platform/training-signin.html"><span>Signing in to the training sites</span></a></li>
+<li><a class="" href="../platform/training-progress.html"><span>Training progress and completion routes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Data and foundations</span><span class="gg-cnt">18 pages</span></summary>
+<a class="gg-ov" href="../foundations/index.html">Overview</a>
+<a class="gg-gl" href="../foundations/index.html#g-stripe">Stripe extras</a>
+<ol>
+<li><a class="" href="../foundations/connect-status.html"><span>Stripe Connect status</span></a></li>
+<li><a class="" href="../foundations/old-checkouts.html"><span>The older checkouts: subscription, per-property, billing portal</span></a></li>
+<li><a class="" href="../foundations/pricing.html"><span>Where the inspection price comes from</span></a></li>
+<li><a class="" href="../foundations/referrals.html"><span>How referral bonuses work</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-admin">Admin API routes</a>
+<ol>
+<li><a class="" href="../foundations/admin-routes.html"><span>The admin API routes not shown elsewhere</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-db">Database (Supabase)</a>
+<ol>
+<li><a class="" href="../foundations/schema-map.html"><span>Schema map: the 29 tables and how they connect</span></a></li>
+<li><a class="" href="../foundations/views.html"><span>The three views and what they join</span></a></li>
+<li><a class="" href="../foundations/functions-triggers.html"><span>Database functions and triggers</span></a></li>
+<li><a class="" href="../foundations/rls.html"><span>Row-level security, table by table</span></a></li>
+<li><a class="" href="../foundations/buckets.html"><span>Storage buckets and who can read or write each</span></a></li>
+<li><a class="" href="../foundations/migrations.html"><span>Migrations: adding one, applying it, and what they leave out</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-mongo">MongoDB</a>
+<ol>
+<li><a class="" href="../foundations/mongo-connection.html"><span>The MongoDB connection</span></a></li>
+<li><a class="" href="../foundations/mongo-models.html"><span>The MongoDB data models</span></a></li>
+<li><a class="" href="../foundations/inspection-document.html"><span>What an inspection document looks like</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-shell">App shell and UI system</a>
+<ol>
+<li><a class="" href="../foundations/app-layout.html"><span>App-wide setup: providers, header, navigation, footer, 404</span></a></li>
+<li><a class="" href="../foundations/theming.html"><span>Look and feel: theming, CSS variables, shadcn/ui and the search dialog</span></a></li>
+<li><a class="" href="../foundations/shared-habits.html"><span>Shared habits: toasts, ConfirmDialog, tooltips, hooks and utils</span></a></li>
+<li><a class="" href="../foundations/types-constants.html"><span>Types and constants</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Async hooks</span><span class="gg-cnt">133</span></summary>
+<a class="gg-ov" href="../hooks/index.html">Overview: Every use… hook, searchable</a>
+<ol>
+<li><a class="" href="../hooks/companies.html"><span>Companies</span></a></li>
+<li><a class="" href="../hooks/inspections.html"><span>Inspections</span></a></li>
+<li><a class="" href="../hooks/jobs.html"><span>Jobs</span></a></li>
+<li><a class="" href="../hooks/messaging.html"><span>Messaging</span></a></li>
+<li><a class="" href="../hooks/products.html"><span>Products</span></a></li>
+<li><a class="" href="../hooks/profiles.html"><span>Profiles</span></a></li>
+<li><a class="" href="../hooks/properties.html"><span>Properties</span></a></li>
+<li><a class="" href="../hooks/remediations.html"><span>Remediations</span></a></li>
+<li><a class="" href="../hooks/tasks.html"><span>Host tasks</span></a></li>
+<li><a class="" href="../hooks/verification.html"><span>Verification</span></a></li>
+<li><a class="" href="../hooks/admin-promo-codes.html"><span>Promo codes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Cards</span><span class="gg-cnt">18 cards</span></summary>
+<a class="gg-ov" href="../cards/index.html">Overview</a>
+<span class="gg-gl">Guests and properties</span>
+<ol>
+<li><a class="" href="../cards/gcard.html"><span>Guest property card</span></a></li>
+<li><a class="" href="../cards/titlecard.html"><span>Property page title card</span></a></li>
+</ol>
+<span class="gg-gl">Inspector portal</span>
+<ol>
+<li><a class="" href="../cards/portal.html"><span>Inspector portal cards</span></a></li>
+<li><a class="" href="../cards/roadmap.html"><span>Qualification roadmap</span></a></li>
+<li><a class="" href="../cards/training.html"><span>Training card</span></a></li>
+</ol>
+<span class="gg-gl">Company page</span>
+<ol>
+<li><a class="" href="../cards/cotiers.html"><span>Info, contact and compliance</span></a></li>
+<li><a class="" href="../cards/licenses.html"><span>Licenses</span></a></li>
+<li><a class="" href="../cards/team.html"><span>Team members</span></a></li>
+<li><a class="" href="../cards/invites.html"><span>Invitation card</span></a></li>
+</ol>
+<span class="gg-gl">Inspections</span>
+<ol>
+<li><a class="" href="../cards/start.html"><span>Inspection start cards</span></a></li>
+<li><a class="" href="../cards/room.html"><span>Room inspection card</span></a></li>
+<li><a class="" href="../cards/status.html"><span>Inspection status card</span></a></li>
+</ol>
+<span class="gg-gl">Settings</span>
+<ol>
+<li><a class="" href="../cards/setname.html"><span>Name card</span></a></li>
+<li><a class="" href="../cards/photo.html"><span>Profile photo card</span></a></li>
+<li><a class="" href="../cards/verify.html"><span>Verification and companies</span></a></li>
+<li><a class="" href="../cards/legal.html"><span>Legal agreements card</span></a></li>
+</ol>
+<span class="gg-gl">Everything else</span>
+<ol>
+<li><a class="" href="../cards/product.html"><span>Store product card</span></a></li>
+<li><a class="" href="../cards/simple.html"><span>The rest of the cards</span></a></li>
+</ol>
+</details>
+</nav></aside>
+
+<main class="gg-main" id="main">
+
+<nav class="gg-crumbs" aria-label="Breadcrumb"><a href="../index.html">Guide</a><span class="gg-sep">/</span><a href="../platform/index.html">Portals and services</a><span class="gg-sep">/</span><a href="../platform/index.html#g-email">Email</a><span class="gg-sep">/</span><span aria-current="page"><a href="email-templates.html">What each email says, and how it reaches SES</a></span></nav>
+
+<div class="wrap" id="top">
+
+<details class="gg-legend"><summary>Key: step types and status codes</summary><div class="legend">
+    <div>
+      <h3>Step types</h3>
+      <div class="chips">
+        <span class="tag k-gate">Check</span>
+        <span class="tag k-read">Supabase read</span>
+        <span class="tag k-write">Supabase write</span>
+        <span class="tag k-side">Outside service / side effect</span>
+        <span class="tag k-trig">Database trigger</span>
+        <span class="tag k-ask">Open question</span>
+        <span class="tag k-ui">Screen / TanStack / Result</span>
+      </div>
+    </div>
+    <div>
+      <h3>When a check fails, the route returns</h3>
+      <div class="codes">
+        <span>400</span><span>request is missing something or is in the wrong state</span>
+        <span>401</span><span>not logged in, bad secret or bad signature</span>
+        <span>403</span><span>logged in, but not allowed</span>
+        <span>404</span><span>the thing asked for doesn't exist</span>
+        <span>500</span><span>a database write failed, or a setting is missing</span>
+      </div>
+    </div>
+    <div>
+      <h3>Outside services</h3>
+      <p class="note" style="margin:0">This section talks to services outside Supabase: <b>Google Maps / Places</b> (maps, address lookup), <b>Persona</b> (ID checks), <b>Amazon SES</b> (email) and the two <b>training sites</b> on Cloudflare Workers. Their steps are tagged as side effects. Nothing here was run against them.</p>
+    </div>
+  </div></details>
+
+
+<section class="panel" id="templates">
+  <header class="ph">
+    <span class="num">Library · renderEmailTemplate → scheduled_emails → sendEmailViaSes</span>
+    <h3>From a typed payload to an SES message</h3>
+    <p class="lede">A route calls <b>queueEmail(type, data, profileId)</b>. The template is rendered right then, and subject, text and HTML are stored in <b>scheduled_emails</b>. The cron processor in <a href="../flows/emails.html">How emails get sent</a> later looks up the address and hands the stored HTML to SES. So a template change only affects emails queued after it ships.</p>
+    <div class="files"><span>Files</span><ul><li><code>lib/email/templates/index.ts</code></li><li><code>lib/email/templates/base-layout.ts</code></li><li><code>lib/email/templates/invitation-received.ts</code></li><li><code>lib/email/data-helpers.ts</code></li><li><code>lib/email/queue-email.ts</code></li><li><code>lib/email/ses-client.ts</code></li><li><code>lib/email/send-email.ts</code></li><li><code>app/api/inspections/processCompletedInspection.ts</code></li></ul></div>
+    
+    <a class="totop" href="index.html#index">↑ Index</a>
+  </header>
+  <div class="split">
+    <div class="codecol"><div class="code" tabindex="0" aria-label="Source code for From a typed payload to an SES message"><div class="file">lib/email/templates/index.ts</div>
+<div class="cl" data-k="ti:86"><span class="no">86</span><span class="tx"><span class="t-k">export</span> <span class="t-k">interface</span> RenderedEmail {</span></div>
+<div class="cl" data-k="ti:87"><span class="no">87</span><span class="tx">  subject: string;</span></div>
+<div class="cl" data-k="ti:88"><span class="no">88</span><span class="tx">  html: string;</span></div>
+<div class="cl" data-k="ti:89"><span class="no">89</span><span class="tx">  text: string;</span></div>
+<div class="cl" data-k="ti:90"><span class="no">90</span><span class="tx">}</span></div>
+<div class="cl" data-k="ti:91"><span class="no">91</span><span class="tx"> </span></div>
+<div class="cl" data-k="ti:92"><span class="no">92</span><span class="tx"><span class="t-c">// ---------------------------------------------------------------------------</span></span></div>
+<div class="cl" data-k="ti:93"><span class="no">93</span><span class="tx"><span class="t-c">// Email type union — add new template keys here</span></span></div>
+<div class="cl" data-k="ti:94"><span class="no">94</span><span class="tx"><span class="t-c">// ---------------------------------------------------------------------------</span></span></div>
+<div class="cl" data-k="ti:95"><span class="no">95</span><span class="tx"> </span></div>
+<div class="cl" data-k="ti:96"><span class="no">96</span><span class="tx"><span class="t-k">export</span> <span class="t-k">type</span> EmailType =</span></div>
+<div class="cl" data-k="ti:97"><span class="no">97</span><span class="tx">  | <span class="t-s">&quot;inspection_scheduled&quot;</span></span></div>
+<div class="cl" data-k="ti:98"><span class="no">98</span><span class="tx">  | <span class="t-s">&quot;inspection_certified&quot;</span></span></div>
+<div class="cl" data-k="ti:99"><span class="no">99</span><span class="tx">  | <span class="t-s">&quot;inspection_not_certified&quot;</span></span></div>
+<div class="cl" data-k="ti:100"><span class="no">100</span><span class="tx">  | <span class="t-s">&quot;job_assigned_company&quot;</span></span></div>
+<div class="cl" data-k="ti:101"><span class="no">101</span><span class="tx">  | <span class="t-s">&quot;job_assigned_inspector&quot;</span></span></div>
+<div class="cl" data-k="ti:102"><span class="no">102</span><span class="tx">  | <span class="t-s">&quot;job_reassigned_inspector&quot;</span></span></div>
+<div class="cl" data-k="ti:103"><span class="no">103</span><span class="tx">  | <span class="t-s">&quot;invitation_received&quot;</span></span></div>
+<div class="cl" data-k="ti:104"><span class="no">104</span><span class="tx">  | <span class="t-s">&quot;inspection_booking_confirmed&quot;</span></span></div>
+<div class="cl" data-k="ti:105"><span class="no">105</span><span class="tx">  | <span class="t-s">&quot;inspector_accepted&quot;</span></span></div>
+<div class="cl" data-k="ti:106"><span class="no">106</span><span class="tx">  | <span class="t-s">&quot;inspection_reminder_host&quot;</span></span></div>
+<div class="cl" data-k="ti:107"><span class="no">107</span><span class="tx">  | <span class="t-s">&quot;inspection_reminder_inspector&quot;</span></span></div>
+<div class="cl" data-k="ti:108"><span class="no">108</span><span class="tx">  | <span class="t-s">&quot;referral_bonus_paid&quot;</span></span></div>
+<div class="cl" data-k="ti:109"><span class="no">109</span><span class="tx">  | <span class="t-s">&quot;welcome&quot;</span>;</span></div>
+<div class="cl" data-k="ti:110"><span class="no">110</span><span class="tx"> </span></div>
+<div class="cl" data-k="ti:111"><span class="no">111</span><span class="tx"><span class="t-c">// ---------------------------------------------------------------------------</span></span></div>
+<div class="cl" data-k="ti:112"><span class="no">112</span><span class="tx"><span class="t-c">// Discriminated union of all template payloads</span></span></div>
+<div class="cl" data-k="ti:113"><span class="no">113</span><span class="tx"><span class="t-c">// ---------------------------------------------------------------------------</span></span></div>
+<div class="cl" data-k="ti:114"><span class="no">114</span><span class="tx"> </span></div>
+<div class="cl" data-k="ti:115"><span class="no">115</span><span class="tx"><span class="t-k">export</span> <span class="t-k">type</span> EmailTemplateData =</span></div>
+<div class="cl" data-k="ti:116"><span class="no">116</span><span class="tx">  | { <span class="t-k">type</span>: <span class="t-s">&quot;inspection_scheduled&quot;</span>; data: InspectionScheduledData }</span></div>
+<div class="cl" data-k="ti:117"><span class="no">117</span><span class="tx">  | { <span class="t-k">type</span>: <span class="t-s">&quot;inspection_certified&quot;</span>; data: InspectionCertifiedData }</span></div>
+<div class="cl" data-k="ti:118"><span class="no">118</span><span class="tx">  | { <span class="t-k">type</span>: <span class="t-s">&quot;inspection_not_certified&quot;</span>; data: InspectionNotCertifiedData }</span></div>
+<div class="cl" data-k="ti:119"><span class="no">119</span><span class="tx">  | { <span class="t-k">type</span>: <span class="t-s">&quot;job_assigned_company&quot;</span>; data: JobAssignedCompanyData }</span></div>
+<div class="cl" data-k="ti:120"><span class="no">120</span><span class="tx">  | { <span class="t-k">type</span>: <span class="t-s">&quot;job_assigned_inspector&quot;</span>; data: JobAssignedInspectorData }</span></div>
+<div class="cl" data-k="ti:121"><span class="no">121</span><span class="tx">  | { <span class="t-k">type</span>: <span class="t-s">&quot;job_reassigned_inspector&quot;</span>; data: JobReassignedInspectorData }</span></div>
+<div class="cl" data-k="ti:122"><span class="no">122</span><span class="tx">  | { <span class="t-k">type</span>: <span class="t-s">&quot;invitation_received&quot;</span>; data: InvitationReceivedData }</span></div>
+<div class="cl" data-k="ti:123"><span class="no">123</span><span class="tx">  | {</span></div>
+<div class="cl" data-k="ti:124"><span class="no">124</span><span class="tx">      <span class="t-k">type</span>: <span class="t-s">&quot;inspection_booking_confirmed&quot;</span>;</span></div>
+<div class="cl" data-k="ti:125"><span class="no">125</span><span class="tx">      data: InspectionBookingConfirmedData;</span></div>
+<div class="cl" data-k="ti:126"><span class="no">126</span><span class="tx">    }</span></div>
+<div class="cl" data-k="ti:127"><span class="no">127</span><span class="tx">  | { <span class="t-k">type</span>: <span class="t-s">&quot;inspector_accepted&quot;</span>; data: InspectorAcceptedData }</span></div>
+<div class="cl" data-k="ti:128"><span class="no">128</span><span class="tx">  | { <span class="t-k">type</span>: <span class="t-s">&quot;inspection_reminder_host&quot;</span>; data: InspectionReminderHostData }</span></div>
+<div class="cl" data-k="ti:129"><span class="no">129</span><span class="tx">  | {</span></div>
+<div class="cl" data-k="ti:130"><span class="no">130</span><span class="tx">      <span class="t-k">type</span>: <span class="t-s">&quot;inspection_reminder_inspector&quot;</span>;</span></div>
+<div class="cl" data-k="ti:131"><span class="no">131</span><span class="tx">      data: InspectionReminderInspectorData;</span></div>
+<div class="cl" data-k="ti:132"><span class="no">132</span><span class="tx">    }</span></div>
+<div class="cl" data-k="ti:133"><span class="no">133</span><span class="tx">  | { <span class="t-k">type</span>: <span class="t-s">&quot;referral_bonus_paid&quot;</span>; data: ReferralBonusPaidData }</span></div>
+<div class="cl" data-k="ti:134"><span class="no">134</span><span class="tx">  | { <span class="t-k">type</span>: <span class="t-s">&quot;welcome&quot;</span>; data: WelcomeData };</span></div>
+<div class="cl" data-k="ti:135"><span class="no">135</span><span class="tx"> </span></div>
+<div class="cl" data-k="ti:136"><span class="no">136</span><span class="tx"><span class="t-c">// ---------------------------------------------------------------------------</span></span></div>
+<div class="cl" data-k="ti:137"><span class="no">137</span><span class="tx"><span class="t-c">// Template registry — maps EmailType → render function</span></span></div>
+<div class="cl" data-k="ti:138"><span class="no">138</span><span class="tx"><span class="t-c">// ---------------------------------------------------------------------------</span></span></div>
+<div class="cl" data-k="ti:139"><span class="no">139</span><span class="tx"> </span></div>
+<div class="cl" data-k="ti:140"><span class="no">140</span><span class="tx"><span class="t-k">type</span> TemplateRenderer&lt;T&gt; = (data: T) =&gt; RenderedEmail;</span></div>
+<div class="cl" data-k="ti:141"><span class="no">141</span><span class="tx"> </span></div>
+<div class="cl" data-k="ti:142"><span class="no">142</span><span class="tx"><span class="t-c">// eslint-disable-next-line @typescript-eslint/no-explicit-any</span></span></div>
+<div class="cl" data-k="ti:143"><span class="no">143</span><span class="tx"><span class="t-k">const</span> EMAIL_TEMPLATES: Record&lt;EmailType, TemplateRenderer&lt;any&gt;&gt; = {</span></div>
+<div class="cl" data-k="ti:144"><span class="no">144</span><span class="tx">  inspection_scheduled: renderInspectionScheduled,</span></div>
+<div class="cl" data-k="ti:145"><span class="no">145</span><span class="tx">  inspection_certified: renderInspectionCertified,</span></div>
+<div class="cl" data-k="ti:146"><span class="no">146</span><span class="tx">  inspection_not_certified: renderInspectionNotCertified,</span></div>
+<div class="cl" data-k="ti:147"><span class="no">147</span><span class="tx">  job_assigned_company: renderJobAssignedCompany,</span></div>
+<div class="cl" data-k="ti:148"><span class="no">148</span><span class="tx">  job_assigned_inspector: renderJobAssignedInspector,</span></div>
+<div class="cl" data-k="ti:149"><span class="no">149</span><span class="tx">  job_reassigned_inspector: renderJobReassignedInspector,</span></div>
+<div class="cl" data-k="ti:150"><span class="no">150</span><span class="tx">  invitation_received: renderInvitationReceived,</span></div>
+<div class="cl" data-k="ti:151"><span class="no">151</span><span class="tx">  inspection_booking_confirmed: renderInspectionBookingConfirmed,</span></div>
+<div class="cl" data-k="ti:152"><span class="no">152</span><span class="tx">  inspector_accepted: renderInspectorAccepted,</span></div>
+<div class="cl" data-k="ti:153"><span class="no">153</span><span class="tx">  inspection_reminder_host: renderInspectionReminderHost,</span></div>
+<div class="cl" data-k="ti:154"><span class="no">154</span><span class="tx">  inspection_reminder_inspector: renderInspectionReminderInspector,</span></div>
+<div class="cl" data-k="ti:155"><span class="no">155</span><span class="tx">  referral_bonus_paid: renderReferralBonusPaid,</span></div>
+<div class="cl" data-k="ti:156"><span class="no">156</span><span class="tx">  welcome: renderWelcome,</span></div>
+<div class="cl" data-k="ti:157"><span class="no">157</span><span class="tx">};</span></div>
+<div class="cl" data-k="ti:158"><span class="no">158</span><span class="tx"> </span></div>
+<div class="cl" data-k="ti:159"><span class="no">159</span><span class="tx">/**</span></div>
+<div class="cl" data-k="ti:160"><span class="no">160</span><span class="tx"> * Render an email template by type.</span></div>
+<div class="cl" data-k="ti:161"><span class="no">161</span><span class="tx"> * Returns { subject, html, text } ready for sending or queuing.</span></div>
+<div class="cl" data-k="ti:162"><span class="no">162</span><span class="tx"> */</span></div>
+<div class="cl" data-k="ti:163"><span class="no">163</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> renderEmailTemplate(</span></div>
+<div class="cl" data-k="ti:164"><span class="no">164</span><span class="tx">  template: EmailTemplateData,</span></div>
+<div class="cl" data-k="ti:165"><span class="no">165</span><span class="tx">): RenderedEmail {</span></div>
+<div class="cl" data-k="ti:166"><span class="no">166</span><span class="tx">  <span class="t-k">const</span> renderer = EMAIL_TEMPLATES[template.<span class="t-k">type</span>];</span></div>
+<div class="cl" data-k="ti:167"><span class="no">167</span><span class="tx">  <span class="t-k">if</span> (!renderer) {</span></div>
+<div class="cl" data-k="ti:168"><span class="no">168</span><span class="tx">    <span class="t-k">throw</span> <span class="t-k">new</span> Error(<span class="t-s">`Unknown email template type: ${template.type}`</span>);</span></div>
+<div class="cl" data-k="ti:169"><span class="no">169</span><span class="tx">  }</span></div>
+<div class="cl" data-k="ti:170"><span class="no">170</span><span class="tx">  <span class="t-k">return</span> renderer(template.data);</span></div>
+<div class="cl" data-k="ti:171"><span class="no">171</span><span class="tx">}</span></div>
+<div class="file">lib/email/templates/base-layout.ts</div>
+<div class="cl" data-k="bl:10"><span class="no">10</span><span class="tx"><span class="t-k">const</span> GG_PRIMARY = <span class="t-s">&quot;#367c7a&quot;</span>;</span></div>
+<div class="cl" data-k="bl:11"><span class="no">11</span><span class="tx"><span class="t-k">const</span> GG_SECONDARY = <span class="t-s">&quot;#06a09f&quot;</span>;</span></div>
+<div class="cl" data-k="bl:12"><span class="no">12</span><span class="tx"><span class="t-k">const</span> GG_BG = <span class="t-s">&quot;#f7f7f7&quot;</span>;</span></div>
+<div class="cl" data-k="bl:13"><span class="no">13</span><span class="tx"><span class="t-k">const</span> GG_TEXT = <span class="t-s">&quot;#333333&quot;</span>;</span></div>
+<div class="cl" data-k="bl:14"><span class="no">14</span><span class="tx"><span class="t-k">const</span> GG_MUTED = <span class="t-s">&quot;#666666&quot;</span>;</span></div>
+<div class="cl" data-k="bl:15"><span class="no">15</span><span class="tx"> </span></div>
+<div class="cl" data-k="bl:16"><span class="no">16</span><span class="tx"><span class="t-k">export</span> <span class="t-k">interface</span> BaseLayoutOptions {</span></div>
+<div class="cl" data-k="bl:17"><span class="no">17</span><span class="tx">  /** Main heading shown at the top of the email body */</span></div>
+<div class="cl" data-k="bl:18"><span class="no">18</span><span class="tx">  preheader?: string;</span></div>
+<div class="cl" data-k="bl:19"><span class="no">19</span><span class="tx">}</span></div>
+<div class="cl" data-k="bl:20"><span class="no">20</span><span class="tx"> </span></div>
+<div class="cl" data-k="bl:21"><span class="no">21</span><span class="tx">/**</span></div>
+<div class="cl" data-k="bl:22"><span class="no">22</span><span class="tx"> * Wraps email body content in the branded GuestGuard layout.</span></div>
+<div class="cl" data-k="bl:23"><span class="no">23</span><span class="tx"> * @param bodyHtml - The inner HTML content of the email</span></div>
+<div class="cl" data-k="bl:24"><span class="no">24</span><span class="tx"> * @param options - Optional layout configuration</span></div>
+<div class="cl" data-k="bl:25"><span class="no">25</span><span class="tx"> */</span></div>
+<div class="cl" data-k="bl:26"><span class="no">26</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> baseLayout(</span></div>
+<div class="cl" data-k="bl:27"><span class="no">27</span><span class="tx">  bodyHtml: string,</span></div>
+<div class="cl" data-k="bl:28"><span class="no">28</span><span class="tx">  options: BaseLayoutOptions = {},</span></div>
+<div class="cl" data-k="bl:29"><span class="no">29</span><span class="tx">): string {</span></div>
+<div class="cl" data-k="bl:30"><span class="no">30</span><span class="tx">  <span class="t-k">const</span> { preheader } = options;</span></div>
+<div class="cl" data-k="bl:31"><span class="no">31</span><span class="tx"> </span></div>
+<div class="cl" data-k="bl:32"><span class="no">32</span><span class="tx">  <span class="t-k">return</span> `&lt;!DOCTYPE html&gt;</span></div>
+<div class="cl" data-k="bl:33"><span class="no">33</span><span class="tx">&lt;html lang=<span class="t-s">&quot;en&quot;</span> xmlns=<span class="t-s">&quot;http://www.w3.org/1999/xhtml&quot;</span>&gt;</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="bl:60"><span class="no">60</span><span class="tx">&lt;body style=<span class="t-s">&quot;margin: 0; padding: 0; background-color: ${GG_BG}; font-family: -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Roboto, Helvetica, Arial, sans-serif;&quot;</span>&gt;</span></div>
+<div class="cl" data-k="bl:61"><span class="no">61</span><span class="tx">  ${preheader ? <span class="t-s">`&lt;div style=&quot;display: none; max-height: 0; overflow: hidden; mso-hide: all;&quot;&gt;${preheader}&lt;/div&gt;`</span> : <span class="t-s">&quot;&quot;</span>}</span></div>
+<div class="cl" data-k="bl:62"><span class="no">62</span><span class="tx"> </span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="bl:80"><span class="no">80</span><span class="tx">          &lt;!-- Body --&gt;</span></div>
+<div class="cl" data-k="bl:81"><span class="no">81</span><span class="tx">          &lt;tr&gt;</span></div>
+<div class="cl" data-k="bl:82"><span class="no">82</span><span class="tx">            &lt;td <span class="t-k">class</span>=<span class="t-s">&quot;email-content&quot;</span> style=<span class="t-s">&quot;padding: 32px; color: ${GG_TEXT}; font-size: 15px; line-height: 1.6;&quot;</span>&gt;</span></div>
+<div class="cl" data-k="bl:83"><span class="no">83</span><span class="tx">              ${bodyHtml}</span></div>
+<div class="cl" data-k="bl:84"><span class="no">84</span><span class="tx">            &lt;/td&gt;</span></div>
+<div class="cl" data-k="bl:85"><span class="no">85</span><span class="tx">          &lt;/tr&gt;</span></div>
+<div class="cl" data-k="bl:86"><span class="no">86</span><span class="tx"> </span></div>
+<div class="cl" data-k="bl:87"><span class="no">87</span><span class="tx">          &lt;!-- Footer --&gt;</span></div>
+<div class="cl" data-k="bl:88"><span class="no">88</span><span class="tx">          &lt;tr&gt;</span></div>
+<div class="cl" data-k="bl:89"><span class="no">89</span><span class="tx">            &lt;td style=<span class="t-s">&quot;padding: 20px 32px; border-top: 1px solid #eeeeee; text-align: center;&quot;</span>&gt;</span></div>
+<div class="cl" data-k="bl:90"><span class="no">90</span><span class="tx">              &lt;p style=<span class="t-s">&quot;margin: 0 0 12px; font-size: 12px; color: ${GG_MUTED};&quot;</span>&gt;</span></div>
+<div class="cl" data-k="bl:91"><span class="no">91</span><span class="tx">                Need help? Contact us at &lt;a href=<span class="t-s">&quot;mailto:support@guestguard.com&quot;</span> style=<span class="t-s">&quot;color: ${GG_SECONDARY}; text-decoration: none;&quot;</span>&gt;support@guestguard.com&lt;/a&gt;</span></div>
+<div class="cl" data-k="bl:92"><span class="no">92</span><span class="tx">              &lt;/p&gt;</span></div>
+<div class="cl" data-k="bl:93"><span class="no">93</span><span class="tx">              &lt;p style=<span class="t-s">&quot;margin: 0 0 8px; font-size: 12px; color: ${GG_MUTED};&quot;</span>&gt;</span></div>
+<div class="cl" data-k="bl:94"><span class="no">94</span><span class="tx">                &amp;copy; ${<span class="t-k">new</span> Date().getFullYear()} GuestGuard, Inc. All rights reserved.</span></div>
+<div class="cl" data-k="bl:95"><span class="no">95</span><span class="tx">              &lt;/p&gt;</span></div>
+<div class="cl" data-k="bl:96"><span class="no">96</span><span class="tx"> </span></div>
+<div class="cl" data-k="bl:97"><span class="no">97</span><span class="tx">            &lt;/td&gt;</span></div>
+<div class="cl" data-k="bl:98"><span class="no">98</span><span class="tx">          &lt;/tr&gt;</span></div>
+<div class="cl" data-k="bl:99"><span class="no">99</span><span class="tx"> </span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="bl:111"><span class="no">111</span><span class="tx">/**</span></div>
+<div class="cl" data-k="bl:112"><span class="no">112</span><span class="tx"> * Helper: creates a styled CTA button for use inside templates.</span></div>
+<div class="cl" data-k="bl:113"><span class="no">113</span><span class="tx"> */</span></div>
+<div class="cl" data-k="bl:114"><span class="no">114</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> ctaButton(text: string, href: string): string {</span></div>
+<div class="cl" data-k="bl:115"><span class="no">115</span><span class="tx">  <span class="t-k">return</span> `&lt;table role=<span class="t-s">&quot;presentation&quot;</span> cellpadding=<span class="t-s">&quot;0&quot;</span> cellspacing=<span class="t-s">&quot;0&quot;</span> style=<span class="t-s">&quot;margin: 24px 0;&quot;</span>&gt;</span></div>
+<div class="cl" data-k="bl:116"><span class="no">116</span><span class="tx">  &lt;tr&gt;</span></div>
+<div class="cl" data-k="bl:117"><span class="no">117</span><span class="tx">    &lt;td style=<span class="t-s">&quot;border-radius: 6px; background-color: ${GG_PRIMARY};&quot;</span>&gt;</span></div>
+<div class="cl" data-k="bl:118"><span class="no">118</span><span class="tx">      &lt;a href=<span class="t-s">&quot;${href}&quot;</span> target=<span class="t-s">&quot;_blank&quot;</span> style=<span class="t-s">&quot;display: inline-block; padding: 12px 28px; color: #ffffff; font-size: 15px; font-weight: 600; text-decoration: none; border-radius: 6px;&quot;</span>&gt;</span></div>
+<div class="cl" data-k="bl:119"><span class="no">119</span><span class="tx">        ${text}</span></div>
+<div class="cl" data-k="bl:120"><span class="no">120</span><span class="tx">      &lt;/a&gt;</span></div>
+<div class="cl" data-k="bl:121"><span class="no">121</span><span class="tx">    &lt;/td&gt;</span></div>
+<div class="cl" data-k="bl:122"><span class="no">122</span><span class="tx">  &lt;/tr&gt;</span></div>
+<div class="cl" data-k="bl:123"><span class="no">123</span><span class="tx">&lt;/table&gt;`;</span></div>
+<div class="cl" data-k="bl:124"><span class="no">124</span><span class="tx">}</span></div>
+<div class="file">lib/email/templates/invitation-received.ts</div>
+<div class="cl" data-k="ir:1"><span class="no">1</span><span class="tx"><span class="t-k">import</span> { baseLayout, ctaButton, heading, mutedText } <span class="t-k">from</span> <span class="t-s">&quot;./base-layout&quot;</span>;</span></div>
+<div class="cl" data-k="ir:2"><span class="no">2</span><span class="tx"><span class="t-k">import</span> <span class="t-k">type</span> { RenderedEmail } <span class="t-k">from</span> <span class="t-s">&quot;./index&quot;</span>;</span></div>
+<div class="cl" data-k="ir:3"><span class="no">3</span><span class="tx"> </span></div>
+<div class="cl" data-k="ir:4"><span class="no">4</span><span class="tx"><span class="t-k">export</span> <span class="t-k">interface</span> InvitationReceivedData {</span></div>
+<div class="cl" data-k="ir:5"><span class="no">5</span><span class="tx">  recipientName: string;</span></div>
+<div class="cl" data-k="ir:6"><span class="no">6</span><span class="tx">  companyName: string;</span></div>
+<div class="cl" data-k="ir:7"><span class="no">7</span><span class="tx">  role: string;</span></div>
+<div class="cl" data-k="ir:8"><span class="no">8</span><span class="tx">  acceptUrl: string;</span></div>
+<div class="cl" data-k="ir:9"><span class="no">9</span><span class="tx">}</span></div>
+<div class="cl" data-k="ir:10"><span class="no">10</span><span class="tx"> </span></div>
+<div class="cl" data-k="ir:11"><span class="no">11</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> renderInvitationReceived(</span></div>
+<div class="cl" data-k="ir:12"><span class="no">12</span><span class="tx">  data: InvitationReceivedData,</span></div>
+<div class="cl" data-k="ir:13"><span class="no">13</span><span class="tx">): RenderedEmail {</span></div>
+<div class="cl" data-k="ir:14"><span class="no">14</span><span class="tx">  <span class="t-k">const</span> subject = <span class="t-s">`You&#x27;ve Been Invited to Join ${data.companyName}`</span>;</span></div>
+<div class="cl" data-k="ir:15"><span class="no">15</span><span class="tx"> </span></div>
+<div class="cl" data-k="ir:16"><span class="no">16</span><span class="tx">  <span class="t-k">const</span> html = baseLayout(</span></div>
+<div class="cl" data-k="ir:17"><span class="no">17</span><span class="tx">    `${heading(<span class="t-s">&quot;Company Invitation&quot;</span>)}</span></div>
+<div class="cl" data-k="ir:18"><span class="no">18</span><span class="tx">    &lt;p&gt;Hi ${data.recipientName},&lt;/p&gt;</span></div>
+<div class="cl" data-k="ir:19"><span class="no">19</span><span class="tx">    &lt;p&gt;You&#x27;ve been invited to join &lt;strong&gt;${data.companyName}&lt;/strong&gt; <span class="t-k">as</span> a &lt;strong&gt;${data.role}&lt;/strong&gt; on GuestGuard.&lt;/p&gt;</span></div>
+<div class="cl" data-k="ir:20"><span class="no">20</span><span class="tx">    &lt;p&gt;Click below to view the invitation and get started. If you don&#x27;t already have a GuestGuard account, you can create one using this email address and your invitation will be waiting <span class="t-k">for</span> you <span class="t-k">in</span> the portal.&lt;/p&gt;</span></div>
+<div class="cl" data-k="ir:21"><span class="no">21</span><span class="tx">    ${ctaButton(<span class="t-s">&quot;View Invitation&quot;</span>, data.acceptUrl)}</span></div>
+<div class="cl" data-k="ir:22"><span class="no">22</span><span class="tx">    ${mutedText(<span class="t-s">&quot;If you didn&#x27;t expect this email, you can safely ignore it.&quot;</span>)}`,</span></div>
+<div class="cl" data-k="ir:23"><span class="no">23</span><span class="tx">    { preheader: <span class="t-s">`${data.companyName} invited you to join as ${data.role}`</span> },</span></div>
+<div class="cl" data-k="ir:24"><span class="no">24</span><span class="tx">  );</span></div>
+<div class="cl" data-k="ir:25"><span class="no">25</span><span class="tx"> </span></div>
+<div class="cl" data-k="ir:26"><span class="no">26</span><span class="tx">  <span class="t-k">const</span> text = <span class="t-s">`Hi ${data.recipientName},\n\nYou&#x27;ve been invited to join ${data.companyName} as a ${data.role} on GuestGuard. If you don&#x27;t already have a GuestGuard account, you can create one using this email address and your invitation will be waiting for you in the portal.\n\nView invitation: ${data.acceptUrl}\n\nIf you didn&#x27;t expect this email, you can safely ignore it.`</span>;</span></div>
+<div class="cl" data-k="ir:27"><span class="no">27</span><span class="tx"> </span></div>
+<div class="cl" data-k="ir:28"><span class="no">28</span><span class="tx">  <span class="t-k">return</span> { subject, html, text };</span></div>
+<div class="cl" data-k="ir:29"><span class="no">29</span><span class="tx">}</span></div>
+<div class="file">lib/email/data-helpers.ts</div>
+<div class="cl" data-k="dh:244"><span class="no">244</span><span class="tx">/**</span></div>
+<div class="cl" data-k="dh:245"><span class="no">245</span><span class="tx"> * Format an ISO date string into a human-readable form for emails.</span></div>
+<div class="cl" data-k="dh:246"><span class="no">246</span><span class="tx"> * Example: &quot;Saturday, January 15, 2025 at 2:00 PM&quot;</span></div>
+<div class="cl" data-k="dh:247"><span class="no">247</span><span class="tx"> */</span></div>
+<div class="cl" data-k="dh:248"><span class="no">248</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> formatDateForEmail(isoDate: string): string {</span></div>
+<div class="cl" data-k="dh:249"><span class="no">249</span><span class="tx">  <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="dh:250"><span class="no">250</span><span class="tx">    <span class="t-k">const</span> d = <span class="t-k">new</span> Date(isoDate);</span></div>
+<div class="cl" data-k="dh:251"><span class="no">251</span><span class="tx">    <span class="t-k">return</span> d.toLocaleDateString(<span class="t-s">&quot;en-US&quot;</span>, {</span></div>
+<div class="cl" data-k="dh:252"><span class="no">252</span><span class="tx">      weekday: <span class="t-s">&quot;long&quot;</span>,</span></div>
+<div class="cl" data-k="dh:253"><span class="no">253</span><span class="tx">      year: <span class="t-s">&quot;numeric&quot;</span>,</span></div>
+<div class="cl" data-k="dh:254"><span class="no">254</span><span class="tx">      month: <span class="t-s">&quot;long&quot;</span>,</span></div>
+<div class="cl" data-k="dh:255"><span class="no">255</span><span class="tx">      day: <span class="t-s">&quot;numeric&quot;</span>,</span></div>
+<div class="cl" data-k="dh:256"><span class="no">256</span><span class="tx">      hour: <span class="t-s">&quot;numeric&quot;</span>,</span></div>
+<div class="cl" data-k="dh:257"><span class="no">257</span><span class="tx">      minute: <span class="t-s">&quot;2-digit&quot;</span>,</span></div>
+<div class="cl" data-k="dh:258"><span class="no">258</span><span class="tx">      timeZoneName: <span class="t-s">&quot;short&quot;</span>,</span></div>
+<div class="cl" data-k="dh:259"><span class="no">259</span><span class="tx">    });</span></div>
+<div class="cl" data-k="dh:260"><span class="no">260</span><span class="tx">  } <span class="t-k">catch</span> {</span></div>
+<div class="cl" data-k="dh:261"><span class="no">261</span><span class="tx">    <span class="t-k">return</span> isoDate;</span></div>
+<div class="cl" data-k="dh:262"><span class="no">262</span><span class="tx">  }</span></div>
+<div class="cl" data-k="dh:263"><span class="no">263</span><span class="tx">}</span></div>
+<div class="file">lib/email/queue-email.ts</div>
+<div class="cl" data-k="qe:52"><span class="no">52</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> queueEmail&lt;T <span class="t-k">extends</span> EmailType&gt;(</span></div>
+<div class="cl" data-k="qe:53"><span class="no">53</span><span class="tx">  <span class="t-k">type</span>: T,</span></div>
+<div class="cl" data-k="qe:54"><span class="no">54</span><span class="tx">  data: DataForType&lt;T&gt;,</span></div>
+<div class="cl" data-k="qe:55"><span class="no">55</span><span class="tx">  profileId: string,</span></div>
+<div class="cl" data-k="qe:56"><span class="no">56</span><span class="tx">  options: QueueEmailOptions = {},</span></div>
+<div class="cl" data-k="qe:57"><span class="no">57</span><span class="tx">): Promise&lt;number&gt; {</span></div>
+<div class="cl" data-k="qe:58"><span class="no">58</span><span class="tx">  <span class="t-c">// Render the template</span></span></div>
+<div class="cl" data-k="qe:59"><span class="no">59</span><span class="tx">  <span class="t-k">const</span> rendered = renderEmailTemplate({</span></div>
+<div class="cl" data-k="qe:60"><span class="no">60</span><span class="tx">    <span class="t-k">type</span>,</span></div>
+<div class="cl" data-k="qe:61"><span class="no">61</span><span class="tx">    data,</span></div>
+<div class="cl" data-k="qe:62"><span class="no">62</span><span class="tx">  } <span class="t-k">as</span> EmailTemplateData);</span></div>
+<div class="cl" data-k="qe:63"><span class="no">63</span><span class="tx"> </span></div>
+<div class="cl" data-k="qe:64"><span class="no">64</span><span class="tx">  <span class="t-c">// Insert into scheduled_emails (status defaults to &#x27;pending&#x27; in DB)</span></span></div>
+<div class="cl" data-k="qe:65"><span class="no">65</span><span class="tx">  <span class="t-k">const</span> { data: inserted, error } = <span class="t-k">await</span> supabaseAdmin</span></div>
+<div class="cl" data-k="qe:66"><span class="no">66</span><span class="tx">    <span class="t-m">.from</span>(<span class="t-s">&quot;scheduled_emails&quot;</span>)</span></div>
+<div class="cl" data-k="qe:67"><span class="no">67</span><span class="tx">    <span class="t-m">.insert</span>({</span></div>
+<div class="cl" data-k="qe:68"><span class="no">68</span><span class="tx">      profile_id: profileId,</span></div>
+<div class="cl" data-k="qe:69"><span class="no">69</span><span class="tx">      subject: rendered.subject,</span></div>
+<div class="cl" data-k="qe:70"><span class="no">70</span><span class="tx">      body: rendered.text,</span></div>
+<div class="cl" data-k="qe:71"><span class="no">71</span><span class="tx">      html_body: rendered.html,</span></div>
+<div class="cl" data-k="qe:72"><span class="no">72</span><span class="tx">      email_type: <span class="t-k">type</span>,</span></div>
+<div class="cl" data-k="qe:73"><span class="no">73</span><span class="tx">      send_at: options.sendAt?.toISOString() ?? <span class="t-k">null</span>,</span></div>
+<div class="cl" data-k="qe:74"><span class="no">74</span><span class="tx">    })</span></div>
+<div class="cl" data-k="qe:75"><span class="no">75</span><span class="tx">    <span class="t-m">.select</span>(<span class="t-s">&quot;id&quot;</span>)</span></div>
+<div class="cl" data-k="qe:76"><span class="no">76</span><span class="tx">    <span class="t-m">.single</span>();</span></div>
+<div class="cl" data-k="qe:77"><span class="no">77</span><span class="tx"> </span></div>
+<div class="cl" data-k="qe:78"><span class="no">78</span><span class="tx">  <span class="t-k">if</span> (error) {</span></div>
+<div class="cl" data-k="qe:79"><span class="no">79</span><span class="tx">    console.error(<span class="t-s">&quot;[queueEmail] Failed to queue email:&quot;</span>, error.message);</span></div>
+<div class="cl" data-k="qe:80"><span class="no">80</span><span class="tx">    <span class="t-k">throw</span> <span class="t-k">new</span> Error(<span class="t-s">`Failed to queue email: ${error.message}`</span>);</span></div>
+<div class="cl" data-k="qe:81"><span class="no">81</span><span class="tx">  }</span></div>
+<div class="cl" data-k="qe:82"><span class="no">82</span><span class="tx"> </span></div>
+<div class="cl" data-k="qe:83"><span class="no">83</span><span class="tx">  console.log(</span></div>
+<div class="cl" data-k="qe:84"><span class="no">84</span><span class="tx">    <span class="t-s">`[queueEmail] Queued &quot;${type}&quot; email for profile ${profileId} (id: ${inserted.id})`</span>,</span></div>
+<div class="cl" data-k="qe:85"><span class="no">85</span><span class="tx">  );</span></div>
+<div class="cl" data-k="qe:86"><span class="no">86</span><span class="tx">  <span class="t-k">return</span> inserted.id;</span></div>
+<div class="cl" data-k="qe:87"><span class="no">87</span><span class="tx">}</span></div>
+<div class="file">lib/email/ses-client.ts</div>
+<div class="cl" data-k="sc:1"><span class="no">1</span><span class="tx">/**</span></div>
+<div class="cl" data-k="sc:2"><span class="no">2</span><span class="tx"> * Amazon SES Client - Singleton</span></div>
+<div class="cl" data-k="sc:3"><span class="no">3</span><span class="tx"> *</span></div>
+<div class="cl" data-k="sc:4"><span class="no">4</span><span class="tx"> * Provides a cached SES client instance for serverless environments.</span></div>
+<div class="cl" data-k="sc:5"><span class="no">5</span><span class="tx"> * Configure via environment variables:</span></div>
+<div class="cl" data-k="sc:6"><span class="no">6</span><span class="tx"> *   - AWS_SES_REGION (default: us-east-1)</span></div>
+<div class="cl" data-k="sc:7"><span class="no">7</span><span class="tx"> *   - AWS_SES_ACCESS_KEY_ID</span></div>
+<div class="cl" data-k="sc:8"><span class="no">8</span><span class="tx"> *   - AWS_SES_SECRET_ACCESS_KEY</span></div>
+<div class="cl" data-k="sc:9"><span class="no">9</span><span class="tx"> */</span></div>
+<div class="cl" data-k="sc:10"><span class="no">10</span><span class="tx"> </span></div>
+<div class="cl" data-k="sc:11"><span class="no">11</span><span class="tx"><span class="t-k">import</span> { SESClient } <span class="t-k">from</span> <span class="t-s">&quot;@aws-sdk/client-ses&quot;</span>;</span></div>
+<div class="cl" data-k="sc:12"><span class="no">12</span><span class="tx"> </span></div>
+<div class="cl" data-k="sc:13"><span class="no">13</span><span class="tx"><span class="t-k">let</span> cachedClient: SESClient | <span class="t-k">null</span> = <span class="t-k">null</span>;</span></div>
+<div class="cl" data-k="sc:14"><span class="no">14</span><span class="tx"> </span></div>
+<div class="cl" data-k="sc:15"><span class="no">15</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> getSesClient(): SESClient {</span></div>
+<div class="cl" data-k="sc:16"><span class="no">16</span><span class="tx">  <span class="t-k">if</span> (cachedClient) <span class="t-k">return</span> cachedClient;</span></div>
+<div class="cl" data-k="sc:17"><span class="no">17</span><span class="tx"> </span></div>
+<div class="cl" data-k="sc:18"><span class="no">18</span><span class="tx">  <span class="t-k">const</span> region = process.env.AWS_SES_REGION || <span class="t-s">&quot;us-east-1&quot;</span>;</span></div>
+<div class="cl" data-k="sc:19"><span class="no">19</span><span class="tx">  <span class="t-k">const</span> accessKeyId = process.env.AWS_SES_ACCESS_KEY_ID;</span></div>
+<div class="cl" data-k="sc:20"><span class="no">20</span><span class="tx">  <span class="t-k">const</span> secretAccessKey = process.env.AWS_SES_SECRET_ACCESS_KEY;</span></div>
+<div class="cl" data-k="sc:21"><span class="no">21</span><span class="tx"> </span></div>
+<div class="cl" data-k="sc:22"><span class="no">22</span><span class="tx">  <span class="t-k">if</span> (!accessKeyId || !secretAccessKey) {</span></div>
+<div class="cl" data-k="sc:23"><span class="no">23</span><span class="tx">    <span class="t-k">throw</span> <span class="t-k">new</span> Error(</span></div>
+<div class="cl" data-k="sc:24"><span class="no">24</span><span class="tx">      <span class="t-s">&quot;Missing AWS SES credentials. Set AWS_SES_ACCESS_KEY_ID and AWS_SES_SECRET_ACCESS_KEY.&quot;</span>,</span></div>
+<div class="cl" data-k="sc:25"><span class="no">25</span><span class="tx">    );</span></div>
+<div class="cl" data-k="sc:26"><span class="no">26</span><span class="tx">  }</span></div>
+<div class="cl" data-k="sc:27"><span class="no">27</span><span class="tx"> </span></div>
+<div class="cl" data-k="sc:28"><span class="no">28</span><span class="tx">  cachedClient = <span class="t-k">new</span> SESClient({</span></div>
+<div class="cl" data-k="sc:29"><span class="no">29</span><span class="tx">    region,</span></div>
+<div class="cl" data-k="sc:30"><span class="no">30</span><span class="tx">    credentials: {</span></div>
+<div class="cl" data-k="sc:31"><span class="no">31</span><span class="tx">      accessKeyId,</span></div>
+<div class="cl" data-k="sc:32"><span class="no">32</span><span class="tx">      secretAccessKey,</span></div>
+<div class="cl" data-k="sc:33"><span class="no">33</span><span class="tx">    },</span></div>
+<div class="cl" data-k="sc:34"><span class="no">34</span><span class="tx">  });</span></div>
+<div class="cl" data-k="sc:35"><span class="no">35</span><span class="tx"> </span></div>
+<div class="cl" data-k="sc:36"><span class="no">36</span><span class="tx">  <span class="t-k">return</span> cachedClient;</span></div>
+<div class="cl" data-k="sc:37"><span class="no">37</span><span class="tx">}</span></div>
+<div class="file">lib/email/send-email.ts</div>
+<div class="cl" data-k="se:1"><span class="no">1</span><span class="tx">/**</span></div>
+<div class="cl" data-k="se:2"><span class="no">2</span><span class="tx"> * Email - Send via Amazon SES</span></div>
+<div class="cl" data-k="se:3"><span class="no">3</span><span class="tx"> *</span></div>
+<div class="cl" data-k="se:4"><span class="no">4</span><span class="tx"> * Low-level SES sending. Used by the cronjob processor.</span></div>
+<div class="cl" data-k="se:5"><span class="no">5</span><span class="tx"> * For queuing transactional emails from API routes, use queueEmail() instead.</span></div>
+<div class="cl" data-k="se:6"><span class="no">6</span><span class="tx"> */</span></div>
+<div class="cl" data-k="se:7"><span class="no">7</span><span class="tx"> </span></div>
+<div class="cl" data-k="se:8"><span class="no">8</span><span class="tx"><span class="t-k">import</span> { SendEmailCommand } <span class="t-k">from</span> <span class="t-s">&quot;@aws-sdk/client-ses&quot;</span>;</span></div>
+<div class="cl" data-k="se:9"><span class="no">9</span><span class="tx"><span class="t-k">import</span> { getSesClient } <span class="t-k">from</span> <span class="t-s">&quot;./ses-client&quot;</span>;</span></div>
+<div class="cl" data-k="se:10"><span class="no">10</span><span class="tx"> </span></div>
+<div class="cl" data-k="se:11"><span class="no">11</span><span class="tx"><span class="t-k">const</span> FROM_ADDRESS = process.env.SES_FROM_ADDRESS || <span class="t-s">&quot;noreply@guestguard.com&quot;</span>;</span></div>
+<div class="cl" data-k="se:12"><span class="no">12</span><span class="tx"> </span></div>
+<div class="cl" data-k="se:13"><span class="no">13</span><span class="tx"><span class="t-k">export</span> <span class="t-k">interface</span> SendEmailParams {</span></div>
+<div class="cl" data-k="se:14"><span class="no">14</span><span class="tx">  to: string;</span></div>
+<div class="cl" data-k="se:15"><span class="no">15</span><span class="tx">  subject: string;</span></div>
+<div class="cl" data-k="se:16"><span class="no">16</span><span class="tx">  html: string;</span></div>
+<div class="cl" data-k="se:17"><span class="no">17</span><span class="tx">  text: string;</span></div>
+<div class="cl" data-k="se:18"><span class="no">18</span><span class="tx">  replyTo?: string;</span></div>
+<div class="cl" data-k="se:19"><span class="no">19</span><span class="tx">}</span></div>
+<div class="cl" data-k="se:20"><span class="no">20</span><span class="tx"> </span></div>
+<div class="cl" data-k="se:21"><span class="no">21</span><span class="tx">/**</span></div>
+<div class="cl" data-k="se:22"><span class="no">22</span><span class="tx"> * Send a single email via Amazon SES.</span></div>
+<div class="cl" data-k="se:23"><span class="no">23</span><span class="tx"> * Throws on failure — callers should handle errors.</span></div>
+<div class="cl" data-k="se:24"><span class="no">24</span><span class="tx"> */</span></div>
+<div class="cl" data-k="se:25"><span class="no">25</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> sendEmailViaSes(</span></div>
+<div class="cl" data-k="se:26"><span class="no">26</span><span class="tx">  params: SendEmailParams,</span></div>
+<div class="cl" data-k="se:27"><span class="no">27</span><span class="tx">): Promise&lt;string | <span class="t-k">undefined</span>&gt; {</span></div>
+<div class="cl" data-k="se:28"><span class="no">28</span><span class="tx">  <span class="t-k">const</span> ses = getSesClient();</span></div>
+<div class="cl" data-k="se:29"><span class="no">29</span><span class="tx"> </span></div>
+<div class="cl" data-k="se:30"><span class="no">30</span><span class="tx">  <span class="t-k">const</span> command = <span class="t-k">new</span> SendEmailCommand({</span></div>
+<div class="cl" data-k="se:31"><span class="no">31</span><span class="tx">    Source: FROM_ADDRESS,</span></div>
+<div class="cl" data-k="se:32"><span class="no">32</span><span class="tx">    Destination: {</span></div>
+<div class="cl" data-k="se:33"><span class="no">33</span><span class="tx">      ToAddresses: [params.to],</span></div>
+<div class="cl" data-k="se:34"><span class="no">34</span><span class="tx">    },</span></div>
+<div class="cl" data-k="se:35"><span class="no">35</span><span class="tx">    Message: {</span></div>
+<div class="cl" data-k="se:36"><span class="no">36</span><span class="tx">      Subject: {</span></div>
+<div class="cl" data-k="se:37"><span class="no">37</span><span class="tx">        Data: params.subject,</span></div>
+<div class="cl" data-k="se:38"><span class="no">38</span><span class="tx">        Charset: <span class="t-s">&quot;UTF-8&quot;</span>,</span></div>
+<div class="cl" data-k="se:39"><span class="no">39</span><span class="tx">      },</span></div>
+<div class="cl" data-k="se:40"><span class="no">40</span><span class="tx">      Body: {</span></div>
+<div class="cl" data-k="se:41"><span class="no">41</span><span class="tx">        Html: {</span></div>
+<div class="cl" data-k="se:42"><span class="no">42</span><span class="tx">          Data: params.html,</span></div>
+<div class="cl" data-k="se:43"><span class="no">43</span><span class="tx">          Charset: <span class="t-s">&quot;UTF-8&quot;</span>,</span></div>
+<div class="cl" data-k="se:44"><span class="no">44</span><span class="tx">        },</span></div>
+<div class="cl" data-k="se:45"><span class="no">45</span><span class="tx">        Text: {</span></div>
+<div class="cl" data-k="se:46"><span class="no">46</span><span class="tx">          Data: params.text,</span></div>
+<div class="cl" data-k="se:47"><span class="no">47</span><span class="tx">          Charset: <span class="t-s">&quot;UTF-8&quot;</span>,</span></div>
+<div class="cl" data-k="se:48"><span class="no">48</span><span class="tx">        },</span></div>
+<div class="cl" data-k="se:49"><span class="no">49</span><span class="tx">      },</span></div>
+<div class="cl" data-k="se:50"><span class="no">50</span><span class="tx">    },</span></div>
+<div class="cl" data-k="se:51"><span class="no">51</span><span class="tx">    ...(params.replyTo ? { ReplyToAddresses: [params.replyTo] } : {}),</span></div>
+<div class="cl" data-k="se:52"><span class="no">52</span><span class="tx">  });</span></div>
+<div class="cl" data-k="se:53"><span class="no">53</span><span class="tx"> </span></div>
+<div class="cl" data-k="se:54"><span class="no">54</span><span class="tx">  <span class="t-k">const</span> result = <span class="t-k">await</span> ses.send(command);</span></div>
+<div class="cl" data-k="se:55"><span class="no">55</span><span class="tx">  <span class="t-k">return</span> result.MessageId;</span></div>
+<div class="cl" data-k="se:56"><span class="no">56</span><span class="tx">}</span></div>
+<div class="file">app/api/inspections/processCompletedInspection.ts</div>
+<div class="cl" data-k="pc:160"><span class="no">160</span><span class="tx">      <span class="t-k">const</span> property = <span class="t-k">await</span> getPropertyEmailData(inspectionData.propertyId);</span></div>
+<div class="cl" data-k="pc:161"><span class="no">161</span><span class="tx">      <span class="t-k">if</span> (property &amp;&amp; scoredInspection.score) {</span></div>
+<div class="cl" data-k="pc:162"><span class="no">162</span><span class="tx">        <span class="t-k">const</span> hostProfile = <span class="t-k">await</span> getProfileEmailData(property.hostId);</span></div>
+<div class="cl" data-k="pc:163"><span class="no">163</span><span class="tx">        <span class="t-k">if</span> (hostProfile) {</span></div>
+<div class="cl" data-k="pc:164"><span class="no">164</span><span class="tx">          <span class="t-k">const</span> overallScore = Math.round(</span></div>
+<div class="cl" data-k="pc:165"><span class="no">165</span><span class="tx">            scoredInspection.score.completionPercentage || <span class="t-n">0</span>,</span></div>
+<div class="cl" data-k="pc:166"><span class="no">166</span><span class="tx">          );</span></div>
+<div class="cl" data-k="pc:167"><span class="no">167</span><span class="tx">          <span class="t-k">const</span> reportUrl = <span class="t-s">`https://portal.guestguard.com/review-inspection/${supabaseId}`</span>;</span></div>
+<div class="cl" data-k="pc:168"><span class="no">168</span><span class="tx"> </span></div>
+<div class="cl" data-k="pc:169"><span class="no">169</span><span class="tx">          <span class="t-k">if</span> (scoredInspection.score.core) {</span></div>
+<div class="cl" data-k="pc:170"><span class="no">170</span><span class="tx">            <span class="t-c">// Property passed — send certified email</span></span></div>
+<div class="cl" data-k="pc:171"><span class="no">171</span><span class="tx">            <span class="t-k">await</span> queueEmail(</span></div>
+<div class="cl" data-k="pc:172"><span class="no">172</span><span class="tx">              <span class="t-s">&quot;inspection_certified&quot;</span>,</span></div>
+<div class="cl" data-k="pc:173"><span class="no">173</span><span class="tx">              {</span></div>
+<div class="cl" data-k="pc:174"><span class="no">174</span><span class="tx">                recipientName: hostProfile.firstName,</span></div>
+<div class="cl" data-k="pc:175"><span class="no">175</span><span class="tx">                propertyAddress: property.address,</span></div>
+<div class="cl" data-k="pc:176"><span class="no">176</span><span class="tx">                overallScore,</span></div>
+<div class="cl" data-k="pc:177"><span class="no">177</span><span class="tx">                earnedBadges: getEarnedBadgeTitles(scoredInspection.score),</span></div>
+<div class="cl" data-k="pc:178"><span class="no">178</span><span class="tx">                reportUrl,</span></div>
+<div class="cl" data-k="pc:179"><span class="no">179</span><span class="tx">              },</span></div>
+<div class="cl" data-k="pc:180"><span class="no">180</span><span class="tx">              property.hostId,</span></div>
+<div class="cl" data-k="pc:181"><span class="no">181</span><span class="tx">            );</span></div></div></div>
+    <div class="flowcol"><ol class="flow"><li class="step k-ui">
+  <button type="button" class="box" data-hl="ti:86-157">
+    <span class="tag">Types</span>
+    <span class="q">Thirteen email types, each with its own data shape</span>
+    <code class="sb">EmailType = &quot;welcome&quot; | &quot;inspection_certified&quot; | … ;  EMAIL_TEMPLATES[type] = render function</code>
+    <p class="note">TypeScript ties each type to its data interface, so a route can't queue a template with the wrong fields.</p>
+  </button>
+  
+</li><li class="step k-ui">
+  <button type="button" class="box" data-hl="ti:159-171,ir:1-29">
+    <span class="tag">Render</span>
+    <span class="q">A template is a function returning subject, HTML and plain text</span>
+    <code class="sb">renderInvitationReceived(data) → { subject, html: baseLayout(…), text }</code>
+    <p class="note">Values are dropped into the HTML with template literals.</p>
+  </button>
+  
+</li><li class="step k-ui">
+  <button type="button" class="box" data-hl="bl:10-33,bl:60-62,bl:80-99,bl:111-124">
+    <span class="tag">Layout</span>
+    <span class="q">The shared wrapper: inline styles, preheader, header, body, support footer</span>
+    
+    
+  </button>
+  
+</li><li class="step k-ui">
+  <button type="button" class="box" data-hl="dh:244-263">
+    <span class="tag">Dates</span>
+    <span class="q">Dates are formatted on the server, with the server's time zone</span>
+    <code class="sb">toLocaleDateString(&quot;en-US&quot;, { weekday, month, day, hour, minute, timeZoneName: &quot;short&quot; })</code>
+    
+  </button>
+  
+</li><li class="step k-write">
+  <button type="button" class="box" data-hl="qe:52-87">
+    <span class="tag">Supabase write</span>
+    <span class="q">Rendered now, stored for the cron to send</span>
+    <code class="sb">scheduled_emails.insert({ profile_id, subject, body: text, html_body: html, email_type, send_at })</code>
+    
+  </button>
+  
+</li><li class="step k-side">
+  <button type="button" class="box" data-hl="sc:1-37">
+    <span class="tag">SES</span>
+    <span class="q">One SES client per server instance, from three environment variables</span>
+    <code class="sb">new SESClient({ region: AWS_SES_REGION ?? &quot;us-east-1&quot;, credentials })</code>
+    <p class="note">Missing keys throw on first send, which the processor counts as a failed attempt.</p>
+  </button>
+  
+</li><li class="step k-side">
+  <button type="button" class="box" data-hl="se:1-56">
+    <span class="tag">SES</span>
+    <span class="q">Send one message: HTML and text bodies, from SES_FROM_ADDRESS</span>
+    <code class="sb">SendEmailCommand({ Source, Destination: { ToAddresses: [to] }, Message: { Subject, Body: { Html, Text } } })</code>
+    <p class="note">Returns the SES message ID, which the processor saves on the row.</p>
+  </button>
+  
+</li></ol></div>
+  </div>
+  <div class="incode"><b>In the code</b>The certified and not-certified emails link to <code>https://portal.guestguard.com/review-inspection/{id}</code>. There's no <code>app/review-inspection/[id]</code> route and no rewrite in <code>next.config.ts</code>. The review page reads <code>?inspectionId=</code>. Reading the code, the main button in both results emails leads to a 404. The test route's sample data uses the same shape.</div><div class="incode"><b>In the code</b><code>formatDateForEmail</code> sets no <code>timeZone</code>, so it uses the server's. On a UTC host, a 10:00 Eastern inspection is written as “2:00 PM UTC” in the assignment, acceptance and reminder emails.</div><div class="incode"><b>In the code</b>Nothing is HTML-escaped. Names, company names and addresses come from users, so a company named with markup puts that markup in the invitation email. Email clients strip scripts, but links and formatting would render.</div><div class="incode"><b>In the code</b><code>inspection_scheduled</code> is fully written and registered but never queued. <code>inspector_accepted</code> covers the same moment.</div><div class="incode"><b>In the code</b>There's no unsubscribe link on any of these. The footer has only the support address. The settings page saves <code>task_reminder_emails</code>, <code>message_reminder_emails</code> and <code>promotional_emails</code> on the profile, but nothing in the queue, the processor or any template reads them. The unsubscribe page is for a different list (<a href="unsubscribe.html">The unsubscribe page and the referral bonus email</a>).</div><div class="xnote"><h4>The 13 templates (plus the shared layout), who triggers them, and where the button goes</h4>
+<table class="mtable"><thead><tr><th>Type</th><th>Subject</th><th>To</th><th>Queued by</th><th>Button</th></tr></thead><tbody>
+<tr><td><code>welcome</code></td><td>Welcome to GuestGuard!</td><td>new user</td><td><code>/api/profiles/finalize-profile</code> (<a href="../flows/finalize.html">User confirms their name during onboarding</a>)</td><td>Go to Dashboard → /login</td></tr>
+<tr><td><code>inspection_booking_confirmed</code></td><td>Booking Confirmed — {address}</td><td>host</td><td>Stripe webhook (<a href="../flows/webhook.html">Stripe confirms the payment</a>)</td><td>Start Host Training → /host-portal</td></tr>
+<tr><td><code>job_assigned_company</code></td><td>New {jobType} — {address}</td><td>company leadership (bulk)</td><td>Stripe webhook</td><td>View Job → /inspector-portal</td></tr>
+<tr><td><code>job_assigned_inspector</code></td><td>…assigned / “You Picked Up…”</td><td>inspector</td><td><code>/api/jobs/assign</code> (<a href="../flows/assign.html">Manager assigns a job to an inspector</a>)</td><td>View &amp; Accept → /inspector-portal</td></tr>
+<tr><td><code>job_reassigned_inspector</code></td><td>…reassigned / picked up</td><td>new inspector</td><td><code>/api/jobs/assign</code> (reassignment)</td><td>View Job Details → /inspector-portal/my-inspections</td></tr>
+<tr><td><code>inspector_accepted</code></td><td>Inspector Confirmed — {address}</td><td>host</td><td><code>/api/jobs/accept</code> (<a href="../flows/accept.html">Inspector accepts a job</a>)</td><td>Start Host Training → /host-portal</td></tr>
+<tr><td><code>inspection_reminder_host</code></td><td>Reminder: Inspection Tomorrow — {address}</td><td>host</td><td><code>/api/email/send-reminders</code> (see <a href="reminders.html">Daily reminders and the test route</a>)</td><td>Start Host Training → /host-portal</td></tr>
+<tr><td><code>inspection_reminder_inspector</code></td><td>Reminder: Inspection Tomorrow — {address}</td><td>inspector</td><td>same</td><td>View Job Details → /inspector-portal</td></tr>
+<tr><td><code>inspection_certified</code></td><td>Certified! — {address}</td><td>host</td><td><code>processCompletedInspection</code> (<a href="../flows/inspdone.html">Inspector submits an inspection</a>)</td><td>View Full Report → <b>/review-inspection/{id}</b></td></tr>
+<tr><td><code>inspection_not_certified</code></td><td>Action Required — {address}</td><td>host</td><td>same</td><td>View Remediations → <b>/review-inspection/{id}</b></td></tr>
+<tr><td><code>invitation_received</code></td><td>You've Been Invited to Join {company}</td><td>an email address</td><td><code>/api/companies/[id]/invitations</code> (+ <code>/bulk</code>), via <code>queueEmailToAddress</code></td><td>View Invitation → /settings</td></tr>
+<tr><td><code>referral_bonus_paid</code></td><td>Referral Bonus Released - {amount}</td><td>referring inspector</td><td><code>queueReferralBonusPaidEmail</code> from the payout code (see <a href="unsubscribe.html">The unsubscribe page and the referral bonus email</a>)</td><td>none</td></tr>
+<tr><td><code>inspection_scheduled</code></td><td>Inspection Scheduled — {address}</td><td>host</td><td><b>nothing</b>: only the test route sends it</td><td>View Details → /host-portal</td></tr>
+</tbody></table>
+<p><code>base-layout.ts</code> is the 14th file: the teal header, the white card, the footer, and the <code>ctaButton</code>, <code>heading</code>, <code>mutedText</code>, <code>detailRow</code>, <code>detailsTable</code> helpers. Every URL in the templates is hard-coded to <code>https://portal.guestguard.com</code>, so emails from a preview or dev deployment link to production. <code>EMAIL_TEMPLATES.md</code> in the same folder documents them in prose.</p></div>
+</section>
+
+<p class="foot">Built from the guestguard-platform-next snapshot dated Sep 24, 2026, the same one as the rest of the guide, and updated Dec 14, 2026 to the master branch as of commit 6795955 (Dec 11, 2026). Line numbers match those files. Notes marked <b>In the code</b> were worked out by reading the source. None of it was run against a live database.</p>
+</div>
+
+<div class="gg-rel"><h2 class="gg-rel-h">Related pages</h2><div class="gg-chips"><a class="gg-chip" href="../flows/emails.html">The queue and the sender</a><a class="gg-chip" href="reminders.html">Reminders and the test route</a><a class="gg-chip" href="unsubscribe.html">Unsubscribe and the referral email</a><a class="gg-chip" href="../concepts/shared.html#env">The settings these pieces need</a></div></div>
+<div class="gg-rel"><h2 class="gg-rel-h">Everything in the same area</h2><div class="gg-chips"><a class="gg-chip gg-chip-area" href="../index.html#area-messaging-and-email">Messaging and email</a></div></div>
+<nav class="gg-pager" aria-label="Previous and next"><a class="gg-prev" href="../platform/legal-pages.html"><small>Previous</small>The agreements banner and the terms, privacy and confidentiality pages</a><a class="gg-next" href="../platform/reminders.html"><small>Next</small>Daily reminders and the test route</a></nav>
+</main>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/flows.js"></script>
+</body>
+</html>

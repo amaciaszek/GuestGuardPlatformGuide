@@ -1,0 +1,710 @@
+!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Types and constants · GuestGuard Data and foundations</title>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/flows.css"><link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="gg-p-flows">
+<div class="gg-shell">
+
+<aside class="gg-side" id="gg-side">
+<div class="gg-brand"><a href="../index.html"><span class="gg-brand-name">GuestGuard</span><span class="gg-brand-sub">Platform guide</span></a><button class="gg-menu-btn" type="button" id="gg-menu-btn" aria-expanded="false" aria-controls="gg-tree">Menu</button></div>
+<div class="gg-search gg-search-side"><label class="gg-sr" for="gg-q-side">Search the guide</label><input type="search" id="gg-q-side" data-gg-search="gg-res-side" placeholder="Search  ( / )" autocomplete="off"><div class="gg-results gg-results-pop" id="gg-res-side" hidden></div></div>
+<nav class="gg-tree" id="gg-tree" aria-label="Guide">
+<a class="gg-home" href="../index.html">Start here</a>
+<details class="gg-sec"><summary><span>Concepts</span><span class="gg-cnt">18 topics</span></summary>
+<a class="gg-ov" href="../concepts/index.html">Overview</a>
+<a class="gg-gl" href="../concepts/tanstack.html">TanStack</a>
+<ol>
+<li><a class="" href="../concepts/tanstack.html#where"><span>Where TanStack sits</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#sim"><span>Try the cache</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#pattern"><span>The use… hook pattern</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#card"><span>Host property card: &quot;Next inspection&quot;</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#types"><span>Job types and joins</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/access.html">Access</a>
+<ol>
+<li><a class="" href="../concepts/access.html#keys"><span>Keys and row-level security</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/stripe.html">Stripe</a>
+<ol>
+<li><a class="" href="../concepts/stripe.html#modes"><span>Test mode and live mode</span></a></li>
+<li><a class="" href="../concepts/stripe.html#prices"><span>Products, prices and discounts</span></a></li>
+<li><a class="" href="../concepts/stripe.html#money"><span>How money moves (Stripe Connect)</span></a></li>
+<li><a class="" href="../concepts/stripe.html#webhook"><span>The payment webhook, step by step</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/host-tasks.html">Host tasks</a>
+<ol>
+<li><a class="" href="../concepts/host-tasks.html#tasks"><span>A host task&#x27;s life</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-tanstack.html">Around TanStack</a>
+<ol>
+<li><a class="" href="../concepts/around-tanstack.html#auth"><span>Where user.id and the login token come from</span></a></li>
+<li><a class="" href="../concepts/around-tanstack.html#refresh"><span>What refreshes what</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-stripe.html">Around Stripe</a>
+<ol>
+<li><a class="" href="../concepts/around-stripe.html#connect"><span>How a company sets up payouts</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#holds"><span>Payout holds and issue reports</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#practice"><span>Jobs that skip payment</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/shared.html">Shared by both</a>
+<ol>
+<li><a class="" href="../concepts/shared.html#callers"><span>How outside callers prove who they are</span></a></li>
+<li><a class="" href="../concepts/shared.html#env"><span>The settings these pieces need</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Supabase flows</span><span class="gg-cnt">27 pages</span></summary>
+<a class="gg-ov" href="../flows/index.html">Overview</a>
+<a class="gg-gl" href="../flows/index.html#g-jobs">Jobs</a>
+<ol>
+<li><a class="" href="../flows/schedule.html"><span>Host schedules an inspection</span></a></li>
+<li><a class="" href="../flows/company.html"><span>How a job gets a company</span></a></li>
+<li><a class="" href="../flows/assign.html"><span>Manager assigns a job to an inspector</span></a></li>
+<li><a class="" href="../flows/accept.html"><span>Inspector accepts a job</span></a></li>
+<li><a class="" href="../flows/read.html"><span>Reading an inspector&#x27;s jobs</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-pay">Payments</a>
+<ol>
+<li><a class="" href="../flows/checkout.html"><span>Host pays for an inspection</span></a></li>
+<li><a class="" href="../flows/webhook.html"><span>Stripe confirms the payment</span></a></li>
+<li><a class="" href="../flows/payout.html"><span>Company gets paid out</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-promo">Promo codes</a>
+<ol>
+<li><a class="" href="../flows/promovalidate.html"><span>Host checks a promo code</span></a></li>
+<li><a class="" href="../flows/promocreate.html"><span>Admin creates a promo code</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-profiles">Profiles and sign-up</a>
+<ol>
+<li><a class="" href="../flows/signup.html"><span>New user signs up and gets a profile</span></a></li><li><a class="" href="../flows/signin.html"><span>Logging in, email confirmation and password reset</span></a></li>
+<li><a class="" href="../flows/finalize.html"><span>User confirms their name during onboarding</span></a></li>
+<li><a class="" href="../flows/profile.html"><span>Loading a user&#x27;s profile</span></a></li>
+<li><a class="" href="../flows/favorite.html"><span>Guest favorites a property</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-props">Properties</a>
+<ol>
+<li><a class="" href="../flows/addprop.html"><span>Host adds a property</span></a></li>
+<li><a class="" href="../flows/editprop.html"><span>Host edits a property</span></a></li>
+<li><a class="" href="../flows/visibility.html"><span>Host shows or hides a property</span></a></li>
+<li><a class="" href="../flows/search.html"><span>Guest portal property search</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-companies">Companies</a>
+<ol>
+<li><a class="" href="../flows/createco.html"><span>Inspector creates a company</span></a></li>
+<li><a class="" href="../flows/joinco.html"><span>Inspector asks to join a company</span></a></li>
+<li><a class="" href="../flows/approveco.html"><span>Manager approves a join request</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-insp">Inspections and remediations</a>
+<ol>
+<li><a class="" href="../flows/inspdone.html"><span>Inspector submits an inspection</span></a></li>
+<li><a class="" href="../flows/remsubmit.html"><span>Host submits a remediation</span></a></li>
+<li><a class="" href="../flows/remapprove.html"><span>Admin approves a remediation</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-msg">Messaging</a>
+<ol>
+<li><a class="" href="../flows/messages.html"><span>Starting a thread and sending messages</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-email">Emails</a>
+<ol>
+<li><a class="" href="../flows/emails.html"><span>How emails get sent</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Inspections</span><span class="gg-cnt">12 pages</span></summary>
+<a class="gg-ov" href="../inspect/index.html">Overview</a>
+<a class="gg-gl" href="../inspect/index.html#g-run">Running an inspection</a>
+<ol>
+<li><a class="" href="../inspect/init.html"><span>Inspector starts a new inspection</span></a></li>
+<li><a class="" href="../inspect/autosave.html"><span>The inspection form and autosave</span></a></li>
+<li><a class="" href="../inspect/conditional.html"><span>Conditional questions</span></a></li>
+<li><a class="" href="../inspect/scoring.html"><span>Scoring, badges and certification</span></a></li>
+<li><a class="" href="../inspect/rubric.html"><span>Rubric versions</span></a></li>
+<li><a class="" href="../inspect/media.html"><span>Photo and video uploads</span></a></li>
+<li><a class="" href="../inspect/report-cache.html"><span>Report caches: badges and room-by-room</span></a></li>
+<li><a class="" href="../inspect/edit-requests.html"><span>Edit requests: correcting a submitted inspection</span></a></li>
+<li><a class="" href="../inspect/pages.html"><span>The other inspection pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../inspect/index.html#g-review">Review and remediation</a>
+<ol>
+<li><a class="" href="../inspect/review.html"><span>The review page and a single remediation</span></a></li>
+<li><a class="" href="../inspect/products.html"><span>Product recommendations on a remediation</span></a></li>
+<li><a class="" href="../inspect/disapprove.html"><span>Admin disapproves a remediation</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Portals and services</span><span class="gg-cnt">21 pages</span></summary>
+<a class="gg-ov" href="../platform/index.html">Overview</a>
+<a class="gg-gl" href="../platform/index.html#g-inspector">Inspector portal</a>
+<ol>
+<li><a class="" href="../platform/my-inspections.html"><span>My Inspections: the list, the dialog and the map</span></a></li>
+<li><a class="" href="../platform/management.html"><span>The Management page</span></a></li>
+<li><a class="" href="../platform/job-stages.html"><span>Job Stages and Company Roles</span></a></li>
+<li><a class="" href="../platform/admin-pages.html"><span>Admin screens: Create Job, Outstanding Remediations, Promo Codes</span></a></li>
+<li><a class="" href="../platform/legacy.html"><span>What&#x27;s left in inspector-portal/legacy</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-host">Host portal and properties</a>
+<ol>
+<li><a class="" href="../platform/host-portal.html"><span>The host portal page: sorting, paging and the task count</span></a></li>
+<li><a class="" href="../platform/property-form.html"><span>Adding and editing a property: the form and Google address lookup</span></a></li>
+<li><a class="" href="../platform/property-photos.html"><span>Uploading property photos</span></a></li>
+<li><a class="" href="../platform/service-area.html"><span>The service-area check</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-guest">Guest portal</a>
+<ol>
+<li><a class="" href="../platform/guest-search.html"><span>The guest search screen: filters and sorting</span></a></li>
+<li><a class="" href="../platform/guest-map.html"><span>The guest map, clustering and mapBounds</span></a></li>
+<li><a class="" href="../platform/link-search.html"><span>Searching by a pasted Airbnb or VRBO link</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-legal">Legal agreements</a>
+<ol>
+<li><a class="" href="../platform/agreements.html"><span>Agreement versions and the consent rules</span></a></li>
+<li><a class="" href="../platform/signing.html"><span>Signing an agreement</span></a></li>
+<li><a class="" href="../platform/legal-pages.html"><span>The agreements banner and the terms, privacy and confidentiality pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-email">Email</a>
+<ol>
+<li><a class="" href="../platform/email-templates.html"><span>What each email says, and how it reaches SES</span></a></li>
+<li><a class="" href="../platform/reminders.html"><span>Daily reminders and the test route</span></a></li>
+<li><a class="" href="../platform/unsubscribe.html"><span>The unsubscribe page and the referral bonus email</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-verify">ID verification and training sign-in</a>
+<ol>
+<li><a class="" href="../platform/verification.html"><span>Persona ID verification, start to finish</span></a></li>
+<li><a class="" href="../platform/training-signin.html"><span>Signing in to the training sites</span></a></li>
+<li><a class="" href="../platform/training-progress.html"><span>Training progress and completion routes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec" open><summary><span>Data and foundations</span><span class="gg-cnt">18 pages</span></summary>
+<a class="gg-ov" href="../foundations/index.html">Overview</a>
+<a class="gg-gl" href="../foundations/index.html#g-stripe">Stripe extras</a>
+<ol>
+<li><a class="" href="../foundations/connect-status.html"><span>Stripe Connect status</span></a></li>
+<li><a class="" href="../foundations/old-checkouts.html"><span>The older checkouts: subscription, per-property, billing portal</span></a></li>
+<li><a class="" href="../foundations/pricing.html"><span>Where the inspection price comes from</span></a></li>
+<li><a class="" href="../foundations/referrals.html"><span>How referral bonuses work</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-admin">Admin API routes</a>
+<ol>
+<li><a class="" href="../foundations/admin-routes.html"><span>The admin API routes not shown elsewhere</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-db">Database (Supabase)</a>
+<ol>
+<li><a class="" href="../foundations/schema-map.html"><span>Schema map: the 29 tables and how they connect</span></a></li>
+<li><a class="" href="../foundations/views.html"><span>The three views and what they join</span></a></li>
+<li><a class="" href="../foundations/functions-triggers.html"><span>Database functions and triggers</span></a></li>
+<li><a class="" href="../foundations/rls.html"><span>Row-level security, table by table</span></a></li>
+<li><a class="" href="../foundations/buckets.html"><span>Storage buckets and who can read or write each</span></a></li>
+<li><a class="" href="../foundations/migrations.html"><span>Migrations: adding one, applying it, and what they leave out</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-mongo">MongoDB</a>
+<ol>
+<li><a class="" href="../foundations/mongo-connection.html"><span>The MongoDB connection</span></a></li>
+<li><a class="" href="../foundations/mongo-models.html"><span>The MongoDB data models</span></a></li>
+<li><a class="" href="../foundations/inspection-document.html"><span>What an inspection document looks like</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-shell">App shell and UI system</a>
+<ol>
+<li><a class="" href="../foundations/app-layout.html"><span>App-wide setup: providers, header, navigation, footer, 404</span></a></li>
+<li><a class="" href="../foundations/theming.html"><span>Look and feel: theming, CSS variables, shadcn/ui and the search dialog</span></a></li>
+<li><a class="" href="../foundations/shared-habits.html"><span>Shared habits: toasts, ConfirmDialog, tooltips, hooks and utils</span></a></li>
+<li><a class="on" href="../foundations/types-constants.html" aria-current="page"><span>Types and constants</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Async hooks</span><span class="gg-cnt">133</span></summary>
+<a class="gg-ov" href="../hooks/index.html">Overview: Every use… hook, searchable</a>
+<ol>
+<li><a class="" href="../hooks/companies.html"><span>Companies</span></a></li>
+<li><a class="" href="../hooks/inspections.html"><span>Inspections</span></a></li>
+<li><a class="" href="../hooks/jobs.html"><span>Jobs</span></a></li>
+<li><a class="" href="../hooks/messaging.html"><span>Messaging</span></a></li>
+<li><a class="" href="../hooks/products.html"><span>Products</span></a></li>
+<li><a class="" href="../hooks/profiles.html"><span>Profiles</span></a></li>
+<li><a class="" href="../hooks/properties.html"><span>Properties</span></a></li>
+<li><a class="" href="../hooks/remediations.html"><span>Remediations</span></a></li>
+<li><a class="" href="../hooks/tasks.html"><span>Host tasks</span></a></li>
+<li><a class="" href="../hooks/verification.html"><span>Verification</span></a></li>
+<li><a class="" href="../hooks/admin-promo-codes.html"><span>Promo codes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Cards</span><span class="gg-cnt">18 cards</span></summary>
+<a class="gg-ov" href="../cards/index.html">Overview</a>
+<span class="gg-gl">Guests and properties</span>
+<ol>
+<li><a class="" href="../cards/gcard.html"><span>Guest property card</span></a></li>
+<li><a class="" href="../cards/titlecard.html"><span>Property page title card</span></a></li>
+</ol>
+<span class="gg-gl">Inspector portal</span>
+<ol>
+<li><a class="" href="../cards/portal.html"><span>Inspector portal cards</span></a></li>
+<li><a class="" href="../cards/roadmap.html"><span>Qualification roadmap</span></a></li>
+<li><a class="" href="../cards/training.html"><span>Training card</span></a></li>
+</ol>
+<span class="gg-gl">Company page</span>
+<ol>
+<li><a class="" href="../cards/cotiers.html"><span>Info, contact and compliance</span></a></li>
+<li><a class="" href="../cards/licenses.html"><span>Licenses</span></a></li>
+<li><a class="" href="../cards/team.html"><span>Team members</span></a></li>
+<li><a class="" href="../cards/invites.html"><span>Invitation card</span></a></li>
+</ol>
+<span class="gg-gl">Inspections</span>
+<ol>
+<li><a class="" href="../cards/start.html"><span>Inspection start cards</span></a></li>
+<li><a class="" href="../cards/room.html"><span>Room inspection card</span></a></li>
+<li><a class="" href="../cards/status.html"><span>Inspection status card</span></a></li>
+</ol>
+<span class="gg-gl">Settings</span>
+<ol>
+<li><a class="" href="../cards/setname.html"><span>Name card</span></a></li>
+<li><a class="" href="../cards/photo.html"><span>Profile photo card</span></a></li>
+<li><a class="" href="../cards/verify.html"><span>Verification and companies</span></a></li>
+<li><a class="" href="../cards/legal.html"><span>Legal agreements card</span></a></li>
+</ol>
+<span class="gg-gl">Everything else</span>
+<ol>
+<li><a class="" href="../cards/product.html"><span>Store product card</span></a></li>
+<li><a class="" href="../cards/simple.html"><span>The rest of the cards</span></a></li>
+</ol>
+</details>
+</nav></aside>
+
+<main class="gg-main" id="main">
+
+<nav class="gg-crumbs" aria-label="Breadcrumb"><a href="../index.html">Guide</a><span class="gg-sep">/</span><a href="../foundations/index.html">Data and foundations</a><span class="gg-sep">/</span><a href="../foundations/index.html#g-shell">App shell and UI system</a><span class="gg-sep">/</span><span aria-current="page"><a href="types-constants.html">Types and constants</a></span></nav>
+
+<div class="wrap" id="top">
+
+<details class="gg-legend"><summary>Key: step types and status codes</summary><div class="legend">
+    <div>
+      <h3>Step types</h3>
+      <div class="chips">
+        <span class="tag k-gate">Check</span>
+        <span class="tag k-read">Supabase read</span>
+        <span class="tag k-write">Supabase write</span>
+        <span class="tag k-side">Outside service / side effect</span>
+        <span class="tag k-trig">Database trigger</span>
+        <span class="tag k-ask">Open question</span>
+        <span class="tag k-ui">Screen / TanStack / Result</span>
+      </div>
+    </div>
+    <div>
+      <h3>When a check fails, the route returns</h3>
+      <div class="codes">
+        <span>400</span><span>request is missing something or is in the wrong state</span>
+        <span>401</span><span>not logged in, bad secret or bad signature</span>
+        <span>403</span><span>logged in, but not allowed</span>
+        <span>404</span><span>the thing asked for doesn't exist</span>
+        <span>500</span><span>a database write failed, or a setting is missing</span>
+      </div>
+    </div>
+    <div>
+      <h3>Outside services</h3>
+      <p class="note" style="margin:0">This section talks to services outside Supabase: <b>Google Maps / Places</b> (maps, address lookup), <b>Persona</b> (ID checks), <b>Amazon SES</b> (email) and the two <b>training sites</b> on Cloudflare Workers. Their steps are tagged as side effects. Nothing here was run against them.</p>
+    </div>
+  </div></details>
+
+
+<section class="panel" id="types">
+  <header class="ph">
+    <span class="num">Types · lib/types/</span>
+    <h3>Hand-written row types, and where they&#x27;ve drifted</h3>
+    <p class="lede">The repo doesn't generate types from the database. Each table's shape is typed by hand next to the code that uses it. They mostly match, but in a few places the type describes what someone expected rather than what Postgres returns.</p>
+    <div class="files"><span>Files</span><ul><li><code>lib/types/inspections.ts</code></li><li><code>lib/types/properties.ts</code></li><li><code>lib/types/proposedDates.ts</code></li></ul></div>
+    
+    <a class="totop" href="index.html#index">↑ Index</a>
+  </header>
+  <div class="split">
+    <div class="codecol"><div class="code" tabindex="0" aria-label="Source code for Hand-written row types, and where they&#x27;ve drifted"><div class="file">lib/types/inspections.ts</div>
+<div class="cl" data-k="in:1"><span class="no">1</span><span class="tx">/**</span></div>
+<div class="cl" data-k="in:2"><span class="no">2</span><span class="tx"> * Inspections - TYPE DEFINITIONS</span></div>
+<div class="cl" data-k="in:3"><span class="no">3</span><span class="tx"> * Shared types for inspection operations across client and server</span></div>
+<div class="cl" data-k="in:4"><span class="no">4</span><span class="tx"> */</span></div>
+<div class="cl" data-k="in:5"><span class="no">5</span><span class="tx"> </span></div>
+<div class="cl" data-k="in:6"><span class="no">6</span><span class="tx"><span class="t-k">export</span> <span class="t-k">interface</span> SupabaseInspection {</span></div>
+<div class="cl" data-k="in:7"><span class="no">7</span><span class="tx">  id: string;</span></div>
+<div class="cl" data-k="in:8"><span class="no">8</span><span class="tx">  property_id: string;</span></div>
+<div class="cl" data-k="in:9"><span class="no">9</span><span class="tx">  inspector_id: string;</span></div>
+<div class="cl" data-k="in:10"><span class="no">10</span><span class="tx">  inspection_id_mongo: string;</span></div>
+<div class="cl" data-k="in:11"><span class="no">11</span><span class="tx">  safety_tier: string;</span></div>
+<div class="cl" data-k="in:12"><span class="no">12</span><span class="tx">  created_at: string;</span></div>
+<div class="cl" data-k="in:13"><span class="no">13</span><span class="tx">  updated_at?: string;</span></div>
+<div class="cl" data-k="in:14"><span class="no">14</span><span class="tx">  allstar_badge: boolean;</span></div>
+<div class="cl" data-k="in:15"><span class="no">15</span><span class="tx">  certified: boolean;</span></div>
+<div class="cl" data-k="in:16"><span class="no">16</span><span class="tx">  accessibility_badge: boolean;</span></div>
+<div class="cl" data-k="in:17"><span class="no">17</span><span class="tx">  solo_traveler_badge: boolean;</span></div>
+<div class="cl" data-k="in:18"><span class="no">18</span><span class="tx">  pet_friendly_badge: boolean;</span></div>
+<div class="cl" data-k="in:19"><span class="no">19</span><span class="tx">  amenities_badge: boolean;</span></div>
+<div class="cl" data-k="in:20"><span class="no">20</span><span class="tx">  completed: boolean;</span></div>
+<div class="cl" data-k="in:21"><span class="no">21</span><span class="tx">}</span></div>
+<div class="file">lib/types/properties.ts</div>
+<div class="cl" data-k="pr:10"><span class="no">10</span><span class="tx"><span class="t-k">export</span> <span class="t-k">interface</span> PropertySupabase {</span></div>
+<div class="cl" data-k="pr:11"><span class="no">11</span><span class="tx">  id: string;</span></div>
+<div class="cl" data-k="pr:12"><span class="no">12</span><span class="tx">  property_name?: string;</span></div>
+<div class="cl" data-k="pr:13"><span class="no">13</span><span class="tx">  address: string;</span></div>
+<div class="cl" data-k="pr:14"><span class="no">14</span><span class="tx">  property_type: string;</span></div>
+<div class="cl" data-k="pr:15"><span class="no">15</span><span class="tx">  property_age?: number;</span></div>
+<div class="cl" data-k="pr:16"><span class="no">16</span><span class="tx">  bedrooms: number;</span></div>
+<div class="cl" data-k="pr:17"><span class="no">17</span><span class="tx">  number_of_floors?: number;</span></div>
+<div class="cl" data-k="pr:18"><span class="no">18</span><span class="tx">  price: number;</span></div>
+<div class="cl" data-k="pr:19"><span class="no">19</span><span class="tx">  host_id: string;</span></div>
+<div class="cl" data-k="pr:20"><span class="no">20</span><span class="tx">  created_at?: string;</span></div>
+<div class="cl" data-k="pr:21"><span class="no">21</span><span class="tx">  max_guests: number;</span></div>
+<div class="cl" data-k="pr:22"><span class="no">22</span><span class="tx">  city: string;</span></div>
+<div class="cl" data-k="pr:23"><span class="no">23</span><span class="tx">  state: string;</span></div>
+<div class="cl" data-k="pr:24"><span class="no">24</span><span class="tx">  postal_code?: string;</span></div>
+<div class="cl" data-k="pr:25"><span class="no">25</span><span class="tx">  country?: string;</span></div>
+<div class="cl" data-k="pr:26"><span class="no">26</span><span class="tx">  lat: number;</span></div>
+<div class="cl" data-k="pr:27"><span class="no">27</span><span class="tx">  lng: number;</span></div>
+<div class="cl" data-k="pr:28"><span class="no">28</span><span class="tx">  full_address_info?: GoogleAddressValidationResult;</span></div>
+<div class="cl" data-k="pr:29"><span class="no">29</span><span class="tx">  square_footage?: number;</span></div>
+<div class="cl" data-k="pr:30"><span class="no">30</span><span class="tx">  num_rooms?: number;</span></div>
+<div class="cl" data-k="pr:31"><span class="no">31</span><span class="tx">  unit_number?: string;</span></div>
+<div class="cl" data-k="pr:32"><span class="no">32</span><span class="tx">  is_visible?: boolean;</span></div>
+<div class="cl" data-k="pr:33"><span class="no">33</span><span class="tx">  is_practice?: boolean;</span></div>
+<div class="cl" data-k="pr:34"><span class="no">34</span><span class="tx">}</span></div>
+<div class="cl" data-k="pr:35"><span class="no">35</span><span class="tx"> </span></div>
+<div class="cl" data-k="pr:36"><span class="no">36</span><span class="tx"><span class="t-k">export</span> <span class="t-k">interface</span> PropertyJoinedView <span class="t-k">extends</span> PropertySupabase {</span></div>
+<div class="cl" data-k="pr:37"><span class="no">37</span><span class="tx">  <span class="t-c">// Additional fields from joined views</span></span></div>
+<div class="cl" data-k="pr:38"><span class="no">38</span><span class="tx">  inspection_created_at?: string;</span></div>
+<div class="cl" data-k="pr:39"><span class="no">39</span><span class="tx">  inspector_id?: string;</span></div>
+<div class="cl" data-k="pr:40"><span class="no">40</span><span class="tx">  safety_tier?: <span class="t-s">&quot;uncertified&quot;</span> | <span class="t-s">&quot;bronze&quot;</span> | <span class="t-s">&quot;silver&quot;</span> | <span class="t-s">&quot;gold&quot;</span>; <span class="t-c">// deprecated - use certified field</span></span></div>
+<div class="cl" data-k="pr:41"><span class="no">41</span><span class="tx">  certified?: boolean;</span></div>
+<div class="cl" data-k="pr:42"><span class="no">42</span><span class="tx">  total_score?: number;</span></div>
+<div class="cl" data-k="pr:43"><span class="no">43</span><span class="tx">  inspection_id_mongo?: string;</span></div>
+<div class="cl" data-k="pr:44"><span class="no">44</span><span class="tx">  inspection_id_supabase?: string;</span></div>
+<div class="cl" data-k="pr:45"><span class="no">45</span><span class="tx"> </span></div>
+<div class="cl" data-k="pr:46"><span class="no">46</span><span class="tx">  allstar_badge?: boolean;</span></div>
+<div class="cl" data-k="pr:47"><span class="no">47</span><span class="tx">  accessibility_badge?: boolean;</span></div>
+<div class="cl" data-k="pr:48"><span class="no">48</span><span class="tx">  solo_traveler_badge?: boolean;</span></div>
+<div class="cl" data-k="pr:49"><span class="no">49</span><span class="tx">  pet_friendly_badge?: boolean;</span></div>
+<div class="cl" data-k="pr:50"><span class="no">50</span><span class="tx">  amenities_badge?: boolean;</span></div>
+<div class="cl" data-k="pr:51"><span class="no">51</span><span class="tx"> </span></div>
+<div class="cl" data-k="pr:52"><span class="no">52</span><span class="tx">  <span class="t-c">// Visibility</span></span></div>
+<div class="cl" data-k="pr:53"><span class="no">53</span><span class="tx">  is_visible?: boolean;</span></div>
+<div class="cl" data-k="pr:54"><span class="no">54</span><span class="tx">}</span></div>
+<div class="file">lib/types/proposedDates.ts</div>
+<div class="cl" data-k="pd:1"><span class="no">1</span><span class="tx">/**</span></div>
+<div class="cl" data-k="pd:2"><span class="no">2</span><span class="tx"> * Proposed Dates - TYPE DEFINITIONS</span></div>
+<div class="cl" data-k="pd:3"><span class="no">3</span><span class="tx"> * Shared types for proposed date operations across client and server</span></div>
+<div class="cl" data-k="pd:4"><span class="no">4</span><span class="tx"> */</span></div>
+<div class="cl" data-k="pd:5"><span class="no">5</span><span class="tx"> </span></div>
+<div class="cl" data-k="pd:6"><span class="no">6</span><span class="tx"><span class="t-k">export</span> <span class="t-k">interface</span> ProposedDate {</span></div>
+<div class="cl" data-k="pd:7"><span class="no">7</span><span class="tx">  id: string;</span></div>
+<div class="cl" data-k="pd:8"><span class="no">8</span><span class="tx">  created_at: string;</span></div>
+<div class="cl" data-k="pd:9"><span class="no">9</span><span class="tx">  job_id: number;</span></div>
+<div class="cl" data-k="pd:10"><span class="no">10</span><span class="tx">  date: string; <span class="t-c">// ISO timestamp</span></span></div>
+<div class="cl" data-k="pd:11"><span class="no">11</span><span class="tx">}</span></div></div></div>
+    <div class="flowcol"><ol class="flow"><li class="step k-ask">
+  <button type="button" class="box" data-hl="in:6-21">
+    <span class="tag">Drift</span>
+    <span class="q">SupabaseInspection: IDs typed as strings, plus an updated_at the table doesn't have</span>
+    
+    <p class="note"><code>inspections.id</code> is a bigint and <code>property_id</code> an integer. Supabase-js returns both as numbers.</p>
+  </button>
+  
+</li><li class="step k-ask">
+  <button type="button" class="box" data-hl="pr:10-34">
+    <span class="tag">Drift</span>
+    <span class="q">PropertySupabase: id as a string and a created_at that properties doesn't have</span>
+    
+    
+  </button>
+  
+</li><li class="step k-read">
+  <button type="button" class="box" data-hl="pr:36-54">
+    <span class="tag">View row</span>
+    <span class="q">PropertyJoinedView adds the view's latest-inspection columns</span>
+    
+    <p class="note"><code>inspection_id_supabase</code> is typed as a string. The view returns a number.</p>
+  </button>
+  
+</li><li class="step k-done">
+  <button type="button" class="box" data-hl="pd:1-11">
+    <span class="tag">Unused</span>
+    <span class="q">ProposedDate, imported nowhere</span>
+    
+    
+  </button>
+  
+</li></ol></div>
+  </div>
+  <div class="incode"><b>In the code</b>Because the IDs are typed as strings, comparisons like <code>job.property_id === property.id</code> can be false at run time while type-checking passes. The code mostly sidesteps this with <code>Number()</code> and <code>String()</code> at the edges. <code>npx supabase gen types typescript --linked</code> would produce exact row types from the live schema, with the CLI already in <code>package.json</code>.</div><div class="xnote wide"><h4>The type files in <code>lib/types/</code></h4>
+<p>All hand-written. “Files” is how many source files import each one. <code>jobs.ts</code> has its own page (<a href="../concepts/tanstack.html#types">Job types and joins</a>). <code>inspectionDisplay.ts</code> is the display cache (<a href="inspection-document.html">What an inspection document looks like</a>).</p>
+<table class="mtable"><thead><tr><th>File</th><th>Lines</th><th>Files</th><th>What's in it</th></tr></thead><tbody>
+<tr><td><code>companies.ts</code></td><td>387</td><td>34</td><td>Company, employee, role and status unions, invitations, licences, metrics, the employees-with-profiles and summary view rows, request and response shapes for every company route</td></tr>
+<tr><td><code>properties.ts</code></td><td>84</td><td>24</td><td><code>PropertySupabase</code>, <code>PropertyJoinedView</code> (the view's extra columns), add/update/delete argument shapes</td></tr>
+<tr><td><code>jobs.ts</code></td><td>73</td><td>21</td><td>Job rows, statuses, joins</td></tr>
+<tr><td><code>inspectionDisplay.ts</code></td><td>136</td><td>17</td><td>Badge types, criteria, stats, processed rooms: the display cache</td></tr>
+<tr><td><code>profiles.ts</code></td><td>82</td><td>17</td><td>The profile row, <code>VerificationStatus</code>, role unions</td></tr>
+<tr><td><code>remediations.ts</code></td><td>49</td><td>14</td><td>The remediation row and its statuses</td></tr>
+<tr><td><code>googleAddress.ts</code></td><td>119</td><td>10</td><td>Google Address Validation response, stored in <code>full_address_info</code></td></tr>
+<tr><td><code>threads.ts</code> · <code>messages.ts</code></td><td>39 · 30</td><td>7 · 2</td><td>Threads with their messages and read state</td></tr>
+<tr><td><code>propertyImages.ts</code></td><td>32</td><td>7</td><td>Image rows plus a resolved <code>url</code></td></tr>
+<tr><td><code>propertyLinks.ts</code></td><td>92</td><td>7</td><td>Link rows, platform union, and helper functions to detect a platform from a URL (so not only types)</td></tr>
+<tr><td><code>products.ts</code></td><td>23</td><td>4</td><td>Store products</td></tr>
+<tr><td><code>hostTasks.ts</code></td><td>36</td><td>3</td><td>Host task rows</td></tr>
+<tr><td><code>inspectionIssues.ts</code></td><td>24</td><td>3</td><td>Issue rows and the admin decision actions sent to HubSpot</td></tr>
+<tr><td><code>inspections.ts</code></td><td>21</td><td>2</td><td><code>SupabaseInspection</code>, the Supabase row</td></tr>
+<tr><td><code>scheduledEmail.ts</code> · <code>interestList.ts</code></td><td>40 · 20</td><td>1 · 1</td><td>Queue rows and waitlist entries</td></tr>
+<tr><td><code>proposedDates.ts</code></td><td>11</td><td>0</td><td>Unused</td></tr>
+</tbody></table>
+
+<h4>The constants in <code>lib/constants/</code></h4>
+<table class="mtable"><thead><tr><th>File</th><th>Exports</th><th>Files</th><th>Notes</th></tr></thead><tbody>
+<tr><td><code>navigation.ts</code></td><td><code>PORTAL_LINKS</code>, <code>MAIN_NAV_LINKS</code></td><td>1</td><td>The nav bar's four links. The second list is unused (<a href="app-layout.html#header">The nav bar, the user menu and the cookie button</a>)</td></tr>
+<tr><td><code>inspectionCategories.ts</code></td><td><code>INSPECTION_CATEGORIES</code></td><td>1</td><td>Eight marketing categories with lucide icons, for the landing page checklist. Written by hand from the rubric's audit types, not generated from them.</td></tr>
+<tr><td><code>USStates.ts</code></td><td><code>US_STATES</code>, <code>SERVICED_STATES</code></td><td>6</td><td>The 50 states by name and abbreviation. Served states are MA, NH, VT, CT, RI (<a href="../platform/service-area.html">The service-area check</a>)</td></tr>
+<tr><td><code>practice.ts</code></td><td><code>PRACTICE_PROPERTY_ID</code>, <code>PRACTICE_JOB_TYPE</code>, <code>isPracticeJob</code></td><td>6</td><td>See panel</td></tr>
+<tr><td><code>certificationConsts.ts</code></td><td><code>SAFETY_TIERS</code>, <code>DAYS_TO_EXPIRE_INSPECTION</code></td><td>2</td><td>Tier names. 365-day expiry, applied only on two display cards</td></tr>
+<tr><td><code>badges.ts</code></td><td><code>BADGE_METADATA</code></td><td>7</td><td>Title, description and image for each badge</td></tr>
+<tr><td><code>roomTypes.ts</code></td><td><code>ROOM_TYPE_LABELS</code>, <code>INTERIOR_ROOM_TYPES</code></td><td>2</td><td>Display labels. “overall” shows as “Property-Wide Questions” here and as “Overall” in the inspection form</td></tr>
+<tr><td><code>questionProductMap.ts</code></td><td><code>QUESTION_PRODUCT_MAP</code></td><td>1</td><td>Question UUID → product UUIDs, stamped onto new remediations (<a href="../inspect/products.html">Product recommendations on a remediation</a>)</td></tr>
+</tbody></table></div>
+</section>
+<section class="panel" id="constants">
+  <header class="ph">
+    <span class="num">Constants · lib/constants/</span>
+    <h3>Constants, including two that point at database rows</h3>
+    <p class="lede">Most constants are display data: labels, links, badge text. Two are different: <b>PRACTICE_PROPERTY_ID</b> must be the ID of a real property row, and <b>QUESTION_PRODUCT_MAP</b> must hold real product IDs. Neither is checked against the database.</p>
+    <div class="files"><span>Files</span><ul><li><code>lib/constants/practice.ts</code></li><li><code>lib/utils/practiceJob.ts</code></li><li><code>lib/constants/USStates.ts</code></li><li><code>lib/constants/certificationConsts.ts</code></li><li><code>lib/constants/roomTypes.ts</code></li><li><code>lib/constants/questionProductMap.ts</code></li><li><code>lib/constants/inspectionCategories.ts</code></li></ul></div>
+    
+    <a class="totop" href="index.html#index">↑ Index</a>
+  </header>
+  <div class="split">
+    <div class="codecol"><div class="code" tabindex="0" aria-label="Source code for Constants, including two that point at database rows"><div class="file">lib/constants/practice.ts</div>
+<div class="cl" data-k="pc:1"><span class="no">1</span><span class="tx">/**</span></div>
+<div class="cl" data-k="pc:2"><span class="no">2</span><span class="tx"> * Practice Property &amp; Job Constants</span></div>
+<div class="cl" data-k="pc:3"><span class="no">3</span><span class="tx"> *</span></div>
+<div class="cl" data-k="pc:4"><span class="no">4</span><span class="tx"> * Configuration for the practice inspection system.</span></div>
+<div class="cl" data-k="pc:5"><span class="no">5</span><span class="tx"> * Practice properties allow inspectors to complete unlimited inspections</span></div>
+<div class="cl" data-k="pc:6"><span class="no">6</span><span class="tx"> * for training purposes without affecting real property data.</span></div>
+<div class="cl" data-k="pc:7"><span class="no">7</span><span class="tx"> *</span></div>
+<div class="cl" data-k="pc:8"><span class="no">8</span><span class="tx"> * IMPORTANT: After creating the practice property in Supabase,</span></div>
+<div class="cl" data-k="pc:9"><span class="no">9</span><span class="tx"> * update PRACTICE_PROPERTY_ID with its actual ID.</span></div>
+<div class="cl" data-k="pc:10"><span class="no">10</span><span class="tx"> */</span></div>
+<div class="cl" data-k="pc:11"><span class="no">11</span><span class="tx"> </span></div>
+<div class="cl" data-k="pc:12"><span class="no">12</span><span class="tx">/** The Supabase property ID of the practice property. Update after creating in DB. */</span></div>
+<div class="cl" data-k="pc:13"><span class="no">13</span><span class="tx"><span class="t-k">export</span> <span class="t-k">const</span> PRACTICE_PROPERTY_ID: number = <span class="t-n">4</span>; <span class="t-c">// TODO: Set after creating practice property</span></span></div>
+<div class="cl" data-k="pc:14"><span class="no">14</span><span class="tx"> </span></div>
+<div class="cl" data-k="pc:15"><span class="no">15</span><span class="tx">/** The job_type value used for all practice inspection jobs */</span></div>
+<div class="cl" data-k="pc:16"><span class="no">16</span><span class="tx"><span class="t-k">export</span> <span class="t-k">const</span> PRACTICE_JOB_TYPE = <span class="t-s">&quot;Practice Inspection&quot;</span>;</span></div>
+<div class="cl" data-k="pc:17"><span class="no">17</span><span class="tx"> </span></div>
+<div class="cl" data-k="pc:18"><span class="no">18</span><span class="tx">/** Check if a job is a practice inspection by its job_type */</span></div>
+<div class="cl" data-k="pc:19"><span class="no">19</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> isPracticeJob(jobType: string | <span class="t-k">undefined</span> | <span class="t-k">null</span>): boolean {</span></div>
+<div class="cl" data-k="pc:20"><span class="no">20</span><span class="tx">  <span class="t-k">return</span> jobType === PRACTICE_JOB_TYPE;</span></div>
+<div class="cl" data-k="pc:21"><span class="no">21</span><span class="tx">}</span></div>
+<div class="file">lib/utils/practiceJob.ts</div>
+<div class="cl" data-k="pj:15"><span class="no">15</span><span class="tx">/**</span></div>
+<div class="cl" data-k="pj:16"><span class="no">16</span><span class="tx"> * Create a practice inspection job for an inspector.</span></div>
+<div class="cl" data-k="pj:17"><span class="no">17</span><span class="tx"> * The job is created in &quot;accepted&quot; status with a past accepted_date,</span></div>
+<div class="cl" data-k="pj:18"><span class="no">18</span><span class="tx"> * so the inspector can start immediately without payment or scheduling.</span></div>
+<div class="cl" data-k="pj:19"><span class="no">19</span><span class="tx"> *</span></div>
+<div class="cl" data-k="pj:20"><span class="no">20</span><span class="tx"> * @param inspectorId - The UUID of the inspector</span></div>
+<div class="cl" data-k="pj:21"><span class="no">21</span><span class="tx"> * @returns The created job or null if creation failed</span></div>
+<div class="cl" data-k="pj:22"><span class="no">22</span><span class="tx"> */</span></div>
+<div class="cl" data-k="pj:23"><span class="no">23</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> createPracticeJob(inspectorId: string) {</span></div>
+<div class="cl" data-k="pj:24"><span class="no">24</span><span class="tx">  <span class="t-c">// Check if inspector already has an active (non-completed) practice job</span></span></div>
+<div class="cl" data-k="pj:25"><span class="no">25</span><span class="tx">  <span class="t-k">const</span> { data: existingJob } = <span class="t-k">await</span> supabaseAdmin</span></div>
+<div class="cl" data-k="pj:26"><span class="no">26</span><span class="tx">    <span class="t-m">.from</span>(<span class="t-s">&quot;jobs&quot;</span>)</span></div>
+<div class="cl" data-k="pj:27"><span class="no">27</span><span class="tx">    <span class="t-m">.select</span>(<span class="t-s">&quot;id&quot;</span>)</span></div>
+<div class="cl" data-k="pj:28"><span class="no">28</span><span class="tx">    <span class="t-m">.eq</span>(<span class="t-s">&quot;property_id&quot;</span>, PRACTICE_PROPERTY_ID)</span></div>
+<div class="cl" data-k="pj:29"><span class="no">29</span><span class="tx">    <span class="t-m">.eq</span>(<span class="t-s">&quot;inspector_id&quot;</span>, inspectorId)</span></div>
+<div class="cl" data-k="pj:30"><span class="no">30</span><span class="tx">    <span class="t-m">.eq</span>(<span class="t-s">&quot;job_type&quot;</span>, PRACTICE_JOB_TYPE)</span></div>
+<div class="cl" data-k="pj:31"><span class="no">31</span><span class="tx">    <span class="t-m">.in</span>(<span class="t-s">&quot;status&quot;</span>, [<span class="t-s">&quot;assigned&quot;</span>, <span class="t-s">&quot;accepted&quot;</span>, <span class="t-s">&quot;in_progress&quot;</span>])</span></div>
+<div class="cl" data-k="pj:32"><span class="no">32</span><span class="tx">    <span class="t-m">.limit</span>(<span class="t-n">1</span>)</span></div>
+<div class="cl" data-k="pj:33"><span class="no">33</span><span class="tx">    <span class="t-m">.maybeSingle</span>();</span></div>
+<div class="cl" data-k="pj:34"><span class="no">34</span><span class="tx"> </span></div>
+<div class="cl" data-k="pj:35"><span class="no">35</span><span class="tx">  <span class="t-k">if</span> (existingJob) {</span></div>
+<div class="cl" data-k="pj:36"><span class="no">36</span><span class="tx">    console.log(</span></div>
+<div class="cl" data-k="pj:37"><span class="no">37</span><span class="tx">      <span class="t-s">`[PRACTICE] Inspector ${inspectorId} already has active practice job ${existingJob.id}`</span>,</span></div>
+<div class="cl" data-k="pj:38"><span class="no">38</span><span class="tx">    );</span></div>
+<div class="cl" data-k="pj:39"><span class="no">39</span><span class="tx">    <span class="t-k">return</span> existingJob;</span></div>
+<div class="cl" data-k="pj:40"><span class="no">40</span><span class="tx">  }</span></div>
+<div class="cl" data-k="pj:41"><span class="no">41</span><span class="tx"> </span></div>
+<div class="cl" data-k="pj:42"><span class="no">42</span><span class="tx">  <span class="t-c">// Create the practice job — accepted status, no payment required</span></span></div>
+<div class="cl" data-k="pj:43"><span class="no">43</span><span class="tx">  <span class="t-c">// accepted_date set to now so there&#x27;s no date restriction</span></span></div>
+<div class="cl" data-k="pj:44"><span class="no">44</span><span class="tx">  <span class="t-k">const</span> { data: job, error } = <span class="t-k">await</span> supabaseAdmin</span></div>
+<div class="cl" data-k="pj:45"><span class="no">45</span><span class="tx">    <span class="t-m">.from</span>(<span class="t-s">&quot;jobs&quot;</span>)</span></div>
+<div class="cl" data-k="pj:46"><span class="no">46</span><span class="tx">    <span class="t-m">.insert</span>({</span></div>
+<div class="cl" data-k="pj:47"><span class="no">47</span><span class="tx">      property_id: PRACTICE_PROPERTY_ID,</span></div>
+<div class="cl" data-k="pj:48"><span class="no">48</span><span class="tx">      inspector_id: inspectorId,</span></div>
+<div class="cl" data-k="pj:49"><span class="no">49</span><span class="tx">      job_type: PRACTICE_JOB_TYPE,</span></div>
+<div class="cl" data-k="pj:50"><span class="no">50</span><span class="tx">      status: <span class="t-s">&quot;accepted&quot;</span>,</span></div>
+<div class="cl" data-k="pj:51"><span class="no">51</span><span class="tx">      payment_waived: <span class="t-k">true</span>, <span class="t-c">// Practice jobs are not real paid inspections</span></span></div>
+<div class="cl" data-k="pj:52"><span class="no">52</span><span class="tx">      accepted_date: <span class="t-k">new</span> Date().toISOString(),</span></div>
+<div class="cl" data-k="pj:53"><span class="no">53</span><span class="tx">      include_accessibility_audit: <span class="t-k">false</span>,</span></div>
+<div class="cl" data-k="pj:54"><span class="no">54</span><span class="tx">      include_pet_friendliness_audit: <span class="t-k">false</span>,</span></div>
+<div class="cl" data-k="pj:55"><span class="no">55</span><span class="tx">    })</span></div>
+<div class="cl" data-k="pj:56"><span class="no">56</span><span class="tx">    <span class="t-m">.select</span>(<span class="t-s">&quot;id&quot;</span>)</span></div>
+<div class="cl" data-k="pj:57"><span class="no">57</span><span class="tx">    <span class="t-m">.single</span>();</span></div>
+<div class="cl" data-k="pj:58"><span class="no">58</span><span class="tx"> </span></div>
+<div class="cl" data-k="pj:59"><span class="no">59</span><span class="tx">  <span class="t-k">if</span> (error) {</span></div>
+<div class="cl" data-k="pj:60"><span class="no">60</span><span class="tx">    console.error(<span class="t-s">&quot;[PRACTICE] Failed to create practice job:&quot;</span>, error);</span></div>
+<div class="cl" data-k="pj:61"><span class="no">61</span><span class="tx">    <span class="t-k">return</span> <span class="t-k">null</span>;</span></div>
+<div class="cl" data-k="pj:62"><span class="no">62</span><span class="tx">  }</span></div>
+<div class="cl" data-k="pj:63"><span class="no">63</span><span class="tx"> </span></div>
+<div class="cl" data-k="pj:64"><span class="no">64</span><span class="tx">  console.log(</span></div>
+<div class="cl" data-k="pj:65"><span class="no">65</span><span class="tx">    <span class="t-s">`[PRACTICE] Created practice job ${job.id} for inspector ${inspectorId}`</span>,</span></div>
+<div class="cl" data-k="pj:66"><span class="no">66</span><span class="tx">  );</span></div>
+<div class="cl" data-k="pj:67"><span class="no">67</span><span class="tx">  <span class="t-k">return</span> job;</span></div>
+<div class="cl" data-k="pj:68"><span class="no">68</span><span class="tx">}</span></div>
+<div class="file">lib/constants/USStates.ts</div>
+<div class="cl" data-k="us:53"><span class="no">53</span><span class="tx"> </span></div>
+<div class="cl" data-k="us:54"><span class="no">54</span><span class="tx">/**</span></div>
+<div class="cl" data-k="us:55"><span class="no">55</span><span class="tx"> * States where GuestGuard currently has inspectors available.</span></div>
+<div class="cl" data-k="us:56"><span class="no">56</span><span class="tx"> * Properties outside these states can still be added but won&#x27;t</span></div>
+<div class="cl" data-k="us:57"><span class="no">57</span><span class="tx"> * be eligible for immediate inspection scheduling.</span></div>
+<div class="cl" data-k="us:58"><span class="no">58</span><span class="tx"> */</span></div>
+<div class="cl" data-k="us:59"><span class="no">59</span><span class="tx"><span class="t-k">export</span> <span class="t-k">const</span> SERVICED_STATES: string[] = [<span class="t-s">&quot;MA&quot;</span>, <span class="t-s">&quot;NH&quot;</span>, <span class="t-s">&quot;VT&quot;</span>, <span class="t-s">&quot;CT&quot;</span>, <span class="t-s">&quot;RI&quot;</span>];</span></div>
+<div class="file">lib/constants/certificationConsts.ts</div>
+<div class="cl" data-k="cc:1"><span class="no">1</span><span class="tx"><span class="t-k">const</span> SAFETY_TIERS = [<span class="t-s">&quot;bronze&quot;</span>, <span class="t-s">&quot;silver&quot;</span>, <span class="t-s">&quot;gold&quot;</span>, <span class="t-s">&quot;uncertified&quot;</span>] <span class="t-k">as</span> <span class="t-k">const</span>;</span></div>
+<div class="cl" data-k="cc:2"><span class="no">2</span><span class="tx"> </span></div>
+<div class="cl" data-k="cc:3"><span class="no">3</span><span class="tx"><span class="t-k">export</span> <span class="t-k">const</span> DAYS_TO_EXPIRE_INSPECTION: number = <span class="t-n">365</span>;</span></div>
+<div class="cl" data-k="cc:4"><span class="no">4</span><span class="tx"> </span></div>
+<div class="cl" data-k="cc:5"><span class="no">5</span><span class="tx"><span class="t-k">export</span> <span class="t-k">default</span> SAFETY_TIERS;</span></div>
+<div class="file">lib/constants/roomTypes.ts</div>
+<div class="cl" data-k="rt:1"><span class="no">1</span><span class="tx">/**</span></div>
+<div class="cl" data-k="rt:2"><span class="no">2</span><span class="tx"> * Centralized room type labels and utilities</span></div>
+<div class="cl" data-k="rt:3"><span class="no">3</span><span class="tx"> * Used across badge displays, navigation, and inspection views</span></div>
+<div class="cl" data-k="rt:4"><span class="no">4</span><span class="tx"> */</span></div>
+<div class="cl" data-k="rt:5"><span class="no">5</span><span class="tx"> </span></div>
+<div class="cl" data-k="rt:6"><span class="no">6</span><span class="tx"><span class="t-c">// Room type display names with proper capitalization</span></span></div>
+<div class="cl" data-k="rt:7"><span class="no">7</span><span class="tx"><span class="t-k">export</span> <span class="t-k">const</span> ROOM_TYPE_LABELS: Record&lt;string, string&gt; = {</span></div>
+<div class="cl" data-k="rt:8"><span class="no">8</span><span class="tx">  basement_maintenance_room: <span class="t-s">&quot;Basement/Maintenance Room&quot;</span>,</span></div>
+<div class="cl" data-k="rt:9"><span class="no">9</span><span class="tx">  common_room: <span class="t-s">&quot;Common Room&quot;</span>,</span></div>
+<div class="cl" data-k="rt:10"><span class="no">10</span><span class="tx">  bedroom: <span class="t-s">&quot;Bedroom&quot;</span>,</span></div>
+<div class="cl" data-k="rt:11"><span class="no">11</span><span class="tx">  bathroom: <span class="t-s">&quot;Bathroom&quot;</span>,</span></div>
+<div class="cl" data-k="rt:12"><span class="no">12</span><span class="tx">  kitchen: <span class="t-s">&quot;Kitchen&quot;</span>,</span></div>
+<div class="cl" data-k="rt:13"><span class="no">13</span><span class="tx">  hallway: <span class="t-s">&quot;Hallway&quot;</span>,</span></div>
+<div class="cl" data-k="rt:14"><span class="no">14</span><span class="tx">  exterior: <span class="t-s">&quot;Exterior&quot;</span>,</span></div>
+<div class="cl" data-k="rt:15"><span class="no">15</span><span class="tx">  overall: <span class="t-s">&quot;Property-Wide Questions&quot;</span>, <span class="t-c">// &quot;overall&quot; is general property questions</span></span></div>
+<div class="cl" data-k="rt:16"><span class="no">16</span><span class="tx">};</span></div>
+<div class="cl" data-k="rt:17"><span class="no">17</span><span class="tx"> </span></div>
+<div class="cl" data-k="rt:18"><span class="no">18</span><span class="tx"><span class="t-c">// Interior room types (excluding exterior and general property questions)</span></span></div>
+<div class="cl" data-k="rt:19"><span class="no">19</span><span class="tx"><span class="t-k">export</span> <span class="t-k">const</span> INTERIOR_ROOM_TYPES = <span class="t-k">new</span> Set([</span></div>
+<div class="cl" data-k="rt:20"><span class="no">20</span><span class="tx">  <span class="t-s">&quot;basement_maintenance_room&quot;</span>,</span></div>
+<div class="cl" data-k="rt:21"><span class="no">21</span><span class="tx">  <span class="t-s">&quot;common_room&quot;</span>,</span></div>
+<div class="cl" data-k="rt:22"><span class="no">22</span><span class="tx">  <span class="t-s">&quot;bedroom&quot;</span>,</span></div>
+<div class="cl" data-k="rt:23"><span class="no">23</span><span class="tx">  <span class="t-s">&quot;bathroom&quot;</span>,</span></div>
+<div class="cl" data-k="rt:24"><span class="no">24</span><span class="tx">  <span class="t-s">&quot;kitchen&quot;</span>,</span></div>
+<div class="cl" data-k="rt:25"><span class="no">25</span><span class="tx">  <span class="t-s">&quot;hallway&quot;</span>,</span></div>
+<div class="cl" data-k="rt:26"><span class="no">26</span><span class="tx">]);</span></div>
+<div class="file">lib/constants/questionProductMap.ts</div>
+<div class="cl" data-k="qp:1"><span class="no">1</span><span class="tx">/**</span></div>
+<div class="cl" data-k="qp:2"><span class="no">2</span><span class="tx"> * Static mapping of inspection question IDs to product UUIDs.</span></div>
+<div class="cl" data-k="qp:3"><span class="no">3</span><span class="tx"> * Used at remediation creation time to stamp product_ids onto new remediations.</span></div>
+<div class="cl" data-k="qp:4"><span class="no">4</span><span class="tx"> *</span></div>
+<div class="cl" data-k="qp:5"><span class="no">5</span><span class="tx"> * To update: add/remove entries when products change.</span></div>
+<div class="cl" data-k="qp:6"><span class="no">6</span><span class="tx"> * Keys = question IDs from inspection config (components/inspection/config.ts)</span></div>
+<div class="cl" data-k="qp:7"><span class="no">7</span><span class="tx"> * Values = product UUIDs from the products table in Supabase</span></div>
+<div class="cl" data-k="qp:8"><span class="no">8</span><span class="tx"> */</span></div>
+<div class="cl" data-k="qp:9"><span class="no">9</span><span class="tx"><span class="t-k">export</span> <span class="t-k">const</span> QUESTION_PRODUCT_MAP: Record&lt;string, string[]&gt; = {</span></div>
+<div class="cl" data-k="qp:10"><span class="no">10</span><span class="tx">  <span class="t-s">&quot;42f10b2e-12e8-4eb3-bf8c-69652d9e4998&quot;</span>: [</span></div>
+<div class="cl" data-k="qp:11"><span class="no">11</span><span class="tx">    <span class="t-s">&quot;9697dff4-67e1-4d34-baf3-d915f7d76138&quot;</span>,</span></div>
+<div class="cl" data-k="qp:12"><span class="no">12</span><span class="tx">  ],</span></div>
+<div class="cl" data-k="qp:13"><span class="no">13</span><span class="tx">  <span class="t-s">&quot;f44a9589-5512-414e-9f50-fba5752c5094&quot;</span>: [</span></div>
+<div class="cl" data-k="qp:14"><span class="no">14</span><span class="tx">    <span class="t-s">&quot;aac5e8c7-17e5-4d5e-8b6b-a39fa777a7a4&quot;</span>,</span></div>
+<div class="cl" data-k="qp:15"><span class="no">15</span><span class="tx">  ],</span></div>
+<div class="cl" data-k="qp:16"><span class="no">16</span><span class="tx">  <span class="t-s">&quot;ba2ae2a6-e850-4600-8ef9-1d7111221d25&quot;</span>: [</span></div>
+<div class="cl" data-k="qp:17"><span class="no">17</span><span class="tx">    <span class="t-s">&quot;c5e93793-749d-4ea6-9769-1657856c33c9&quot;</span>,</span></div>
+<div class="cl" data-k="qp:18"><span class="no">18</span><span class="tx">  ],</span></div>
+<div class="cl" data-k="qp:19"><span class="no">19</span><span class="tx">  <span class="t-s">&quot;31e055e9-b423-439e-8bde-f328c702a3a5&quot;</span>: [</span></div>
+<div class="cl" data-k="qp:20"><span class="no">20</span><span class="tx">    <span class="t-s">&quot;fcc786dd-03b5-4a76-8e88-cd361ae5002b&quot;</span>,</span></div>
+<div class="cl" data-k="qp:21"><span class="no">21</span><span class="tx">  ],</span></div>
+<div class="cl" data-k="qp:22"><span class="no">22</span><span class="tx">  <span class="t-s">&quot;bfa81d6d-04a3-4a9a-8ab1-25ad318487e7&quot;</span>: [</span></div>
+<div class="cl" data-k="qp:23"><span class="no">23</span><span class="tx">    <span class="t-s">&quot;9302f287-7cbc-4536-be04-4d76e8361c36&quot;</span>,</span></div>
+<div class="cl" data-k="qp:24"><span class="no">24</span><span class="tx">    <span class="t-s">&quot;fcc786dd-03b5-4a76-8e88-cd361ae5002b&quot;</span>,</span></div>
+<div class="cl" data-k="qp:25"><span class="no">25</span><span class="tx">  ],</span></div>
+<div class="file">lib/constants/inspectionCategories.ts</div>
+<div class="cl" data-k="ic:13"><span class="no">13</span><span class="tx"><span class="t-k">export</span> <span class="t-k">interface</span> InspectionCategory {</span></div>
+<div class="cl" data-k="ic:14"><span class="no">14</span><span class="tx">  icon: LucideIcon;</span></div>
+<div class="cl" data-k="ic:15"><span class="no">15</span><span class="tx">  label: string;</span></div>
+<div class="cl" data-k="ic:16"><span class="no">16</span><span class="tx">  description: string;</span></div>
+<div class="cl" data-k="ic:17"><span class="no">17</span><span class="tx">}</span></div>
+<div class="cl" data-k="ic:18"><span class="no">18</span><span class="tx"> </span></div>
+<div class="cl" data-k="ic:19"><span class="no">19</span><span class="tx">/**</span></div>
+<div class="cl" data-k="ic:20"><span class="no">20</span><span class="tx"> * Core inspection categories with icons and descriptions.</span></div>
+<div class="cl" data-k="ic:21"><span class="no">21</span><span class="tx"> * Reusable across landing pages, reports, and inspection UI.</span></div>
+<div class="cl" data-k="ic:22"><span class="no">22</span><span class="tx"> * Derived from the audit types in components/inspection/config.ts.</span></div>
+<div class="cl" data-k="ic:23"><span class="no">23</span><span class="tx"> */</span></div>
+<div class="cl" data-k="ic:24"><span class="no">24</span><span class="tx"><span class="t-k">export</span> <span class="t-k">const</span> INSPECTION_CATEGORIES: InspectionCategory[] = [</span></div>
+<div class="cl" data-k="ic:25"><span class="no">25</span><span class="tx">  {</span></div>
+<div class="cl" data-k="ic:26"><span class="no">26</span><span class="tx">    icon: Flame,</span></div>
+<div class="cl" data-k="ic:27"><span class="no">27</span><span class="tx">    label: <span class="t-s">&quot;Fire Safety &amp; Alarms&quot;</span>,</span></div>
+<div class="cl" data-k="ic:28"><span class="no">28</span><span class="tx">    description:</span></div>
+<div class="cl" data-k="ic:29"><span class="no">29</span><span class="tx">      <span class="t-s">&quot;Smoke detectors, fire extinguishers, carbon monoxide alarms, and clear evacuation routes.&quot;</span>,</span></div>
+<div class="cl" data-k="ic:30"><span class="no">30</span><span class="tx">  },</span></div></div></div>
+    <div class="flowcol"><ol class="flow"><li class="step k-ask">
+  <button type="button" class="box" data-hl="pc:1-21">
+    <span class="tag">Practice</span>
+    <span class="q">The practice property is property 4, “TODO: set after creating”</span>
+    <code class="sb">PRACTICE_PROPERTY_ID = 4 · PRACTICE_JOB_TYPE = &quot;Practice Inspection&quot;</code>
+    
+  </button>
+  
+</li><li class="step k-write">
+  <button type="button" class="box" data-hl="pj:15-68">
+    <span class="tag">Practice</span>
+    <span class="q">Practice jobs are made on that property, accepted and with payment waived</span>
+    
+    <p class="note">Called when an inspector finishes onboarding and again after each completed practice inspection.</p>
+  </button>
+  
+</li><li class="step k-gate">
+  <button type="button" class="box" data-hl="us:53-59">
+    <span class="tag">Service area</span>
+    <span class="q">The five New England states with inspectors</span>
+    
+    
+  </button>
+  
+</li><li class="step k-ui">
+  <button type="button" class="box" data-hl="cc:1-5">
+    <span class="tag">Tiers</span>
+    <span class="q">Tier names and the one-year expiry</span>
+    
+    
+  </button>
+  
+</li><li class="step k-ui">
+  <button type="button" class="box" data-hl="rt:1-26">
+    <span class="tag">Rooms</span>
+    <span class="q">Room labels and which room types count as interior</span>
+    
+    
+  </button>
+  
+</li><li class="step k-write">
+  <button type="button" class="box" data-hl="qp:1-25">
+    <span class="tag">Products</span>
+    <span class="q">Question → product IDs, stamped onto remediations as they're created</span>
+    
+    
+  </button>
+  
+</li><li class="step k-ui">
+  <button type="button" class="box" data-hl="ic:13-30">
+    <span class="tag">Marketing</span>
+    <span class="q">Landing-page categories, written by hand from the audit types</span>
+    
+    
+  </button>
+  
+</li></ol></div>
+  </div>
+  <div class="incode"><b>In the code</b>In any database other than production (a preview branch, a fresh project), property 4 is either missing or some other property. Practice jobs then fail on the foreign key (and <code>createPracticeJob</code> returns null quietly), or land on a real host's property. Looking the property up by <code>is_practice = true</code>, which <code>checkIsPracticeProperty</code> already reads, would remove the hard-coded ID.</div><div class="incode"><b>In the code</b>Test-mode Stripe payments also mark their property <code>is_practice</code> (the webhook does it), so a database can have more than one practice property. Only ID 4 gets practice jobs.</div>
+</section>
+
+<p class="foot">Built from the guestguard-platform-next snapshot dated Sep 24, 2026, the same one as the rest of the guide, and updated Dec 14, 2026 to the master branch as of commit 6795955 (Dec 11, 2026). Line numbers match those files. Notes marked <b>In the code</b> were worked out by reading the source. None of it was run against a live database.</p>
+</div>
+
+<div class="gg-rel"><h2 class="gg-rel-h">Related pages</h2><div class="gg-chips"><a class="gg-chip" href="../concepts/tanstack.html#types">Job types and joins</a><a class="gg-chip" href="../platform/service-area.html">The service-area check</a><a class="gg-chip" href="../concepts/around-stripe.html#practice">Jobs that skip payment</a><a class="gg-chip" href="schema-map.html">The real column list</a><a class="gg-chip" href="inspection-document.html">The inspection types</a></div></div>
+<div class="gg-rel"><h2 class="gg-rel-h">Everything in the same area</h2><div class="gg-chips"><a class="gg-chip gg-chip-area" href="../index.html#area-how-the-data-layer-works">How the data layer works</a></div></div>
+<nav class="gg-pager" aria-label="Previous and next"><a class="gg-prev" href="../foundations/shared-habits.html"><small>Previous</small>Shared habits: toasts, ConfirmDialog, tooltips, hooks and utils</a><a class="gg-next" href="../hooks/index.html"><small>Next</small>Async hooks</a></nav>
+</main>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/flows.js"></script>
+</body>
+</html>

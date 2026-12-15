@@ -1,0 +1,353 @@
+!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Products Hooks · GuestGuard Guide</title>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/guide.css"><link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="gg-p-hooks">
+<div class="gg-shell">
+<aside class="gg-side" id="gg-side">
+<div class="gg-brand"><a href="../index.html"><span class="gg-brand-name">GuestGuard</span><span class="gg-brand-sub">Platform guide</span></a><button class="gg-menu-btn" type="button" id="gg-menu-btn" aria-expanded="false" aria-controls="gg-tree">Menu</button></div>
+<div class="gg-search gg-search-side"><label class="gg-sr" for="gg-q-side">Search the guide</label><input type="search" id="gg-q-side" data-gg-search="gg-res-side" placeholder="Search  ( / )" autocomplete="off"><div class="gg-results gg-results-pop" id="gg-res-side" hidden></div></div>
+<nav class="gg-tree" id="gg-tree" aria-label="Guide">
+<a class="gg-home" href="../index.html">Start here</a>
+<details class="gg-sec"><summary><span>Concepts</span><span class="gg-cnt">18 topics</span></summary>
+<a class="gg-ov" href="../concepts/index.html">Overview</a>
+<a class="gg-gl" href="../concepts/tanstack.html">TanStack</a>
+<ol>
+<li><a class="" href="../concepts/tanstack.html#where"><span>Where TanStack sits</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#sim"><span>Try the cache</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#pattern"><span>The use… hook pattern</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#card"><span>Host property card: &quot;Next inspection&quot;</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#types"><span>Job types and joins</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/access.html">Access</a>
+<ol>
+<li><a class="" href="../concepts/access.html#keys"><span>Keys and row-level security</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/stripe.html">Stripe</a>
+<ol>
+<li><a class="" href="../concepts/stripe.html#modes"><span>Test mode and live mode</span></a></li>
+<li><a class="" href="../concepts/stripe.html#prices"><span>Products, prices and discounts</span></a></li>
+<li><a class="" href="../concepts/stripe.html#money"><span>How money moves (Stripe Connect)</span></a></li>
+<li><a class="" href="../concepts/stripe.html#webhook"><span>The payment webhook, step by step</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/host-tasks.html">Host tasks</a>
+<ol>
+<li><a class="" href="../concepts/host-tasks.html#tasks"><span>A host task&#x27;s life</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-tanstack.html">Around TanStack</a>
+<ol>
+<li><a class="" href="../concepts/around-tanstack.html#auth"><span>Where user.id and the login token come from</span></a></li>
+<li><a class="" href="../concepts/around-tanstack.html#refresh"><span>What refreshes what</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-stripe.html">Around Stripe</a>
+<ol>
+<li><a class="" href="../concepts/around-stripe.html#connect"><span>How a company sets up payouts</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#holds"><span>Payout holds and issue reports</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#practice"><span>Jobs that skip payment</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/shared.html">Shared by both</a>
+<ol>
+<li><a class="" href="../concepts/shared.html#callers"><span>How outside callers prove who they are</span></a></li>
+<li><a class="" href="../concepts/shared.html#env"><span>The settings these pieces need</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Supabase flows</span><span class="gg-cnt">27 pages</span></summary>
+<a class="gg-ov" href="../flows/index.html">Overview</a>
+<a class="gg-gl" href="../flows/index.html#g-jobs">Jobs</a>
+<ol>
+<li><a class="" href="../flows/schedule.html"><span>Host schedules an inspection</span></a></li>
+<li><a class="" href="../flows/company.html"><span>How a job gets a company</span></a></li>
+<li><a class="" href="../flows/assign.html"><span>Manager assigns a job to an inspector</span></a></li>
+<li><a class="" href="../flows/accept.html"><span>Inspector accepts a job</span></a></li>
+<li><a class="" href="../flows/read.html"><span>Reading an inspector&#x27;s jobs</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-pay">Payments</a>
+<ol>
+<li><a class="" href="../flows/checkout.html"><span>Host pays for an inspection</span></a></li>
+<li><a class="" href="../flows/webhook.html"><span>Stripe confirms the payment</span></a></li>
+<li><a class="" href="../flows/payout.html"><span>Company gets paid out</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-promo">Promo codes</a>
+<ol>
+<li><a class="" href="../flows/promovalidate.html"><span>Host checks a promo code</span></a></li>
+<li><a class="" href="../flows/promocreate.html"><span>Admin creates a promo code</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-profiles">Profiles and sign-up</a>
+<ol>
+<li><a class="" href="../flows/signup.html"><span>New user signs up and gets a profile</span></a></li><li><a class="" href="../flows/signin.html"><span>Logging in, email confirmation and password reset</span></a></li>
+<li><a class="" href="../flows/finalize.html"><span>User confirms their name during onboarding</span></a></li>
+<li><a class="" href="../flows/profile.html"><span>Loading a user&#x27;s profile</span></a></li>
+<li><a class="" href="../flows/favorite.html"><span>Guest favorites a property</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-props">Properties</a>
+<ol>
+<li><a class="" href="../flows/addprop.html"><span>Host adds a property</span></a></li>
+<li><a class="" href="../flows/editprop.html"><span>Host edits a property</span></a></li>
+<li><a class="" href="../flows/visibility.html"><span>Host shows or hides a property</span></a></li>
+<li><a class="" href="../flows/search.html"><span>Guest portal property search</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-companies">Companies</a>
+<ol>
+<li><a class="" href="../flows/createco.html"><span>Inspector creates a company</span></a></li>
+<li><a class="" href="../flows/joinco.html"><span>Inspector asks to join a company</span></a></li>
+<li><a class="" href="../flows/approveco.html"><span>Manager approves a join request</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-insp">Inspections and remediations</a>
+<ol>
+<li><a class="" href="../flows/inspdone.html"><span>Inspector submits an inspection</span></a></li>
+<li><a class="" href="../flows/remsubmit.html"><span>Host submits a remediation</span></a></li>
+<li><a class="" href="../flows/remapprove.html"><span>Admin approves a remediation</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-msg">Messaging</a>
+<ol>
+<li><a class="" href="../flows/messages.html"><span>Starting a thread and sending messages</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-email">Emails</a>
+<ol>
+<li><a class="" href="../flows/emails.html"><span>How emails get sent</span></a></li>
+</ol>
+</details>
+<details class="gg-sec" open><summary><span>Async hooks</span><span class="gg-cnt">133</span></summary>
+<a class="gg-ov" href="../hooks/index.html">Overview: Every use… hook, searchable</a>
+<ol>
+<li><a class="" href="../hooks/companies.html"><span>Companies</span></a></li>
+<li><a class="" href="../hooks/inspections.html"><span>Inspections</span></a></li>
+<li><a class="" href="../hooks/jobs.html"><span>Jobs</span></a></li>
+<li><a class="" href="../hooks/messaging.html"><span>Messaging</span></a></li>
+<li><a class="on" href="../hooks/products.html" aria-current="page"><span>Products</span></a></li>
+<li><a class="" href="../hooks/profiles.html"><span>Profiles</span></a></li>
+<li><a class="" href="../hooks/properties.html"><span>Properties</span></a></li>
+<li><a class="" href="../hooks/remediations.html"><span>Remediations</span></a></li>
+<li><a class="" href="../hooks/tasks.html"><span>Host tasks</span></a></li>
+<li><a class="" href="../hooks/verification.html"><span>Verification</span></a></li>
+<li><a class="" href="../hooks/admin-promo-codes.html"><span>Promo codes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Cards</span><span class="gg-cnt">18 cards</span></summary>
+<a class="gg-ov" href="../cards/index.html">Overview</a>
+<span class="gg-gl">Guests and properties</span>
+<ol>
+<li><a class="" href="../cards/gcard.html"><span>Guest property card</span></a></li>
+<li><a class="" href="../cards/titlecard.html"><span>Property page title card</span></a></li>
+</ol>
+<span class="gg-gl">Inspector portal</span>
+<ol>
+<li><a class="" href="../cards/portal.html"><span>Inspector portal cards</span></a></li>
+<li><a class="" href="../cards/roadmap.html"><span>Qualification roadmap</span></a></li>
+<li><a class="" href="../cards/training.html"><span>Training card</span></a></li>
+</ol>
+<span class="gg-gl">Company page</span>
+<ol>
+<li><a class="" href="../cards/cotiers.html"><span>Info, contact and compliance</span></a></li>
+<li><a class="" href="../cards/licenses.html"><span>Licenses</span></a></li>
+<li><a class="" href="../cards/team.html"><span>Team members</span></a></li>
+<li><a class="" href="../cards/invites.html"><span>Invitation card</span></a></li>
+</ol>
+<span class="gg-gl">Inspections</span>
+<ol>
+<li><a class="" href="../cards/start.html"><span>Inspection start cards</span></a></li>
+<li><a class="" href="../cards/room.html"><span>Room inspection card</span></a></li>
+<li><a class="" href="../cards/status.html"><span>Inspection status card</span></a></li>
+</ol>
+<span class="gg-gl">Settings</span>
+<ol>
+<li><a class="" href="../cards/setname.html"><span>Name card</span></a></li>
+<li><a class="" href="../cards/photo.html"><span>Profile photo card</span></a></li>
+<li><a class="" href="../cards/verify.html"><span>Verification and companies</span></a></li>
+<li><a class="" href="../cards/legal.html"><span>Legal agreements card</span></a></li>
+</ol>
+<span class="gg-gl">Everything else</span>
+<ol>
+<li><a class="" href="../cards/product.html"><span>Store product card</span></a></li>
+<li><a class="" href="../cards/simple.html"><span>The rest of the cards</span></a></li>
+</ol>
+</details>
+</nav></aside>
+<main class="gg-main" id="main">
+<nav class="gg-crumbs" aria-label="Breadcrumb"><a href="../index.html">Guide</a><span class="gg-sep">/</span><a href="../hooks/index.html">Async hooks</a><span class="gg-sep">/</span><span aria-current="page">Products</span></nav>
+<div class="wrap" id="top">
+<section class="c gg-hookpage"><h1 class="gg-h1">Products hooks</h1>
+<p class="gg-note">Part of <a href="index.html">Async hooks</a>, every async pair. Open any row to see what it talks to, its cache key, what it refreshes, where it's used, and the real code of both halves.</p>
+<div class="cat-ctrl" role="search">
+      <label class="cat-search"><span class="sr">Search hooks</span><input type="search" id="cat-q" placeholder="Search by name, table, route or key…" autocomplete="off"></label>
+      <div class="cat-filters">
+      <div class="btns" role="group" aria-label="Kind">
+        <button class="btn on" type="button" data-kind="all">All</button>
+        <button class="btn" type="button" data-kind="query">Queries</button>
+        <button class="btn" type="button" data-kind="mutation">Mutations</button>
+      </div>
+      <div class="btns" role="group" aria-label="Talks to">
+        <button class="btn on" type="button" data-via="all">Anything</button>
+        <button class="btn" type="button" data-via="direct">Supabase directly</button>
+        <button class="btn" type="button" data-via="route">Server route</button>
+        <button class="btn" type="button" data-via="storage">Storage</button>
+        <button class="btn" type="button" data-via="edge">Edge Function</button>
+      </div>
+      <div class="btns" role="group" aria-label="Other filters">
+        <button class="btn" type="button" data-flag="used" aria-pressed="false">Hide unused</button>
+        <button class="btn" type="button" data-flag="bw" aria-pressed="false">Only browser writes</button>
+        <button class="btn ghost" type="button" id="cat-open">Expand all shown</button>
+      </div>
+      </div>
+      <p class="cat-count" id="cat-count" aria-live="polite"></p>
+    </div>
+<div class="cat-group" data-g="products"><h4 class="cat-h">Products <span class="muted">3</span></h4><p class="muted cat-gi">The store and the interest-list unsubscribe.</p>
+<details class="hk" id="hook-useUnsubscribe" data-kind="mutation" data-via="edge" data-unused="0" data-bw="0" data-s="useunsubscribe unsubscribe an email from the interest list (calls a supabase edge function). api-clientside/products/interestlist.ts  unsubscribe-from-interest-list-by-id edge function invoke unsubscribe-from-interest-list-by-email edge function invoke">
+<summary><span class="hk-top"><code class="hk-name">useUnsubscribe</code><span class="pill p-stale">mutation</span></span><span class="hk-desc">Unsubscribe an email from the interest list (calls a Supabase Edge Function).</span><span class="hk-via"><span class="vchip v-edge" title="edge function">unsubscribe-from-interest-list-by-id · invoke</span><span class="vchip v-edge" title="edge function">unsubscribe-from-interest-list-by-email · invoke</span></span></summary>
+<div class="hk-body"><dl class="hk-dl"><dt>File</dt><dd><code>api-clientside/products/interestList.ts</code></dd><dt>The two halves</dt><dd><code>unsubscribe()</code> wrapped by <code>useUnsubscribe</code></dd><dt>Cache key</dt><dd>None. Mutations aren't cached.</dd><dt>Refreshes after</dt><dd>Nothing inside the hook. Where a refresh is needed, the component calling it does it.</dd><dt>Used in</dt><dd><code>app/unsubscribe/page.tsx</code></dd></dl>
+<div class="code cat-code"><div class="file">api-clientside/products/interestList.ts</div>
+<div class="cl"><span class="mk0"></span><span class="no">31</span><span class="tx"><span class="t-k">async</span> <span class="t-k">function</span> unsubscribe({</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">32</span><span class="tx">  id,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">33</span><span class="tx">  email,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">34</span><span class="tx">}: UnsubscribeArgs): Promise&lt;</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">35</span><span class="tx">  { email?: string; unsubscribed_count?: number } | undefined</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">36</span><span class="tx">&gt; {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">37</span><span class="tx">  <span class="t-c">// Determine which edge function to call based on available parameters</span></span></div>
+<div class="cl"><span class="mk0"></span><span class="no">38</span><span class="tx">  <span class="t-k">if</span> (id) {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">39</span><span class="tx">    <span class="t-k">const</span> { data, error } = <span class="t-k">await</span> supabase.functions.invoke(</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">40</span><span class="tx">      <span class="t-s">&quot;unsubscribe-from-interest-list-by-id&quot;</span>,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">41</span><span class="tx">      {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">42</span><span class="tx">        body: JSON.stringify({ userid: id }),</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">43</span><span class="tx">      }</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">44</span><span class="tx">    );</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">45</span><span class="tx">    <span class="t-k">if</span> (error) {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">46</span><span class="tx">      <span class="t-k">throw</span> <span class="t-k">new</span> Error(error.message);</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">47</span><span class="tx">    }</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">48</span><span class="tx">    <span class="t-k">if</span> (!data) <span class="t-k">return</span> undefined;</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">49</span><span class="tx">    <span class="t-k">return</span> {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">50</span><span class="tx">      email: data.email,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">51</span><span class="tx">      unsubscribed_count: data.unsubscribed_count,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">52</span><span class="tx">    };</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">53</span><span class="tx">  } else <span class="t-k">if</span> (email) {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">54</span><span class="tx">    <span class="t-k">const</span> { data, error } = <span class="t-k">await</span> supabase.functions.invoke(</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">55</span><span class="tx">      <span class="t-s">&quot;unsubscribe-from-interest-list-by-email&quot;</span>,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">56</span><span class="tx">      {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">57</span><span class="tx">        body: JSON.stringify({ email }),</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">58</span><span class="tx">      }</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">59</span><span class="tx">    );</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">60</span><span class="tx">    <span class="t-k">if</span> (error) {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">61</span><span class="tx">      <span class="t-k">throw</span> <span class="t-k">new</span> Error(error.message);</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">62</span><span class="tx">    }</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">63</span><span class="tx">    <span class="t-k">if</span> (!data) <span class="t-k">return</span> undefined;</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">64</span><span class="tx">    <span class="t-k">return</span> {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">65</span><span class="tx">      email: data.email,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">66</span><span class="tx">      unsubscribed_count: data.unsubscribed_count,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">67</span><span class="tx">    };</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">68</span><span class="tx">  } else {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">69</span><span class="tx">    <span class="t-k">throw</span> <span class="t-k">new</span> Error(<span class="t-s">&quot;Either id or email parameter is required&quot;</span>);</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">70</span><span class="tx">  }</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">71</span><span class="tx">}</span></div>
+<div class="gap">⋮</div>
+<div class="cl"><span class="mk0"></span><span class="no">73</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> useUnsubscribe() {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">74</span><span class="tx">  <span class="t-k">return</span> <span class="t-m">useMutation</span>&lt;</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">75</span><span class="tx">    { email?: string; unsubscribed_count?: number } | undefined,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">76</span><span class="tx">    Error,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">77</span><span class="tx">    UnsubscribeArgs</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">78</span><span class="tx">  &gt;({</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">79</span><span class="tx">    mutationFn: unsubscribe,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">80</span><span class="tx">  });</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">81</span><span class="tx">}</span></div></div>
+</div></details>
+<details class="hk" id="hook-useFetchProducts" data-kind="query" data-via="direct" data-unused="0" data-bw="0" data-s="usefetchproducts list store products. api-clientside/products/products.ts [&quot;products&quot;] products table select">
+<summary><span class="hk-top"><code class="hk-name">useFetchProducts</code><span class="pill p-fetch">query</span></span><span class="hk-desc">List store products.</span><span class="hk-via"><span class="vchip v-direct" title="table">products · read</span></span></summary>
+<div class="hk-body"><dl class="hk-dl"><dt>File</dt><dd><code>api-clientside/products/products.ts</code></dd><dt>The two halves</dt><dd><code>fetchAllProducts()</code> wrapped by <code>useFetchProducts</code></dd><dt>Cache key</dt><dd><code>[&quot;products&quot;]</code></dd><dt>Used in</dt><dd><code>app/store/page.tsx</code></dd><dt class="gg-add">Explained in</dt><dd class="gg-add"><a href="../cards/product.html">Store product card</a></dd></dl>
+<div class="code cat-code"><div class="file">api-clientside/products/products.ts</div>
+<div class="cl"><span class="mk0"></span><span class="no">11</span><span class="tx"><span class="t-k">export</span> <span class="t-k">const</span> fetchAllProducts = <span class="t-k">async</span> (): Promise&lt;Product[]&gt; =&gt; {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">12</span><span class="tx">  <span class="t-k">const</span> { data, error } = <span class="t-k">await</span> supabase</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">13</span><span class="tx">    <span class="t-m">.from</span>(<span class="t-s">&quot;products&quot;</span>)</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">14</span><span class="tx">    <span class="t-m">.select</span>(<span class="t-s">&quot;*&quot;</span>)</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">15</span><span class="tx">    <span class="t-m">.order</span>(<span class="t-s">&quot;created_at&quot;</span>, { ascending: false });</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">16</span><span class="tx"> </span></div>
+<div class="cl"><span class="mk0"></span><span class="no">17</span><span class="tx">  <span class="t-k">if</span> (error) {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">18</span><span class="tx">    <span class="t-k">throw</span> <span class="t-k">new</span> Error(<span class="t-s">`Error fetching products: ${error.message}`</span>);</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">19</span><span class="tx">  }</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">20</span><span class="tx"> </span></div>
+<div class="cl"><span class="mk0"></span><span class="no">21</span><span class="tx">  <span class="t-k">return</span> data || [];</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">22</span><span class="tx">};</span></div>
+<div class="gap">⋮</div>
+<div class="cl"><span class="mk0"></span><span class="no">80</span><span class="tx"><span class="t-k">export</span> <span class="t-k">const</span> useFetchProducts = () =&gt; {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">81</span><span class="tx">  <span class="t-k">return</span> <span class="t-m">useQuery</span>({</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">82</span><span class="tx">    queryKey: [<span class="t-s">&quot;products&quot;</span>],</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">83</span><span class="tx">    queryFn: fetchAllProducts,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">84</span><span class="tx">  });</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">85</span><span class="tx">};</span></div></div>
+</div></details>
+<details class="hk" id="hook-useFetchProduct" data-kind="query" data-via="direct storage" data-unused="0" data-bw="0" data-s="usefetchproduct load one store product and its images. api-clientside/products/products.ts [&quot;product&quot;, id] product-images storage bucket list products table select">
+<summary><span class="hk-top"><code class="hk-name">useFetchProduct</code><span class="pill p-fetch">query</span></span><span class="hk-desc">Load one store product and its images.</span><span class="hk-via"><span class="vchip v-storage" title="storage bucket">product-images · list</span><span class="vchip v-direct" title="table">products · read</span></span></summary>
+<div class="hk-body"><dl class="hk-dl"><dt>File</dt><dd><code>api-clientside/products/products.ts</code></dd><dt>The two halves</dt><dd><code>fetchProductById()</code> + <code>getProductImages()</code> wrapped by <code>useFetchProduct</code></dd><dt>Cache key</dt><dd><code>[&quot;product&quot;, id]</code></dd><dt>Options</dt><dd><code>enabled: !!id</code></dd><dt>Used in</dt><dd><code>app/review-inspection/_components/dialogs/BaseRemediationSections/RemediationProductSection.tsx</code></dd><dt class="gg-add">Explained in</dt><dd class="gg-add"><a href="../cards/product.html">Store product card</a></dd></dl>
+<div class="code cat-code"><div class="file">api-clientside/products/products.ts</div>
+<div class="cl"><span class="mk0"></span><span class="no">25</span><span class="tx"><span class="t-k">export</span> <span class="t-k">const</span> fetchProductById = <span class="t-k">async</span> (id: string): Promise&lt;Product&gt; =&gt; {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">26</span><span class="tx">  <span class="t-k">const</span> { data, error } = <span class="t-k">await</span> supabase</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">27</span><span class="tx">    <span class="t-m">.from</span>(<span class="t-s">&quot;products&quot;</span>)</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">28</span><span class="tx">    <span class="t-m">.select</span>(<span class="t-s">&quot;*&quot;</span>)</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">29</span><span class="tx">    <span class="t-m">.eq</span>(<span class="t-s">&quot;id&quot;</span>, id)</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">30</span><span class="tx">    <span class="t-m">.single</span>();</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">31</span><span class="tx"> </span></div>
+<div class="cl"><span class="mk0"></span><span class="no">32</span><span class="tx">  <span class="t-k">if</span> (error) {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">33</span><span class="tx">    <span class="t-k">throw</span> <span class="t-k">new</span> Error(<span class="t-s">`Error fetching product: ${error.message}`</span>);</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">34</span><span class="tx">  }</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">35</span><span class="tx"> </span></div>
+<div class="cl"><span class="mk0"></span><span class="no">36</span><span class="tx">  <span class="t-k">return</span> data;</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">37</span><span class="tx">};</span></div>
+<div class="gap">⋮</div>
+<div class="cl"><span class="mk0"></span><span class="no">40</span><span class="tx"><span class="t-k">export</span> <span class="t-k">const</span> getProductImages = <span class="t-k">async</span> (</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">41</span><span class="tx">  productId: string</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">42</span><span class="tx">): Promise&lt;FileObject[]&gt; =&gt; {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">43</span><span class="tx">  <span class="t-k">try</span> {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">44</span><span class="tx">    <span class="t-k">const</span> { data, error } = <span class="t-k">await</span> supabase.storage</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">45</span><span class="tx">      <span class="t-m">.from</span>(<span class="t-s">&quot;product-images&quot;</span>)</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">46</span><span class="tx">      .list(<span class="t-s">`${productId}/`</span>, {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">47</span><span class="tx">        limit: <span class="t-n">100</span>,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">48</span><span class="tx">        offset: <span class="t-n">0</span>,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">49</span><span class="tx">      });</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">50</span><span class="tx"> </span></div>
+<div class="cl"><span class="mk0"></span><span class="no">51</span><span class="tx">    <span class="t-k">if</span> (error) {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">52</span><span class="tx">      console.error(<span class="t-s">&quot;Error fetching product images:&quot;</span>, error);</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">53</span><span class="tx">      <span class="t-k">return</span> [];</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">54</span><span class="tx">    }</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">55</span><span class="tx"> </span></div>
+<div class="cl"><span class="mk0"></span><span class="no">56</span><span class="tx">    <span class="t-k">return</span> data || [];</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">57</span><span class="tx">  } <span class="t-k">catch</span> (error) {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">58</span><span class="tx">    console.error(<span class="t-s">&quot;Error in getProductImages:&quot;</span>, error);</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">59</span><span class="tx">    <span class="t-k">return</span> [];</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">60</span><span class="tx">  }</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">61</span><span class="tx">};</span></div>
+<div class="gap">⋮</div>
+<div class="cl"><span class="mk0"></span><span class="no">88</span><span class="tx"><span class="t-k">export</span> <span class="t-k">const</span> useFetchProduct = (id: string) =&gt; {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">89</span><span class="tx">  <span class="t-k">return</span> <span class="t-m">useQuery</span>({</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">90</span><span class="tx">    queryKey: [<span class="t-s">&quot;product&quot;</span>, id],</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">91</span><span class="tx">    queryFn: <span class="t-k">async</span> (): Promise&lt;ProductWithImages | null&gt; =&gt; {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">92</span><span class="tx">      <span class="t-k">if</span> (!id) <span class="t-k">return</span> null;</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">93</span><span class="tx"> </span></div>
+<div class="cl"><span class="mk0"></span><span class="no">94</span><span class="tx">      <span class="t-c">// Fetch product data and images in parallel</span></span></div>
+<div class="cl"><span class="mk0"></span><span class="no">95</span><span class="tx">      <span class="t-k">const</span> [productData, images] = <span class="t-k">await</span> Promise.all([</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">96</span><span class="tx">        fetchProductById(id),</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">97</span><span class="tx">        getProductImages(id),</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">98</span><span class="tx">      ]);</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">99</span><span class="tx"> </span></div>
+<div class="cl"><span class="mk0"></span><span class="no">100</span><span class="tx">      <span class="t-k">return</span> {</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">101</span><span class="tx">        data: productData,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">102</span><span class="tx">        images,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">103</span><span class="tx">      };</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">104</span><span class="tx">    },</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">105</span><span class="tx">    enabled: !!id,</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">106</span><span class="tx">  });</span></div>
+<div class="cl"><span class="mk0"></span><span class="no">107</span><span class="tx">};</span></div></div>
+</div></details>
+</div>
+<p class="muted" id="cat-empty" hidden>No hooks match. Try a shorter search or reset the filters.</p>
+<a class="top" href="#top">↑ Back to the top</a></section>
+</div>
+<div class="gg-rel"><h2 class="gg-rel-h">Everything in the same area</h2><div class="gg-chips"><a class="gg-chip gg-chip-area" href="../index.html#area-store">Store</a></div></div>
+<nav class="gg-pager" aria-label="Previous and next"><a class="gg-prev" href="../hooks/messaging.html"><small>Previous</small>Messaging hooks</a><a class="gg-next" href="../hooks/profiles.html"><small>Next</small>Profiles hooks</a></nav>
+</main>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/guide.js"></script>
+</body>
+</html>

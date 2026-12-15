@@ -1,0 +1,149 @@
+!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How GuestGuard Works · GuestGuard Platform Guide</title>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/executive.css">
+</head>
+<body class="exec-page">
+<header class="exec-top"><div class="exec-top-inner"><a class="exec-brand" href="../index.html"><b>GuestGuard</b><span>Platform guide</span></a><nav aria-label="How GuestGuard Works"><a aria-current="page" href="overview.html">Overview</a><a href="services-access.html">Services &amp; access</a><a href="data-config.html">Data &amp; configuration</a><a href="operations.html">Operations</a><a href="patterns.html">Code patterns</a></nav></div></header>
+<div class="exec-layout">
+<main class="exec-main">
+<div class="exec-crumb"><a href="../index.html">Complete index</a> / How GuestGuard Works / Overview</div>
+<header class="exec-hero"><span class="exec-kicker">1 of 5 · Start here</span><h1>How GuestGuard Works</h1><p class="lede">A plain-English tour of the machinery behind GuestGuard: what happens after someone clicks a button, where records and pictures live, how the two databases divide the work, and how outside services fit into the platform.</p></header>
+
+<section class="exec-section" id="words"><h2>Six words to know before the tour</h2>
+<p>You do not need to know how to code to understand the platform. These six ideas explain most of what is happening behind every screen.</p>
+<div class="terms-grid">
+  <article class="term-card"><h3>Browser</h3><p>The app window on a phone or computer. It displays pages, collects clicks and form entries, and shows the result. It should not be trusted with master passwords or final permission decisions.</p></article>
+  <article class="term-card"><h3>Server</h3><p>The protected part of GuestGuard that runs away from the user’s device. It checks identity and permission, talks to databases and vendors, and returns only the result the browser needs.</p></article>
+  <article class="term-card"><h3>API</h3><p>An <b>Application Programming Interface</b> is an agreed doorway for software. The browser sends a structured request to a specific address, such as “save this property,” and the server sends back a structured response. Think of it as a waiter carrying a precise order between the dining room and the kitchen.</p></article>
+  <article class="term-card"><h3>Database</h3><p>An organized place for information the platform must remember. GuestGuard uses one database for orderly business records and another for the large, flexible inspection document.</p></article>
+  <article class="term-card"><h3>Storage bucket</h3><p>A file cabinet for the actual bytes of pictures and videos. A database usually stores the file’s path or URL (the label telling GuestGuard where to retrieve it), not the picture itself.</p></article>
+  <article class="term-card"><h3>External service</h3><p>A specialist company GuestGuard calls for a particular capability: Stripe for payments, Persona for identity checks, AWS SES for email, Google Maps for addresses and maps, and others.</p></article>
+</div>
+<div class="exec-callout"><p><b>One more useful word, route:</b> a route is one specific API address and its rules. For example, <code>PATCH /api/properties/[id]</code> is the doorway used to update one property. The method <code>PATCH</code> means “change part of an existing record.”</p></div>
+</section>
+
+<section class="exec-section" id="platform"><h2>The platform in one picture</h2>
+<div class="arch-map" role="img" aria-label="People use the Next.js application, which coordinates data stores and external services">
+  <div class="arch-node"><strong>People in a browser</strong><small>Hosts list properties and buy inspections. Inspectors perform work. Companies manage teams and payouts. Guests search results. Platform administrators handle exceptions.</small></div><div class="arch-arrow">→</div>
+  <div class="arch-node"><strong>GuestGuard application and server</strong><small>Next.js supplies the pages and API routes. React builds what people see. TanStack Query coordinates browser-side loading, saving, caching, and refreshing.</small></div><div class="arch-arrow">→</div>
+  <div class="arch-node"><strong>Records, files, and specialists</strong><small>Supabase and MongoDB remember GuestGuard data. Supabase Storage holds files. Stripe, AWS SES, Persona, Google Maps, HubSpot, training sites, and hCaptcha provide specialist capabilities.</small></div>
+</div>
+<p>The browser is only the front counter. Important operations cross several boundaries: a page asks a client function or hook to do something, an API route checks identity and permission, a database or outside service performs the work, and the page refreshes the affected information.</p>
+<div class="exec-callout rec"><p><b>What is TanStack, and what does it do here?</b> TanStack Query is the browser’s data coordinator. It gives each read a stable name (a <em>query key</em>), remembers returned data for a while, reports loading and error states, and refetches selected information after a successful change. It is not a database, it does not store the permanent record, and it does not grant permission. See <a href="../concepts/tanstack.html">TanStack concepts and simulator</a>.</p></div>
+</section>
+
+<section class="exec-section" id="click"><h2>What happens after someone clicks a button</h2>
+<p>Take a host clicking <b>Save</b> after editing a property. The screen changes quickly, but several separate checks and handoffs happen behind it.</p>
+<div class="workflow mechanics" aria-label="What happens after a save button is clicked">
+  <div class="step"><b>1 · Collect</b><span>The browser gathers the form values and checks obvious problems, such as a missing required field.</span></div>
+  <div class="step"><b>2 · Request</b><span>It sends an API request containing the property ID, changed fields, and the signed-in user’s access token.</span></div>
+  <div class="step"><b>3 · Identify</b><span>The server asks Supabase Auth which user owns that token. No valid identity means the request stops.</span></div>
+  <div class="step"><b>4 · Authorize</b><span>The route reads the property and confirms that the signed-in user is its host. Being logged in is not enough.</span></div>
+  <div class="step"><b>5 · Validate</b><span>The server sanitizes and validates the submitted values. It does not blindly trust the browser.</span></div>
+  <div class="step"><b>6 · Write</b><span>The server updates the property row in Supabase and coordinates any photo removals that were requested.</span></div>
+  <div class="step"><b>7 · Respond</b><span>The API returns success or a useful error. A response is the server’s structured answer to the request.</span></div>
+  <div class="step"><b>8 · Refresh</b><span>TanStack Query refreshes the relevant cached property data, and React redraws the screen with the new result.</span></div>
+</div>
+<p>Other buttons use the same general journey but may call an outside specialist. When a host pays, GuestGuard asks Stripe to create checkout. Stripe later makes its own signed API call back to GuestGuard. That later call is a <b>webhook</b>. It tells GuestGuard what actually happened even if the original browser tab was closed.</p>
+<p>See the real update sequence in <a href="../flows/editprop.html">Host edits a property</a>, the common route structure in <a href="services-access.html#api">APIs and webhooks in plain language</a>, and the payment sequence in <a href="../flows/webhook.html">Stripe confirms payment</a>.</p>
+</section>
+
+<section class="exec-section" id="data"><h2>Where GuestGuard keeps things</h2>
+<p>GuestGuard has four different kinds of “memory.” They are connected, but each has a different job.</p>
+<div class="system-ledger">
+  <article><div class="ledger-icon">ID</div><div><h3>Supabase Auth: the sign-in desk</h3><p>Stores login identities and sessions. It answers “who is this person?” An Auth user ID is reused in profile and ownership records, but authentication is not the same thing as permission.</p></div></article>
+  <article><div class="ledger-icon">SQL</div><div><h3>Supabase PostgreSQL: the business ledger</h3><p>Stores structured rows and relationships: profiles, properties, jobs, companies, memberships, tasks, messages, remediations, scheduled email, payment references, and the Supabase inspection cross-reference. It is strongest when information has stable columns and clear relationships.</p></div></article>
+  <article><div class="ledger-icon">DOC</div><div><h3>MongoDB: the inspection binder</h3><p>Stores the large, flexible inspection working document: rooms, questions, answers, scores, excluded audits, rubric version, and display cache. A single inspection can evolve as the inspector works without splitting every nested answer into a separate business table.</p></div></article>
+  <article><div class="ledger-icon">FILE</div><div><h3>Supabase Storage: the storeroom</h3><p>Stores the actual image and video files. Buckets and folder-like paths organize the objects. Database records and inspection answers keep paths or URLs so the application can find those objects later.</p></div></article>
+</div>
+<h3>Why not put everything in one database?</h3>
+<p>A property, job, employee, or payment reference fits naturally into a relational ledger: one row can reliably point to another. An inspection is more like a binder whose rooms, questions, evidence, scores, and rubric version travel together and can vary. The current architecture uses PostgreSQL for the orderly business relationships and MongoDB for that flexible inspection document. This explains the design in the supplied application. It does not mean no other design could work.</p>
+<h3>How records in different systems stay connected</h3>
+<div class="data-map" aria-label="Identifiers that connect GuestGuard systems">
+  <div class="data-row"><b>Property ID</b><span>Identifies the property row and links jobs, host ownership, searches, inspections, and property-photo paths.</span><span>Supabase rows + storage path</span></div>
+  <div class="data-row"><b>Job ID</b><span>Connects the scheduled business transaction to the property, company, assigned inspector, dates, payment state, and inspection.</span><span>Supabase + MongoDB field</span></div>
+  <div class="data-row"><b>Supabase inspection ID</b><span>Connects business workflow and storage policy to the detailed MongoDB inspection document.</span><span>Supabase row + MongoDB field + media folder</span></div>
+  <div class="data-row"><b>Mongo inspection ID</b><span>Identifies the detailed inspection document and can appear in file metadata used during inspection work.</span><span>MongoDB document + file metadata</span></div>
+  <div class="data-row"><b>User / inspector ID</b><span>Ties the authenticated person to profile, ownership, membership, assignment, and inspection responsibility checks.</span><span>Auth + Supabase + MongoDB field</span></div>
+</div>
+<p>Those IDs act like matching claim numbers written on records stored in different offices. If an ID is missing or mismatched, the pieces may still exist but GuestGuard cannot reliably join them into one story. See <a href="../foundations/schema-map.html">the relational schema map</a>, <a href="../foundations/mongo-models.html">MongoDB models</a>, and <a href="../foundations/inspection-document.html">the inspection document</a>.</p>
+</section>
+
+<section class="exec-section" id="pictures"><h2>Where pictures and videos are stored</h2>
+<p>The actual picture or video is normally an object in <b>Supabase Storage</b>. The application keeps a path, URL, or related metadata elsewhere so it knows which object belongs to which property, company, person, inspection, room, or question.</p>
+<div class="table-wrap"><table class="exec-table"><thead><tr><th>File type</th><th>Where the actual file lives</th><th>How GuestGuard finds and controls it</th></tr></thead><tbody>
+<tr><td>Property photos</td><td>Public <code>property_photos</code> bucket, organized under <code>{userId}/{propertyId}/…</code>.</td><td>Property image records/paths connect the files to a property. Anyone can read a public URL. Upload and deletion rules use the owning user folder.</td></tr>
+<tr><td>Inspection and remediation evidence</td><td>Private <code>inspection-media</code> bucket, under the Supabase inspection ID and more specific folders.</td><td>Inspection answers, remediation records, and file metadata keep references. The app asks for temporary signed URLs (time-limited passes) when an authorized person needs to view a private object.</td></tr>
+<tr><td>Company logos</td><td>Public <code>company-logos</code> bucket.</td><td>The company ID is the first folder. Active company administrators/managers control writes. The public URL is used for display.</td></tr>
+<tr><td>Profile photos</td><td><code>profile-photos</code>, using <code>{userId}/profile_photo</code>.</td><td>The profile stores the resulting public URL. The supplied repository uses this bucket but does not include its bucket creation or policies.</td></tr>
+<tr><td>Inspection issue images</td><td>Separate private <code>inspection-issue-images</code> bucket.</td><td>Its folder layout and storage policies tie evidence to an inspection issue and eligible viewers.</td></tr>
+</tbody></table></div>
+<div class="exec-grid">
+  <article class="exec-card"><h3>Upload</h3><p>The app checks the file, creates a collision-resistant path, uploads the object to the right bucket, then saves the durable path/URL or metadata that points to it.</p></article>
+  <article class="exec-card"><h3>Display</h3><p>Public files can use their public URL. Private inspection files require an authorized request for a signed URL, usually valid for one hour. The permanent record should keep the durable path, not that temporary viewing pass.</p></article>
+  <article class="exec-card"><h3>Replace or delete</h3><p>Both sides must be updated: remove the stored object and remove or replace the database/document reference. Updating only one side creates an orphaned file or a broken picture link.</p></article>
+  <article class="exec-card"><h3>Staged inspection edits</h3><p>Proposed edits intentionally use a temporary <code>staged/{id}</code> area. New files are promoted and old files are deleted only after approval, so reviewers do not destroy the current evidence while considering a change.</p></article>
+</div>
+<p>The Mongo inspection model can also record file metadata such as <code>url</code> and <code>supabaseStoragePath</code>, while inspection answers and remediation rows carry the references used by screens. The complete bucket rules and known edge cases are in <a href="../foundations/buckets.html">Storage buckets and access</a>. The full lifecycle is in <a href="../inspect/media.html">Inspection photos and video</a> and <a href="../platform/property-photos.html">Property photos</a>.</p>
+</section>
+
+<section class="exec-section" id="services"><h2>How outside services fit</h2>
+<div class="service-strip">
+  <article><h3>Stripe</h3><p>Handles checkout and company payouts. GuestGuard does not need to receive raw card details. Stripe later signs a webhook that confirms whether payment succeeded.</p></article>
+  <article><h3>Persona</h3><p>Runs identity verification. GuestGuard starts an inquiry. Persona later reports the result through a signed webhook.</p></article>
+  <article><h3>AWS SES</h3><p>Sends email that GuestGuard first placed in the <code>scheduled_emails</code> queue. A scheduled sender retries failures and records the last error.</p></article>
+  <article><h3>Google Maps</h3><p>Supplies address selection, geocoding, and interactive maps. The property and job data still belong to GuestGuard.</p></article>
+  <article><h3>HubSpot</h3><p>Supports tracking/consent, CRM contact synchronization, and the inspection-issue workflow used for escalation and decisions. Since November 2026 GuestGuard also writes each person&#x27;s account status (pending, verified or failed verification) and, for inspectors, how far they are toward taking jobs, so the marketing team can follow leads.</p></article>
+  <article><h3>Training sites</h3><p>Exchange short-lived sign-in tokens and training progress with GuestGuard so inspector qualification can appear in the platform.</p></article>
+</div>
+<p>Each service is a specialist, not the whole product. If Google Maps is unavailable, maps and address lookup may fail while records remain. If Supabase is unavailable, authentication and most core reads and writes are affected. The next page has the complete <a href="services-access.html#services">connected-service register</a>.</p>
+</section>
+
+<section class="exec-section" id="journey"><h2>The main business journey</h2>
+<div class="workflow" aria-label="Main platform workflow">
+  <div class="step"><b>1 · Property</b><span>A host creates a property, verifies its address, adds listing links, and uploads photos.</span></div>
+  <div class="step"><b>2 · Schedule &amp; pay</b><span>The host picks dates. GuestGuard creates a job. Stripe confirms payment by webhook.</span></div>
+  <div class="step"><b>3 · Assign &amp; inspect</b><span>A company receives the job, leadership assigns an inspector, and the inspector accepts a date and completes the rubric.</span></div>
+  <div class="step"><b>4 · Review &amp; remediate</b><span>Scores, badge results, media, and issues are reviewed. A host can submit fixes for failed items.</span></div>
+  <div class="step"><b>5 · Publish &amp; pay out</b><span>Certified results can appear to guests. Eligible completed jobs are paid to the inspection company after the configured delay.</span></div>
+</div>
+<div class="exec-grid">
+  <article class="exec-card"><h3>Host workflow</h3><p>Create/edit property → upload photos → schedule inspection → apply a promo code or an inspector&#x27;s referral code if eligible → pay. The server verifies ownership rather than trusting the browser.</p><ul><li><a href="../flows/addprop.html">Add a property</a></li><li><a href="../flows/schedule.html">Schedule an inspection</a></li><li><a href="../flows/checkout.html">Create Stripe checkout</a></li></ul></article>
+  <article class="exec-card"><h3>Inspection workflow</h3><p>Company assignment → inspector assignment → date acceptance → inspection document → scoring and display cache → review/remediation.</p><ul><li><a href="../flows/assign.html">Assign a job</a></li><li><a href="../inspect/init.html">Start an inspection</a></li><li><a href="../inspect/scoring.html">Score and certify</a></li></ul></article>
+  <article class="exec-card"><h3>Guest workflow</h3><p>Guests start from the home page&#x27;s city search or the guest portal, search and sort property records, use the map, follow listing links, and can favorite properties when signed in.</p><ul><li><a href="../platform/guest-search.html#home-search">Home page search</a></li><li><a href="../platform/guest-search.html">Guest search</a></li><li><a href="../platform/guest-map.html">Guest map</a></li><li><a href="../cards/gcard.html">Guest property card</a></li></ul></article>
+  <article class="exec-card"><h3>Exception workflow</h3><p>Remediation submissions, edit requests, payout holds, and inspection-issue reports preserve state while the responsible party reviews the exception.</p><ul><li><a href="../inspect/edit-requests.html">Inspection edit requests</a></li><li><a href="../flows/remsubmit.html">Submit remediation</a></li><li><a href="../concepts/around-stripe.html#holds">Payout holds</a></li></ul></article>
+</div>
+</section>
+
+<section class="exec-section" id="roles"><h2>Who does what</h2>
+<div class="table-wrap"><table class="exec-table"><thead><tr><th>Actor</th><th>Typical responsibility</th><th>How access is represented</th><th>Detailed reference</th></tr></thead><tbody>
+<tr><td>Guest</td><td>Search and view property safety information. Save favorites when signed in.</td><td>Application role <code>guest</code>. Some guest pages are public.</td><td><a href="../platform/guest-search.html">Guest portal</a></td></tr>
+<tr><td>Host</td><td>Own properties, schedule and pay for inspections, review results, submit remediation.</td><td>Application role <code>host</code>. Ownership checks compare <code>properties.host_id</code> with the signed-in user.</td><td><a href="../platform/host-portal.html">Host portal</a></td></tr>
+<tr><td>Inspector</td><td>Qualify, join a company, accept jobs, complete inspections, record evidence. Once qualified, receive a referral code per company to share with hosts.</td><td>Application role <code>inspector</code> plus a company membership role/status.</td><td><a href="../platform/my-inspections.html">My Inspections</a></td></tr>
+<tr><td>Company leadership</td><td>Manage members, assign inspections, and, depending on role, release payments.</td><td><code>admin</code>, <code>manager</code>, or <code>lead_inspector</code> in <code>company_employees</code>.</td><td><a href="../platform/job-stages.html">Role matrix</a></td></tr>
+<tr><td>Platform administrator</td><td>Create exceptional jobs, manage promo codes, review remediations and edit requests.</td><td><code>profiles.is_platform_admin</code>. Separate from company admin.</td><td><a href="../platform/admin-pages.html">Admin screens</a></td></tr>
+</tbody></table></div>
+</section>
+
+<section class="exec-section" id="boundaries"><h2>Four boundaries to keep straight</h2>
+<div class="exec-grid">
+<article class="exec-card"><h3>Browser versus server</h3><p>Public settings, display state, and access tokens may exist in the browser. Secret service credentials and elevated database keys must stay in server code. A “public” key is still governed by database policies. It is not a master key.</p></article>
+<article class="exec-card"><h3>Records versus files</h3><p>Databases remember facts, relationships, and file references. Storage buckets hold the actual pictures and videos. A feature often needs both pieces to stay synchronized.</p></article>
+<article class="exec-card"><h3>Supabase versus MongoDB</h3><p>Supabase handles authentication and relational business records. MongoDB holds the evolving inspection document. Stable IDs connect the two systems.</p></article>
+<article class="exec-card"><h3>Application account versus service account</h3><p>A person signs into GuestGuard through Supabase Auth. GuestGuard itself signs into Stripe, AWS, Persona, HubSpot, MongoDB, and other services using server-side credentials.</p></article>
+</div>
+</section>
+
+<section class="exec-section" id="reading"><h2>Continue the tour</h2>
+<ol class="checklist"><li><b>Next:</b> identify connected services, understand APIs and webhooks, and distinguish human access from machine credentials in <a href="services-access.html">Services &amp; access</a>.</li><li>Understand public versus secret configuration, data placement, and cross-system links in <a href="data-config.html">Data &amp; configuration</a>.</li><li>Turn repository behavior into an ownership and maintenance checklist in <a href="operations.html">Communications &amp; operations</a>.</li><li>For developers and technical reviewers, follow recurring structures in <a href="patterns.html">Implementation patterns</a>.</li><li>Use the <a href="../index.html">complete index</a> for every original walkthrough, card, hook, table, policy, bucket, and edge case.</li></ol>
+</section>
+
+<nav class="exec-next" aria-label="Reading path"><a href="../index.html"><small>Back</small>Complete technical index</a><a href="services-access.html"><small>Next · 2 of 5</small>Services &amp; access</a></nav>
+</main>
+<aside class="exec-aside"><nav aria-label="On this page"><h2>On this page</h2><a href="#words">Six useful words</a><a href="#platform">Platform picture</a><a href="#click">After a click</a><a href="#data">Where data lives</a><a href="#pictures">Pictures &amp; video</a><a href="#services">Outside services</a><a href="#journey">Main journey</a><a href="#roles">Who does what</a><a href="#boundaries">Key boundaries</a><a href="#reading">Continue</a></nav><div class="aside-card"><h2>Core idea</h2><p>The browser asks. The server checks. Databases remember. Storage holds files. Specialist services handle jobs such as payments, identity, maps, and email.</p></div></aside>
+</div>
+<script src="../assets/executive.js"></script>
+</body></html>

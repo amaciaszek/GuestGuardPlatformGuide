@@ -1,0 +1,682 @@
+!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Row-level security, table by table · GuestGuard Data and foundations</title>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/flows.css"><link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="gg-p-flows">
+<div class="gg-shell">
+
+<aside class="gg-side" id="gg-side">
+<div class="gg-brand"><a href="../index.html"><span class="gg-brand-name">GuestGuard</span><span class="gg-brand-sub">Platform guide</span></a><button class="gg-menu-btn" type="button" id="gg-menu-btn" aria-expanded="false" aria-controls="gg-tree">Menu</button></div>
+<div class="gg-search gg-search-side"><label class="gg-sr" for="gg-q-side">Search the guide</label><input type="search" id="gg-q-side" data-gg-search="gg-res-side" placeholder="Search  ( / )" autocomplete="off"><div class="gg-results gg-results-pop" id="gg-res-side" hidden></div></div>
+<nav class="gg-tree" id="gg-tree" aria-label="Guide">
+<a class="gg-home" href="../index.html">Start here</a>
+<details class="gg-sec"><summary><span>Concepts</span><span class="gg-cnt">18 topics</span></summary>
+<a class="gg-ov" href="../concepts/index.html">Overview</a>
+<a class="gg-gl" href="../concepts/tanstack.html">TanStack</a>
+<ol>
+<li><a class="" href="../concepts/tanstack.html#where"><span>Where TanStack sits</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#sim"><span>Try the cache</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#pattern"><span>The use… hook pattern</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#card"><span>Host property card: &quot;Next inspection&quot;</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#types"><span>Job types and joins</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/access.html">Access</a>
+<ol>
+<li><a class="" href="../concepts/access.html#keys"><span>Keys and row-level security</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/stripe.html">Stripe</a>
+<ol>
+<li><a class="" href="../concepts/stripe.html#modes"><span>Test mode and live mode</span></a></li>
+<li><a class="" href="../concepts/stripe.html#prices"><span>Products, prices and discounts</span></a></li>
+<li><a class="" href="../concepts/stripe.html#money"><span>How money moves (Stripe Connect)</span></a></li>
+<li><a class="" href="../concepts/stripe.html#webhook"><span>The payment webhook, step by step</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/host-tasks.html">Host tasks</a>
+<ol>
+<li><a class="" href="../concepts/host-tasks.html#tasks"><span>A host task&#x27;s life</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-tanstack.html">Around TanStack</a>
+<ol>
+<li><a class="" href="../concepts/around-tanstack.html#auth"><span>Where user.id and the login token come from</span></a></li>
+<li><a class="" href="../concepts/around-tanstack.html#refresh"><span>What refreshes what</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-stripe.html">Around Stripe</a>
+<ol>
+<li><a class="" href="../concepts/around-stripe.html#connect"><span>How a company sets up payouts</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#holds"><span>Payout holds and issue reports</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#practice"><span>Jobs that skip payment</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/shared.html">Shared by both</a>
+<ol>
+<li><a class="" href="../concepts/shared.html#callers"><span>How outside callers prove who they are</span></a></li>
+<li><a class="" href="../concepts/shared.html#env"><span>The settings these pieces need</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Supabase flows</span><span class="gg-cnt">27 pages</span></summary>
+<a class="gg-ov" href="../flows/index.html">Overview</a>
+<a class="gg-gl" href="../flows/index.html#g-jobs">Jobs</a>
+<ol>
+<li><a class="" href="../flows/schedule.html"><span>Host schedules an inspection</span></a></li>
+<li><a class="" href="../flows/company.html"><span>How a job gets a company</span></a></li>
+<li><a class="" href="../flows/assign.html"><span>Manager assigns a job to an inspector</span></a></li>
+<li><a class="" href="../flows/accept.html"><span>Inspector accepts a job</span></a></li>
+<li><a class="" href="../flows/read.html"><span>Reading an inspector&#x27;s jobs</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-pay">Payments</a>
+<ol>
+<li><a class="" href="../flows/checkout.html"><span>Host pays for an inspection</span></a></li>
+<li><a class="" href="../flows/webhook.html"><span>Stripe confirms the payment</span></a></li>
+<li><a class="" href="../flows/payout.html"><span>Company gets paid out</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-promo">Promo codes</a>
+<ol>
+<li><a class="" href="../flows/promovalidate.html"><span>Host checks a promo code</span></a></li>
+<li><a class="" href="../flows/promocreate.html"><span>Admin creates a promo code</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-profiles">Profiles and sign-up</a>
+<ol>
+<li><a class="" href="../flows/signup.html"><span>New user signs up and gets a profile</span></a></li><li><a class="" href="../flows/signin.html"><span>Logging in, email confirmation and password reset</span></a></li>
+<li><a class="" href="../flows/finalize.html"><span>User confirms their name during onboarding</span></a></li>
+<li><a class="" href="../flows/profile.html"><span>Loading a user&#x27;s profile</span></a></li>
+<li><a class="" href="../flows/favorite.html"><span>Guest favorites a property</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-props">Properties</a>
+<ol>
+<li><a class="" href="../flows/addprop.html"><span>Host adds a property</span></a></li>
+<li><a class="" href="../flows/editprop.html"><span>Host edits a property</span></a></li>
+<li><a class="" href="../flows/visibility.html"><span>Host shows or hides a property</span></a></li>
+<li><a class="" href="../flows/search.html"><span>Guest portal property search</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-companies">Companies</a>
+<ol>
+<li><a class="" href="../flows/createco.html"><span>Inspector creates a company</span></a></li>
+<li><a class="" href="../flows/joinco.html"><span>Inspector asks to join a company</span></a></li>
+<li><a class="" href="../flows/approveco.html"><span>Manager approves a join request</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-insp">Inspections and remediations</a>
+<ol>
+<li><a class="" href="../flows/inspdone.html"><span>Inspector submits an inspection</span></a></li>
+<li><a class="" href="../flows/remsubmit.html"><span>Host submits a remediation</span></a></li>
+<li><a class="" href="../flows/remapprove.html"><span>Admin approves a remediation</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-msg">Messaging</a>
+<ol>
+<li><a class="" href="../flows/messages.html"><span>Starting a thread and sending messages</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-email">Emails</a>
+<ol>
+<li><a class="" href="../flows/emails.html"><span>How emails get sent</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Inspections</span><span class="gg-cnt">12 pages</span></summary>
+<a class="gg-ov" href="../inspect/index.html">Overview</a>
+<a class="gg-gl" href="../inspect/index.html#g-run">Running an inspection</a>
+<ol>
+<li><a class="" href="../inspect/init.html"><span>Inspector starts a new inspection</span></a></li>
+<li><a class="" href="../inspect/autosave.html"><span>The inspection form and autosave</span></a></li>
+<li><a class="" href="../inspect/conditional.html"><span>Conditional questions</span></a></li>
+<li><a class="" href="../inspect/scoring.html"><span>Scoring, badges and certification</span></a></li>
+<li><a class="" href="../inspect/rubric.html"><span>Rubric versions</span></a></li>
+<li><a class="" href="../inspect/media.html"><span>Photo and video uploads</span></a></li>
+<li><a class="" href="../inspect/report-cache.html"><span>Report caches: badges and room-by-room</span></a></li>
+<li><a class="" href="../inspect/edit-requests.html"><span>Edit requests: correcting a submitted inspection</span></a></li>
+<li><a class="" href="../inspect/pages.html"><span>The other inspection pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../inspect/index.html#g-review">Review and remediation</a>
+<ol>
+<li><a class="" href="../inspect/review.html"><span>The review page and a single remediation</span></a></li>
+<li><a class="" href="../inspect/products.html"><span>Product recommendations on a remediation</span></a></li>
+<li><a class="" href="../inspect/disapprove.html"><span>Admin disapproves a remediation</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Portals and services</span><span class="gg-cnt">21 pages</span></summary>
+<a class="gg-ov" href="../platform/index.html">Overview</a>
+<a class="gg-gl" href="../platform/index.html#g-inspector">Inspector portal</a>
+<ol>
+<li><a class="" href="../platform/my-inspections.html"><span>My Inspections: the list, the dialog and the map</span></a></li>
+<li><a class="" href="../platform/management.html"><span>The Management page</span></a></li>
+<li><a class="" href="../platform/job-stages.html"><span>Job Stages and Company Roles</span></a></li>
+<li><a class="" href="../platform/admin-pages.html"><span>Admin screens: Create Job, Outstanding Remediations, Promo Codes</span></a></li>
+<li><a class="" href="../platform/legacy.html"><span>What&#x27;s left in inspector-portal/legacy</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-host">Host portal and properties</a>
+<ol>
+<li><a class="" href="../platform/host-portal.html"><span>The host portal page: sorting, paging and the task count</span></a></li>
+<li><a class="" href="../platform/property-form.html"><span>Adding and editing a property: the form and Google address lookup</span></a></li>
+<li><a class="" href="../platform/property-photos.html"><span>Uploading property photos</span></a></li>
+<li><a class="" href="../platform/service-area.html"><span>The service-area check</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-guest">Guest portal</a>
+<ol>
+<li><a class="" href="../platform/guest-search.html"><span>The guest search screen: filters and sorting</span></a></li>
+<li><a class="" href="../platform/guest-map.html"><span>The guest map, clustering and mapBounds</span></a></li>
+<li><a class="" href="../platform/link-search.html"><span>Searching by a pasted Airbnb or VRBO link</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-legal">Legal agreements</a>
+<ol>
+<li><a class="" href="../platform/agreements.html"><span>Agreement versions and the consent rules</span></a></li>
+<li><a class="" href="../platform/signing.html"><span>Signing an agreement</span></a></li>
+<li><a class="" href="../platform/legal-pages.html"><span>The agreements banner and the terms, privacy and confidentiality pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-email">Email</a>
+<ol>
+<li><a class="" href="../platform/email-templates.html"><span>What each email says, and how it reaches SES</span></a></li>
+<li><a class="" href="../platform/reminders.html"><span>Daily reminders and the test route</span></a></li>
+<li><a class="" href="../platform/unsubscribe.html"><span>The unsubscribe page and the referral bonus email</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-verify">ID verification and training sign-in</a>
+<ol>
+<li><a class="" href="../platform/verification.html"><span>Persona ID verification, start to finish</span></a></li>
+<li><a class="" href="../platform/training-signin.html"><span>Signing in to the training sites</span></a></li>
+<li><a class="" href="../platform/training-progress.html"><span>Training progress and completion routes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec" open><summary><span>Data and foundations</span><span class="gg-cnt">18 pages</span></summary>
+<a class="gg-ov" href="../foundations/index.html">Overview</a>
+<a class="gg-gl" href="../foundations/index.html#g-stripe">Stripe extras</a>
+<ol>
+<li><a class="" href="../foundations/connect-status.html"><span>Stripe Connect status</span></a></li>
+<li><a class="" href="../foundations/old-checkouts.html"><span>The older checkouts: subscription, per-property, billing portal</span></a></li>
+<li><a class="" href="../foundations/pricing.html"><span>Where the inspection price comes from</span></a></li>
+<li><a class="" href="../foundations/referrals.html"><span>How referral bonuses work</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-admin">Admin API routes</a>
+<ol>
+<li><a class="" href="../foundations/admin-routes.html"><span>The admin API routes not shown elsewhere</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-db">Database (Supabase)</a>
+<ol>
+<li><a class="" href="../foundations/schema-map.html"><span>Schema map: the 29 tables and how they connect</span></a></li>
+<li><a class="" href="../foundations/views.html"><span>The three views and what they join</span></a></li>
+<li><a class="" href="../foundations/functions-triggers.html"><span>Database functions and triggers</span></a></li>
+<li><a class="on" href="../foundations/rls.html" aria-current="page"><span>Row-level security, table by table</span></a></li>
+<li><a class="" href="../foundations/buckets.html"><span>Storage buckets and who can read or write each</span></a></li>
+<li><a class="" href="../foundations/migrations.html"><span>Migrations: adding one, applying it, and what they leave out</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-mongo">MongoDB</a>
+<ol>
+<li><a class="" href="../foundations/mongo-connection.html"><span>The MongoDB connection</span></a></li>
+<li><a class="" href="../foundations/mongo-models.html"><span>The MongoDB data models</span></a></li>
+<li><a class="" href="../foundations/inspection-document.html"><span>What an inspection document looks like</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-shell">App shell and UI system</a>
+<ol>
+<li><a class="" href="../foundations/app-layout.html"><span>App-wide setup: providers, header, navigation, footer, 404</span></a></li>
+<li><a class="" href="../foundations/theming.html"><span>Look and feel: theming, CSS variables, shadcn/ui and the search dialog</span></a></li>
+<li><a class="" href="../foundations/shared-habits.html"><span>Shared habits: toasts, ConfirmDialog, tooltips, hooks and utils</span></a></li>
+<li><a class="" href="../foundations/types-constants.html"><span>Types and constants</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Async hooks</span><span class="gg-cnt">133</span></summary>
+<a class="gg-ov" href="../hooks/index.html">Overview: Every use… hook, searchable</a>
+<ol>
+<li><a class="" href="../hooks/companies.html"><span>Companies</span></a></li>
+<li><a class="" href="../hooks/inspections.html"><span>Inspections</span></a></li>
+<li><a class="" href="../hooks/jobs.html"><span>Jobs</span></a></li>
+<li><a class="" href="../hooks/messaging.html"><span>Messaging</span></a></li>
+<li><a class="" href="../hooks/products.html"><span>Products</span></a></li>
+<li><a class="" href="../hooks/profiles.html"><span>Profiles</span></a></li>
+<li><a class="" href="../hooks/properties.html"><span>Properties</span></a></li>
+<li><a class="" href="../hooks/remediations.html"><span>Remediations</span></a></li>
+<li><a class="" href="../hooks/tasks.html"><span>Host tasks</span></a></li>
+<li><a class="" href="../hooks/verification.html"><span>Verification</span></a></li>
+<li><a class="" href="../hooks/admin-promo-codes.html"><span>Promo codes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Cards</span><span class="gg-cnt">18 cards</span></summary>
+<a class="gg-ov" href="../cards/index.html">Overview</a>
+<span class="gg-gl">Guests and properties</span>
+<ol>
+<li><a class="" href="../cards/gcard.html"><span>Guest property card</span></a></li>
+<li><a class="" href="../cards/titlecard.html"><span>Property page title card</span></a></li>
+</ol>
+<span class="gg-gl">Inspector portal</span>
+<ol>
+<li><a class="" href="../cards/portal.html"><span>Inspector portal cards</span></a></li>
+<li><a class="" href="../cards/roadmap.html"><span>Qualification roadmap</span></a></li>
+<li><a class="" href="../cards/training.html"><span>Training card</span></a></li>
+</ol>
+<span class="gg-gl">Company page</span>
+<ol>
+<li><a class="" href="../cards/cotiers.html"><span>Info, contact and compliance</span></a></li>
+<li><a class="" href="../cards/licenses.html"><span>Licenses</span></a></li>
+<li><a class="" href="../cards/team.html"><span>Team members</span></a></li>
+<li><a class="" href="../cards/invites.html"><span>Invitation card</span></a></li>
+</ol>
+<span class="gg-gl">Inspections</span>
+<ol>
+<li><a class="" href="../cards/start.html"><span>Inspection start cards</span></a></li>
+<li><a class="" href="../cards/room.html"><span>Room inspection card</span></a></li>
+<li><a class="" href="../cards/status.html"><span>Inspection status card</span></a></li>
+</ol>
+<span class="gg-gl">Settings</span>
+<ol>
+<li><a class="" href="../cards/setname.html"><span>Name card</span></a></li>
+<li><a class="" href="../cards/photo.html"><span>Profile photo card</span></a></li>
+<li><a class="" href="../cards/verify.html"><span>Verification and companies</span></a></li>
+<li><a class="" href="../cards/legal.html"><span>Legal agreements card</span></a></li>
+</ol>
+<span class="gg-gl">Everything else</span>
+<ol>
+<li><a class="" href="../cards/product.html"><span>Store product card</span></a></li>
+<li><a class="" href="../cards/simple.html"><span>The rest of the cards</span></a></li>
+</ol>
+</details>
+</nav></aside>
+
+<main class="gg-main" id="main">
+
+<nav class="gg-crumbs" aria-label="Breadcrumb"><a href="../index.html">Guide</a><span class="gg-sep">/</span><a href="../foundations/index.html">Data and foundations</a><span class="gg-sep">/</span><a href="../foundations/index.html#g-db">Database (Supabase)</a><span class="gg-sep">/</span><span aria-current="page"><a href="rls.html">Row-level security, table by table</a></span></nav>
+
+<div class="wrap" id="top">
+
+<details class="gg-legend"><summary>Key: step types and status codes</summary><div class="legend">
+    <div>
+      <h3>Step types</h3>
+      <div class="chips">
+        <span class="tag k-gate">Check</span>
+        <span class="tag k-read">Supabase read</span>
+        <span class="tag k-write">Supabase write</span>
+        <span class="tag k-side">Outside service / side effect</span>
+        <span class="tag k-trig">Database trigger</span>
+        <span class="tag k-ask">Open question</span>
+        <span class="tag k-ui">Screen / TanStack / Result</span>
+      </div>
+    </div>
+    <div>
+      <h3>When a check fails, the route returns</h3>
+      <div class="codes">
+        <span>400</span><span>request is missing something or is in the wrong state</span>
+        <span>401</span><span>not logged in, bad secret or bad signature</span>
+        <span>403</span><span>logged in, but not allowed</span>
+        <span>404</span><span>the thing asked for doesn't exist</span>
+        <span>500</span><span>a database write failed, or a setting is missing</span>
+      </div>
+    </div>
+    <div>
+      <h3>Outside services</h3>
+      <p class="note" style="margin:0">This section talks to services outside Supabase: <b>Google Maps / Places</b> (maps, address lookup), <b>Persona</b> (ID checks), <b>Amazon SES</b> (email) and the two <b>training sites</b> on Cloudflare Workers. Their steps are tagged as side effects. Nothing here was run against them.</p>
+    </div>
+  </div></details>
+
+
+<section class="panel" id="model">
+  <header class="ph">
+    <span class="num">Supabase clients · who is subject to policies</span>
+    <h3>Two clients, and only one of them meets the policies</h3>
+    <p class="lede">The browser client uses the publishable (anon) key plus the signed-in user's session, so every query it makes is filtered by the policies, with <b>auth.uid()</b> as the user. The server client uses the secret key, which belongs to a role that bypasses row-level security entirely. Most writes in this app go through API routes on the server client, so for most tables the policies only matter for what the browser reads.</p>
+    <div class="files"><span>Files</span><ul><li><code>lib/utils/supabaseClient.ts</code></li><li><code>lib/utils/supabaseServer.ts</code></li><li><code>api-clientside/remediations/remediations.ts</code></li><li><code>api-clientside/messaging/messages.ts</code></li></ul></div>
+    
+    <a class="totop" href="index.html#index">↑ Index</a>
+  </header>
+  <div class="split">
+    <div class="codecol"><div class="code" tabindex="0" aria-label="Source code for Two clients, and only one of them meets the policies"><div class="file">lib/utils/supabaseClient.ts</div>
+<div class="cl" data-k="bc:1"><span class="no">1</span><span class="tx"><span class="t-k">import</span> { createClient } <span class="t-k">from</span> <span class="t-s">&quot;@supabase/supabase-js&quot;</span>;</span></div>
+<div class="cl" data-k="bc:2"><span class="no">2</span><span class="tx"> </span></div>
+<div class="cl" data-k="bc:3"><span class="no">3</span><span class="tx"><span class="t-k">const</span> supabaseUrl: string = process.env.NEXT_PUBLIC_SUPABASE_URL!;</span></div>
+<div class="cl" data-k="bc:4"><span class="no">4</span><span class="tx"><span class="t-k">const</span> supabaseKey: string = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!;</span></div>
+<div class="cl" data-k="bc:5"><span class="no">5</span><span class="tx"> </span></div>
+<div class="cl" data-k="bc:6"><span class="no">6</span><span class="tx"><span class="t-k">export</span> <span class="t-k">const</span> supabase = createClient(supabaseUrl, supabaseKey);</span></div>
+<div class="file">lib/utils/supabaseServer.ts</div>
+<div class="cl" data-k="sc:1"><span class="no">1</span><span class="tx"><span class="t-k">import</span> { createClient } <span class="t-k">from</span> <span class="t-s">&quot;@supabase/supabase-js&quot;</span>;</span></div>
+<div class="cl" data-k="sc:2"><span class="no">2</span><span class="tx"> </span></div>
+<div class="cl" data-k="sc:3"><span class="no">3</span><span class="tx"><span class="t-k">const</span> supabaseUrl: string = process.env.NEXT_PUBLIC_SUPABASE_URL!;</span></div>
+<div class="cl" data-k="sc:4"><span class="no">4</span><span class="tx"><span class="t-k">const</span> supabaseKey: string = process.env.SUPABASE_SECRET_KEY!;</span></div>
+<div class="cl" data-k="sc:5"><span class="no">5</span><span class="tx"> </span></div>
+<div class="cl" data-k="sc:6"><span class="no">6</span><span class="tx"><span class="t-k">export</span> <span class="t-k">const</span> supabaseAdmin = createClient(supabaseUrl, supabaseKey);</span></div>
+<div class="file">api-clientside/remediations/remediations.ts</div>
+<div class="cl" data-k="rm:96"><span class="no">96</span><span class="tx"> </span></div>
+<div class="cl" data-k="rm:97"><span class="no">97</span><span class="tx"><span class="t-k">async</span> <span class="t-k">function</span> addInspectorComment(</span></div>
+<div class="cl" data-k="rm:98"><span class="no">98</span><span class="tx">  remediationId: string,</span></div>
+<div class="cl" data-k="rm:99"><span class="no">99</span><span class="tx">  inspectorComments: string,</span></div>
+<div class="cl" data-k="rm:100"><span class="no">100</span><span class="tx">): Promise&lt;<span class="t-k">void</span>&gt; {</span></div>
+<div class="cl" data-k="rm:101"><span class="no">101</span><span class="tx">  <span class="t-k">const</span> { error } = <span class="t-k">await</span> supabase</span></div>
+<div class="cl" data-k="rm:102"><span class="no">102</span><span class="tx">    <span class="t-m">.from</span>(<span class="t-s">&quot;remediations&quot;</span>)</span></div>
+<div class="cl" data-k="rm:103"><span class="no">103</span><span class="tx">    <span class="t-m">.update</span>({ inspector_comments: inspectorComments, status: <span class="t-s">&quot;in_progress&quot;</span> })</span></div>
+<div class="cl" data-k="rm:104"><span class="no">104</span><span class="tx">    <span class="t-m">.eq</span>(<span class="t-s">&quot;id&quot;</span>, remediationId);</span></div>
+<div class="cl" data-k="rm:105"><span class="no">105</span><span class="tx"> </span></div>
+<div class="cl" data-k="rm:106"><span class="no">106</span><span class="tx">  <span class="t-k">if</span> (error) <span class="t-k">throw</span> error;</span></div>
+<div class="cl" data-k="rm:107"><span class="no">107</span><span class="tx">}</span></div>
+<div class="file">api-clientside/messaging/messages.ts</div>
+<div class="cl" data-k="ms:30"><span class="no">30</span><span class="tx">}</span></div>
+<div class="cl" data-k="ms:31"><span class="no">31</span><span class="tx"> </span></div>
+<div class="cl" data-k="ms:32"><span class="no">32</span><span class="tx"><span class="t-k">async</span> <span class="t-k">function</span> sendMessage({</span></div>
+<div class="cl" data-k="ms:33"><span class="no">33</span><span class="tx">  recipient,</span></div>
+<div class="cl" data-k="ms:34"><span class="no">34</span><span class="tx">  sender,</span></div>
+<div class="cl" data-k="ms:35"><span class="no">35</span><span class="tx">  content,</span></div>
+<div class="cl" data-k="ms:36"><span class="no">36</span><span class="tx">  thread_id,</span></div>
+<div class="cl" data-k="ms:37"><span class="no">37</span><span class="tx">}: SendMessageArgs): Promise&lt;<span class="t-k">void</span>&gt; {</span></div>
+<div class="cl" data-k="ms:38"><span class="no">38</span><span class="tx">  <span class="t-k">const</span> { error } = <span class="t-k">await</span> supabase<span class="t-m">.from</span>(<span class="t-s">&quot;messages&quot;</span>)<span class="t-m">.insert</span>({</span></div>
+<div class="cl" data-k="ms:39"><span class="no">39</span><span class="tx">    recipient,</span></div>
+<div class="cl" data-k="ms:40"><span class="no">40</span><span class="tx">    sender,</span></div>
+<div class="cl" data-k="ms:41"><span class="no">41</span><span class="tx">    content,</span></div>
+<div class="cl" data-k="ms:42"><span class="no">42</span><span class="tx">    thread_id,</span></div>
+<div class="cl" data-k="ms:43"><span class="no">43</span><span class="tx">    is_read: <span class="t-k">false</span>,</span></div>
+<div class="cl" data-k="ms:44"><span class="no">44</span><span class="tx">  });</span></div>
+<div class="cl" data-k="ms:45"><span class="no">45</span><span class="tx"> </span></div>
+<div class="cl" data-k="ms:46"><span class="no">46</span><span class="tx">  <span class="t-k">if</span> (error) {</span></div>
+<div class="cl" data-k="ms:47"><span class="no">47</span><span class="tx">    <span class="t-k">throw</span> <span class="t-k">new</span> Error(error.message);</span></div>
+<div class="cl" data-k="ms:48"><span class="no">48</span><span class="tx">  }</span></div>
+<div class="cl" data-k="ms:49"><span class="no">49</span><span class="tx">}</span></div>
+<div class="cl" data-k="ms:50"><span class="no">50</span><span class="tx"> </span></div>
+<div class="cl" data-k="ms:51"><span class="no">51</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> useSendMessage() {</span></div>
+<div class="cl" data-k="ms:52"><span class="no">52</span><span class="tx">  <span class="t-k">return</span> useMutation({</span></div>
+<div class="cl" data-k="ms:53"><span class="no">53</span><span class="tx">    mutationFn: sendMessage,</span></div>
+<div class="cl" data-k="ms:54"><span class="no">54</span><span class="tx">  });</span></div>
+<div class="cl" data-k="ms:55"><span class="no">55</span><span class="tx">}</span></div>
+<div class="cl" data-k="ms:56"><span class="no">56</span><span class="tx"> </span></div>
+<div class="cl" data-k="ms:57"><span class="no">57</span><span class="tx"><span class="t-k">async</span> <span class="t-k">function</span> markMessageAsRead({</span></div>
+<div class="cl" data-k="ms:58"><span class="no">58</span><span class="tx">  userId,</span></div>
+<div class="cl" data-k="ms:59"><span class="no">59</span><span class="tx">  threadId,</span></div>
+<div class="cl" data-k="ms:60"><span class="no">60</span><span class="tx">}: MarkMessageAsReadArgs): Promise&lt;<span class="t-k">void</span>&gt; {</span></div>
+<div class="cl" data-k="ms:61"><span class="no">61</span><span class="tx">  <span class="t-k">const</span> { error } = <span class="t-k">await</span> supabase</span></div>
+<div class="cl" data-k="ms:62"><span class="no">62</span><span class="tx">    <span class="t-m">.from</span>(<span class="t-s">&quot;messages&quot;</span>)</span></div>
+<div class="cl" data-k="ms:63"><span class="no">63</span><span class="tx">    <span class="t-m">.update</span>({ is_read: <span class="t-k">true</span> })</span></div>
+<div class="cl" data-k="ms:64"><span class="no">64</span><span class="tx">    <span class="t-m">.eq</span>(<span class="t-s">&quot;recipient&quot;</span>, userId)</span></div>
+<div class="cl" data-k="ms:65"><span class="no">65</span><span class="tx">    <span class="t-m">.eq</span>(<span class="t-s">&quot;thread_id&quot;</span>, threadId);</span></div>
+<div class="cl" data-k="ms:66"><span class="no">66</span><span class="tx"> </span></div>
+<div class="cl" data-k="ms:67"><span class="no">67</span><span class="tx">  <span class="t-k">if</span> (error) {</span></div>
+<div class="cl" data-k="ms:68"><span class="no">68</span><span class="tx">    <span class="t-k">throw</span> <span class="t-k">new</span> Error(error.message);</span></div>
+<div class="cl" data-k="ms:69"><span class="no">69</span><span class="tx">  }</span></div>
+<div class="cl" data-k="ms:70"><span class="no">70</span><span class="tx">}</span></div></div></div>
+    <div class="flowcol"><ol class="flow"><li class="step k-gate">
+  <button type="button" class="box" data-hl="bc:1-6">
+    <span class="tag">Browser</span>
+    <span class="q">Publishable key + the user's session: policies apply, auth.uid() is the user</span>
+    <code class="sb">NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY</code>
+    
+  </button>
+  
+</li><li class="step k-gate">
+  <button type="button" class="box" data-hl="sc:1-6">
+    <span class="tag">Server</span>
+    <span class="q">Secret key: bypasses RLS. The route's own checks are the only checks</span>
+    <code class="sb">SUPABASE_SECRET_KEY</code>
+    
+  </button>
+  
+</li><li class="step k-write">
+  <button type="button" class="box" data-hl="rm:96-107">
+    <span class="tag">Browser write</span>
+    <span class="q">Example: an inspector comment is written straight from the browser</span>
+    
+    <p class="note">Allowed by the open <code>remediations</code> UPDATE policy. The trigger checks the caller is an inspector who isn't the host.</p>
+  </button>
+  
+</li><li class="step k-write">
+  <button type="button" class="box" data-hl="ms:30-70">
+    <span class="tag">Browser write</span>
+    <span class="q">Example: sending and marking messages, straight from the browser</span>
+    
+    
+  </button>
+  
+</li></ol></div>
+  </div>
+  <div class="xnote wide"><h4>Every table, worst first</h4>
+<p>38 policies on tables (plus 24 on storage, <a href="buckets.html">Storage buckets and who can read or write each</a>) are what's left of 80 <code>CREATE POLICY</code> statements after drops and replacements. Policies of the same command are OR-ed, so one <code>true</code> makes the others on that command irrelevant. “Browser uses it directly” is from <code>api-clientside/</code> and client components that import the browser client. Everything else goes through API routes with the service key, which skips all of this.</p>
+<table class="mtable"><thead><tr><th>Table</th><th>RLS</th><th>Policies (command · who: rule)</th><th>Browser uses it directly</th><th>Verdict</th><th>Why</th></tr></thead><tbody><tr id="r-company_employees"><td><code>company_employees</code></td><td class="nw"><span class="pill off">off</span></td><td><small>no policies</small></td><td><small>reads (my companies)</small></td><td class="nw"><span class="pill off">RLS off</span></td><td>See panel c.</td></tr><tr id="r-company_licenses"><td><code>company_licenses</code></td><td class="nw"><span class="pill off">off</span></td><td><small>no policies</small></td><td><small>—</small></td><td class="nw"><span class="pill off">RLS off</span></td><td>See panel c.</td></tr><tr id="r-host_tasks"><td><code>host_tasks</code></td><td class="nw"><span class="pill on">on</span></td><td><b>SELECT</b> <small>logged in</small>: <span class="pill warn">true</span><br><b>INSERT</b> <small>logged in</small>: <span class="pill off">true</span><br><b>UPDATE</b> <small>logged in</small>: <span class="pill off">true</span></td><td><small>reads</small></td><td class="nw"><span class="pill off">loose</span></td><td>Any logged-in user can read, add and edit any host's tasks.</td></tr><tr id="r-inspection_companies"><td><code>inspection_companies</code></td><td class="nw"><span class="pill off">off</span></td><td><small>no policies</small></td><td><small>reads (companies I own)</small></td><td class="nw"><span class="pill off">RLS off</span></td><td>See panel c.</td></tr><tr id="r-inspector_metrics"><td><code>inspector_metrics</code></td><td class="nw"><span class="pill off">off</span></td><td><small>no policies</small></td><td><small>reads</small></td><td class="nw"><span class="pill off">RLS off</span></td><td>See panel c.</td></tr><tr id="r-profiles"><td><code>profiles</code></td><td class="nw"><span class="pill on">on</span></td><td><b>SELECT</b> <small>everyone</small>: <span class="pill warn">true</span></td><td><small>reads (several screens)</small></td><td class="nw"><span class="pill off">open read</span></td><td>Every profile to anyone with the anon key: email, legal name, <code>customer_id</code>, verification status, Persona inquiry ID, admin flag.</td></tr><tr id="r-promo_codes"><td><code>promo_codes</code></td><td class="nw"><span class="pill off">off</span></td><td><small>no policies</small></td><td><small>—</small></td><td class="nw"><span class="pill off">RLS off</span></td><td>See panel c.</td></tr><tr id="r-remediations"><td><code>remediations</code></td><td class="nw"><span class="pill on">on</span></td><td><b>SELECT</b> <small>logged in</small>: <span class="pill warn">true</span><br><b>UPDATE</b> <small>everyone</small>: <span class="pill off">true</span></td><td><small>reads. Inspector comment + status update</small></td><td class="nw"><span class="pill off">open write</span></td><td>Anyone, even logged out, can update any remediation. The trigger only guards approval and inspector comments.</td></tr><tr id="r-scheduled_emails"><td><code>scheduled_emails</code></td><td class="nw"><span class="pill on">on</span></td><td><b>INSERT</b> <small>logged in</small>: <span class="pill off">true</span></td><td><small>insert helper exists, unused</small></td><td class="nw"><span class="pill off">open write</span></td><td>Any logged-in user can queue an email with any <code>to_email</code> and <code>html_body</code>. The SES cron sends it from the platform address.</td></tr><tr id="r-inspection_issues"><td><code>inspection_issues</code></td><td class="nw"><span class="pill on">on</span></td><td><b>SELECT</b> <small>logged in</small>: <span class="pill warn">true</span></td><td><small>—</small></td><td class="nw"><span class="pill warn">loose</span></td><td>Every logged-in user reads every issue, with HubSpot ticket links.</td></tr><tr id="r-interest_list"><td><code>interest_list</code></td><td class="nw"><span class="pill on">on</span></td><td><b>INSERT</b> <small>everyone</small>: <span class="pill off">true</span></td><td><small>inserts (waitlist form)</small></td><td class="nw"><span class="pill warn">open insert</span></td><td>Anyone can add rows. No read. Expected for a waitlist.</td></tr><tr id="r-jobs"><td><code>jobs</code></td><td class="nw"><span class="pill on">on</span></td><td><b>SELECT</b> <small>everyone</small>: caller is an active admin, manager or lead inspector of the job's company<br><b>SELECT</b> <small>logged in</small>: <span class="pill warn">true</span></td><td><small>reads</small></td><td class="nw"><span class="pill warn">loose</span></td><td>Every logged-in user can read every job, including payout and transfer fields. The company-only policy is overridden by the <code>true</code> one.</td></tr><tr id="r-messages"><td><code>messages</code></td><td class="nw"><span class="pill on">on</span></td><td><b>SELECT</b> <small>logged in</small>: caller is sender or recipient<br><b>INSERT</b> <small>logged in</small>: <span class="pill off">true</span><br><b>UPDATE</b> <small>logged in</small>: caller is the recipient. Row must end with <code>is_read = true</code></td><td><small>reads, sends, marks read</small></td><td class="nw"><span class="pill warn">loose</span></td><td>Reads are scoped, but insert is <code>true</code>: a user can post as any sender into any thread.</td></tr><tr id="r-proposed_dates"><td><code>proposed_dates</code></td><td class="nw"><span class="pill on">on</span></td><td><b>SELECT</b> <small>logged in</small>: <span class="pill warn">true</span></td><td><small>—</small></td><td class="nw"><span class="pill warn">loose</span></td><td>Every logged-in user reads every job's dates.</td></tr><tr id="r-remediation_submissions"><td><code>remediation_submissions</code></td><td class="nw"><span class="pill on">on</span></td><td><b>SELECT</b> <small>logged in</small>: <span class="pill warn">true</span></td><td><small>reads</small></td><td class="nw"><span class="pill warn">loose</span></td><td>Every logged-in user reads every host's submissions.</td></tr><tr id="r-threads"><td><code>threads</code></td><td class="nw"><span class="pill on">on</span></td><td><b>SELECT</b> <small>logged in</small>: <span class="pill warn">true</span><br><b>INSERT</b> <small>logged in</small>: <span class="pill off">true</span></td><td><small>reads, creates</small></td><td class="nw"><span class="pill warn">loose</span></td><td>Read all threads. Create one with any sender and recipient.</td></tr><tr id="r-inspections"><td><code>inspections</code></td><td class="nw"><span class="pill on">on</span></td><td><b>SELECT</b> <small>everyone</small>: <span class="pill warn">true</span></td><td><small>reads</small></td><td class="nw"><span class="pill ">open read</span></td><td>Every inspection's scores and the raw <code>data</code>/<code>remediation_data</code> columns, to anyone.</td></tr><tr id="r-products"><td><code>products</code></td><td class="nw"><span class="pill on">on</span></td><td><b>SELECT</b> <small>everyone</small>: <span class="pill warn">true</span></td><td><small>reads</small></td><td class="nw"><span class="pill ">open read</span></td><td>Public catalogue. fine.</td></tr><tr id="r-properties"><td><code>properties</code></td><td class="nw"><span class="pill on">on</span></td><td><b>SELECT</b> <small>everyone</small>: <span class="pill warn">true</span></td><td><small>reads</small></td><td class="nw"><span class="pill ">open read</span></td><td>Every property, including hidden and practice ones, plus <code>host_id</code>.</td></tr><tr id="r-property_images"><td><code>property_images</code></td><td class="nw"><span class="pill on">on</span></td><td><b>SELECT</b> <small>everyone</small>: <span class="pill warn">true</span></td><td><small>reads</small></td><td class="nw"><span class="pill ">open read</span></td><td>Every image row.</td></tr><tr id="r-auth_sessions"><td><code>auth_sessions</code></td><td class="nw"><span class="pill on">on</span></td><td><small>no policies</small></td><td><small>—</small></td><td class="nw"><span class="pill on">server only</span></td><td>RLS on, no policies: only the service key gets in.</td></tr><tr id="r-company_invitations"><td><code>company_invitations</code></td><td class="nw"><span class="pill on">on</span></td><td><b>SELECT</b> <small>everyone</small>: caller is an active admin or manager of that company<br><b>SELECT</b> <small>everyone</small>: invitation email = caller's email (read from <code>auth.users</code>)<br><b>INSERT</b> <small>everyone</small>: caller is an active admin or manager of that company<br><b>UPDATE</b> <small>everyone</small>: caller is an active admin or manager of that company<br><b>UPDATE</b> <small>everyone</small>: invitation email = caller's email, and still pending</td><td><small>—</small></td><td class="nw"><span class="pill on">tight</span></td><td>Only server routes use it. The policies are a second line.</td></tr><tr id="r-company_messages"><td><code>company_messages</code></td><td class="nw"><span class="pill on">on</span></td><td><b>SELECT</b> <small>everyone</small>: caller is an active member<br><b>INSERT</b> <small>everyone</small>: author is the caller, and the caller is an active member<br><b>UPDATE</b> <small>everyone</small>: caller is an active member (any message, any column)</td><td><small>reads, posts, pins</small></td><td class="nw"><span class="pill on">ok</span></td><td>Members only. Any member can edit any post's content, not just pin it.</td></tr><tr id="r-email_logs"><td><code>email_logs</code></td><td class="nw"><span class="pill on">on</span></td><td><small>no policies</small></td><td><small>—</small></td><td class="nw"><span class="pill on">server only</span></td><td>Same. Unused anyway.</td></tr><tr id="r-inspection_edit_requests"><td><code>inspection_edit_requests</code></td><td class="nw"><span class="pill on">on</span></td><td><b>SELECT</b> <small>logged in</small>: <code>requested_by</code> = caller<br><b>INSERT</b> <small>logged in</small>: <code>requested_by</code> = caller</td><td><small>—</small></td><td class="nw"><span class="pill on">tight</span></td><td>Own rows only.</td></tr><tr id="r-property_links"><td><code>property_links</code></td><td class="nw"><span class="pill on">on</span></td><td><b>SELECT</b> <small>everyone</small>: property belongs to the caller<br><b>SELECT</b> <small>everyone</small>: <span class="pill warn">true</span><br><b>INSERT</b> <small>everyone</small>: property belongs to the caller<br><b>UPDATE</b> <small>everyone</small>: property belongs to the caller<br><b>DELETE</b> <small>everyone</small>: property belongs to the caller</td><td><small>reads, adds, edits, deletes</small></td><td class="nw"><span class="pill on">ok</span></td><td>Owners write. The public read policy makes the owner-read policy redundant.</td></tr><tr id="r-scheduled_emails_archive"><td><code>scheduled_emails_archive</code></td><td class="nw"><span class="pill on">on</span></td><td><small>no policies</small></td><td><small>—</small></td><td class="nw"><span class="pill on">server only</span></td><td>Same.</td></tr><tr id="r-temp_auth_tokens"><td><code>temp_auth_tokens</code></td><td class="nw"><span class="pill on">on</span></td><td><small>no policies</small></td><td><small>—</small></td><td class="nw"><span class="pill on">server only</span></td><td>Same.</td></tr><tr id="r-user_consents"><td><code>user_consents</code></td><td class="nw"><span class="pill on">on</span></td><td><b>SELECT</b> <small>logged in</small>: <code>user_id</code> = caller</td><td><small>reads</small></td><td class="nw"><span class="pill on">tight</span></td><td>Own rows only.</td></tr></tbody></table>
+<p>Everything here is read from the migrations. The live project can differ (see panel c for one place it already does), so treat the verdicts as “what a database built from the repo would allow” and confirm against the dashboard before acting.</p></div>
+</section>
+<section class="panel" id="loose">
+  <header class="ph">
+    <span class="num">Policies · initial schema</span>
+    <h3>The policies that let too much through</h3>
+    <p class="lede">Almost all of these date from the initial schema export, before the app moved its writes behind API routes. They were never tightened afterwards, so the API routes' checks can be skipped by calling Supabase's REST API directly with the publishable key, which is in every page's JavaScript.</p>
+    <div class="files"><span>Files</span><ul><li><code>supabase/migrations/20260102000000_initial_schema.sql</code></li></ul></div>
+    
+    <a class="totop" href="index.html#index">↑ Index</a>
+  </header>
+  <div class="split">
+    <div class="codecol"><div class="code" tabindex="0" aria-label="Source code for The policies that let too much through"><div class="file">supabase/migrations/20260102000000_initial_schema.sql</div>
+<div class="cl" data-k="is:3004"><span class="no">3004</span><span class="tx">  <span class="t-k">create</span> <span class="t-k">policy</span> <span class="t-s">&quot;Enable insert for authenticated users only&quot;</span></span></div>
+<div class="cl" data-k="is:3005"><span class="no">3005</span><span class="tx">  <span class="t-k">on</span> <span class="t-s">&quot;public&quot;</span>.<span class="t-s">&quot;host_tasks&quot;</span></span></div>
+<div class="cl" data-k="is:3006"><span class="no">3006</span><span class="tx">  <span class="t-k">as</span> permissive</span></div>
+<div class="cl" data-k="is:3007"><span class="no">3007</span><span class="tx">  <span class="t-k">for</span> <span class="t-k">insert</span></span></div>
+<div class="cl" data-k="is:3008"><span class="no">3008</span><span class="tx">  to authenticated</span></div>
+<div class="cl" data-k="is:3009"><span class="no">3009</span><span class="tx"><span class="t-k">with</span> <span class="t-k">check</span> (true);</span></div>
+<div class="cl" data-k="is:3010"><span class="no">3010</span><span class="tx"> </span></div>
+<div class="cl" data-k="is:3011"><span class="no">3011</span><span class="tx"> </span></div>
+<div class="cl" data-k="is:3012"><span class="no">3012</span><span class="tx"> </span></div>
+<div class="cl" data-k="is:3013"><span class="no">3013</span><span class="tx">  <span class="t-k">create</span> <span class="t-k">policy</span> <span class="t-s">&quot;Enable read to auth users&quot;</span></span></div>
+<div class="cl" data-k="is:3014"><span class="no">3014</span><span class="tx">  <span class="t-k">on</span> <span class="t-s">&quot;public&quot;</span>.<span class="t-s">&quot;host_tasks&quot;</span></span></div>
+<div class="cl" data-k="is:3015"><span class="no">3015</span><span class="tx">  <span class="t-k">as</span> permissive</span></div>
+<div class="cl" data-k="is:3016"><span class="no">3016</span><span class="tx">  <span class="t-k">for</span> <span class="t-k">select</span></span></div>
+<div class="cl" data-k="is:3017"><span class="no">3017</span><span class="tx">  to authenticated</span></div>
+<div class="cl" data-k="is:3018"><span class="no">3018</span><span class="tx"><span class="t-k">using</span> (true);</span></div>
+<div class="cl" data-k="is:3019"><span class="no">3019</span><span class="tx"> </span></div>
+<div class="cl" data-k="is:3020"><span class="no">3020</span><span class="tx"> </span></div>
+<div class="cl" data-k="is:3021"><span class="no">3021</span><span class="tx"> </span></div>
+<div class="cl" data-k="is:3022"><span class="no">3022</span><span class="tx">  <span class="t-k">create</span> <span class="t-k">policy</span> <span class="t-s">&quot;auth user can update&quot;</span></span></div>
+<div class="cl" data-k="is:3023"><span class="no">3023</span><span class="tx">  <span class="t-k">on</span> <span class="t-s">&quot;public&quot;</span>.<span class="t-s">&quot;host_tasks&quot;</span></span></div>
+<div class="cl" data-k="is:3024"><span class="no">3024</span><span class="tx">  <span class="t-k">as</span> permissive</span></div>
+<div class="cl" data-k="is:3025"><span class="no">3025</span><span class="tx">  <span class="t-k">for</span> update</span></div>
+<div class="cl" data-k="is:3026"><span class="no">3026</span><span class="tx">  to authenticated</span></div>
+<div class="cl" data-k="is:3027"><span class="no">3027</span><span class="tx"><span class="t-k">using</span> (true);</span></div>
+<div class="cl" data-k="is:3028"><span class="no">3028</span><span class="tx"> </span></div>
+<div class="cl" data-k="is:3029"><span class="no">3029</span><span class="tx"> </span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="is:3031"><span class="no">3031</span><span class="tx">  <span class="t-k">create</span> <span class="t-k">policy</span> <span class="t-s">&quot;Enable read access for all users&quot;</span></span></div>
+<div class="cl" data-k="is:3032"><span class="no">3032</span><span class="tx">  <span class="t-k">on</span> <span class="t-s">&quot;public&quot;</span>.<span class="t-s">&quot;inspections&quot;</span></span></div>
+<div class="cl" data-k="is:3033"><span class="no">3033</span><span class="tx">  <span class="t-k">as</span> permissive</span></div>
+<div class="cl" data-k="is:3034"><span class="no">3034</span><span class="tx">  <span class="t-k">for</span> <span class="t-k">select</span></span></div>
+<div class="cl" data-k="is:3035"><span class="no">3035</span><span class="tx">  to authenticated, anon</span></div>
+<div class="cl" data-k="is:3036"><span class="no">3036</span><span class="tx"><span class="t-k">using</span> (true);</span></div>
+<div class="cl" data-k="is:3037"><span class="no">3037</span><span class="tx"> </span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="is:3085"><span class="no">3085</span><span class="tx">  <span class="t-k">create</span> <span class="t-k">policy</span> <span class="t-s">&quot;Enable insert for authenticated users only&quot;</span></span></div>
+<div class="cl" data-k="is:3086"><span class="no">3086</span><span class="tx">  <span class="t-k">on</span> <span class="t-s">&quot;public&quot;</span>.<span class="t-s">&quot;messages&quot;</span></span></div>
+<div class="cl" data-k="is:3087"><span class="no">3087</span><span class="tx">  <span class="t-k">as</span> permissive</span></div>
+<div class="cl" data-k="is:3088"><span class="no">3088</span><span class="tx">  <span class="t-k">for</span> <span class="t-k">insert</span></span></div>
+<div class="cl" data-k="is:3089"><span class="no">3089</span><span class="tx">  to authenticated</span></div>
+<div class="cl" data-k="is:3090"><span class="no">3090</span><span class="tx"><span class="t-k">with</span> <span class="t-k">check</span> (true);</span></div>
+<div class="cl" data-k="is:3091"><span class="no">3091</span><span class="tx"> </span></div>
+<div class="cl" data-k="is:3092"><span class="no">3092</span><span class="tx"> </span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="is:3122"><span class="no">3122</span><span class="tx">  <span class="t-k">create</span> <span class="t-k">policy</span> <span class="t-s">&quot;Public profiles are viewable by everyone.&quot;</span></span></div>
+<div class="cl" data-k="is:3123"><span class="no">3123</span><span class="tx">  <span class="t-k">on</span> <span class="t-s">&quot;public&quot;</span>.<span class="t-s">&quot;profiles&quot;</span></span></div>
+<div class="cl" data-k="is:3124"><span class="no">3124</span><span class="tx">  <span class="t-k">as</span> permissive</span></div>
+<div class="cl" data-k="is:3125"><span class="no">3125</span><span class="tx">  <span class="t-k">for</span> <span class="t-k">select</span></span></div>
+<div class="cl" data-k="is:3126"><span class="no">3126</span><span class="tx">  to public</span></div>
+<div class="cl" data-k="is:3127"><span class="no">3127</span><span class="tx"><span class="t-k">using</span> (true);</span></div>
+<div class="cl" data-k="is:3128"><span class="no">3128</span><span class="tx"> </span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="is:3167"><span class="no">3167</span><span class="tx">  <span class="t-k">create</span> <span class="t-k">policy</span> <span class="t-s">&quot;Enable read access for auth users&quot;</span></span></div>
+<div class="cl" data-k="is:3168"><span class="no">3168</span><span class="tx">  <span class="t-k">on</span> <span class="t-s">&quot;public&quot;</span>.<span class="t-s">&quot;remediations&quot;</span></span></div>
+<div class="cl" data-k="is:3169"><span class="no">3169</span><span class="tx">  <span class="t-k">as</span> permissive</span></div>
+<div class="cl" data-k="is:3170"><span class="no">3170</span><span class="tx">  <span class="t-k">for</span> <span class="t-k">select</span></span></div>
+<div class="cl" data-k="is:3171"><span class="no">3171</span><span class="tx">  to authenticated</span></div>
+<div class="cl" data-k="is:3172"><span class="no">3172</span><span class="tx"><span class="t-k">using</span> (true);</span></div>
+<div class="cl" data-k="is:3173"><span class="no">3173</span><span class="tx"> </span></div>
+<div class="cl" data-k="is:3174"><span class="no">3174</span><span class="tx"> </span></div>
+<div class="cl" data-k="is:3175"><span class="no">3175</span><span class="tx"> </span></div>
+<div class="cl" data-k="is:3176"><span class="no">3176</span><span class="tx">  <span class="t-k">create</span> <span class="t-k">policy</span> <span class="t-s">&quot;auth user can update (security handled w/ insert trigger)&quot;</span></span></div>
+<div class="cl" data-k="is:3177"><span class="no">3177</span><span class="tx">  <span class="t-k">on</span> <span class="t-s">&quot;public&quot;</span>.<span class="t-s">&quot;remediations&quot;</span></span></div>
+<div class="cl" data-k="is:3178"><span class="no">3178</span><span class="tx">  <span class="t-k">as</span> permissive</span></div>
+<div class="cl" data-k="is:3179"><span class="no">3179</span><span class="tx">  <span class="t-k">for</span> update</span></div>
+<div class="cl" data-k="is:3180"><span class="no">3180</span><span class="tx">  to public</span></div>
+<div class="cl" data-k="is:3181"><span class="no">3181</span><span class="tx"><span class="t-k">using</span> (true)</span></div>
+<div class="cl" data-k="is:3182"><span class="no">3182</span><span class="tx"><span class="t-k">with</span> <span class="t-k">check</span> (true);</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="is:3195"><span class="no">3195</span><span class="tx">  <span class="t-k">create</span> <span class="t-k">policy</span> <span class="t-s">&quot;Enable insert for authenticated users only&quot;</span></span></div>
+<div class="cl" data-k="is:3196"><span class="no">3196</span><span class="tx">  <span class="t-k">on</span> <span class="t-s">&quot;public&quot;</span>.<span class="t-s">&quot;scheduled_emails&quot;</span></span></div>
+<div class="cl" data-k="is:3197"><span class="no">3197</span><span class="tx">  <span class="t-k">as</span> permissive</span></div>
+<div class="cl" data-k="is:3198"><span class="no">3198</span><span class="tx">  <span class="t-k">for</span> <span class="t-k">insert</span></span></div>
+<div class="cl" data-k="is:3199"><span class="no">3199</span><span class="tx">  to authenticated</span></div>
+<div class="cl" data-k="is:3200"><span class="no">3200</span><span class="tx"><span class="t-k">with</span> <span class="t-k">check</span> (true);</span></div>
+<div class="cl" data-k="is:3201"><span class="no">3201</span><span class="tx"> </span></div>
+<div class="cl" data-k="is:3202"><span class="no">3202</span><span class="tx"> </span></div>
+<div class="cl" data-k="is:3203"><span class="no">3203</span><span class="tx"> </span></div>
+<div class="cl" data-k="is:3204"><span class="no">3204</span><span class="tx">  <span class="t-k">create</span> <span class="t-k">policy</span> <span class="t-s">&quot;Enable insert for authenticated users only&quot;</span></span></div>
+<div class="cl" data-k="is:3205"><span class="no">3205</span><span class="tx">  <span class="t-k">on</span> <span class="t-s">&quot;public&quot;</span>.<span class="t-s">&quot;threads&quot;</span></span></div>
+<div class="cl" data-k="is:3206"><span class="no">3206</span><span class="tx">  <span class="t-k">as</span> permissive</span></div>
+<div class="cl" data-k="is:3207"><span class="no">3207</span><span class="tx">  <span class="t-k">for</span> <span class="t-k">insert</span></span></div>
+<div class="cl" data-k="is:3208"><span class="no">3208</span><span class="tx">  to authenticated</span></div>
+<div class="cl" data-k="is:3209"><span class="no">3209</span><span class="tx"><span class="t-k">with</span> <span class="t-k">check</span> (true);</span></div>
+<div class="cl" data-k="is:3210"><span class="no">3210</span><span class="tx"> </span></div>
+<div class="cl" data-k="is:3211"><span class="no">3211</span><span class="tx"> </span></div>
+<div class="cl" data-k="is:3212"><span class="no">3212</span><span class="tx"> </span></div>
+<div class="cl" data-k="is:3213"><span class="no">3213</span><span class="tx">  <span class="t-k">create</span> <span class="t-k">policy</span> <span class="t-s">&quot;Enable read access for auth users&quot;</span></span></div>
+<div class="cl" data-k="is:3214"><span class="no">3214</span><span class="tx">  <span class="t-k">on</span> <span class="t-s">&quot;public&quot;</span>.<span class="t-s">&quot;threads&quot;</span></span></div>
+<div class="cl" data-k="is:3215"><span class="no">3215</span><span class="tx">  <span class="t-k">as</span> permissive</span></div>
+<div class="cl" data-k="is:3216"><span class="no">3216</span><span class="tx">  <span class="t-k">for</span> <span class="t-k">select</span></span></div>
+<div class="cl" data-k="is:3217"><span class="no">3217</span><span class="tx">  to authenticated</span></div>
+<div class="cl" data-k="is:3218"><span class="no">3218</span><span class="tx"><span class="t-k">using</span> (true);</span></div></div></div>
+    <div class="flowcol"><ol class="flow"><li class="step k-read">
+  <button type="button" class="box" data-hl="is:3122-3128">
+    <span class="tag">profiles</span>
+    <span class="q">Every profile is readable by everyone, logged in or not</span>
+    <code class="sb">for select to public using (true)</code>
+    <p class="note">Includes email, legal names, Stripe <code>customer_id</code>, ID-check status and Persona inquiry ID, and <code>is_platform_admin</code>.</p>
+  </button>
+  
+</li><li class="step k-write">
+  <button type="button" class="box" data-hl="is:3176-3182">
+    <span class="tag">remediations</span>
+    <span class="q">Anyone can update any remediation</span>
+    <code class="sb">for update to public using (true) with check (true)</code>
+    <p class="note">The policy name says security is handled by a trigger. The trigger (<a href="functions-triggers.html#triggers">What runs on its own when rows change</a>) only covers approval and inspector comments. Status, due date, host comments and the rest are open, and logged-out callers count as “no user”, which the trigger lets through.</p>
+  </button>
+  
+</li><li class="step k-write">
+  <button type="button" class="box" data-hl="is:3195-3201">
+    <span class="tag">scheduled_emails</span>
+    <span class="q">Any logged-in user can queue any email</span>
+    <code class="sb">for insert to authenticated with check (true)</code>
+    <p class="note">Columns include <code>to_email</code>, <code>subject</code> and <code>html_body</code>. The SES sender (<a href="../flows/emails.html">the email flow</a>) sends whatever is due, from the platform's address. Nothing in the app needs this policy. The browser helper that used it is unused.</p>
+  </button>
+  
+</li><li class="step k-write">
+  <button type="button" class="box" data-hl="is:3004-3029">
+    <span class="tag">host_tasks</span>
+    <span class="q">Any logged-in user can read, add and edit every host's tasks</span>
+    
+    
+  </button>
+  
+</li><li class="step k-write">
+  <button type="button" class="box" data-hl="is:3085-3092,is:3204-3211">
+    <span class="tag">messages · threads</span>
+    <span class="q">Insert is true: the sender column isn't checked</span>
+    <code class="sb">with check (true)  — compare: with check (sender = auth.uid())</code>
+    
+  </button>
+  
+</li><li class="step k-read">
+  <button type="button" class="box" data-hl="is:3031-3037,is:3213-3218">
+    <span class="tag">Reads</span>
+    <span class="q">Inspections to everyone. Threads (and jobs, dates, issues, submissions) to every logged-in user</span>
+    
+    
+  </button>
+  
+</li></ol></div>
+  </div>
+  <div class="incode"><b>In the code</b>The quickest wins, none of which the app's own code depends on: drop the <code>scheduled_emails</code> insert policy. Replace the <code>remediations</code> UPDATE policy with nothing (all legitimate updates except the inspector comment already go through API routes, and that one can too). Limit the <code>profiles</code> read to <code>id = auth.uid()</code> and give other screens a view of public columns. Add <code>sender = auth.uid()</code> to the <code>messages</code> and <code>threads</code> inserts.</div>
+</section>
+<section class="panel" id="off">
+  <header class="ph">
+    <span class="num">Tables with RLS off</span>
+    <h3>Five tables with row-level security switched off</h3>
+    <p class="lede"><b>inspection_companies</b>, <b>company_employees</b>, <b>inspector_metrics</b>, <b>company_licenses</b> and <b>promo_codes</b> never have RLS enabled in the migrations. The company migration says this is deliberate: all access goes through API routes. With RLS off, though, Postgres falls back to plain grants, and Supabase's default grants give the anon and authenticated roles full access to new tables in <code>public</code>.</p>
+    <div class="files"><span>Files</span><ul><li><code>supabase/migrations/20260210000000_create_inspection_companies.sql</code></li><li><code>supabase/migrations/20260325000000_fix_company_messages_rls.sql</code></li><li><code>api-clientside/companies/companies.ts</code></li></ul></div>
+    
+    <a class="totop" href="index.html#index">↑ Index</a>
+  </header>
+  <div class="split">
+    <div class="codecol"><div class="code" tabindex="0" aria-label="Source code for Five tables with row-level security switched off"><div class="file">supabase/migrations/20260210000000_create_inspection_companies.sql</div>
+<div class="cl" data-k="co:228"><span class="no">228</span><span class="tx"><span class="t-c">-- =====================================================</span></span></div>
+<div class="cl" data-k="co:229"><span class="no">229</span><span class="tx"><span class="t-c">-- SECURITY MODEL</span></span></div>
+<div class="cl" data-k="co:230"><span class="no">230</span><span class="tx"><span class="t-c">-- =====================================================</span></span></div>
+<div class="cl" data-k="co:231"><span class="no">231</span><span class="tx"> </span></div>
+<div class="cl" data-k="co:232"><span class="no">232</span><span class="tx"><span class="t-c">-- NO ROW LEVEL SECURITY POLICIES</span></span></div>
+<div class="cl" data-k="co:233"><span class="no">233</span><span class="tx"><span class="t-c">-- All security is handled server-side via API routes using supabaseAdmin</span></span></div>
+<div class="cl" data-k="co:234"><span class="no">234</span><span class="tx"><span class="t-c">-- This provides:</span></span></div>
+<div class="cl" data-k="co:235"><span class="no">235</span><span class="tx"><span class="t-c">--   - Single source of truth for permissions (TypeScript code)</span></span></div>
+<div class="cl" data-k="co:236"><span class="no">236</span><span class="tx"><span class="t-c">--   - Better performance (no RLS policy evaluation)</span></span></div>
+<div class="cl" data-k="co:237"><span class="no">237</span><span class="tx"><span class="t-c">--   - Easier debugging and testing</span></span></div>
+<div class="cl" data-k="co:238"><span class="no">238</span><span class="tx"><span class="t-c">--   - More flexible business logic</span></span></div>
+<div class="cl" data-k="co:239"><span class="no">239</span><span class="tx"><span class="t-c">-- See api-clientside/companies/RLS_ANALYSIS.md for full rationale</span></span></div>
+<div class="cl" data-k="co:240"><span class="no">240</span><span class="tx"> </span></div>
+<div class="file">supabase/migrations/20260325000000_fix_company_messages_rls.sql</div>
+<div class="cl" data-k="cm:1"><span class="no">1</span><span class="tx"><span class="t-c">-- Fix company_messages RLS policies.</span></span></div>
+<div class="cl" data-k="cm:2"><span class="no">2</span><span class="tx"><span class="t-c">-- The original policies used inline subqueries against company_employees,</span></span></div>
+<div class="cl" data-k="cm:3"><span class="no">3</span><span class="tx"><span class="t-c">-- which has RLS enabled with no SELECT policies. This caused all client-side</span></span></div>
+<div class="cl" data-k="cm:4"><span class="no">4</span><span class="tx"><span class="t-c">-- membership checks to fail silently, blocking inserts.</span></span></div>
+<div class="cl" data-k="cm:5"><span class="no">5</span><span class="tx"><span class="t-c">--</span></span></div>
+<div class="cl" data-k="cm:6"><span class="no">6</span><span class="tx"><span class="t-c">-- Solution: use a SECURITY DEFINER function to bypass company_employees RLS.</span></span></div>
+<div class="file">api-clientside/companies/companies.ts</div>
+<div class="cl" data-k="cc:141"><span class="no">141</span><span class="tx"><span class="t-k">async</span> <span class="t-k">function</span> fetchManagedCompanies(</span></div>
+<div class="cl" data-k="cc:142"><span class="no">142</span><span class="tx">  adminId: string,</span></div>
+<div class="cl" data-k="cc:143"><span class="no">143</span><span class="tx">): Promise&lt;InspectionCompany[]&gt; {</span></div>
+<div class="cl" data-k="cc:144"><span class="no">144</span><span class="tx">  <span class="t-k">const</span> { data, error } = <span class="t-k">await</span> supabase</span></div>
+<div class="cl" data-k="cc:145"><span class="no">145</span><span class="tx">    <span class="t-m">.from</span>(<span class="t-s">&quot;inspection_companies&quot;</span>)</span></div>
+<div class="cl" data-k="cc:146"><span class="no">146</span><span class="tx">    <span class="t-m">.select</span>(<span class="t-s">&quot;*&quot;</span>)</span></div>
+<div class="cl" data-k="cc:147"><span class="no">147</span><span class="tx">    <span class="t-m">.eq</span>(<span class="t-s">&quot;admin_id&quot;</span>, adminId)</span></div>
+<div class="cl" data-k="cc:148"><span class="no">148</span><span class="tx">    <span class="t-m">.order</span>(<span class="t-s">&quot;created_at&quot;</span>, { ascending: <span class="t-k">false</span> });</span></div>
+<div class="cl" data-k="cc:149"><span class="no">149</span><span class="tx"> </span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="cc:167"><span class="no">167</span><span class="tx">  employeeId: string,</span></div>
+<div class="cl" data-k="cc:168"><span class="no">168</span><span class="tx">): Promise&lt;CompanySummary[]&gt; {</span></div>
+<div class="cl" data-k="cc:169"><span class="no">169</span><span class="tx">  <span class="t-c">// First, get the company IDs where user is an active employee</span></span></div>
+<div class="cl" data-k="cc:170"><span class="no">170</span><span class="tx">  <span class="t-k">const</span> { data: employeeRecords, error: employeeError } = <span class="t-k">await</span> supabase</span></div>
+<div class="cl" data-k="cc:171"><span class="no">171</span><span class="tx">    <span class="t-m">.from</span>(<span class="t-s">&quot;company_employees&quot;</span>)</span></div>
+<div class="cl" data-k="cc:172"><span class="no">172</span><span class="tx">    <span class="t-m">.select</span>(<span class="t-s">&quot;company_id&quot;</span>)</span></div>
+<div class="cl" data-k="cc:173"><span class="no">173</span><span class="tx">    <span class="t-m">.eq</span>(<span class="t-s">&quot;employee_id&quot;</span>, employeeId)</span></div>
+<div class="cl" data-k="cc:174"><span class="no">174</span><span class="tx">    <span class="t-m">.eq</span>(<span class="t-s">&quot;status&quot;</span>, <span class="t-s">&quot;active&quot;</span>);</span></div>
+<div class="cl" data-k="cc:175"><span class="no">175</span><span class="tx"> </span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="cc:797"><span class="no">797</span><span class="tx">  inspectorId: string,</span></div>
+<div class="cl" data-k="cc:798"><span class="no">798</span><span class="tx">): Promise&lt;InspectorMetrics | <span class="t-k">null</span>&gt; {</span></div>
+<div class="cl" data-k="cc:799"><span class="no">799</span><span class="tx">  <span class="t-k">const</span> { data, error } = <span class="t-k">await</span> supabase</span></div>
+<div class="cl" data-k="cc:800"><span class="no">800</span><span class="tx">    <span class="t-m">.from</span>(<span class="t-s">&quot;inspector_metrics&quot;</span>)</span></div>
+<div class="cl" data-k="cc:801"><span class="no">801</span><span class="tx">    <span class="t-m">.select</span>(<span class="t-s">&quot;*&quot;</span>)</span></div>
+<div class="cl" data-k="cc:802"><span class="no">802</span><span class="tx">    <span class="t-m">.eq</span>(<span class="t-s">&quot;inspector_id&quot;</span>, inspectorId)</span></div>
+<div class="cl" data-k="cc:803"><span class="no">803</span><span class="tx">    <span class="t-m">.single</span>();</span></div>
+<div class="cl" data-k="cc:804"><span class="no">804</span><span class="tx"> </span></div></div></div>
+    <div class="flowcol"><ol class="flow"><li class="step k-ask">
+  <button type="button" class="box" data-hl="co:228-240">
+    <span class="tag">Intent</span>
+    <span class="q">“No row level security policies… all security is handled server-side”</span>
+    
+    <p class="note">The file it points to, <code>RLS_ANALYSIS.md</code>, isn't in the repo.</p>
+  </button>
+  
+</li><li class="step k-read">
+  <button type="button" class="box" data-hl="cc:141-149,cc:167-175,cc:797-804">
+    <span class="tag">Browser</span>
+    <span class="q">Yet the browser reads three of these tables directly</span>
+    
+    
+  </button>
+  
+</li><li class="step k-ask">
+  <button type="button" class="box" data-hl="cm:1-6">
+    <span class="tag">Live differs</span>
+    <span class="q">A later migration says company_employees has RLS on, with no SELECT policy</span>
+    
+    <p class="note">So in the live project RLS was switched on outside the migrations, and the browser reads of <code>company_employees</code> above would come back empty there.</p>
+  </button>
+  
+</li></ol></div>
+  </div>
+  <div class="incode"><b>In the code</b>One of two things is true, and the repo can't say which. If the live tables match the migrations, anyone with the publishable key can read and <b>change</b> them through the REST API, including <code>inspection_companies.stripe_connect_account_id</code> (where payouts are sent) and <code>promo_codes</code> (discounts, limits). If RLS was turned on in the dashboard, as the 20260325 comment says for <code>company_employees</code>, the browser reads above return nothing. Either way it's worth checking: <code>select relname, relrowsecurity from pg_class where relname in ('inspection_companies','company_employees','inspector_metrics','company_licenses','promo_codes');</code> and <code>select grantee, privilege_type from information_schema.role_table_grants where table_name = 'inspection_companies';</code> in the SQL editor.</div><div class="incode"><b>In the code</b>Turning RLS on with no policies for all five, and moving the three browser reads to API routes, matches the stated intent and removes the question.</div>
+</section>
+
+<p class="foot">Built from the guestguard-platform-next snapshot dated Sep 24, 2026, the same one as the rest of the guide, and updated Dec 14, 2026 to the master branch as of commit 6795955 (Dec 11, 2026). Line numbers match those files. Notes marked <b>In the code</b> were worked out by reading the source. None of it was run against a live database.</p>
+</div>
+
+<div class="gg-rel"><h2 class="gg-rel-h">Related pages</h2><div class="gg-chips"><a class="gg-chip" href="../concepts/access.html#keys">Keys and row-level security</a><a class="gg-chip" href="views.html">Views skip RLS</a><a class="gg-chip" href="functions-triggers.html">Definer functions skip RLS</a><a class="gg-chip" href="buckets.html">Storage policies</a><a class="gg-chip" href="old-checkouts.html">Why public customer_id matters</a></div></div>
+<div class="gg-rel"><h2 class="gg-rel-h">Everything in the same area</h2><div class="gg-chips"><a class="gg-chip gg-chip-area" href="../index.html#area-logins-keys-and-settings">Logins, keys and settings</a></div></div>
+<nav class="gg-pager" aria-label="Previous and next"><a class="gg-prev" href="../foundations/functions-triggers.html"><small>Previous</small>Database functions and triggers</a><a class="gg-next" href="../foundations/buckets.html"><small>Next</small>Storage buckets and who can read or write each</a></nav>
+</main>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/flows.js"></script>
+</body>
+</html>

@@ -1,0 +1,921 @@
+!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Signing in to the training sites · GuestGuard Portals and services</title>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/flows.css"><link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="gg-p-flows">
+<div class="gg-shell">
+
+<aside class="gg-side" id="gg-side">
+<div class="gg-brand"><a href="../index.html"><span class="gg-brand-name">GuestGuard</span><span class="gg-brand-sub">Platform guide</span></a><button class="gg-menu-btn" type="button" id="gg-menu-btn" aria-expanded="false" aria-controls="gg-tree">Menu</button></div>
+<div class="gg-search gg-search-side"><label class="gg-sr" for="gg-q-side">Search the guide</label><input type="search" id="gg-q-side" data-gg-search="gg-res-side" placeholder="Search  ( / )" autocomplete="off"><div class="gg-results gg-results-pop" id="gg-res-side" hidden></div></div>
+<nav class="gg-tree" id="gg-tree" aria-label="Guide">
+<a class="gg-home" href="../index.html">Start here</a>
+<details class="gg-sec"><summary><span>Concepts</span><span class="gg-cnt">18 topics</span></summary>
+<a class="gg-ov" href="../concepts/index.html">Overview</a>
+<a class="gg-gl" href="../concepts/tanstack.html">TanStack</a>
+<ol>
+<li><a class="" href="../concepts/tanstack.html#where"><span>Where TanStack sits</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#sim"><span>Try the cache</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#pattern"><span>The use… hook pattern</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#card"><span>Host property card: &quot;Next inspection&quot;</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#types"><span>Job types and joins</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/access.html">Access</a>
+<ol>
+<li><a class="" href="../concepts/access.html#keys"><span>Keys and row-level security</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/stripe.html">Stripe</a>
+<ol>
+<li><a class="" href="../concepts/stripe.html#modes"><span>Test mode and live mode</span></a></li>
+<li><a class="" href="../concepts/stripe.html#prices"><span>Products, prices and discounts</span></a></li>
+<li><a class="" href="../concepts/stripe.html#money"><span>How money moves (Stripe Connect)</span></a></li>
+<li><a class="" href="../concepts/stripe.html#webhook"><span>The payment webhook, step by step</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/host-tasks.html">Host tasks</a>
+<ol>
+<li><a class="" href="../concepts/host-tasks.html#tasks"><span>A host task&#x27;s life</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-tanstack.html">Around TanStack</a>
+<ol>
+<li><a class="" href="../concepts/around-tanstack.html#auth"><span>Where user.id and the login token come from</span></a></li>
+<li><a class="" href="../concepts/around-tanstack.html#refresh"><span>What refreshes what</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-stripe.html">Around Stripe</a>
+<ol>
+<li><a class="" href="../concepts/around-stripe.html#connect"><span>How a company sets up payouts</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#holds"><span>Payout holds and issue reports</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#practice"><span>Jobs that skip payment</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/shared.html">Shared by both</a>
+<ol>
+<li><a class="" href="../concepts/shared.html#callers"><span>How outside callers prove who they are</span></a></li>
+<li><a class="" href="../concepts/shared.html#env"><span>The settings these pieces need</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Supabase flows</span><span class="gg-cnt">27 pages</span></summary>
+<a class="gg-ov" href="../flows/index.html">Overview</a>
+<a class="gg-gl" href="../flows/index.html#g-jobs">Jobs</a>
+<ol>
+<li><a class="" href="../flows/schedule.html"><span>Host schedules an inspection</span></a></li>
+<li><a class="" href="../flows/company.html"><span>How a job gets a company</span></a></li>
+<li><a class="" href="../flows/assign.html"><span>Manager assigns a job to an inspector</span></a></li>
+<li><a class="" href="../flows/accept.html"><span>Inspector accepts a job</span></a></li>
+<li><a class="" href="../flows/read.html"><span>Reading an inspector&#x27;s jobs</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-pay">Payments</a>
+<ol>
+<li><a class="" href="../flows/checkout.html"><span>Host pays for an inspection</span></a></li>
+<li><a class="" href="../flows/webhook.html"><span>Stripe confirms the payment</span></a></li>
+<li><a class="" href="../flows/payout.html"><span>Company gets paid out</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-promo">Promo codes</a>
+<ol>
+<li><a class="" href="../flows/promovalidate.html"><span>Host checks a promo code</span></a></li>
+<li><a class="" href="../flows/promocreate.html"><span>Admin creates a promo code</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-profiles">Profiles and sign-up</a>
+<ol>
+<li><a class="" href="../flows/signup.html"><span>New user signs up and gets a profile</span></a></li>
+<li><a class="" href="../flows/finalize.html"><span>User confirms their name during onboarding</span></a></li>
+<li><a class="" href="../flows/profile.html"><span>Loading a user&#x27;s profile</span></a></li>
+<li><a class="" href="../flows/favorite.html"><span>Guest favorites a property</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-props">Properties</a>
+<ol>
+<li><a class="" href="../flows/addprop.html"><span>Host adds a property</span></a></li>
+<li><a class="" href="../flows/editprop.html"><span>Host edits a property</span></a></li>
+<li><a class="" href="../flows/visibility.html"><span>Host shows or hides a property</span></a></li>
+<li><a class="" href="../flows/search.html"><span>Guest portal property search</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-companies">Companies</a>
+<ol>
+<li><a class="" href="../flows/createco.html"><span>Inspector creates a company</span></a></li>
+<li><a class="" href="../flows/joinco.html"><span>Inspector asks to join a company</span></a></li>
+<li><a class="" href="../flows/approveco.html"><span>Manager approves a join request</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-insp">Inspections and remediations</a>
+<ol>
+<li><a class="" href="../flows/inspdone.html"><span>Inspector submits an inspection</span></a></li>
+<li><a class="" href="../flows/remsubmit.html"><span>Host submits a remediation</span></a></li>
+<li><a class="" href="../flows/remapprove.html"><span>Admin approves a remediation</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-msg">Messaging</a>
+<ol>
+<li><a class="" href="../flows/messages.html"><span>Starting a thread and sending messages</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-email">Emails</a>
+<ol>
+<li><a class="" href="../flows/emails.html"><span>How emails get sent</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Inspections</span><span class="gg-cnt">12 pages</span></summary>
+<a class="gg-ov" href="../inspect/index.html">Overview</a>
+<a class="gg-gl" href="../inspect/index.html#g-run">Running an inspection</a>
+<ol>
+<li><a class="" href="../inspect/init.html"><span>Inspector starts a new inspection</span></a></li>
+<li><a class="" href="../inspect/autosave.html"><span>The inspection form and autosave</span></a></li>
+<li><a class="" href="../inspect/conditional.html"><span>Conditional questions</span></a></li>
+<li><a class="" href="../inspect/scoring.html"><span>Scoring, badges and certification</span></a></li>
+<li><a class="" href="../inspect/rubric.html"><span>Rubric versions</span></a></li>
+<li><a class="" href="../inspect/media.html"><span>Photo and video uploads</span></a></li>
+<li><a class="" href="../inspect/report-cache.html"><span>Report caches: badges and room-by-room</span></a></li>
+<li><a class="" href="../inspect/edit-requests.html"><span>Edit requests: correcting a submitted inspection</span></a></li>
+<li><a class="" href="../inspect/pages.html"><span>The other inspection pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../inspect/index.html#g-review">Review and remediation</a>
+<ol>
+<li><a class="" href="../inspect/review.html"><span>The review page and a single remediation</span></a></li>
+<li><a class="" href="../inspect/products.html"><span>Product recommendations on a remediation</span></a></li>
+<li><a class="" href="../inspect/disapprove.html"><span>Admin disapproves a remediation</span></a></li>
+</ol>
+</details>
+<details class="gg-sec" open><summary><span>Portals and services</span><span class="gg-cnt">21 pages</span></summary>
+<a class="gg-ov" href="../platform/index.html">Overview</a>
+<a class="gg-gl" href="../platform/index.html#g-inspector">Inspector portal</a>
+<ol>
+<li><a class="" href="../platform/my-inspections.html"><span>My Inspections: the list, the dialog and the map</span></a></li>
+<li><a class="" href="../platform/management.html"><span>The Management page</span></a></li>
+<li><a class="" href="../platform/job-stages.html"><span>Job Stages and Company Roles</span></a></li>
+<li><a class="" href="../platform/admin-pages.html"><span>Admin screens: Create Job, Outstanding Remediations, Promo Codes</span></a></li>
+<li><a class="" href="../platform/legacy.html"><span>What&#x27;s left in inspector-portal/legacy</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-host">Host portal and properties</a>
+<ol>
+<li><a class="" href="../platform/host-portal.html"><span>The host portal page: sorting, paging and the task count</span></a></li>
+<li><a class="" href="../platform/property-form.html"><span>Adding and editing a property: the form and Google address lookup</span></a></li>
+<li><a class="" href="../platform/property-photos.html"><span>Uploading property photos</span></a></li>
+<li><a class="" href="../platform/service-area.html"><span>The service-area check</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-guest">Guest portal</a>
+<ol>
+<li><a class="" href="../platform/guest-search.html"><span>The guest search screen: filters and sorting</span></a></li>
+<li><a class="" href="../platform/guest-map.html"><span>The guest map, clustering and mapBounds</span></a></li>
+<li><a class="" href="../platform/link-search.html"><span>Searching by a pasted Airbnb or VRBO link</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-legal">Legal agreements</a>
+<ol>
+<li><a class="" href="../platform/agreements.html"><span>Agreement versions and the consent rules</span></a></li>
+<li><a class="" href="../platform/signing.html"><span>Signing an agreement</span></a></li>
+<li><a class="" href="../platform/legal-pages.html"><span>The agreements banner and the terms, privacy and confidentiality pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-email">Email</a>
+<ol>
+<li><a class="" href="../platform/email-templates.html"><span>What each email says, and how it reaches SES</span></a></li>
+<li><a class="" href="../platform/reminders.html"><span>Daily reminders and the test route</span></a></li>
+<li><a class="" href="../platform/unsubscribe.html"><span>The unsubscribe page and the referral bonus email</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-verify">ID verification and training sign-in</a>
+<ol>
+<li><a class="" href="../platform/verification.html"><span>Persona ID verification, start to finish</span></a></li>
+<li><a class="on" href="../platform/training-signin.html" aria-current="page"><span>Signing in to the training sites</span></a></li>
+<li><a class="" href="../platform/training-progress.html"><span>Training progress and completion routes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Data and foundations</span><span class="gg-cnt">18 pages</span></summary>
+<a class="gg-ov" href="../foundations/index.html">Overview</a>
+<a class="gg-gl" href="../foundations/index.html#g-stripe">Stripe extras</a>
+<ol>
+<li><a class="" href="../foundations/connect-status.html"><span>Stripe Connect status</span></a></li>
+<li><a class="" href="../foundations/old-checkouts.html"><span>The older checkouts: subscription, per-property, billing portal</span></a></li>
+<li><a class="" href="../foundations/pricing.html"><span>Where the inspection price comes from</span></a></li>
+<li><a class="" href="../foundations/referrals.html"><span>How referral bonuses work</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-admin">Admin API routes</a>
+<ol>
+<li><a class="" href="../foundations/admin-routes.html"><span>The admin API routes not shown elsewhere</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-db">Database (Supabase)</a>
+<ol>
+<li><a class="" href="../foundations/schema-map.html"><span>Schema map: the 29 tables and how they connect</span></a></li>
+<li><a class="" href="../foundations/views.html"><span>The three views and what they join</span></a></li>
+<li><a class="" href="../foundations/functions-triggers.html"><span>Database functions and triggers</span></a></li>
+<li><a class="" href="../foundations/rls.html"><span>Row-level security, table by table</span></a></li>
+<li><a class="" href="../foundations/buckets.html"><span>Storage buckets and who can read or write each</span></a></li>
+<li><a class="" href="../foundations/migrations.html"><span>Migrations: adding one, applying it, and what they leave out</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-mongo">MongoDB</a>
+<ol>
+<li><a class="" href="../foundations/mongo-connection.html"><span>The MongoDB connection</span></a></li>
+<li><a class="" href="../foundations/mongo-models.html"><span>The MongoDB data models</span></a></li>
+<li><a class="" href="../foundations/inspection-document.html"><span>What an inspection document looks like</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-shell">App shell and UI system</a>
+<ol>
+<li><a class="" href="../foundations/app-layout.html"><span>App-wide setup: providers, header, navigation, footer, 404</span></a></li>
+<li><a class="" href="../foundations/theming.html"><span>Look and feel: theming, CSS variables, shadcn/ui and the search dialog</span></a></li>
+<li><a class="" href="../foundations/shared-habits.html"><span>Shared habits: toasts, ConfirmDialog, tooltips, hooks and utils</span></a></li>
+<li><a class="" href="../foundations/types-constants.html"><span>Types and constants</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Async hooks</span><span class="gg-cnt">133</span></summary>
+<a class="gg-ov" href="../hooks/index.html">Overview: Every use… hook, searchable</a>
+<ol>
+<li><a class="" href="../hooks/companies.html"><span>Companies</span></a></li>
+<li><a class="" href="../hooks/inspections.html"><span>Inspections</span></a></li>
+<li><a class="" href="../hooks/jobs.html"><span>Jobs</span></a></li>
+<li><a class="" href="../hooks/messaging.html"><span>Messaging</span></a></li>
+<li><a class="" href="../hooks/products.html"><span>Products</span></a></li>
+<li><a class="" href="../hooks/profiles.html"><span>Profiles</span></a></li>
+<li><a class="" href="../hooks/properties.html"><span>Properties</span></a></li>
+<li><a class="" href="../hooks/remediations.html"><span>Remediations</span></a></li>
+<li><a class="" href="../hooks/tasks.html"><span>Host tasks</span></a></li>
+<li><a class="" href="../hooks/verification.html"><span>Verification</span></a></li>
+<li><a class="" href="../hooks/admin-promo-codes.html"><span>Promo codes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Cards</span><span class="gg-cnt">18 cards</span></summary>
+<a class="gg-ov" href="../cards/index.html">Overview</a>
+<span class="gg-gl">Guests and properties</span>
+<ol>
+<li><a class="" href="../cards/gcard.html"><span>Guest property card</span></a></li>
+<li><a class="" href="../cards/titlecard.html"><span>Property page title card</span></a></li>
+</ol>
+<span class="gg-gl">Inspector portal</span>
+<ol>
+<li><a class="" href="../cards/portal.html"><span>Inspector portal cards</span></a></li>
+<li><a class="" href="../cards/roadmap.html"><span>Qualification roadmap</span></a></li>
+<li><a class="" href="../cards/training.html"><span>Training card</span></a></li>
+</ol>
+<span class="gg-gl">Company page</span>
+<ol>
+<li><a class="" href="../cards/cotiers.html"><span>Info, contact and compliance</span></a></li>
+<li><a class="" href="../cards/licenses.html"><span>Licenses</span></a></li>
+<li><a class="" href="../cards/team.html"><span>Team members</span></a></li>
+<li><a class="" href="../cards/invites.html"><span>Invitation card</span></a></li>
+</ol>
+<span class="gg-gl">Inspections</span>
+<ol>
+<li><a class="" href="../cards/start.html"><span>Inspection start cards</span></a></li>
+<li><a class="" href="../cards/room.html"><span>Room inspection card</span></a></li>
+<li><a class="" href="../cards/status.html"><span>Inspection status card</span></a></li>
+</ol>
+<span class="gg-gl">Settings</span>
+<ol>
+<li><a class="" href="../cards/setname.html"><span>Name card</span></a></li>
+<li><a class="" href="../cards/photo.html"><span>Profile photo card</span></a></li>
+<li><a class="" href="../cards/verify.html"><span>Verification and companies</span></a></li>
+<li><a class="" href="../cards/legal.html"><span>Legal agreements card</span></a></li>
+</ol>
+<span class="gg-gl">Everything else</span>
+<ol>
+<li><a class="" href="../cards/product.html"><span>Store product card</span></a></li>
+<li><a class="" href="../cards/simple.html"><span>The rest of the cards</span></a></li>
+</ol>
+</details>
+</nav></aside>
+
+<main class="gg-main" id="main">
+
+<nav class="gg-crumbs" aria-label="Breadcrumb"><a href="../index.html">Guide</a><span class="gg-sep">/</span><a href="../platform/index.html">Portals and services</a><span class="gg-sep">/</span><a href="../platform/index.html#g-verify">ID verification and training sign-in</a><span class="gg-sep">/</span><span aria-current="page"><a href="training-signin.html">Signing in to the training sites</a></span></nav>
+
+<div class="wrap" id="top">
+
+<details class="gg-legend"><summary>Key: step types and status codes</summary><div class="legend">
+    <div>
+      <h3>Step types</h3>
+      <div class="chips">
+        <span class="tag k-gate">Check</span>
+        <span class="tag k-read">Supabase read</span>
+        <span class="tag k-write">Supabase write</span>
+        <span class="tag k-side">Outside service / side effect</span>
+        <span class="tag k-trig">Database trigger</span>
+        <span class="tag k-ask">Open question</span>
+        <span class="tag k-ui">Screen / TanStack / Result</span>
+      </div>
+    </div>
+    <div>
+      <h3>When a check fails, the route returns</h3>
+      <div class="codes">
+        <span>400</span><span>request is missing something or is in the wrong state</span>
+        <span>401</span><span>not logged in, bad secret or bad signature</span>
+        <span>403</span><span>logged in, but not allowed</span>
+        <span>404</span><span>the thing asked for doesn't exist</span>
+        <span>500</span><span>a database write failed, or a setting is missing</span>
+      </div>
+    </div>
+    <div>
+      <h3>Outside services</h3>
+      <p class="note" style="margin:0">This section talks to services outside Supabase: <b>Google Maps / Places</b> (maps, address lookup), <b>Persona</b> (ID checks), <b>Amazon SES</b> (email) and the two <b>training sites</b> on Cloudflare Workers. Their steps are tagged as side effects. Nothing here was run against them.</p>
+    </div>
+  </div></details>
+
+
+<section class="panel" id="handoff">
+  <header class="ph">
+    <span class="num">Browser form → POST generate-token → 302 → training site → GET exchange-token</span>
+    <h3>Handing the session to a training site</h3>
+    <p class="lede">The training sites are separate apps on Cloudflare Workers. To arrive there logged in, the portal posts the user's current access and refresh tokens to its own server, which parks them in <b>temp_auth_tokens</b> under a random ID and redirects the browser to the training site with that ID. The training site then calls <b>exchange-token</b> once to collect the real tokens. A form POST is used instead of fetch because iOS Safari handles it reliably.</p>
+    <div class="files"><span>Files</span><ul><li><code>components/TrainingPlatformLinkSecure.tsx</code></li><li><code>components/context/AuthProvider.tsx</code></li><li><code>app/api/auth/training/generate-token/route.ts</code></li><li><code>supabase/migrations/20260102000000_initial_schema.sql</code></li><li><code>app/api/auth/training/exchange-token/route.ts</code></li><li><code>app/api/training-auth/route.ts</code></li><li><code>app/api/cors-config.ts</code></li></ul></div>
+    
+    <a class="totop" href="index.html#index">↑ Index</a>
+  </header>
+  <div class="split">
+    <div class="codecol"><div class="code" tabindex="0" aria-label="Source code for Handing the session to a training site"><div class="file">components/TrainingPlatformLinkSecure.tsx</div>
+<div class="cl" data-k="tl:20"><span class="no">20</span><span class="tx"><span class="t-c">// Component for securely linking to the training platform using a form POST (iOS-safe)</span></span></div>
+<div class="cl" data-k="tl:21"><span class="no">21</span><span class="tx"><span class="t-k">export</span> <span class="t-k">default</span> <span class="t-k">function</span> TrainingPlatformLinkSecure({</span></div>
+<div class="cl" data-k="tl:22"><span class="no">22</span><span class="tx">  className,</span></div>
+<div class="cl" data-k="tl:23"><span class="no">23</span><span class="tx">  role = <span class="t-s">&quot;inspector&quot;</span>,</span></div>
+<div class="cl" data-k="tl:24"><span class="no">24</span><span class="tx">  isComplete = <span class="t-k">false</span>,</span></div>
+<div class="cl" data-k="tl:25"><span class="no">25</span><span class="tx">  percentCompleted,</span></div>
+<div class="cl" data-k="tl:26"><span class="no">26</span><span class="tx">}: TrainingPlatformLinkSecureProps) {</span></div>
+<div class="cl" data-k="tl:27"><span class="no">27</span><span class="tx">  <span class="t-k">const</span> { session, stopAutoRefresh } = useAuth();</span></div>
+<div class="cl" data-k="tl:28"><span class="no">28</span><span class="tx">  <span class="t-k">const</span> [isRedirecting, setIsRedirecting] = useState(<span class="t-k">false</span>);</span></div>
+<div class="cl" data-k="tl:29"><span class="no">29</span><span class="tx">  <span class="t-k">const</span> formRef = useRef&lt;HTMLFormElement&gt;(<span class="t-k">null</span>);</span></div>
+<div class="cl" data-k="tl:30"><span class="no">30</span><span class="tx">  <span class="t-k">const</span> accessTokenInputRef = useRef&lt;HTMLInputElement&gt;(<span class="t-k">null</span>);</span></div>
+<div class="cl" data-k="tl:31"><span class="no">31</span><span class="tx">  <span class="t-k">const</span> refreshTokenInputRef = useRef&lt;HTMLInputElement&gt;(<span class="t-k">null</span>);</span></div>
+<div class="cl" data-k="tl:32"><span class="no">32</span><span class="tx"> </span></div>
+<div class="cl" data-k="tl:33"><span class="no">33</span><span class="tx">  <span class="t-k">const</span> handleTrainingRedirect = <span class="t-k">async</span> () =&gt; {</span></div>
+<div class="cl" data-k="tl:34"><span class="no">34</span><span class="tx">    <span class="t-k">if</span> (!session?.access_token || !session?.refresh_token) {</span></div>
+<div class="cl" data-k="tl:35"><span class="no">35</span><span class="tx">      console.error(<span class="t-s">&quot;No session tokens available&quot;</span>);</span></div>
+<div class="cl" data-k="tl:36"><span class="no">36</span><span class="tx">      <span class="t-k">return</span>;</span></div>
+<div class="cl" data-k="tl:37"><span class="no">37</span><span class="tx">    }</span></div>
+<div class="cl" data-k="tl:38"><span class="no">38</span><span class="tx"> </span></div>
+<div class="cl" data-k="tl:39"><span class="no">39</span><span class="tx">    setIsRedirecting(<span class="t-k">true</span>);</span></div>
+<div class="cl" data-k="tl:40"><span class="no">40</span><span class="tx"> </span></div>
+<div class="cl" data-k="tl:41"><span class="no">41</span><span class="tx">    <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="tl:42"><span class="no">42</span><span class="tx">      <span class="t-c">// Get fresh session tokens before submitting (prevents &quot;Already Used&quot; error)</span></span></div>
+<div class="cl" data-k="tl:43"><span class="no">43</span><span class="tx">      <span class="t-k">const</span> {</span></div>
+<div class="cl" data-k="tl:44"><span class="no">44</span><span class="tx">        data: { session: freshSession },</span></div>
+<div class="cl" data-k="tl:45"><span class="no">45</span><span class="tx">        error: refreshError,</span></div>
+<div class="cl" data-k="tl:46"><span class="no">46</span><span class="tx">      } = <span class="t-k">await</span> supabase.auth.getSession();</span></div>
+<div class="cl" data-k="tl:47"><span class="no">47</span><span class="tx"> </span></div>
+<div class="cl" data-k="tl:48"><span class="no">48</span><span class="tx">      <span class="t-k">if</span> (refreshError || !freshSession) {</span></div>
+<div class="cl" data-k="tl:49"><span class="no">49</span><span class="tx">        console.error(<span class="t-s">&quot;Failed to get fresh session:&quot;</span>, refreshError);</span></div>
+<div class="cl" data-k="tl:50"><span class="no">50</span><span class="tx">        alert(<span class="t-s">&quot;Session expired. Please refresh the page and try again.&quot;</span>);</span></div>
+<div class="cl" data-k="tl:51"><span class="no">51</span><span class="tx">        setIsRedirecting(<span class="t-k">false</span>);</span></div>
+<div class="cl" data-k="tl:52"><span class="no">52</span><span class="tx">        <span class="t-k">return</span>;</span></div>
+<div class="cl" data-k="tl:53"><span class="no">53</span><span class="tx">      }</span></div>
+<div class="cl" data-k="tl:54"><span class="no">54</span><span class="tx"> </span></div>
+<div class="cl" data-k="tl:55"><span class="no">55</span><span class="tx">      <span class="t-c">// Stop auto-refresh AFTER getting fresh tokens</span></span></div>
+<div class="cl" data-k="tl:56"><span class="no">56</span><span class="tx">      stopAutoRefresh();</span></div>
+<div class="cl" data-k="tl:57"><span class="no">57</span><span class="tx"> </span></div>
+<div class="cl" data-k="tl:58"><span class="no">58</span><span class="tx">      <span class="t-c">// Detect iOS devices (including iPadOS 13+ which reports as Mac)</span></span></div>
+<div class="cl" data-k="tl:59"><span class="no">59</span><span class="tx">      <span class="t-k">const</span> isIOS = detectIOS();</span></div>
+<div class="cl" data-k="tl:60"><span class="no">60</span><span class="tx">      <span class="t-c">// Detect small screens (mobile/tablet)</span></span></div>
+<div class="cl" data-k="tl:61"><span class="no">61</span><span class="tx">      <span class="t-k">const</span> isSmallScreen = window.innerWidth &lt; <span class="t-n">1024</span>; <span class="t-c">// Tailwind&#x27;s lg breakpoint</span></span></div>
+<div class="cl" data-k="tl:62"><span class="no">62</span><span class="tx"> </span></div>
+<div class="cl" data-k="tl:63"><span class="no">63</span><span class="tx">      <span class="t-c">// Update hidden form inputs with FRESH tokens</span></span></div>
+<div class="cl" data-k="tl:64"><span class="no">64</span><span class="tx">      <span class="t-k">if</span> (</span></div>
+<div class="cl" data-k="tl:65"><span class="no">65</span><span class="tx">        accessTokenInputRef.current &amp;&amp;</span></div>
+<div class="cl" data-k="tl:66"><span class="no">66</span><span class="tx">        refreshTokenInputRef.current &amp;&amp;</span></div>
+<div class="cl" data-k="tl:67"><span class="no">67</span><span class="tx">        formRef.current</span></div>
+<div class="cl" data-k="tl:68"><span class="no">68</span><span class="tx">      ) {</span></div>
+<div class="cl" data-k="tl:69"><span class="no">69</span><span class="tx">        accessTokenInputRef.current.value = freshSession.access_token;</span></div>
+<div class="cl" data-k="tl:70"><span class="no">70</span><span class="tx">        refreshTokenInputRef.current.value = freshSession.refresh_token;</span></div>
+<div class="cl" data-k="tl:71"><span class="no">71</span><span class="tx"> </span></div>
+<div class="cl" data-k="tl:72"><span class="no">72</span><span class="tx">        <span class="t-c">// Open in same tab for iOS or small screens, new tab for larger screens</span></span></div>
+<div class="cl" data-k="tl:73"><span class="no">73</span><span class="tx">        formRef.current.target = isIOS || isSmallScreen ? <span class="t-s">&quot;_self&quot;</span> : <span class="t-s">&quot;_blank&quot;</span>;</span></div>
+<div class="cl" data-k="tl:74"><span class="no">74</span><span class="tx"> </span></div>
+<div class="cl" data-k="tl:75"><span class="no">75</span><span class="tx">        <span class="t-c">// Submit the form - iOS Safari respects form POST submissions</span></span></div>
+<div class="cl" data-k="tl:76"><span class="no">76</span><span class="tx">        formRef.current.submit();</span></div>
+<div class="cl" data-k="tl:77"><span class="no">77</span><span class="tx">      }</span></div>
+<div class="cl" data-k="tl:78"><span class="no">78</span><span class="tx"> </span></div>
+<div class="cl" data-k="tl:79"><span class="no">79</span><span class="tx">      <span class="t-c">// Reset state after a delay</span></span></div>
+<div class="cl" data-k="tl:80"><span class="no">80</span><span class="tx">      setTimeout(() =&gt; setIsRedirecting(<span class="t-k">false</span>), <span class="t-n">1000</span>);</span></div>
+<div class="cl" data-k="tl:81"><span class="no">81</span><span class="tx">    } <span class="t-k">catch</span> (error) {</span></div>
+<div class="cl" data-k="tl:82"><span class="no">82</span><span class="tx">      console.error(<span class="t-s">&quot;Error preparing training redirect:&quot;</span>, error);</span></div>
+<div class="cl" data-k="tl:83"><span class="no">83</span><span class="tx">      alert(<span class="t-s">&quot;Failed to open training platform. Please try again.&quot;</span>);</span></div>
+<div class="cl" data-k="tl:84"><span class="no">84</span><span class="tx">      setIsRedirecting(<span class="t-k">false</span>);</span></div>
+<div class="cl" data-k="tl:85"><span class="no">85</span><span class="tx">    }</span></div>
+<div class="cl" data-k="tl:86"><span class="no">86</span><span class="tx">  };</span></div>
+<div class="cl" data-k="tl:87"><span class="no">87</span><span class="tx"> </span></div>
+<div class="cl" data-k="tl:88"><span class="no">88</span><span class="tx">  <span class="t-k">return</span> (</span></div>
+<div class="cl" data-k="tl:89"><span class="no">89</span><span class="tx">    &lt;&gt;</span></div>
+<div class="cl" data-k="tl:90"><span class="no">90</span><span class="tx">      {/* Hidden form that POSTs to the API - iOS Safari respects this */}</span></div>
+<div class="cl" data-k="tl:91"><span class="no">91</span><span class="tx">      &lt;form</span></div>
+<div class="cl" data-k="tl:92"><span class="no">92</span><span class="tx">        ref={formRef}</span></div>
+<div class="cl" data-k="tl:93"><span class="no">93</span><span class="tx">        action=<span class="t-s">&quot;/api/auth/training/generate-token&quot;</span></span></div>
+<div class="cl" data-k="tl:94"><span class="no">94</span><span class="tx">        method=<span class="t-s">&quot;POST&quot;</span></span></div>
+<div class="cl" data-k="tl:95"><span class="no">95</span><span class="tx">        target=<span class="t-s">&quot;_blank&quot;</span></span></div>
+<div class="cl" data-k="tl:96"><span class="no">96</span><span class="tx">        style={{ display: <span class="t-s">&quot;none&quot;</span> }}</span></div>
+<div class="cl" data-k="tl:97"><span class="no">97</span><span class="tx">      &gt;</span></div>
+<div class="cl" data-k="tl:98"><span class="no">98</span><span class="tx">        &lt;input ref={accessTokenInputRef} <span class="t-k">type</span>=<span class="t-s">&quot;hidden&quot;</span> name=<span class="t-s">&quot;accessToken&quot;</span> /&gt;</span></div>
+<div class="cl" data-k="tl:99"><span class="no">99</span><span class="tx">        &lt;input ref={refreshTokenInputRef} <span class="t-k">type</span>=<span class="t-s">&quot;hidden&quot;</span> name=<span class="t-s">&quot;refreshToken&quot;</span> /&gt;</span></div>
+<div class="cl" data-k="tl:100"><span class="no">100</span><span class="tx">        &lt;input <span class="t-k">type</span>=<span class="t-s">&quot;hidden&quot;</span> name=<span class="t-s">&quot;role&quot;</span> value={role} /&gt;</span></div>
+<div class="cl" data-k="tl:101"><span class="no">101</span><span class="tx">      &lt;/form&gt;</span></div>
+<div class="file">components/context/AuthProvider.tsx</div>
+<div class="cl" data-k="ap:30"><span class="no">30</span><span class="tx">  <span class="t-k">const</span> [autoRefreshStopped, setAutoRefreshStopped] = useState(<span class="t-k">false</span>);</span></div>
+<div class="cl" data-k="ap:31"><span class="no">31</span><span class="tx"> </span></div>
+<div class="cl" data-k="ap:32"><span class="no">32</span><span class="tx">  useEffect(() =&gt; {</span></div>
+<div class="cl" data-k="ap:33"><span class="no">33</span><span class="tx">    <span class="t-k">const</span> setData = <span class="t-k">async</span> () =&gt; {</span></div>
+<div class="cl" data-k="ap:34"><span class="no">34</span><span class="tx">      <span class="t-k">const</span> {</span></div>
+<div class="cl" data-k="ap:35"><span class="no">35</span><span class="tx">        data: { session },</span></div>
+<div class="cl" data-k="ap:36"><span class="no">36</span><span class="tx">        error,</span></div>
+<div class="cl" data-k="ap:37"><span class="no">37</span><span class="tx">      } = <span class="t-k">await</span> supabase.auth.getSession();</span></div>
+<div class="cl" data-k="ap:38"><span class="no">38</span><span class="tx">      <span class="t-k">if</span> (error) <span class="t-k">throw</span> error;</span></div>
+<div class="cl" data-k="ap:39"><span class="no">39</span><span class="tx">      setSession(session);</span></div>
+<div class="cl" data-k="ap:40"><span class="no">40</span><span class="tx">      setUser(session?.user);</span></div>
+<div class="cl" data-k="ap:41"><span class="no">41</span><span class="tx">      setLoading(<span class="t-k">false</span>);</span></div>
+<div class="cl" data-k="ap:42"><span class="no">42</span><span class="tx">    };</span></div>
+<div class="cl" data-k="ap:43"><span class="no">43</span><span class="tx"> </span></div>
+<div class="cl" data-k="ap:44"><span class="no">44</span><span class="tx">    <span class="t-k">const</span> { data: listener } = supabase.auth.onAuthStateChange(</span></div>
+<div class="cl" data-k="ap:45"><span class="no">45</span><span class="tx">      (_event, session) =&gt; {</span></div>
+<div class="cl" data-k="ap:46"><span class="no">46</span><span class="tx">        <span class="t-c">// Only update session if auto-refresh hasn&#x27;t been stopped</span></span></div>
+<div class="cl" data-k="ap:47"><span class="no">47</span><span class="tx">        <span class="t-k">if</span> (!autoRefreshStopped) {</span></div>
+<div class="cl" data-k="ap:48"><span class="no">48</span><span class="tx">          setSession(session);</span></div>
+<div class="cl" data-k="ap:49"><span class="no">49</span><span class="tx">          setUser(session?.user);</span></div>
+<div class="cl" data-k="ap:50"><span class="no">50</span><span class="tx">          setLoading(<span class="t-k">false</span>);</span></div>
+<div class="cl" data-k="ap:51"><span class="no">51</span><span class="tx">        }</span></div>
+<div class="cl" data-k="ap:52"><span class="no">52</span><span class="tx">      },</span></div>
+<div class="cl" data-k="ap:53"><span class="no">53</span><span class="tx">    );</span></div>
+<div class="cl" data-k="ap:54"><span class="no">54</span><span class="tx"> </span></div>
+<div class="cl" data-k="ap:55"><span class="no">55</span><span class="tx">    setData();</span></div>
+<div class="cl" data-k="ap:56"><span class="no">56</span><span class="tx"> </span></div>
+<div class="cl" data-k="ap:57"><span class="no">57</span><span class="tx">    <span class="t-k">return</span> () =&gt; {</span></div>
+<div class="cl" data-k="ap:58"><span class="no">58</span><span class="tx">      listener?.subscription.unsubscribe();</span></div>
+<div class="cl" data-k="ap:59"><span class="no">59</span><span class="tx">    };</span></div>
+<div class="cl" data-k="ap:60"><span class="no">60</span><span class="tx">  }, [autoRefreshStopped]);</span></div>
+<div class="cl" data-k="ap:61"><span class="no">61</span><span class="tx"> </span></div>
+<div class="cl" data-k="ap:62"><span class="no">62</span><span class="tx">  <span class="t-k">const</span> stopAutoRefresh = () =&gt; {</span></div>
+<div class="cl" data-k="ap:63"><span class="no">63</span><span class="tx">    console.log(<span class="t-s">&quot;Stopping session auto-refresh for training platform&quot;</span>);</span></div>
+<div class="cl" data-k="ap:64"><span class="no">64</span><span class="tx">    setAutoRefreshStopped(<span class="t-k">true</span>);</span></div>
+<div class="cl" data-k="ap:65"><span class="no">65</span><span class="tx">  };</span></div>
+<div class="file">app/api/auth/training/generate-token/route.ts</div>
+<div class="cl" data-k="gt:15"><span class="no">15</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> POST(request: NextRequest) {</span></div>
+<div class="cl" data-k="gt:16"><span class="no">16</span><span class="tx">  <span class="t-k">const</span> corsHeaders = getCorsHeaders(request, [<span class="t-s">&quot;POST&quot;</span>, <span class="t-s">&quot;OPTIONS&quot;</span>]);</span></div>
+<div class="cl" data-k="gt:17"><span class="no">17</span><span class="tx"> </span></div>
+<div class="cl" data-k="gt:18"><span class="no">18</span><span class="tx">  <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="gt:19"><span class="no">19</span><span class="tx">    console.log(</span></div>
+<div class="cl" data-k="gt:20"><span class="no">20</span><span class="tx">      <span class="t-s">&quot;POST /api/auth/training/generate-token - Starting token generation request&quot;</span>,</span></div>
+<div class="cl" data-k="gt:21"><span class="no">21</span><span class="tx">    );</span></div>
+<div class="cl" data-k="gt:22"><span class="no">22</span><span class="tx"> </span></div>
+<div class="cl" data-k="gt:23"><span class="no">23</span><span class="tx">    <span class="t-k">let</span> accessToken, refreshToken, role: <span class="t-s">&quot;inspector&quot;</span> | <span class="t-s">&quot;host&quot;</span>;</span></div>
+<div class="cl" data-k="gt:24"><span class="no">24</span><span class="tx">    <span class="t-k">const</span> contentType = request.headers.get(<span class="t-s">&quot;content-type&quot;</span>);</span></div>
+<div class="cl" data-k="gt:25"><span class="no">25</span><span class="tx"> </span></div>
+<div class="cl" data-k="gt:26"><span class="no">26</span><span class="tx">    <span class="t-c">// Handle both JSON and form-encoded data (for iOS Safari compatibility)</span></span></div>
+<div class="cl" data-k="gt:27"><span class="no">27</span><span class="tx">    <span class="t-k">if</span> (contentType?.includes(<span class="t-s">&quot;application/x-www-form-urlencoded&quot;</span>)) {</span></div>
+<div class="cl" data-k="gt:28"><span class="no">28</span><span class="tx">      <span class="t-k">const</span> formData = <span class="t-k">await</span> request.formData();</span></div>
+<div class="cl" data-k="gt:29"><span class="no">29</span><span class="tx">      accessToken = formData.get(<span class="t-s">&quot;accessToken&quot;</span>) <span class="t-k">as</span> string;</span></div>
+<div class="cl" data-k="gt:30"><span class="no">30</span><span class="tx">      refreshToken = formData.get(<span class="t-s">&quot;refreshToken&quot;</span>) <span class="t-k">as</span> string;</span></div>
+<div class="cl" data-k="gt:31"><span class="no">31</span><span class="tx">      role = (formData.get(<span class="t-s">&quot;role&quot;</span>) <span class="t-k">as</span> <span class="t-s">&quot;inspector&quot;</span> | <span class="t-s">&quot;host&quot;</span>) || <span class="t-s">&quot;inspector&quot;</span>;</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="gt:70"><span class="no">70</span><span class="tx">    <span class="t-k">if</span> (!accessToken || !refreshToken) {</span></div>
+<div class="cl" data-k="gt:71"><span class="no">71</span><span class="tx">      console.warn(</span></div>
+<div class="cl" data-k="gt:72"><span class="no">72</span><span class="tx">        <span class="t-s">&quot;POST /api/auth/training/generate-token - Missing required tokens&quot;</span>,</span></div>
+<div class="cl" data-k="gt:73"><span class="no">73</span><span class="tx">      );</span></div>
+<div class="cl" data-k="gt:74"><span class="no">74</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="gt:75"><span class="no">75</span><span class="tx">        {</span></div>
+<div class="cl" data-k="gt:76"><span class="no">76</span><span class="tx">          error: <span class="t-s">&quot;Both access token and refresh token are required&quot;</span>,</span></div>
+<div class="cl" data-k="gt:77"><span class="no">77</span><span class="tx">          details: <span class="t-s">&quot;Missing authentication tokens in request body&quot;</span>,</span></div>
+<div class="cl" data-k="gt:78"><span class="no">78</span><span class="tx">        },</span></div>
+<div class="cl" data-k="gt:79"><span class="no">79</span><span class="tx">        { status: <span class="t-n">400</span>, headers: corsHeaders },</span></div>
+<div class="cl" data-k="gt:80"><span class="no">80</span><span class="tx">      );</span></div>
+<div class="cl" data-k="gt:81"><span class="no">81</span><span class="tx">    }</span></div>
+<div class="cl" data-k="gt:82"><span class="no">82</span><span class="tx"> </span></div>
+<div class="cl" data-k="gt:83"><span class="no">83</span><span class="tx">    <span class="t-c">// Verify the access token with Supabase (don&#x27;t refresh - client should send fresh tokens)</span></span></div>
+<div class="cl" data-k="gt:84"><span class="no">84</span><span class="tx">    console.log(</span></div>
+<div class="cl" data-k="gt:85"><span class="no">85</span><span class="tx">      <span class="t-s">&quot;POST /api/auth/training/generate-token - Verifying user session with Supabase&quot;</span>,</span></div>
+<div class="cl" data-k="gt:86"><span class="no">86</span><span class="tx">    );</span></div>
+<div class="cl" data-k="gt:87"><span class="no">87</span><span class="tx">    <span class="t-k">const</span> {</span></div>
+<div class="cl" data-k="gt:88"><span class="no">88</span><span class="tx">      data: { user },</span></div>
+<div class="cl" data-k="gt:89"><span class="no">89</span><span class="tx">      error,</span></div>
+<div class="cl" data-k="gt:90"><span class="no">90</span><span class="tx">    } = <span class="t-k">await</span> supabaseAdmin.auth.getUser(accessToken);</span></div>
+<div class="cl" data-k="gt:91"><span class="no">91</span><span class="tx"> </span></div>
+<div class="cl" data-k="gt:92"><span class="no">92</span><span class="tx">    <span class="t-k">if</span> (error || !user) {</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="gt:137"><span class="no">137</span><span class="tx">    <span class="t-k">const</span> expiresAt = <span class="t-k">new</span> Date(Date.now() + <span class="t-n">5</span> * <span class="t-n">60</span> * <span class="t-n">1000</span>); <span class="t-c">// 5 minutes from now</span></span></div>
+<div class="cl" data-k="gt:138"><span class="no">138</span><span class="tx"> </span></div>
+<div class="cl" data-k="gt:139"><span class="no">139</span><span class="tx">    <span class="t-c">// Store the tokens in Supabase and use the returned UUID as the temp token</span></span></div>
+<div class="cl" data-k="gt:140"><span class="no">140</span><span class="tx">    console.log(</span></div>
+<div class="cl" data-k="gt:141"><span class="no">141</span><span class="tx">      <span class="t-s">&quot;POST /api/auth/training/generate-token - Inserting temp token record into database&quot;</span>,</span></div>
+<div class="cl" data-k="gt:142"><span class="no">142</span><span class="tx">    );</span></div>
+<div class="cl" data-k="gt:143"><span class="no">143</span><span class="tx">    <span class="t-k">const</span> { data: tokenRecord, error: insertError } = <span class="t-k">await</span> supabaseAdmin</span></div>
+<div class="cl" data-k="gt:144"><span class="no">144</span><span class="tx">      <span class="t-m">.from</span>(<span class="t-s">&quot;temp_auth_tokens&quot;</span>)</span></div>
+<div class="cl" data-k="gt:145"><span class="no">145</span><span class="tx">      <span class="t-m">.insert</span>({</span></div>
+<div class="cl" data-k="gt:146"><span class="no">146</span><span class="tx">        user_id: user.id,</span></div>
+<div class="cl" data-k="gt:147"><span class="no">147</span><span class="tx">        access_token: accessToken,</span></div>
+<div class="cl" data-k="gt:148"><span class="no">148</span><span class="tx">        refresh_token: refreshToken,</span></div>
+<div class="cl" data-k="gt:149"><span class="no">149</span><span class="tx">        expires_at: expiresAt.toISOString(),</span></div>
+<div class="cl" data-k="gt:150"><span class="no">150</span><span class="tx">      })</span></div>
+<div class="cl" data-k="gt:151"><span class="no">151</span><span class="tx">      <span class="t-m">.select</span>(<span class="t-s">&quot;id&quot;</span>)</span></div>
+<div class="cl" data-k="gt:152"><span class="no">152</span><span class="tx">      <span class="t-m">.single</span>();</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="gt:184"><span class="no">184</span><span class="tx">    <span class="t-k">const</span> tempToken = tokenRecord.id; <span class="t-c">// Use the UUID as the temp token</span></span></div>
+<div class="cl" data-k="gt:185"><span class="no">185</span><span class="tx">    <span class="t-k">const</span> trainingPlatformUrl =</span></div>
+<div class="cl" data-k="gt:186"><span class="no">186</span><span class="tx">      role === <span class="t-s">&quot;host&quot;</span></span></div>
+<div class="cl" data-k="gt:187"><span class="no">187</span><span class="tx">        ? process.env.NEXT_PUBLIC_HOST_TRAINING_PLATFORM_URL!</span></div>
+<div class="cl" data-k="gt:188"><span class="no">188</span><span class="tx">        : process.env.NEXT_PUBLIC_INSPECTOR_TRAINING_PLATFORM_URL!;</span></div>
+<div class="cl" data-k="gt:189"><span class="no">189</span><span class="tx"> </span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="gt:216"><span class="no">216</span><span class="tx">    <span class="t-k">const</span> redirectUrl = <span class="t-s">`${trainingPlatformUrl}?temp_token=${tempToken}`</span>;</span></div>
+<div class="cl" data-k="gt:217"><span class="no">217</span><span class="tx">    console.log(</span></div>
+<div class="cl" data-k="gt:218"><span class="no">218</span><span class="tx">      <span class="t-s">&quot;POST /api/auth/training/generate-token - Successfully generated temp token:&quot;</span>,</span></div>
+<div class="cl" data-k="gt:219"><span class="no">219</span><span class="tx">      {</span></div>
+<div class="cl" data-k="gt:220"><span class="no">220</span><span class="tx">        tempToken: tempToken.substring(<span class="t-n">0</span>, <span class="t-n">8</span>) + <span class="t-s">&quot;...&quot;</span>, <span class="t-c">// Log first 8 chars for debugging</span></span></div>
+<div class="cl" data-k="gt:221"><span class="no">221</span><span class="tx">        userId: user.id,</span></div>
+<div class="cl" data-k="gt:222"><span class="no">222</span><span class="tx">        expiresAt: expiresAt.toISOString(),</span></div>
+<div class="cl" data-k="gt:223"><span class="no">223</span><span class="tx">      },</span></div>
+<div class="cl" data-k="gt:224"><span class="no">224</span><span class="tx">    );</span></div>
+<div class="cl" data-k="gt:225"><span class="no">225</span><span class="tx"> </span></div>
+<div class="cl" data-k="gt:226"><span class="no">226</span><span class="tx">    <span class="t-c">// For form submissions, redirect to the training platform</span></span></div>
+<div class="cl" data-k="gt:227"><span class="no">227</span><span class="tx">    <span class="t-k">if</span> (contentType?.includes(<span class="t-s">&quot;application/x-www-form-urlencoded&quot;</span>)) {</span></div>
+<div class="cl" data-k="gt:228"><span class="no">228</span><span class="tx">      <span class="t-k">return</span> NextResponse.redirect(redirectUrl, { status: <span class="t-n">302</span> });</span></div>
+<div class="cl" data-k="gt:229"><span class="no">229</span><span class="tx">    }</span></div>
+<div class="cl" data-k="gt:230"><span class="no">230</span><span class="tx"> </span></div>
+<div class="cl" data-k="gt:231"><span class="no">231</span><span class="tx">    <span class="t-c">// For JSON requests, return the redirect URL</span></span></div>
+<div class="cl" data-k="gt:232"><span class="no">232</span><span class="tx">    <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="gt:233"><span class="no">233</span><span class="tx">      {</span></div>
+<div class="cl" data-k="gt:234"><span class="no">234</span><span class="tx">        redirect_url: redirectUrl,</span></div>
+<div class="cl" data-k="gt:235"><span class="no">235</span><span class="tx">        user_id: user.id,</span></div>
+<div class="cl" data-k="gt:236"><span class="no">236</span><span class="tx">        user_email: user.email,</span></div>
+<div class="cl" data-k="gt:237"><span class="no">237</span><span class="tx">        expires_in: <span class="t-n">300</span>, <span class="t-c">// 5 minutes for URL validity</span></span></div>
+<div class="cl" data-k="gt:238"><span class="no">238</span><span class="tx">      },</span></div>
+<div class="cl" data-k="gt:239"><span class="no">239</span><span class="tx">      { headers: corsHeaders },</span></div>
+<div class="cl" data-k="gt:240"><span class="no">240</span><span class="tx">    );</span></div>
+<div class="file">supabase/migrations/20260102000000_initial_schema.sql</div>
+<div class="cl" data-k="tt:301"><span class="no">301</span><span class="tx">  <span class="t-k">create</span> table <span class="t-s">&quot;public&quot;</span>.<span class="t-s">&quot;temp_auth_tokens&quot;</span> (</span></div>
+<div class="cl" data-k="tt:302"><span class="no">302</span><span class="tx">    <span class="t-s">&quot;id&quot;</span> uuid <span class="t-k">not</span> <span class="t-k">null</span> default gen_random_uuid(),</span></div>
+<div class="cl" data-k="tt:303"><span class="no">303</span><span class="tx">    <span class="t-s">&quot;user_id&quot;</span> uuid <span class="t-k">not</span> <span class="t-k">null</span>,</span></div>
+<div class="cl" data-k="tt:304"><span class="no">304</span><span class="tx">    <span class="t-s">&quot;access_token&quot;</span> text <span class="t-k">not</span> <span class="t-k">null</span>,</span></div>
+<div class="cl" data-k="tt:305"><span class="no">305</span><span class="tx">    <span class="t-s">&quot;refresh_token&quot;</span> text <span class="t-k">not</span> <span class="t-k">null</span>,</span></div>
+<div class="cl" data-k="tt:306"><span class="no">306</span><span class="tx">    <span class="t-s">&quot;expires_at&quot;</span> timestamp <span class="t-k">with</span> time zone <span class="t-k">not</span> <span class="t-k">null</span>,</span></div>
+<div class="cl" data-k="tt:307"><span class="no">307</span><span class="tx">    <span class="t-s">&quot;created_at&quot;</span> timestamp <span class="t-k">with</span> time zone default now()</span></div>
+<div class="cl" data-k="tt:308"><span class="no">308</span><span class="tx">      );</span></div>
+<div class="cl" data-k="tt:309"><span class="no">309</span><span class="tx"> </span></div>
+<div class="cl" data-k="tt:310"><span class="no">310</span><span class="tx"> </span></div>
+<div class="cl" data-k="tt:311"><span class="no">311</span><span class="tx">alter table <span class="t-s">&quot;public&quot;</span>.<span class="t-s">&quot;temp_auth_tokens&quot;</span> enable row level security;</span></div>
+<div class="file">app/api/auth/training/exchange-token/route.ts</div>
+<div class="cl" data-k="et:5"><span class="no">5</span><span class="tx"><span class="t-c">// Handle CORS preflight requests</span></span></div>
+<div class="cl" data-k="et:6"><span class="no">6</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> OPTIONS(request: NextRequest) {</span></div>
+<div class="cl" data-k="et:7"><span class="no">7</span><span class="tx">  console.log(</span></div>
+<div class="cl" data-k="et:8"><span class="no">8</span><span class="tx">    <span class="t-s">&quot;OPTIONS /api/auth/training/exchange-token - CORS preflight request received&quot;</span></span></div>
+<div class="cl" data-k="et:9"><span class="no">9</span><span class="tx">  );</span></div>
+<div class="cl" data-k="et:10"><span class="no">10</span><span class="tx">  console.log(request);</span></div>
+<div class="cl" data-k="et:11"><span class="no">11</span><span class="tx">  <span class="t-c">// Use simple CORS headers (no custom headers) to avoid triggering preflight on iOS</span></span></div>
+<div class="cl" data-k="et:12"><span class="no">12</span><span class="tx">  <span class="t-k">const</span> corsHeaders = getSimpleCorsHeaders([<span class="t-s">&quot;GET&quot;</span>, <span class="t-s">&quot;OPTIONS&quot;</span>]);</span></div>
+<div class="cl" data-k="et:13"><span class="no">13</span><span class="tx">  <span class="t-k">return</span> <span class="t-k">new</span> NextResponse(<span class="t-k">null</span>, { status: <span class="t-n">204</span>, headers: corsHeaders });</span></div>
+<div class="cl" data-k="et:14"><span class="no">14</span><span class="tx">}</span></div>
+<div class="cl" data-k="et:15"><span class="no">15</span><span class="tx"> </span></div>
+<div class="cl" data-k="et:16"><span class="no">16</span><span class="tx"><span class="t-c">// GET endpoint for training platform to exchange temp token for real Supabase tokens</span></span></div>
+<div class="cl" data-k="et:17"><span class="no">17</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> GET(request: NextRequest) {</span></div>
+<div class="cl" data-k="et:18"><span class="no">18</span><span class="tx">  <span class="t-c">// Use simple CORS headers (only query params, no custom headers needed)</span></span></div>
+<div class="cl" data-k="et:19"><span class="no">19</span><span class="tx">  <span class="t-c">// This prevents iOS Safari from triggering preflight requests</span></span></div>
+<div class="cl" data-k="et:20"><span class="no">20</span><span class="tx">  <span class="t-k">const</span> corsHeaders = getSimpleCorsHeaders([<span class="t-s">&quot;GET&quot;</span>, <span class="t-s">&quot;OPTIONS&quot;</span>]);</span></div>
+<div class="cl" data-k="et:21"><span class="no">21</span><span class="tx"> </span></div>
+<div class="cl" data-k="et:22"><span class="no">22</span><span class="tx">  <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="et:23"><span class="no">23</span><span class="tx">    console.log(</span></div>
+<div class="cl" data-k="et:24"><span class="no">24</span><span class="tx">      <span class="t-s">&quot;GET /api/auth/training/exchange-token - Starting token exchange request (anonymous)&quot;</span></span></div>
+<div class="cl" data-k="et:25"><span class="no">25</span><span class="tx">    );</span></div>
+<div class="cl" data-k="et:26"><span class="no">26</span><span class="tx"> </span></div>
+<div class="cl" data-k="et:27"><span class="no">27</span><span class="tx">    <span class="t-k">const</span> { searchParams } = <span class="t-k">new</span> URL(request.url);</span></div>
+<div class="cl" data-k="et:28"><span class="no">28</span><span class="tx">    <span class="t-k">const</span> tempToken = searchParams.get(<span class="t-s">&quot;temp_token&quot;</span>);</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="et:38"><span class="no">38</span><span class="tx">    <span class="t-k">if</span> (!tempToken) {</span></div>
+<div class="cl" data-k="et:39"><span class="no">39</span><span class="tx">      console.warn(</span></div>
+<div class="cl" data-k="et:40"><span class="no">40</span><span class="tx">        <span class="t-s">&quot;GET /api/auth/training/exchange-token - Missing temp_token parameter&quot;</span></span></div>
+<div class="cl" data-k="et:41"><span class="no">41</span><span class="tx">      );</span></div>
+<div class="cl" data-k="et:42"><span class="no">42</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="et:43"><span class="no">43</span><span class="tx">        {</span></div>
+<div class="cl" data-k="et:44"><span class="no">44</span><span class="tx">          error: <span class="t-s">&quot;Temporary token is required&quot;</span>,</span></div>
+<div class="cl" data-k="et:45"><span class="no">45</span><span class="tx">          details: <span class="t-s">&quot;Missing temp_token parameter in query string&quot;</span>,</span></div>
+<div class="cl" data-k="et:46"><span class="no">46</span><span class="tx">        },</span></div>
+<div class="cl" data-k="et:47"><span class="no">47</span><span class="tx">        { status: <span class="t-n">400</span>, headers: corsHeaders }</span></div>
+<div class="cl" data-k="et:48"><span class="no">48</span><span class="tx">      );</span></div>
+<div class="cl" data-k="et:49"><span class="no">49</span><span class="tx">    }</span></div>
+<div class="cl" data-k="et:50"><span class="no">50</span><span class="tx"> </span></div>
+<div class="cl" data-k="et:51"><span class="no">51</span><span class="tx">    <span class="t-c">// Get and validate the temporary token from Supabase</span></span></div>
+<div class="cl" data-k="et:52"><span class="no">52</span><span class="tx">    console.log(</span></div>
+<div class="cl" data-k="et:53"><span class="no">53</span><span class="tx">      <span class="t-s">&quot;GET /api/auth/training/exchange-token - Querying database for temp token&quot;</span></span></div>
+<div class="cl" data-k="et:54"><span class="no">54</span><span class="tx">    );</span></div>
+<div class="cl" data-k="et:55"><span class="no">55</span><span class="tx">    <span class="t-k">const</span> { data: tokenDataArray, error: fetchError } = <span class="t-k">await</span> supabaseAdmin</span></div>
+<div class="cl" data-k="et:56"><span class="no">56</span><span class="tx">      <span class="t-m">.from</span>(<span class="t-s">&quot;temp_auth_tokens&quot;</span>)</span></div>
+<div class="cl" data-k="et:57"><span class="no">57</span><span class="tx">      <span class="t-m">.select</span>(<span class="t-s">&quot;*&quot;</span>)</span></div>
+<div class="cl" data-k="et:58"><span class="no">58</span><span class="tx">      <span class="t-m">.eq</span>(<span class="t-s">&quot;id&quot;</span>, tempToken);</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="et:79"><span class="no">79</span><span class="tx">    <span class="t-k">if</span> (!tokenDataArray || tokenDataArray.length === <span class="t-n">0</span>) {</span></div>
+<div class="cl" data-k="et:80"><span class="no">80</span><span class="tx">      console.warn(</span></div>
+<div class="cl" data-k="et:81"><span class="no">81</span><span class="tx">        <span class="t-s">&quot;GET /api/auth/training/exchange-token - Token not found in database:&quot;</span>,</span></div>
+<div class="cl" data-k="et:82"><span class="no">82</span><span class="tx">        {</span></div>
+<div class="cl" data-k="et:83"><span class="no">83</span><span class="tx">          tempToken: tempToken.substring(<span class="t-n">0</span>, <span class="t-n">8</span>) + <span class="t-s">&quot;...&quot;</span>,</span></div>
+<div class="cl" data-k="et:84"><span class="no">84</span><span class="tx">          queryResultLength: tokenDataArray?.length || <span class="t-n">0</span>,</span></div>
+<div class="cl" data-k="et:85"><span class="no">85</span><span class="tx">        }</span></div>
+<div class="cl" data-k="et:86"><span class="no">86</span><span class="tx">      );</span></div>
+<div class="cl" data-k="et:87"><span class="no">87</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="et:88"><span class="no">88</span><span class="tx">        {</span></div>
+<div class="cl" data-k="et:89"><span class="no">89</span><span class="tx">          error: <span class="t-s">&quot;Invalid or expired temporary token&quot;</span>,</span></div>
+<div class="cl" data-k="et:90"><span class="no">90</span><span class="tx">          details:</span></div>
+<div class="cl" data-k="et:91"><span class="no">91</span><span class="tx">            <span class="t-s">&quot;Token not found in database - may have been used or expired and cleaned up&quot;</span>,</span></div>
+<div class="cl" data-k="et:92"><span class="no">92</span><span class="tx">        },</span></div>
+<div class="cl" data-k="et:93"><span class="no">93</span><span class="tx">        { status: <span class="t-n">401</span>, headers: corsHeaders }</span></div>
+<div class="cl" data-k="et:94"><span class="no">94</span><span class="tx">      );</span></div>
+<div class="cl" data-k="et:95"><span class="no">95</span><span class="tx">    }</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="et:107"><span class="no">107</span><span class="tx">    <span class="t-c">// Check if token has expired</span></span></div>
+<div class="cl" data-k="et:108"><span class="no">108</span><span class="tx">    <span class="t-k">const</span> expiresAt = <span class="t-k">new</span> Date(tokenData.expires_at);</span></div>
+<div class="cl" data-k="et:109"><span class="no">109</span><span class="tx">    <span class="t-k">const</span> currentTime = <span class="t-k">new</span> Date();</span></div>
+<div class="cl" data-k="et:110"><span class="no">110</span><span class="tx">    <span class="t-k">if</span> (expiresAt &lt; currentTime) {</span></div>
+<div class="cl" data-k="et:111"><span class="no">111</span><span class="tx">      console.warn(</span></div>
+<div class="cl" data-k="et:112"><span class="no">112</span><span class="tx">        <span class="t-s">&quot;GET /api/auth/training/exchange-token - Token has expired, deleting:&quot;</span>,</span></div>
+<div class="cl" data-k="et:113"><span class="no">113</span><span class="tx">        {</span></div>
+<div class="cl" data-k="et:114"><span class="no">114</span><span class="tx">          tempToken: tempToken.substring(<span class="t-n">0</span>, <span class="t-n">8</span>) + <span class="t-s">&quot;...&quot;</span>,</span></div>
+<div class="cl" data-k="et:115"><span class="no">115</span><span class="tx">          expiresAt: expiresAt.toISOString(),</span></div>
+<div class="cl" data-k="et:116"><span class="no">116</span><span class="tx">          currentTime: currentTime.toISOString(),</span></div>
+<div class="cl" data-k="et:117"><span class="no">117</span><span class="tx">          expiredBy:</span></div>
+<div class="cl" data-k="et:118"><span class="no">118</span><span class="tx">            Math.round((currentTime.getTime() - expiresAt.getTime()) / <span class="t-n">1000</span>) +</span></div>
+<div class="cl" data-k="et:119"><span class="no">119</span><span class="tx">            <span class="t-s">&quot; seconds&quot;</span>,</span></div>
+<div class="cl" data-k="et:120"><span class="no">120</span><span class="tx">        }</span></div>
+<div class="cl" data-k="et:121"><span class="no">121</span><span class="tx">      );</span></div>
+<div class="cl" data-k="et:122"><span class="no">122</span><span class="tx"> </span></div>
+<div class="cl" data-k="et:123"><span class="no">123</span><span class="tx">      <span class="t-c">// Delete the expired token</span></span></div>
+<div class="cl" data-k="et:124"><span class="no">124</span><span class="tx">      <span class="t-k">const</span> { error: deleteError } = <span class="t-k">await</span> supabaseAdmin</span></div>
+<div class="cl" data-k="et:125"><span class="no">125</span><span class="tx">        <span class="t-m">.from</span>(<span class="t-s">&quot;temp_auth_tokens&quot;</span>)</span></div>
+<div class="cl" data-k="et:126"><span class="no">126</span><span class="tx">        <span class="t-m">.delete</span>()</span></div>
+<div class="cl" data-k="et:127"><span class="no">127</span><span class="tx">        <span class="t-m">.eq</span>(<span class="t-s">&quot;id&quot;</span>, tempToken);</span></div>
+<div class="cl" data-k="et:128"><span class="no">128</span><span class="tx"> </span></div>
+<div class="cl" data-k="et:129"><span class="no">129</span><span class="tx">      <span class="t-k">if</span> (deleteError) {</span></div>
+<div class="cl" data-k="et:130"><span class="no">130</span><span class="tx">        console.error(</span></div>
+<div class="cl" data-k="et:131"><span class="no">131</span><span class="tx">          <span class="t-s">&quot;GET /api/auth/training/exchange-token - Failed to delete expired token:&quot;</span>,</span></div>
+<div class="cl" data-k="et:132"><span class="no">132</span><span class="tx">          deleteError</span></div>
+<div class="cl" data-k="et:133"><span class="no">133</span><span class="tx">        );</span></div>
+<div class="cl" data-k="et:134"><span class="no">134</span><span class="tx">      }</span></div>
+<div class="cl" data-k="et:135"><span class="no">135</span><span class="tx"> </span></div>
+<div class="cl" data-k="et:136"><span class="no">136</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="et:137"><span class="no">137</span><span class="tx">        {</span></div>
+<div class="cl" data-k="et:138"><span class="no">138</span><span class="tx">          error: <span class="t-s">&quot;Temporary token has expired&quot;</span>,</span></div>
+<div class="cl" data-k="et:139"><span class="no">139</span><span class="tx">          details: <span class="t-s">`Token expired at ${expiresAt.toISOString()}, current time is ${currentTime.toISOString()}`</span>,</span></div>
+<div class="cl" data-k="et:140"><span class="no">140</span><span class="tx">        },</span></div>
+<div class="cl" data-k="et:141"><span class="no">141</span><span class="tx">        { status: <span class="t-n">401</span>, headers: corsHeaders }</span></div>
+<div class="cl" data-k="et:142"><span class="no">142</span><span class="tx">      );</span></div>
+<div class="cl" data-k="et:143"><span class="no">143</span><span class="tx">    }</span></div>
+<div class="cl" data-k="et:144"><span class="no">144</span><span class="tx"> </span></div>
+<div class="cl" data-k="et:145"><span class="no">145</span><span class="tx">    console.log(</span></div>
+<div class="cl" data-k="et:146"><span class="no">146</span><span class="tx">      <span class="t-s">&quot;GET /api/auth/training/exchange-token - Token is valid, deleting for single-use&quot;</span></span></div>
+<div class="cl" data-k="et:147"><span class="no">147</span><span class="tx">    );</span></div>
+<div class="cl" data-k="et:148"><span class="no">148</span><span class="tx">    <span class="t-c">// Delete the temporary token (single use)</span></span></div>
+<div class="cl" data-k="et:149"><span class="no">149</span><span class="tx">    <span class="t-k">const</span> { error: deleteError } = <span class="t-k">await</span> supabaseAdmin</span></div>
+<div class="cl" data-k="et:150"><span class="no">150</span><span class="tx">      <span class="t-m">.from</span>(<span class="t-s">&quot;temp_auth_tokens&quot;</span>)</span></div>
+<div class="cl" data-k="et:151"><span class="no">151</span><span class="tx">      <span class="t-m">.delete</span>()</span></div>
+<div class="cl" data-k="et:152"><span class="no">152</span><span class="tx">      <span class="t-m">.eq</span>(<span class="t-s">&quot;id&quot;</span>, tempToken);</span></div>
+<div class="cl" data-k="et:153"><span class="no">153</span><span class="tx"> </span></div>
+<div class="cl" data-k="et:154"><span class="no">154</span><span class="tx">    <span class="t-k">if</span> (deleteError) {</span></div>
+<div class="cl" data-k="et:155"><span class="no">155</span><span class="tx">      console.error(</span></div>
+<div class="cl" data-k="et:156"><span class="no">156</span><span class="tx">        <span class="t-s">&quot;GET /api/auth/training/exchange-token - Error deleting used token:&quot;</span>,</span></div>
+<div class="cl" data-k="et:157"><span class="no">157</span><span class="tx">        {</span></div>
+<div class="cl" data-k="et:158"><span class="no">158</span><span class="tx">          error: deleteError.message,</span></div>
+<div class="cl" data-k="et:159"><span class="no">159</span><span class="tx">          code: deleteError.code,</span></div>
+<div class="cl" data-k="et:160"><span class="no">160</span><span class="tx">          tempToken: tempToken.substring(<span class="t-n">0</span>, <span class="t-n">8</span>) + <span class="t-s">&quot;...&quot;</span>,</span></div>
+<div class="cl" data-k="et:161"><span class="no">161</span><span class="tx">        }</span></div>
+<div class="cl" data-k="et:162"><span class="no">162</span><span class="tx">      );</span></div>
+<div class="cl" data-k="et:163"><span class="no">163</span><span class="tx">      <span class="t-c">// Continue anyway, as the token exchange should still work</span></span></div>
+<div class="cl" data-k="et:164"><span class="no">164</span><span class="tx">    }</span></div>
+<div class="cl" data-k="et:165"><span class="no">165</span><span class="tx"> </span></div>
+<div class="cl" data-k="et:166"><span class="no">166</span><span class="tx">    console.log(</span></div>
+<div class="cl" data-k="et:167"><span class="no">167</span><span class="tx">      <span class="t-s">&quot;GET /api/auth/training/exchange-token - Successfully exchanged temp token for real tokens:&quot;</span>,</span></div>
+<div class="cl" data-k="et:168"><span class="no">168</span><span class="tx">      {</span></div>
+<div class="cl" data-k="et:169"><span class="no">169</span><span class="tx">        userId: tokenData.user_id,</span></div>
+<div class="cl" data-k="et:170"><span class="no">170</span><span class="tx">        tempToken: tempToken.substring(<span class="t-n">0</span>, <span class="t-n">8</span>) + <span class="t-s">&quot;...&quot;</span>,</span></div>
+<div class="cl" data-k="et:171"><span class="no">171</span><span class="tx">        hasAccessToken: !!tokenData.access_token,</span></div>
+<div class="cl" data-k="et:172"><span class="no">172</span><span class="tx">        hasRefreshToken: !!tokenData.refresh_token,</span></div>
+<div class="cl" data-k="et:173"><span class="no">173</span><span class="tx">      }</span></div>
+<div class="cl" data-k="et:174"><span class="no">174</span><span class="tx">    );</span></div>
+<div class="cl" data-k="et:175"><span class="no">175</span><span class="tx"> </span></div>
+<div class="cl" data-k="et:176"><span class="no">176</span><span class="tx">    <span class="t-c">// Return the real Supabase tokens and user data</span></span></div>
+<div class="cl" data-k="et:177"><span class="no">177</span><span class="tx">    <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="et:178"><span class="no">178</span><span class="tx">      {</span></div>
+<div class="cl" data-k="et:179"><span class="no">179</span><span class="tx">        access_token: tokenData.access_token,</span></div>
+<div class="cl" data-k="et:180"><span class="no">180</span><span class="tx">        refresh_token: tokenData.refresh_token,</span></div>
+<div class="cl" data-k="et:181"><span class="no">181</span><span class="tx">        user_id: tokenData.user_id,</span></div>
+<div class="cl" data-k="et:182"><span class="no">182</span><span class="tx">      },</span></div>
+<div class="cl" data-k="et:183"><span class="no">183</span><span class="tx">      { headers: corsHeaders }</span></div>
+<div class="cl" data-k="et:184"><span class="no">184</span><span class="tx">    );</span></div>
+<div class="file">app/api/training-auth/route.ts</div>
+<div class="cl" data-k="ta:1"><span class="no">1</span><span class="tx">﻿/**</span></div>
+<div class="cl" data-k="ta:2"><span class="no">2</span><span class="tx"> * @deprecated Use /api/auth/training/generate-token (POST) or /api/auth/training/exchange-token (GET) instead</span></div>
+<div class="cl" data-k="ta:3"><span class="no">3</span><span class="tx"> * This route redirects to the <span class="t-k">new</span> endpoints <span class="t-k">for</span> backwards compatibility</span></div>
+<div class="cl" data-k="ta:4"><span class="no">4</span><span class="tx"> */</span></div>
+<div class="cl" data-k="ta:5"><span class="no">5</span><span class="tx"> </span></div>
+<div class="cl" data-k="ta:6"><span class="no">6</span><span class="tx"><span class="t-k">import</span> { NextRequest, NextResponse } <span class="t-k">from</span> <span class="t-s">&quot;next/server&quot;</span>;</span></div>
+<div class="cl" data-k="ta:7"><span class="no">7</span><span class="tx"><span class="t-k">import</span> { getSimpleCorsHeaders } <span class="t-k">from</span> <span class="t-s">&quot;@/app/api/cors-config&quot;</span>;</span></div>
+<div class="cl" data-k="ta:8"><span class="no">8</span><span class="tx"> </span></div>
+<div class="cl" data-k="ta:9"><span class="no">9</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> OPTIONS(request: NextRequest) {</span></div>
+<div class="cl" data-k="ta:10"><span class="no">10</span><span class="tx">  console.warn(</span></div>
+<div class="cl" data-k="ta:11"><span class="no">11</span><span class="tx">    <span class="t-s">`[DEPRECATED] OPTIONS /api/training-auth - Use /api/auth/training/* instead`</span></span></div>
+<div class="cl" data-k="ta:12"><span class="no">12</span><span class="tx">  );</span></div>
+<div class="cl" data-k="ta:13"><span class="no">13</span><span class="tx"> </span></div>
+<div class="cl" data-k="ta:14"><span class="no">14</span><span class="tx">  <span class="t-c">// Use simple CORS (no custom headers) to avoid iOS Safari preflight issues</span></span></div>
+<div class="cl" data-k="ta:15"><span class="no">15</span><span class="tx">  <span class="t-k">const</span> corsHeaders = getSimpleCorsHeaders([<span class="t-s">&quot;GET&quot;</span>, <span class="t-s">&quot;OPTIONS&quot;</span>]);</span></div>
+<div class="cl" data-k="ta:16"><span class="no">16</span><span class="tx"> </span></div>
+<div class="cl" data-k="ta:17"><span class="no">17</span><span class="tx">  console.log(<span class="t-s">&quot;[DEPRECATED] OPTIONS /api/training-auth - Preflight request:&quot;</span>, {</span></div>
+<div class="cl" data-k="ta:18"><span class="no">18</span><span class="tx">    origin: request.headers.get(<span class="t-s">&quot;origin&quot;</span>),</span></div>
+<div class="cl" data-k="ta:19"><span class="no">19</span><span class="tx">    requestedMethod: request.headers.get(<span class="t-s">&quot;access-control-request-method&quot;</span>),</span></div>
+<div class="cl" data-k="ta:20"><span class="no">20</span><span class="tx">    requestedHeaders: request.headers.get(<span class="t-s">&quot;access-control-request-headers&quot;</span>),</span></div>
+<div class="cl" data-k="ta:21"><span class="no">21</span><span class="tx">  });</span></div>
+<div class="cl" data-k="ta:22"><span class="no">22</span><span class="tx"> </span></div>
+<div class="cl" data-k="ta:23"><span class="no">23</span><span class="tx">  <span class="t-k">return</span> <span class="t-k">new</span> NextResponse(<span class="t-k">null</span>, { status: <span class="t-n">204</span>, headers: corsHeaders });</span></div>
+<div class="cl" data-k="ta:24"><span class="no">24</span><span class="tx">}</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="ta:44"><span class="no">44</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> GET(request: NextRequest) {</span></div>
+<div class="cl" data-k="ta:45"><span class="no">45</span><span class="tx">  console.warn(</span></div>
+<div class="cl" data-k="ta:46"><span class="no">46</span><span class="tx">    <span class="t-s">&quot;[DEPRECATED] GET /api/training-auth - Redirecting to /api/auth/training/exchange-token&quot;</span></span></div>
+<div class="cl" data-k="ta:47"><span class="no">47</span><span class="tx">  );</span></div>
+<div class="cl" data-k="ta:48"><span class="no">48</span><span class="tx"> </span></div>
+<div class="cl" data-k="ta:49"><span class="no">49</span><span class="tx">  <span class="t-k">const</span> url = <span class="t-k">new</span> URL(request.url);</span></div>
+<div class="cl" data-k="ta:50"><span class="no">50</span><span class="tx">  url.pathname = <span class="t-s">&quot;/api/auth/training/exchange-token&quot;</span>;</span></div>
+<div class="cl" data-k="ta:51"><span class="no">51</span><span class="tx"> </span></div>
+<div class="cl" data-k="ta:52"><span class="no">52</span><span class="tx">  <span class="t-c">// Remove encoding headers that cause conflicts</span></span></div>
+<div class="cl" data-k="ta:53"><span class="no">53</span><span class="tx">  <span class="t-k">const</span> newHeaders = <span class="t-k">new</span> Headers(request.headers);</span></div>
+<div class="cl" data-k="ta:54"><span class="no">54</span><span class="tx">  newHeaders<span class="t-m">.delete</span>(<span class="t-s">&quot;accept-encoding&quot;</span>);</span></div>
+<div class="cl" data-k="ta:55"><span class="no">55</span><span class="tx">  newHeaders<span class="t-m">.delete</span>(<span class="t-s">&quot;content-encoding&quot;</span>);</span></div>
+<div class="cl" data-k="ta:56"><span class="no">56</span><span class="tx"> </span></div>
+<div class="cl" data-k="ta:57"><span class="no">57</span><span class="tx">  <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="ta:58"><span class="no">58</span><span class="tx">    <span class="t-k">const</span> response = <span class="t-k">await</span> fetch(</span></div>
+<div class="cl" data-k="ta:59"><span class="no">59</span><span class="tx">      <span class="t-k">new</span> Request(url, {</span></div>
+<div class="cl" data-k="ta:60"><span class="no">60</span><span class="tx">        method: <span class="t-s">&quot;GET&quot;</span>,</span></div>
+<div class="cl" data-k="ta:61"><span class="no">61</span><span class="tx">        headers: newHeaders,</span></div>
+<div class="cl" data-k="ta:62"><span class="no">62</span><span class="tx">      })</span></div>
+<div class="cl" data-k="ta:63"><span class="no">63</span><span class="tx">    );</span></div>
+<div class="cl" data-k="ta:64"><span class="no">64</span><span class="tx"> </span></div>
+<div class="cl" data-k="ta:65"><span class="no">65</span><span class="tx">    <span class="t-c">// Read the response body</span></span></div>
+<div class="cl" data-k="ta:66"><span class="no">66</span><span class="tx">    <span class="t-k">const</span> data = <span class="t-k">await</span> response.json();</span></div>
+<div class="cl" data-k="ta:67"><span class="no">67</span><span class="tx"> </span></div>
+<div class="cl" data-k="ta:68"><span class="no">68</span><span class="tx">    <span class="t-c">// Return with simple CORS headers (no custom headers needed for GET)</span></span></div>
+<div class="cl" data-k="ta:69"><span class="no">69</span><span class="tx">    <span class="t-k">const</span> corsHeaders = getSimpleCorsHeaders([<span class="t-s">&quot;GET&quot;</span>, <span class="t-s">&quot;OPTIONS&quot;</span>]);</span></div>
+<div class="cl" data-k="ta:70"><span class="no">70</span><span class="tx">    <span class="t-k">return</span> NextResponse.json(data, {</span></div>
+<div class="cl" data-k="ta:71"><span class="no">71</span><span class="tx">      status: response.status,</span></div>
+<div class="cl" data-k="ta:72"><span class="no">72</span><span class="tx">      headers: corsHeaders,</span></div>
+<div class="cl" data-k="ta:73"><span class="no">73</span><span class="tx">    });</span></div>
+<div class="cl" data-k="ta:74"><span class="no">74</span><span class="tx">  } <span class="t-k">catch</span> (error) {</span></div>
+<div class="cl" data-k="ta:75"><span class="no">75</span><span class="tx">    console.error(</span></div>
+<div class="cl" data-k="ta:76"><span class="no">76</span><span class="tx">      <span class="t-s">&quot;[DEPRECATED] GET /api/training-auth - Error forwarding request:&quot;</span>,</span></div>
+<div class="cl" data-k="ta:77"><span class="no">77</span><span class="tx">      error</span></div>
+<div class="cl" data-k="ta:78"><span class="no">78</span><span class="tx">    );</span></div>
+<div class="cl" data-k="ta:79"><span class="no">79</span><span class="tx">    <span class="t-k">const</span> corsHeaders = getSimpleCorsHeaders([<span class="t-s">&quot;GET&quot;</span>, <span class="t-s">&quot;OPTIONS&quot;</span>]);</span></div>
+<div class="cl" data-k="ta:80"><span class="no">80</span><span class="tx">    <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="ta:81"><span class="no">81</span><span class="tx">      { error: <span class="t-s">&quot;Failed to process request&quot;</span> },</span></div>
+<div class="cl" data-k="ta:82"><span class="no">82</span><span class="tx">      { status: <span class="t-n">500</span>, headers: corsHeaders }</span></div>
+<div class="cl" data-k="ta:83"><span class="no">83</span><span class="tx">    );</span></div>
+<div class="cl" data-k="ta:84"><span class="no">84</span><span class="tx">  }</span></div>
+<div class="cl" data-k="ta:85"><span class="no">85</span><span class="tx">}</span></div>
+<div class="file">app/api/cors-config.ts</div>
+<div class="cl" data-k="cc:7"><span class="no">7</span><span class="tx"><span class="t-k">export</span> <span class="t-k">const</span> allowedOrigins = [</span></div>
+<div class="cl" data-k="cc:8"><span class="no">8</span><span class="tx">  <span class="t-c">// Production domains</span></span></div>
+<div class="cl" data-k="cc:9"><span class="no">9</span><span class="tx">  <span class="t-s">&quot;https://guestguard.com&quot;</span>,</span></div>
+<div class="cl" data-k="cc:10"><span class="no">10</span><span class="tx">  <span class="t-s">&quot;https://www.guestguard.com&quot;</span>,</span></div>
+<div class="cl" data-k="cc:11"><span class="no">11</span><span class="tx"> </span></div>
+<div class="cl" data-k="cc:12"><span class="no">12</span><span class="tx">  <span class="t-c">// non-prod testing site</span></span></div>
+<div class="cl" data-k="cc:13"><span class="no">13</span><span class="tx">  <span class="t-s">&quot;https://guestguard-platform-git-dev-trai-82806e-egg-basket-technologies.vercel.app&quot;</span>,</span></div>
+<div class="cl" data-k="cc:14"><span class="no">14</span><span class="tx"> </span></div>
+<div class="cl" data-k="cc:15"><span class="no">15</span><span class="tx">  <span class="t-c">// GG Training portals, which use routes to write progress and completion to DB</span></span></div>
+<div class="cl" data-k="cc:16"><span class="no">16</span><span class="tx">  <span class="t-s">&quot;https://host-training.guestguard.workers.dev&quot;</span>,</span></div>
+<div class="cl" data-k="cc:17"><span class="no">17</span><span class="tx">  <span class="t-s">&quot;https://inspector-training.guestguard.workers.dev&quot;</span>,</span></div>
+<div class="cl" data-k="cc:18"><span class="no">18</span><span class="tx">];</span></div>
+<div class="cl" data-k="cc:19"><span class="no">19</span><span class="tx"> </span></div>
+<div class="cl" data-k="cc:20"><span class="no">20</span><span class="tx"><span class="t-k">const</span> isDevelopment = process.env.NODE_ENV === <span class="t-s">&quot;development&quot;</span>;</span></div>
+<div class="cl" data-k="cc:21"><span class="no">21</span><span class="tx"> </span></div>
+<div class="cl" data-k="cc:22"><span class="no">22</span><span class="tx">/**</span></div>
+<div class="cl" data-k="cc:23"><span class="no">23</span><span class="tx"> * Validates an origin against the whitelist and returns the allowed origin or null.</span></div>
+<div class="cl" data-k="cc:24"><span class="no">24</span><span class="tx"> * In development mode, automatically allows localhost origins.</span></div>
+<div class="cl" data-k="cc:25"><span class="no">25</span><span class="tx"> *</span></div>
+<div class="cl" data-k="cc:26"><span class="no">26</span><span class="tx"> * @param origin - The origin from the request headers</span></div>
+<div class="cl" data-k="cc:27"><span class="no">27</span><span class="tx"> * @returns The allowed origin string or null if not allowed</span></div>
+<div class="cl" data-k="cc:28"><span class="no">28</span><span class="tx"> */</span></div>
+<div class="cl" data-k="cc:29"><span class="no">29</span><span class="tx"><span class="t-k">function</span> getAllowedOrigin(origin: string | <span class="t-k">null</span>): string | <span class="t-k">null</span> {</span></div>
+<div class="cl" data-k="cc:30"><span class="no">30</span><span class="tx">  <span class="t-k">if</span> (!origin) <span class="t-k">return</span> <span class="t-k">null</span>;</span></div>
+<div class="cl" data-k="cc:31"><span class="no">31</span><span class="tx"> </span></div>
+<div class="cl" data-k="cc:32"><span class="no">32</span><span class="tx">  <span class="t-c">// Development mode: auto-allow localhost</span></span></div>
+<div class="cl" data-k="cc:33"><span class="no">33</span><span class="tx">  <span class="t-k">if</span> (isDevelopment &amp;&amp; origin.includes(<span class="t-s">&quot;localhost&quot;</span>)) {</span></div>
+<div class="cl" data-k="cc:34"><span class="no">34</span><span class="tx">    console.log(</span></div>
+<div class="cl" data-k="cc:35"><span class="no">35</span><span class="tx">      <span class="t-s">`[CORS] Development mode: allowing localhost origin: ${origin}`</span>,</span></div>
+<div class="cl" data-k="cc:36"><span class="no">36</span><span class="tx">    );</span></div>
+<div class="cl" data-k="cc:37"><span class="no">37</span><span class="tx">    <span class="t-k">return</span> origin;</span></div>
+<div class="cl" data-k="cc:38"><span class="no">38</span><span class="tx">  }</span></div>
+<div class="cl" data-k="cc:39"><span class="no">39</span><span class="tx"> </span></div>
+<div class="cl" data-k="cc:40"><span class="no">40</span><span class="tx">  <span class="t-c">// Check exact match</span></span></div>
+<div class="cl" data-k="cc:41"><span class="no">41</span><span class="tx">  <span class="t-k">if</span> (allowedOrigins.includes(origin)) {</span></div>
+<div class="cl" data-k="cc:42"><span class="no">42</span><span class="tx">    <span class="t-k">return</span> origin;</span></div>
+<div class="cl" data-k="cc:43"><span class="no">43</span><span class="tx">  }</span></div>
+<div class="cl" data-k="cc:44"><span class="no">44</span><span class="tx"> </span></div>
+<div class="cl" data-k="cc:45"><span class="no">45</span><span class="tx">  <span class="t-c">// Check subdomain match (e.g., &quot;staging.guestguard.com&quot; matches &quot;guestguard.com&quot;)</span></span></div>
+<div class="cl" data-k="cc:46"><span class="no">46</span><span class="tx">  <span class="t-k">const</span> isSubdomain = allowedOrigins.some((allowed) =&gt; {</span></div>
+<div class="cl" data-k="cc:47"><span class="no">47</span><span class="tx">    <span class="t-k">const</span> domain = allowed.replace(/^https?:\/\/(www\.)?/, <span class="t-s">&quot;&quot;</span>);</span></div>
+<div class="cl" data-k="cc:48"><span class="no">48</span><span class="tx">    <span class="t-k">return</span> origin.endsWith(<span class="t-s">`.${domain}`</span>) || origin.endsWith(domain);</span></div>
+<div class="cl" data-k="cc:49"><span class="no">49</span><span class="tx">  });</span></div>
+<div class="cl" data-k="cc:50"><span class="no">50</span><span class="tx"> </span></div>
+<div class="cl" data-k="cc:51"><span class="no">51</span><span class="tx">  <span class="t-k">if</span> (isSubdomain) {</span></div>
+<div class="cl" data-k="cc:52"><span class="no">52</span><span class="tx">    console.log(<span class="t-s">`[CORS] Allowing subdomain origin: ${origin}`</span>);</span></div>
+<div class="cl" data-k="cc:53"><span class="no">53</span><span class="tx">    <span class="t-k">return</span> origin;</span></div>
+<div class="cl" data-k="cc:54"><span class="no">54</span><span class="tx">  }</span></div>
+<div class="cl" data-k="cc:55"><span class="no">55</span><span class="tx"> </span></div>
+<div class="cl" data-k="cc:56"><span class="no">56</span><span class="tx">  console.warn(<span class="t-s">`[CORS] Blocked origin: ${origin}`</span>);</span></div>
+<div class="cl" data-k="cc:57"><span class="no">57</span><span class="tx">  <span class="t-k">return</span> <span class="t-k">null</span>;</span></div>
+<div class="cl" data-k="cc:58"><span class="no">58</span><span class="tx">}</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="cc:113"><span class="no">113</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> getSimpleCorsHeaders(</span></div>
+<div class="cl" data-k="cc:114"><span class="no">114</span><span class="tx">  methods: string[] = [<span class="t-s">&quot;GET&quot;</span>, <span class="t-s">&quot;OPTIONS&quot;</span>],</span></div>
+<div class="cl" data-k="cc:115"><span class="no">115</span><span class="tx">): Record&lt;string, string&gt; {</span></div>
+<div class="cl" data-k="cc:116"><span class="no">116</span><span class="tx">  <span class="t-k">return</span> {</span></div>
+<div class="cl" data-k="cc:117"><span class="no">117</span><span class="tx">    <span class="t-s">&quot;Access-Control-Allow-Origin&quot;</span>: <span class="t-s">&quot;*&quot;</span>,</span></div>
+<div class="cl" data-k="cc:118"><span class="no">118</span><span class="tx">    <span class="t-s">&quot;Access-Control-Allow-Methods&quot;</span>: methods.join(<span class="t-s">&quot;, &quot;</span>),</span></div>
+<div class="cl" data-k="cc:119"><span class="no">119</span><span class="tx">    <span class="t-c">// Only Content-Type to avoid triggering preflight</span></span></div>
+<div class="cl" data-k="cc:120"><span class="no">120</span><span class="tx">    <span class="t-s">&quot;Access-Control-Allow-Headers&quot;</span>: <span class="t-s">&quot;Content-Type, Accept&quot;</span>,</span></div>
+<div class="cl" data-k="cc:121"><span class="no">121</span><span class="tx">    <span class="t-s">&quot;Access-Control-Max-Age&quot;</span>: <span class="t-s">&quot;3600&quot;</span>,</span></div>
+<div class="cl" data-k="cc:122"><span class="no">122</span><span class="tx">  };</span></div>
+<div class="cl" data-k="cc:123"><span class="no">123</span><span class="tx">}</span></div></div></div>
+    <div class="flowcol"><ol class="flow"><li class="step k-ui">
+  <button type="button" class="box" data-hl="tl:20-56,ap:30-65">
+    <span class="tag">Browser</span>
+    <span class="q">Click: get the freshest session, stop listening for token changes</span>
+    <code class="sb">supabase.auth.getSession()  ·  stopAutoRefresh()</code>
+    
+  </button>
+  
+</li><li class="step k-ui">
+  <button type="button" class="box" data-hl="tl:58-101">
+    <span class="tag">Browser</span>
+    <span class="q">Submit a hidden form with both tokens and the role. Same tab on iOS or narrow screens</span>
+    <code class="sb">&lt;form action=&quot;/api/auth/training/generate-token&quot; method=&quot;POST&quot;&gt; accessToken · refreshToken · role</code>
+    
+  </button>
+  
+</li><li class="step k-gate">
+  <button type="button" class="box" data-hl="gt:15-31,gt:70-92">
+    <span class="tag">Check</span>
+    <span class="q">Both tokens present, and the access token is a live session?</span>
+    <code class="sb">supabaseAdmin.auth.getUser(accessToken)</code>
+    <p class="note">Errors come back as a tiny HTML page with an <b>alert()</b>, since this is a form post.</p>
+  </button>
+  <div class="fail"><span class="st">400 / 401</span> tokens missing, or session expired</div>
+</li><li class="step k-write">
+  <button type="button" class="box" data-hl="gt:137-152,tt:301-311">
+    <span class="tag">Supabase write</span>
+    <span class="q">Store the tokens under a new UUID for 5 minutes</span>
+    <code class="sb">temp_auth_tokens.insert({ user_id, access_token, refresh_token, expires_at: now + 5 min }) → id</code>
+    <p class="note">RLS is on with no policies, so only the service key can read the table.</p>
+  </button>
+  
+</li><li class="step k-done">
+  <button type="button" class="box" data-hl="gt:184-189,gt:216-240">
+    <span class="tag">Result</span>
+    <span class="q">302 to the training site with the ID</span>
+    <code class="sb">NEXT_PUBLIC_{HOST|INSPECTOR}_TRAINING_PLATFORM_URL?temp_token={uuid}</code>
+    
+  </button>
+  
+</li><li class="step k-gate">
+  <button type="button" class="box" data-hl="et:5-28,et:38-58,et:79-95">
+    <span class="tag">Training site</span>
+    <span class="q">The training site calls exchange-token with the ID. Is it there?</span>
+    <code class="sb">GET /api/auth/training/exchange-token?temp_token=…  (CORS *, no login)</code>
+    
+  </button>
+  <div class="fail"><span class="st">400 / 401</span> missing, unknown or already used</div>
+</li><li class="step k-gate">
+  <button type="button" class="box" data-hl="et:107-143">
+    <span class="tag">Check</span>
+    <span class="q">Expired? Delete it and refuse</span>
+    
+    
+  </button>
+  <div class="fail"><span class="st">401</span> expired</div>
+</li><li class="step k-write">
+  <button type="button" class="box" data-hl="et:144-184">
+    <span class="tag">Supabase write</span>
+    <span class="q">Delete it (single use) and return the real tokens</span>
+    <code class="sb">{ access_token, refresh_token, user_id }</code>
+    
+  </button>
+  
+</li><li class="step k-side">
+  <button type="button" class="box" data-hl="ta:1-24,ta:44-85">
+    <span class="tag">Deprecated</span>
+    <span class="q">The old GET /api/training-auth just forwards to exchange-token</span>
+    
+    <p class="note">Its POST (to generate-token) is commented out. Kept for training builds that still call the old URL.</p>
+  </button>
+  
+</li><li class="step k-gate">
+  <button type="button" class="box" data-hl="cc:7-58,cc:113-123">
+    <span class="tag">CORS</span>
+    <span class="q">Who may call the credentialed routes from a browser</span>
+    
+    
+  </button>
+  
+</li></ol></div>
+  </div>
+  <div class="incode"><b>In the code</b><code>stopAutoRefresh</code> doesn't stop Supabase refreshing the token. It only makes <code>AuthProvider</code> ignore auth events in that tab from then on. The Supabase client keeps refreshing in the background, and Supabase rotates refresh tokens, so the portal and the training site end up using one refresh token from two places. Depending on the project's reuse settings, whichever refreshes second may be signed out. Reasoned from the code and Supabase's documented behaviour. Not tested.</div><div class="incode"><b>In the code</b>The subdomain check in <code>getAllowedOrigin</code> also uses <code>origin.endsWith(domain)</code> without a dot, so <code>https://evilguestguard.com</code> passes as if it were <code>guestguard.com</code>, and gets <code>Access-Control-Allow-Credentials: true</code>. The routes that use it authenticate with a bearer token rather than cookies, which limits what that origin could do, but the check is wrong as written.</div><div class="incode"><b>In the code</b>Exchange is a read followed by a delete, not one atomic step, so two requests with the same ID arriving together could both get the tokens. Expired rows are only deleted when someone tries to use them. Nothing in the repo sweeps the table.</div><div class="incode"><b>In the code</b>The temp token travels in the training site's URL, so it lands in that browser's history. It's single-use and short-lived, which is what keeps that acceptable.</div><div class="xnote"><h4><code>cors-config.ts</code>: three kinds of header, and who uses which</h4>
+<table class="mtable"><thead><tr><th>Function</th><th>Allow-Origin</th><th>Credentials</th><th>Used by</th></tr></thead><tbody>
+<tr><td><code>getCorsHeaders(request)</code></td><td>the request's origin if it passes <code>getAllowedOrigin</code>, else <code>"null"</code></td><td>yes</td><td>generate-token, the training-progress and status routes and their legacy forwards, plus <code>profiles/photo</code>, <code>finalize-profile</code>, <code>email-settings</code>, <code>favorites/add|remove</code>, <code>inspections/report-issue</code></td></tr>
+<tr><td><code>getSimpleCorsHeaders()</code></td><td><code>*</code></td><td>no. Only <code>Content-Type, Accept</code> allowed, so no preflight</td><td>exchange-token, legacy training-auth</td></tr>
+<tr><td><code>getAnonymousCorsHeaders()</code></td><td><code>*</code></td><td>no</td><td>nothing in the repo</td></tr>
+</tbody></table>
+<p>The allow-list: <code>guestguard.com</code>, <code>www.guestguard.com</code>, one Vercel dev URL, and the two training sites on <code>*.guestguard.workers.dev</code>. In development any origin containing “localhost” is allowed.</p></div>
+</section>
+
+<p class="foot">Built from the guestguard-platform-next snapshot dated Sep 24, 2026, the same one as the rest of the guide, and updated Dec 14, 2026 to the master branch as of commit 6795955 (Dec 11, 2026). Line numbers match those files. Notes marked <b>In the code</b> were worked out by reading the source. None of it was run against a live database.</p>
+</div>
+
+<div class="gg-rel"><h2 class="gg-rel-h">Related pages</h2><div class="gg-chips"><a class="gg-chip" href="../cards/training.html">Inspector training card (see Training card)</a><a class="gg-chip" href="training-progress.html">What the training sites write back</a><a class="gg-chip" href="../concepts/shared.html#callers">How outside callers prove who they are</a><a class="gg-chip" href="../concepts/around-tanstack.html#auth">Where user.id and the login token come from</a><a class="gg-chip" href="host-portal.html">The Host Training banner</a></div></div>
+<div class="gg-rel"><h2 class="gg-rel-h">Everything in the same area</h2><div class="gg-chips"><a class="gg-chip gg-chip-area" href="../index.html#area-sign-up-profiles-and-settings">Sign-up, profiles and settings</a></div></div>
+<nav class="gg-pager" aria-label="Previous and next"><a class="gg-prev" href="../platform/verification.html"><small>Previous</small>Persona ID verification, start to finish</a><a class="gg-next" href="../platform/training-progress.html"><small>Next</small>Training progress and completion routes</a></nav>
+</main>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/flows.js"></script>
+</body>
+</html>

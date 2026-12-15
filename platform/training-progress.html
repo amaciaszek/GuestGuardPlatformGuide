@@ -1,0 +1,915 @@
+!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Training progress and completion routes · GuestGuard Portals and services</title>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/flows.css"><link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="gg-p-flows">
+<div class="gg-shell">
+
+<aside class="gg-side" id="gg-side">
+<div class="gg-brand"><a href="../index.html"><span class="gg-brand-name">GuestGuard</span><span class="gg-brand-sub">Platform guide</span></a><button class="gg-menu-btn" type="button" id="gg-menu-btn" aria-expanded="false" aria-controls="gg-tree">Menu</button></div>
+<div class="gg-search gg-search-side"><label class="gg-sr" for="gg-q-side">Search the guide</label><input type="search" id="gg-q-side" data-gg-search="gg-res-side" placeholder="Search  ( / )" autocomplete="off"><div class="gg-results gg-results-pop" id="gg-res-side" hidden></div></div>
+<nav class="gg-tree" id="gg-tree" aria-label="Guide">
+<a class="gg-home" href="../index.html">Start here</a>
+<details class="gg-sec"><summary><span>Concepts</span><span class="gg-cnt">18 topics</span></summary>
+<a class="gg-ov" href="../concepts/index.html">Overview</a>
+<a class="gg-gl" href="../concepts/tanstack.html">TanStack</a>
+<ol>
+<li><a class="" href="../concepts/tanstack.html#where"><span>Where TanStack sits</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#sim"><span>Try the cache</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#pattern"><span>The use… hook pattern</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#card"><span>Host property card: &quot;Next inspection&quot;</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#types"><span>Job types and joins</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/access.html">Access</a>
+<ol>
+<li><a class="" href="../concepts/access.html#keys"><span>Keys and row-level security</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/stripe.html">Stripe</a>
+<ol>
+<li><a class="" href="../concepts/stripe.html#modes"><span>Test mode and live mode</span></a></li>
+<li><a class="" href="../concepts/stripe.html#prices"><span>Products, prices and discounts</span></a></li>
+<li><a class="" href="../concepts/stripe.html#money"><span>How money moves (Stripe Connect)</span></a></li>
+<li><a class="" href="../concepts/stripe.html#webhook"><span>The payment webhook, step by step</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/host-tasks.html">Host tasks</a>
+<ol>
+<li><a class="" href="../concepts/host-tasks.html#tasks"><span>A host task&#x27;s life</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-tanstack.html">Around TanStack</a>
+<ol>
+<li><a class="" href="../concepts/around-tanstack.html#auth"><span>Where user.id and the login token come from</span></a></li>
+<li><a class="" href="../concepts/around-tanstack.html#refresh"><span>What refreshes what</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-stripe.html">Around Stripe</a>
+<ol>
+<li><a class="" href="../concepts/around-stripe.html#connect"><span>How a company sets up payouts</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#holds"><span>Payout holds and issue reports</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#practice"><span>Jobs that skip payment</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/shared.html">Shared by both</a>
+<ol>
+<li><a class="" href="../concepts/shared.html#callers"><span>How outside callers prove who they are</span></a></li>
+<li><a class="" href="../concepts/shared.html#env"><span>The settings these pieces need</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Supabase flows</span><span class="gg-cnt">27 pages</span></summary>
+<a class="gg-ov" href="../flows/index.html">Overview</a>
+<a class="gg-gl" href="../flows/index.html#g-jobs">Jobs</a>
+<ol>
+<li><a class="" href="../flows/schedule.html"><span>Host schedules an inspection</span></a></li>
+<li><a class="" href="../flows/company.html"><span>How a job gets a company</span></a></li>
+<li><a class="" href="../flows/assign.html"><span>Manager assigns a job to an inspector</span></a></li>
+<li><a class="" href="../flows/accept.html"><span>Inspector accepts a job</span></a></li>
+<li><a class="" href="../flows/read.html"><span>Reading an inspector&#x27;s jobs</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-pay">Payments</a>
+<ol>
+<li><a class="" href="../flows/checkout.html"><span>Host pays for an inspection</span></a></li>
+<li><a class="" href="../flows/webhook.html"><span>Stripe confirms the payment</span></a></li>
+<li><a class="" href="../flows/payout.html"><span>Company gets paid out</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-promo">Promo codes</a>
+<ol>
+<li><a class="" href="../flows/promovalidate.html"><span>Host checks a promo code</span></a></li>
+<li><a class="" href="../flows/promocreate.html"><span>Admin creates a promo code</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-profiles">Profiles and sign-up</a>
+<ol>
+<li><a class="" href="../flows/signup.html"><span>New user signs up and gets a profile</span></a></li><li><a class="" href="../flows/signin.html"><span>Logging in, email confirmation and password reset</span></a></li>
+<li><a class="" href="../flows/finalize.html"><span>User confirms their name during onboarding</span></a></li>
+<li><a class="" href="../flows/profile.html"><span>Loading a user&#x27;s profile</span></a></li>
+<li><a class="" href="../flows/favorite.html"><span>Guest favorites a property</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-props">Properties</a>
+<ol>
+<li><a class="" href="../flows/addprop.html"><span>Host adds a property</span></a></li>
+<li><a class="" href="../flows/editprop.html"><span>Host edits a property</span></a></li>
+<li><a class="" href="../flows/visibility.html"><span>Host shows or hides a property</span></a></li>
+<li><a class="" href="../flows/search.html"><span>Guest portal property search</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-companies">Companies</a>
+<ol>
+<li><a class="" href="../flows/createco.html"><span>Inspector creates a company</span></a></li>
+<li><a class="" href="../flows/joinco.html"><span>Inspector asks to join a company</span></a></li>
+<li><a class="" href="../flows/approveco.html"><span>Manager approves a join request</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-insp">Inspections and remediations</a>
+<ol>
+<li><a class="" href="../flows/inspdone.html"><span>Inspector submits an inspection</span></a></li>
+<li><a class="" href="../flows/remsubmit.html"><span>Host submits a remediation</span></a></li>
+<li><a class="" href="../flows/remapprove.html"><span>Admin approves a remediation</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-msg">Messaging</a>
+<ol>
+<li><a class="" href="../flows/messages.html"><span>Starting a thread and sending messages</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-email">Emails</a>
+<ol>
+<li><a class="" href="../flows/emails.html"><span>How emails get sent</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Inspections</span><span class="gg-cnt">12 pages</span></summary>
+<a class="gg-ov" href="../inspect/index.html">Overview</a>
+<a class="gg-gl" href="../inspect/index.html#g-run">Running an inspection</a>
+<ol>
+<li><a class="" href="../inspect/init.html"><span>Inspector starts a new inspection</span></a></li>
+<li><a class="" href="../inspect/autosave.html"><span>The inspection form and autosave</span></a></li>
+<li><a class="" href="../inspect/conditional.html"><span>Conditional questions</span></a></li>
+<li><a class="" href="../inspect/scoring.html"><span>Scoring, badges and certification</span></a></li>
+<li><a class="" href="../inspect/rubric.html"><span>Rubric versions</span></a></li>
+<li><a class="" href="../inspect/media.html"><span>Photo and video uploads</span></a></li>
+<li><a class="" href="../inspect/report-cache.html"><span>Report caches: badges and room-by-room</span></a></li>
+<li><a class="" href="../inspect/edit-requests.html"><span>Edit requests: correcting a submitted inspection</span></a></li>
+<li><a class="" href="../inspect/pages.html"><span>The other inspection pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../inspect/index.html#g-review">Review and remediation</a>
+<ol>
+<li><a class="" href="../inspect/review.html"><span>The review page and a single remediation</span></a></li>
+<li><a class="" href="../inspect/products.html"><span>Product recommendations on a remediation</span></a></li>
+<li><a class="" href="../inspect/disapprove.html"><span>Admin disapproves a remediation</span></a></li>
+</ol>
+</details>
+<details class="gg-sec" open><summary><span>Portals and services</span><span class="gg-cnt">21 pages</span></summary>
+<a class="gg-ov" href="../platform/index.html">Overview</a>
+<a class="gg-gl" href="../platform/index.html#g-inspector">Inspector portal</a>
+<ol>
+<li><a class="" href="../platform/my-inspections.html"><span>My Inspections: the list, the dialog and the map</span></a></li>
+<li><a class="" href="../platform/management.html"><span>The Management page</span></a></li>
+<li><a class="" href="../platform/job-stages.html"><span>Job Stages and Company Roles</span></a></li>
+<li><a class="" href="../platform/admin-pages.html"><span>Admin screens: Create Job, Outstanding Remediations, Promo Codes</span></a></li>
+<li><a class="" href="../platform/legacy.html"><span>What&#x27;s left in inspector-portal/legacy</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-host">Host portal and properties</a>
+<ol>
+<li><a class="" href="../platform/host-portal.html"><span>The host portal page: sorting, paging and the task count</span></a></li>
+<li><a class="" href="../platform/property-form.html"><span>Adding and editing a property: the form and Google address lookup</span></a></li>
+<li><a class="" href="../platform/property-photos.html"><span>Uploading property photos</span></a></li>
+<li><a class="" href="../platform/service-area.html"><span>The service-area check</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-guest">Guest portal</a>
+<ol>
+<li><a class="" href="../platform/guest-search.html"><span>The guest search screen: filters and sorting</span></a></li>
+<li><a class="" href="../platform/guest-map.html"><span>The guest map, clustering and mapBounds</span></a></li>
+<li><a class="" href="../platform/link-search.html"><span>Searching by a pasted Airbnb or VRBO link</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-legal">Legal agreements</a>
+<ol>
+<li><a class="" href="../platform/agreements.html"><span>Agreement versions and the consent rules</span></a></li>
+<li><a class="" href="../platform/signing.html"><span>Signing an agreement</span></a></li>
+<li><a class="" href="../platform/legal-pages.html"><span>The agreements banner and the terms, privacy and confidentiality pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-email">Email</a>
+<ol>
+<li><a class="" href="../platform/email-templates.html"><span>What each email says, and how it reaches SES</span></a></li>
+<li><a class="" href="../platform/reminders.html"><span>Daily reminders and the test route</span></a></li>
+<li><a class="" href="../platform/unsubscribe.html"><span>The unsubscribe page and the referral bonus email</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-verify">ID verification and training sign-in</a>
+<ol>
+<li><a class="" href="../platform/verification.html"><span>Persona ID verification, start to finish</span></a></li>
+<li><a class="" href="../platform/training-signin.html"><span>Signing in to the training sites</span></a></li>
+<li><a class="on" href="../platform/training-progress.html" aria-current="page"><span>Training progress and completion routes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Data and foundations</span><span class="gg-cnt">18 pages</span></summary>
+<a class="gg-ov" href="../foundations/index.html">Overview</a>
+<a class="gg-gl" href="../foundations/index.html#g-stripe">Stripe extras</a>
+<ol>
+<li><a class="" href="../foundations/connect-status.html"><span>Stripe Connect status</span></a></li>
+<li><a class="" href="../foundations/old-checkouts.html"><span>The older checkouts: subscription, per-property, billing portal</span></a></li>
+<li><a class="" href="../foundations/pricing.html"><span>Where the inspection price comes from</span></a></li>
+<li><a class="" href="../foundations/referrals.html"><span>How referral bonuses work</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-admin">Admin API routes</a>
+<ol>
+<li><a class="" href="../foundations/admin-routes.html"><span>The admin API routes not shown elsewhere</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-db">Database (Supabase)</a>
+<ol>
+<li><a class="" href="../foundations/schema-map.html"><span>Schema map: the 29 tables and how they connect</span></a></li>
+<li><a class="" href="../foundations/views.html"><span>The three views and what they join</span></a></li>
+<li><a class="" href="../foundations/functions-triggers.html"><span>Database functions and triggers</span></a></li>
+<li><a class="" href="../foundations/rls.html"><span>Row-level security, table by table</span></a></li>
+<li><a class="" href="../foundations/buckets.html"><span>Storage buckets and who can read or write each</span></a></li>
+<li><a class="" href="../foundations/migrations.html"><span>Migrations: adding one, applying it, and what they leave out</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-mongo">MongoDB</a>
+<ol>
+<li><a class="" href="../foundations/mongo-connection.html"><span>The MongoDB connection</span></a></li>
+<li><a class="" href="../foundations/mongo-models.html"><span>The MongoDB data models</span></a></li>
+<li><a class="" href="../foundations/inspection-document.html"><span>What an inspection document looks like</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-shell">App shell and UI system</a>
+<ol>
+<li><a class="" href="../foundations/app-layout.html"><span>App-wide setup: providers, header, navigation, footer, 404</span></a></li>
+<li><a class="" href="../foundations/theming.html"><span>Look and feel: theming, CSS variables, shadcn/ui and the search dialog</span></a></li>
+<li><a class="" href="../foundations/shared-habits.html"><span>Shared habits: toasts, ConfirmDialog, tooltips, hooks and utils</span></a></li>
+<li><a class="" href="../foundations/types-constants.html"><span>Types and constants</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Async hooks</span><span class="gg-cnt">133</span></summary>
+<a class="gg-ov" href="../hooks/index.html">Overview: Every use… hook, searchable</a>
+<ol>
+<li><a class="" href="../hooks/companies.html"><span>Companies</span></a></li>
+<li><a class="" href="../hooks/inspections.html"><span>Inspections</span></a></li>
+<li><a class="" href="../hooks/jobs.html"><span>Jobs</span></a></li>
+<li><a class="" href="../hooks/messaging.html"><span>Messaging</span></a></li>
+<li><a class="" href="../hooks/products.html"><span>Products</span></a></li>
+<li><a class="" href="../hooks/profiles.html"><span>Profiles</span></a></li>
+<li><a class="" href="../hooks/properties.html"><span>Properties</span></a></li>
+<li><a class="" href="../hooks/remediations.html"><span>Remediations</span></a></li>
+<li><a class="" href="../hooks/tasks.html"><span>Host tasks</span></a></li>
+<li><a class="" href="../hooks/verification.html"><span>Verification</span></a></li>
+<li><a class="" href="../hooks/admin-promo-codes.html"><span>Promo codes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Cards</span><span class="gg-cnt">18 cards</span></summary>
+<a class="gg-ov" href="../cards/index.html">Overview</a>
+<span class="gg-gl">Guests and properties</span>
+<ol>
+<li><a class="" href="../cards/gcard.html"><span>Guest property card</span></a></li>
+<li><a class="" href="../cards/titlecard.html"><span>Property page title card</span></a></li>
+</ol>
+<span class="gg-gl">Inspector portal</span>
+<ol>
+<li><a class="" href="../cards/portal.html"><span>Inspector portal cards</span></a></li>
+<li><a class="" href="../cards/roadmap.html"><span>Qualification roadmap</span></a></li>
+<li><a class="" href="../cards/training.html"><span>Training card</span></a></li>
+</ol>
+<span class="gg-gl">Company page</span>
+<ol>
+<li><a class="" href="../cards/cotiers.html"><span>Info, contact and compliance</span></a></li>
+<li><a class="" href="../cards/licenses.html"><span>Licenses</span></a></li>
+<li><a class="" href="../cards/team.html"><span>Team members</span></a></li>
+<li><a class="" href="../cards/invites.html"><span>Invitation card</span></a></li>
+</ol>
+<span class="gg-gl">Inspections</span>
+<ol>
+<li><a class="" href="../cards/start.html"><span>Inspection start cards</span></a></li>
+<li><a class="" href="../cards/room.html"><span>Room inspection card</span></a></li>
+<li><a class="" href="../cards/status.html"><span>Inspection status card</span></a></li>
+</ol>
+<span class="gg-gl">Settings</span>
+<ol>
+<li><a class="" href="../cards/setname.html"><span>Name card</span></a></li>
+<li><a class="" href="../cards/photo.html"><span>Profile photo card</span></a></li>
+<li><a class="" href="../cards/verify.html"><span>Verification and companies</span></a></li>
+<li><a class="" href="../cards/legal.html"><span>Legal agreements card</span></a></li>
+</ol>
+<span class="gg-gl">Everything else</span>
+<ol>
+<li><a class="" href="../cards/product.html"><span>Store product card</span></a></li>
+<li><a class="" href="../cards/simple.html"><span>The rest of the cards</span></a></li>
+</ol>
+</details>
+</nav></aside>
+
+<main class="gg-main" id="main">
+
+<nav class="gg-crumbs" aria-label="Breadcrumb"><a href="../index.html">Guide</a><span class="gg-sep">/</span><a href="../platform/index.html">Portals and services</a><span class="gg-sep">/</span><a href="../platform/index.html#g-verify">ID verification and training sign-in</a><span class="gg-sep">/</span><span aria-current="page"><a href="training-progress.html">Training progress and completion routes</a></span></nav>
+
+<div class="wrap" id="top">
+
+<details class="gg-legend"><summary>Key: step types and status codes</summary><div class="legend">
+    <div>
+      <h3>Step types</h3>
+      <div class="chips">
+        <span class="tag k-gate">Check</span>
+        <span class="tag k-read">Supabase read</span>
+        <span class="tag k-write">Supabase write</span>
+        <span class="tag k-side">Outside service / side effect</span>
+        <span class="tag k-trig">Database trigger</span>
+        <span class="tag k-ask">Open question</span>
+        <span class="tag k-ui">Screen / TanStack / Result</span>
+      </div>
+    </div>
+    <div>
+      <h3>When a check fails, the route returns</h3>
+      <div class="codes">
+        <span>400</span><span>request is missing something or is in the wrong state</span>
+        <span>401</span><span>not logged in, bad secret or bad signature</span>
+        <span>403</span><span>logged in, but not allowed</span>
+        <span>404</span><span>the thing asked for doesn't exist</span>
+        <span>500</span><span>a database write failed, or a setting is missing</span>
+      </div>
+    </div>
+    <div>
+      <h3>Outside services</h3>
+      <p class="note" style="margin:0">This section talks to services outside Supabase: <b>Google Maps / Places</b> (maps, address lookup), <b>Persona</b> (ID checks), <b>Amazon SES</b> (email) and the two <b>training sites</b> on Cloudflare Workers. Their steps are tagged as side effects. Nothing here was run against them.</p>
+    </div>
+  </div></details>
+
+
+<section class="panel" id="progress">
+  <header class="ph">
+    <span class="num">Outside caller → server routes · training site → /api/profiles/…</span>
+    <h3>Saving progress and marking training complete</h3>
+    <p class="lede">With the tokens from <a href="training-signin.html">Signing in to the training sites</a>, a training site calls these routes as the user (<b>Authorization: Bearer</b>). Progress is an opaque JSON blob the site owns. Completion is a boolean. For inspectors, writes also need a shared secret header, so a user holding only their own token can't mark themselves trained.</p>
+    <div class="files"><span>Files</span><ul><li><code>app/api/profiles/training-progress/inspector/route.ts</code></li><li><code>app/api/profiles/training-progress/host/route.ts</code></li><li><code>app/api/profiles/training-progress/training-progress-helpers.ts</code></li><li><code>app/api/auth-utils.ts</code></li><li><code>app/api/profiles/inspector-status/route.ts</code></li><li><code>app/api/profiles/host-status/route.ts</code></li><li><code>app/api/profiles/status-helpers.ts</code></li><li><code>app/api/training-progress/route.ts</code></li></ul></div>
+    
+    <a class="totop" href="index.html#index">↑ Index</a>
+  </header>
+  <div class="split">
+    <div class="codecol"><div class="code" tabindex="0" aria-label="Source code for Saving progress and marking training complete"><div class="file">app/api/profiles/training-progress/inspector/route.ts</div>
+<div class="cl" data-k="ti:12"><span class="no">12</span><span class="tx"><span class="t-c">// Handle CORS preflight requests</span></span></div>
+<div class="cl" data-k="ti:13"><span class="no">13</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> OPTIONS(request: NextRequest) {</span></div>
+<div class="cl" data-k="ti:14"><span class="no">14</span><span class="tx">  <span class="t-k">const</span> corsHeaders = getCorsHeaders(request, [<span class="t-s">&quot;GET&quot;</span>, <span class="t-s">&quot;POST&quot;</span>, <span class="t-s">&quot;OPTIONS&quot;</span>]);</span></div>
+<div class="cl" data-k="ti:15"><span class="no">15</span><span class="tx">  <span class="t-k">return</span> <span class="t-k">new</span> NextResponse(<span class="t-k">null</span>, { status: <span class="t-n">204</span>, headers: corsHeaders });</span></div>
+<div class="cl" data-k="ti:16"><span class="no">16</span><span class="tx">}</span></div>
+<div class="cl" data-k="ti:17"><span class="no">17</span><span class="tx"> </span></div>
+<div class="cl" data-k="ti:18"><span class="no">18</span><span class="tx"><span class="t-c">// GET endpoint to retrieve inspector training progress</span></span></div>
+<div class="cl" data-k="ti:19"><span class="no">19</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> GET(request: NextRequest) {</span></div>
+<div class="cl" data-k="ti:20"><span class="no">20</span><span class="tx">  <span class="t-k">const</span> corsHeaders = getCorsHeaders(request, [<span class="t-s">&quot;GET&quot;</span>, <span class="t-s">&quot;POST&quot;</span>, <span class="t-s">&quot;OPTIONS&quot;</span>]);</span></div>
+<div class="cl" data-k="ti:21"><span class="no">21</span><span class="tx"> </span></div>
+<div class="cl" data-k="ti:22"><span class="no">22</span><span class="tx">  <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="ti:23"><span class="no">23</span><span class="tx">    <span class="t-k">const</span> authResult = <span class="t-k">await</span> authenticateApiRequest(request);</span></div>
+<div class="cl" data-k="ti:24"><span class="no">24</span><span class="tx">    <span class="t-k">if</span> (!authResult.success) {</span></div>
+<div class="cl" data-k="ti:25"><span class="no">25</span><span class="tx">      <span class="t-k">return</span> authResult.response;</span></div>
+<div class="cl" data-k="ti:26"><span class="no">26</span><span class="tx">    }</span></div>
+<div class="cl" data-k="ti:27"><span class="no">27</span><span class="tx"> </span></div>
+<div class="cl" data-k="ti:28"><span class="no">28</span><span class="tx">    <span class="t-k">const</span> { user } = authResult;</span></div>
+<div class="cl" data-k="ti:29"><span class="no">29</span><span class="tx">    <span class="t-k">return</span> getTrainingProgress(user.id, user.email, <span class="t-s">&quot;inspector&quot;</span>, corsHeaders);</span></div>
+<div class="cl" data-k="ti:30"><span class="no">30</span><span class="tx">  } <span class="t-k">catch</span> (error) {</span></div>
+<div class="cl" data-k="ti:31"><span class="no">31</span><span class="tx">    console.error(<span class="t-s">&quot;Error retrieving inspector training progress:&quot;</span>, error);</span></div>
+<div class="cl" data-k="ti:32"><span class="no">32</span><span class="tx">    <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="ti:33"><span class="no">33</span><span class="tx">      { error: <span class="t-s">&quot;Internal server error&quot;</span> },</span></div>
+<div class="cl" data-k="ti:34"><span class="no">34</span><span class="tx">      { status: <span class="t-n">500</span>, headers: corsHeaders },</span></div>
+<div class="cl" data-k="ti:35"><span class="no">35</span><span class="tx">    );</span></div>
+<div class="cl" data-k="ti:36"><span class="no">36</span><span class="tx">  }</span></div>
+<div class="cl" data-k="ti:37"><span class="no">37</span><span class="tx">}</span></div>
+<div class="cl" data-k="ti:38"><span class="no">38</span><span class="tx"> </span></div>
+<div class="cl" data-k="ti:39"><span class="no">39</span><span class="tx"><span class="t-c">// POST endpoint to update inspector training progress</span></span></div>
+<div class="cl" data-k="ti:40"><span class="no">40</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> POST(request: NextRequest) {</span></div>
+<div class="cl" data-k="ti:41"><span class="no">41</span><span class="tx">  <span class="t-k">const</span> corsHeaders = getCorsHeaders(request);</span></div>
+<div class="cl" data-k="ti:42"><span class="no">42</span><span class="tx"> </span></div>
+<div class="cl" data-k="ti:43"><span class="no">43</span><span class="tx">  <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="ti:44"><span class="no">44</span><span class="tx">    <span class="t-k">if</span> (!validateTrainingApiSecret(request))</span></div>
+<div class="cl" data-k="ti:45"><span class="no">45</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="ti:46"><span class="no">46</span><span class="tx">        { error: <span class="t-s">&quot;Unauthorized&quot;</span> },</span></div>
+<div class="cl" data-k="ti:47"><span class="no">47</span><span class="tx">        { status: <span class="t-n">401</span>, headers: corsHeaders },</span></div>
+<div class="cl" data-k="ti:48"><span class="no">48</span><span class="tx">      );</span></div>
+<div class="cl" data-k="ti:49"><span class="no">49</span><span class="tx"> </span></div>
+<div class="cl" data-k="ti:50"><span class="no">50</span><span class="tx">    <span class="t-k">const</span> authResult = <span class="t-k">await</span> authenticateApiRequest(request);</span></div>
+<div class="cl" data-k="ti:51"><span class="no">51</span><span class="tx">    <span class="t-k">if</span> (!authResult.success) {</span></div>
+<div class="cl" data-k="ti:52"><span class="no">52</span><span class="tx">      <span class="t-k">return</span> authResult.response;</span></div>
+<div class="cl" data-k="ti:53"><span class="no">53</span><span class="tx">    }</span></div>
+<div class="cl" data-k="ti:54"><span class="no">54</span><span class="tx"> </span></div>
+<div class="cl" data-k="ti:55"><span class="no">55</span><span class="tx">    <span class="t-k">const</span> { user } = authResult;</span></div>
+<div class="cl" data-k="ti:56"><span class="no">56</span><span class="tx">    <span class="t-k">const</span> body = <span class="t-k">await</span> request.json();</span></div>
+<div class="cl" data-k="ti:57"><span class="no">57</span><span class="tx">    <span class="t-k">const</span> { training_progress } = body;</span></div>
+<div class="cl" data-k="ti:58"><span class="no">58</span><span class="tx"> </span></div>
+<div class="cl" data-k="ti:59"><span class="no">59</span><span class="tx">    <span class="t-k">if</span> (training_progress === <span class="t-k">undefined</span>) {</span></div>
+<div class="cl" data-k="ti:60"><span class="no">60</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="ti:61"><span class="no">61</span><span class="tx">        { error: <span class="t-s">&quot;training_progress field is required&quot;</span> },</span></div>
+<div class="cl" data-k="ti:62"><span class="no">62</span><span class="tx">        { status: <span class="t-n">400</span>, headers: corsHeaders },</span></div>
+<div class="cl" data-k="ti:63"><span class="no">63</span><span class="tx">      );</span></div>
+<div class="cl" data-k="ti:64"><span class="no">64</span><span class="tx">    }</span></div>
+<div class="cl" data-k="ti:65"><span class="no">65</span><span class="tx"> </span></div>
+<div class="cl" data-k="ti:66"><span class="no">66</span><span class="tx">    <span class="t-k">return</span> updateTrainingProgress(</span></div>
+<div class="cl" data-k="ti:67"><span class="no">67</span><span class="tx">      user.id,</span></div>
+<div class="cl" data-k="ti:68"><span class="no">68</span><span class="tx">      user.email,</span></div>
+<div class="cl" data-k="ti:69"><span class="no">69</span><span class="tx">      <span class="t-s">&quot;inspector&quot;</span>,</span></div>
+<div class="cl" data-k="ti:70"><span class="no">70</span><span class="tx">      training_progress,</span></div>
+<div class="cl" data-k="ti:71"><span class="no">71</span><span class="tx">      corsHeaders,</span></div>
+<div class="cl" data-k="ti:72"><span class="no">72</span><span class="tx">    );</span></div>
+<div class="cl" data-k="ti:73"><span class="no">73</span><span class="tx">  } <span class="t-k">catch</span> (error) {</span></div>
+<div class="cl" data-k="ti:74"><span class="no">74</span><span class="tx">    console.error(<span class="t-s">&quot;Error updating inspector training progress:&quot;</span>, error);</span></div>
+<div class="cl" data-k="ti:75"><span class="no">75</span><span class="tx">    <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="ti:76"><span class="no">76</span><span class="tx">      { error: <span class="t-s">&quot;Internal server error&quot;</span> },</span></div>
+<div class="cl" data-k="ti:77"><span class="no">77</span><span class="tx">      { status: <span class="t-n">500</span>, headers: corsHeaders },</span></div>
+<div class="cl" data-k="ti:78"><span class="no">78</span><span class="tx">    );</span></div>
+<div class="cl" data-k="ti:79"><span class="no">79</span><span class="tx">  }</span></div>
+<div class="cl" data-k="ti:80"><span class="no">80</span><span class="tx">}</span></div>
+<div class="file">app/api/profiles/training-progress/host/route.ts</div>
+<div class="cl" data-k="th:37"><span class="no">37</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> POST(request: NextRequest) {</span></div>
+<div class="cl" data-k="th:38"><span class="no">38</span><span class="tx">  <span class="t-k">const</span> corsHeaders = getCorsHeaders(request, [<span class="t-s">&quot;GET&quot;</span>, <span class="t-s">&quot;POST&quot;</span>, <span class="t-s">&quot;OPTIONS&quot;</span>]);</span></div>
+<div class="cl" data-k="th:39"><span class="no">39</span><span class="tx"> </span></div>
+<div class="cl" data-k="th:40"><span class="no">40</span><span class="tx">  <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="th:41"><span class="no">41</span><span class="tx">    <span class="t-k">const</span> authResult = <span class="t-k">await</span> authenticateApiRequest(request);</span></div>
+<div class="cl" data-k="th:42"><span class="no">42</span><span class="tx">    <span class="t-k">if</span> (!authResult.success) {</span></div>
+<div class="cl" data-k="th:43"><span class="no">43</span><span class="tx">      <span class="t-k">return</span> authResult.response;</span></div>
+<div class="cl" data-k="th:44"><span class="no">44</span><span class="tx">    }</span></div>
+<div class="cl" data-k="th:45"><span class="no">45</span><span class="tx"> </span></div>
+<div class="cl" data-k="th:46"><span class="no">46</span><span class="tx">    <span class="t-k">const</span> { user } = authResult;</span></div>
+<div class="cl" data-k="th:47"><span class="no">47</span><span class="tx">    <span class="t-k">const</span> body = <span class="t-k">await</span> request.json();</span></div>
+<div class="cl" data-k="th:48"><span class="no">48</span><span class="tx">    <span class="t-k">const</span> { training_progress } = body;</span></div>
+<div class="cl" data-k="th:49"><span class="no">49</span><span class="tx"> </span></div>
+<div class="cl" data-k="th:50"><span class="no">50</span><span class="tx">    <span class="t-k">if</span> (training_progress === <span class="t-k">undefined</span>) {</span></div>
+<div class="cl" data-k="th:51"><span class="no">51</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="th:52"><span class="no">52</span><span class="tx">        { error: <span class="t-s">&quot;training_progress field is required&quot;</span> },</span></div>
+<div class="cl" data-k="th:53"><span class="no">53</span><span class="tx">        { status: <span class="t-n">400</span>, headers: corsHeaders }</span></div>
+<div class="cl" data-k="th:54"><span class="no">54</span><span class="tx">      );</span></div>
+<div class="cl" data-k="th:55"><span class="no">55</span><span class="tx">    }</span></div>
+<div class="cl" data-k="th:56"><span class="no">56</span><span class="tx"> </span></div>
+<div class="cl" data-k="th:57"><span class="no">57</span><span class="tx">    <span class="t-k">return</span> updateTrainingProgress(</span></div>
+<div class="cl" data-k="th:58"><span class="no">58</span><span class="tx">      user.id,</span></div>
+<div class="cl" data-k="th:59"><span class="no">59</span><span class="tx">      user.email,</span></div>
+<div class="cl" data-k="th:60"><span class="no">60</span><span class="tx">      <span class="t-s">&quot;host&quot;</span>,</span></div>
+<div class="cl" data-k="th:61"><span class="no">61</span><span class="tx">      training_progress,</span></div>
+<div class="cl" data-k="th:62"><span class="no">62</span><span class="tx">      corsHeaders</span></div>
+<div class="cl" data-k="th:63"><span class="no">63</span><span class="tx">    );</span></div>
+<div class="cl" data-k="th:64"><span class="no">64</span><span class="tx">  } <span class="t-k">catch</span> (error) {</span></div>
+<div class="cl" data-k="th:65"><span class="no">65</span><span class="tx">    console.error(<span class="t-s">&quot;Error updating host training progress:&quot;</span>, error);</span></div>
+<div class="cl" data-k="th:66"><span class="no">66</span><span class="tx">    <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="th:67"><span class="no">67</span><span class="tx">      { error: <span class="t-s">&quot;Internal server error&quot;</span> },</span></div>
+<div class="cl" data-k="th:68"><span class="no">68</span><span class="tx">      { status: <span class="t-n">500</span>, headers: corsHeaders }</span></div>
+<div class="cl" data-k="th:69"><span class="no">69</span><span class="tx">    );</span></div>
+<div class="cl" data-k="th:70"><span class="no">70</span><span class="tx">  }</span></div>
+<div class="cl" data-k="th:71"><span class="no">71</span><span class="tx">}</span></div>
+<div class="cl" data-k="th:72"><span class="no">72</span><span class="tx"> </span></div>
+<div class="file">app/api/profiles/training-progress/training-progress-helpers.ts</div>
+<div class="cl" data-k="tp:11"><span class="no">11</span><span class="tx"><span class="t-k">export</span> <span class="t-k">type</span> TrainingType = <span class="t-s">&quot;inspector&quot;</span> | <span class="t-s">&quot;host&quot;</span>;</span></div>
+<div class="cl" data-k="tp:12"><span class="no">12</span><span class="tx"> </span></div>
+<div class="cl" data-k="tp:13"><span class="no">13</span><span class="tx"><span class="t-c">// Map training type to database column</span></span></div>
+<div class="cl" data-k="tp:14"><span class="no">14</span><span class="tx"><span class="t-k">const</span> TRAINING_FIELD_MAP: Record&lt;TrainingType, string&gt; = {</span></div>
+<div class="cl" data-k="tp:15"><span class="no">15</span><span class="tx">  inspector: <span class="t-s">&quot;inspector_training_progress&quot;</span>,</span></div>
+<div class="cl" data-k="tp:16"><span class="no">16</span><span class="tx">  host: <span class="t-s">&quot;host_training_progress&quot;</span>,</span></div>
+<div class="cl" data-k="tp:17"><span class="no">17</span><span class="tx">};</span></div>
+<div class="cl" data-k="tp:18"><span class="no">18</span><span class="tx"> </span></div>
+<div class="cl" data-k="tp:19"><span class="no">19</span><span class="tx"><span class="t-c">/**</span></span></div>
+<div class="cl" data-k="tp:20"><span class="no">20</span><span class="tx"><span class="t-c"> * Get training progress for a user</span></span></div>
+<div class="cl" data-k="tp:21"><span class="no">21</span><span class="tx"><span class="t-c"> */</span></span></div>
+<div class="cl" data-k="tp:22"><span class="no">22</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> getTrainingProgress(</span></div>
+<div class="cl" data-k="tp:23"><span class="no">23</span><span class="tx">  userId: string,</span></div>
+<div class="cl" data-k="tp:24"><span class="no">24</span><span class="tx">  userEmail: string,</span></div>
+<div class="cl" data-k="tp:25"><span class="no">25</span><span class="tx">  trainingType: TrainingType,</span></div>
+<div class="cl" data-k="tp:26"><span class="no">26</span><span class="tx">  corsHeaders: HeadersInit</span></div>
+<div class="cl" data-k="tp:27"><span class="no">27</span><span class="tx">) {</span></div>
+<div class="cl" data-k="tp:28"><span class="no">28</span><span class="tx">  <span class="t-k">const</span> fieldName = TRAINING_FIELD_MAP[trainingType] <span class="t-k">as</span> keyof Pick&lt;</span></div>
+<div class="cl" data-k="tp:29"><span class="no">29</span><span class="tx">    Profile,</span></div>
+<div class="cl" data-k="tp:30"><span class="no">30</span><span class="tx">    <span class="t-s">&quot;inspector_training_progress&quot;</span> | <span class="t-s">&quot;host_training_progress&quot;</span></span></div>
+<div class="cl" data-k="tp:31"><span class="no">31</span><span class="tx">  &gt;;</span></div>
+<div class="cl" data-k="tp:32"><span class="no">32</span><span class="tx"> </span></div>
+<div class="cl" data-k="tp:33"><span class="no">33</span><span class="tx">  <span class="t-k">const</span> { data: profile, error: profileError } = <span class="t-k">await</span> supabaseAdmin</span></div>
+<div class="cl" data-k="tp:34"><span class="no">34</span><span class="tx">    <span class="t-m">.from</span>(<span class="t-s">&quot;profiles&quot;</span>)</span></div>
+<div class="cl" data-k="tp:35"><span class="no">35</span><span class="tx">    <span class="t-m">.select</span>(fieldName)</span></div>
+<div class="cl" data-k="tp:36"><span class="no">36</span><span class="tx">    <span class="t-m">.eq</span>(<span class="t-s">&quot;id&quot;</span>, userId)</span></div>
+<div class="cl" data-k="tp:37"><span class="no">37</span><span class="tx">    <span class="t-m">.single</span>();</span></div>
+<div class="cl" data-k="tp:38"><span class="no">38</span><span class="tx"> </span></div>
+<div class="cl" data-k="tp:39"><span class="no">39</span><span class="tx">  <span class="t-k">if</span> (profileError) {</span></div>
+<div class="cl" data-k="tp:40"><span class="no">40</span><span class="tx">    console.error(</span></div>
+<div class="cl" data-k="tp:41"><span class="no">41</span><span class="tx">      <span class="t-s">`Error fetching ${trainingType} training progress:`</span>,</span></div>
+<div class="cl" data-k="tp:42"><span class="no">42</span><span class="tx">      profileError</span></div>
+<div class="cl" data-k="tp:43"><span class="no">43</span><span class="tx">    );</span></div>
+<div class="cl" data-k="tp:44"><span class="no">44</span><span class="tx">    <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="tp:45"><span class="no">45</span><span class="tx">      { error: <span class="t-s">&quot;Failed to fetch training progress&quot;</span> },</span></div>
+<div class="cl" data-k="tp:46"><span class="no">46</span><span class="tx">      { status: <span class="t-n">500</span>, headers: corsHeaders }</span></div>
+<div class="cl" data-k="tp:47"><span class="no">47</span><span class="tx">    );</span></div>
+<div class="cl" data-k="tp:48"><span class="no">48</span><span class="tx">  }</span></div>
+<div class="cl" data-k="tp:49"><span class="no">49</span><span class="tx"> </span></div>
+<div class="cl" data-k="tp:50"><span class="no">50</span><span class="tx">  <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="tp:51"><span class="no">51</span><span class="tx">    {</span></div>
+<div class="cl" data-k="tp:52"><span class="no">52</span><span class="tx">      user_id: userId,</span></div>
+<div class="cl" data-k="tp:53"><span class="no">53</span><span class="tx">      user_email: userEmail,</span></div>
+<div class="cl" data-k="tp:54"><span class="no">54</span><span class="tx">      training_progress: (profile <span class="t-k">as</span> Profile)?.[fieldName] || <span class="t-k">null</span>,</span></div>
+<div class="cl" data-k="tp:55"><span class="no">55</span><span class="tx">      training_type: trainingType,</span></div>
+<div class="cl" data-k="tp:56"><span class="no">56</span><span class="tx">    },</span></div>
+<div class="cl" data-k="tp:57"><span class="no">57</span><span class="tx">    { headers: corsHeaders }</span></div>
+<div class="cl" data-k="tp:58"><span class="no">58</span><span class="tx">  );</span></div>
+<div class="cl" data-k="tp:59"><span class="no">59</span><span class="tx">}</span></div>
+<div class="cl" data-k="tp:60"><span class="no">60</span><span class="tx"> </span></div>
+<div class="cl" data-k="tp:61"><span class="no">61</span><span class="tx"><span class="t-c">/**</span></span></div>
+<div class="cl" data-k="tp:62"><span class="no">62</span><span class="tx"><span class="t-c"> * Update training progress for a user</span></span></div>
+<div class="cl" data-k="tp:63"><span class="no">63</span><span class="tx"><span class="t-c"> */</span></span></div>
+<div class="cl" data-k="tp:64"><span class="no">64</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> updateTrainingProgress(</span></div>
+<div class="cl" data-k="tp:65"><span class="no">65</span><span class="tx">  userId: string,</span></div>
+<div class="cl" data-k="tp:66"><span class="no">66</span><span class="tx">  userEmail: string,</span></div>
+<div class="cl" data-k="tp:67"><span class="no">67</span><span class="tx">  trainingType: TrainingType,</span></div>
+<div class="cl" data-k="tp:68"><span class="no">68</span><span class="tx">  trainingProgress: unknown,</span></div>
+<div class="cl" data-k="tp:69"><span class="no">69</span><span class="tx">  corsHeaders: HeadersInit</span></div>
+<div class="cl" data-k="tp:70"><span class="no">70</span><span class="tx">) {</span></div>
+<div class="cl" data-k="tp:71"><span class="no">71</span><span class="tx">  <span class="t-k">const</span> fieldName = TRAINING_FIELD_MAP[trainingType] <span class="t-k">as</span> keyof Pick&lt;</span></div>
+<div class="cl" data-k="tp:72"><span class="no">72</span><span class="tx">    Profile,</span></div>
+<div class="cl" data-k="tp:73"><span class="no">73</span><span class="tx">    <span class="t-s">&quot;inspector_training_progress&quot;</span> | <span class="t-s">&quot;host_training_progress&quot;</span></span></div>
+<div class="cl" data-k="tp:74"><span class="no">74</span><span class="tx">  &gt;;</span></div>
+<div class="cl" data-k="tp:75"><span class="no">75</span><span class="tx"> </span></div>
+<div class="cl" data-k="tp:76"><span class="no">76</span><span class="tx">  <span class="t-k">const</span> { data: updatedProfile, error: updateError } = <span class="t-k">await</span> supabaseAdmin</span></div>
+<div class="cl" data-k="tp:77"><span class="no">77</span><span class="tx">    <span class="t-m">.from</span>(<span class="t-s">&quot;profiles&quot;</span>)</span></div>
+<div class="cl" data-k="tp:78"><span class="no">78</span><span class="tx">    <span class="t-m">.update</span>({ [fieldName]: trainingProgress })</span></div>
+<div class="cl" data-k="tp:79"><span class="no">79</span><span class="tx">    <span class="t-m">.eq</span>(<span class="t-s">&quot;id&quot;</span>, userId)</span></div>
+<div class="cl" data-k="tp:80"><span class="no">80</span><span class="tx">    <span class="t-m">.select</span>(fieldName)</span></div>
+<div class="cl" data-k="tp:81"><span class="no">81</span><span class="tx">    <span class="t-m">.single</span>();</span></div>
+<div class="cl" data-k="tp:82"><span class="no">82</span><span class="tx"> </span></div>
+<div class="cl" data-k="tp:83"><span class="no">83</span><span class="tx">  <span class="t-k">if</span> (updateError) {</span></div>
+<div class="cl" data-k="tp:84"><span class="no">84</span><span class="tx">    console.error(</span></div>
+<div class="cl" data-k="tp:85"><span class="no">85</span><span class="tx">      <span class="t-s">`Error updating ${trainingType} training progress:`</span>,</span></div>
+<div class="cl" data-k="tp:86"><span class="no">86</span><span class="tx">      updateError</span></div>
+<div class="cl" data-k="tp:87"><span class="no">87</span><span class="tx">    );</span></div>
+<div class="cl" data-k="tp:88"><span class="no">88</span><span class="tx">    <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="tp:89"><span class="no">89</span><span class="tx">      { error: <span class="t-s">&quot;Failed to update training progress&quot;</span> },</span></div>
+<div class="cl" data-k="tp:90"><span class="no">90</span><span class="tx">      { status: <span class="t-n">500</span>, headers: corsHeaders }</span></div>
+<div class="cl" data-k="tp:91"><span class="no">91</span><span class="tx">    );</span></div>
+<div class="cl" data-k="tp:92"><span class="no">92</span><span class="tx">  }</span></div>
+<div class="cl" data-k="tp:93"><span class="no">93</span><span class="tx"> </span></div>
+<div class="cl" data-k="tp:94"><span class="no">94</span><span class="tx">  <span class="t-k">if</span> (trainingType === <span class="t-s">&quot;inspector&quot;</span>) {</span></div>
+<div class="cl" data-k="tp:95"><span class="no">95</span><span class="tx">    <span class="t-k">await</span> syncInspectorLifecycle(userId);</span></div>
+<div class="cl" data-k="tp:96"><span class="no">96</span><span class="tx">  }</span></div>
+<div class="cl" data-k="tp:97"><span class="no">97</span><span class="tx"> </span></div>
+<div class="cl" data-k="tp:98"><span class="no">98</span><span class="tx">  <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="tp:99"><span class="no">99</span><span class="tx">    {</span></div>
+<div class="cl" data-k="tp:100"><span class="no">100</span><span class="tx">      success: <span class="t-k">true</span>,</span></div>
+<div class="cl" data-k="tp:101"><span class="no">101</span><span class="tx">      user_id: userId,</span></div>
+<div class="cl" data-k="tp:102"><span class="no">102</span><span class="tx">      user_email: userEmail,</span></div>
+<div class="cl" data-k="tp:103"><span class="no">103</span><span class="tx">      training_progress: (updatedProfile <span class="t-k">as</span> Profile)[fieldName],</span></div>
+<div class="cl" data-k="tp:104"><span class="no">104</span><span class="tx">      training_type: trainingType,</span></div>
+<div class="cl" data-k="tp:105"><span class="no">105</span><span class="tx">      message: <span class="t-s">&quot;Training progress updated successfully&quot;</span>,</span></div>
+<div class="cl" data-k="tp:106"><span class="no">106</span><span class="tx">    },</span></div>
+<div class="cl" data-k="tp:107"><span class="no">107</span><span class="tx">    { headers: corsHeaders }</span></div>
+<div class="cl" data-k="tp:108"><span class="no">108</span><span class="tx">  );</span></div>
+<div class="cl" data-k="tp:109"><span class="no">109</span><span class="tx">}</span></div>
+<div class="file">app/api/auth-utils.ts</div>
+<div class="cl" data-k="au:182"><span class="no">182</span><span class="tx"><span class="t-c">// Validates that POST/PUT requests from the training platform include the correct shared secret</span></span></div>
+<div class="cl" data-k="au:183"><span class="no">183</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> validateTrainingApiSecret(request: NextRequest): boolean {</span></div>
+<div class="cl" data-k="au:184"><span class="no">184</span><span class="tx">  <span class="t-k">const</span> secret = process.env.TRAINING_API_SECRET;</span></div>
+<div class="cl" data-k="au:185"><span class="no">185</span><span class="tx">  <span class="t-k">if</span> (!secret) {</span></div>
+<div class="cl" data-k="au:186"><span class="no">186</span><span class="tx">    console.error(<span class="t-s">&quot;TRAINING_API_SECRET is not configured&quot;</span>);</span></div>
+<div class="cl" data-k="au:187"><span class="no">187</span><span class="tx">    <span class="t-k">return</span> <span class="t-k">false</span>;</span></div>
+<div class="cl" data-k="au:188"><span class="no">188</span><span class="tx">  }</span></div>
+<div class="cl" data-k="au:189"><span class="no">189</span><span class="tx"> </span></div>
+<div class="cl" data-k="au:190"><span class="no">190</span><span class="tx">  <span class="t-k">const</span> provided = request.headers.get(<span class="t-s">&quot;x-training-api-secret&quot;</span>) ?? <span class="t-s">&quot;&quot;</span>;</span></div>
+<div class="cl" data-k="au:191"><span class="no">191</span><span class="tx"> </span></div>
+<div class="cl" data-k="au:192"><span class="no">192</span><span class="tx">  <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="au:193"><span class="no">193</span><span class="tx">    <span class="t-k">const</span> a = Buffer<span class="t-m">.from</span>(secret);</span></div>
+<div class="cl" data-k="au:194"><span class="no">194</span><span class="tx">    <span class="t-k">const</span> b = Buffer<span class="t-m">.from</span>(</span></div>
+<div class="cl" data-k="au:195"><span class="no">195</span><span class="tx">      provided.padEnd(secret.length, <span class="t-s">&quot;\0&quot;</span>).slice(<span class="t-n">0</span>, secret.length),</span></div>
+<div class="cl" data-k="au:196"><span class="no">196</span><span class="tx">    );</span></div>
+<div class="cl" data-k="au:197"><span class="no">197</span><span class="tx">    <span class="t-k">return</span> a.length === provided.length &amp;&amp; timingSafeEqual(a, b);</span></div>
+<div class="cl" data-k="au:198"><span class="no">198</span><span class="tx">  } <span class="t-k">catch</span> {</span></div>
+<div class="cl" data-k="au:199"><span class="no">199</span><span class="tx">    <span class="t-k">return</span> <span class="t-k">false</span>;</span></div>
+<div class="cl" data-k="au:200"><span class="no">200</span><span class="tx">  }</span></div>
+<div class="cl" data-k="au:201"><span class="no">201</span><span class="tx">}</span></div>
+<div class="file">app/api/profiles/inspector-status/route.ts</div>
+<div class="cl" data-k="si:47"><span class="no">47</span><span class="tx"><span class="t-c">// POST endpoint to update user&#x27;s inspector training completion status</span></span></div>
+<div class="cl" data-k="si:48"><span class="no">48</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> POST(request: NextRequest) {</span></div>
+<div class="cl" data-k="si:49"><span class="no">49</span><span class="tx">  <span class="t-k">const</span> corsHeaders = getCorsHeaders(request, [<span class="t-s">&quot;GET&quot;</span>, <span class="t-s">&quot;POST&quot;</span>, <span class="t-s">&quot;OPTIONS&quot;</span>]);</span></div>
+<div class="cl" data-k="si:50"><span class="no">50</span><span class="tx"> </span></div>
+<div class="cl" data-k="si:51"><span class="no">51</span><span class="tx">  <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="si:52"><span class="no">52</span><span class="tx">    <span class="t-k">if</span> (!validateTrainingApiSecret(request))</span></div>
+<div class="cl" data-k="si:53"><span class="no">53</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="si:54"><span class="no">54</span><span class="tx">        { error: <span class="t-s">&quot;Unauthorized&quot;</span> },</span></div>
+<div class="cl" data-k="si:55"><span class="no">55</span><span class="tx">        { status: <span class="t-n">401</span>, headers: corsHeaders },</span></div>
+<div class="cl" data-k="si:56"><span class="no">56</span><span class="tx">      );</span></div>
+<div class="cl" data-k="si:57"><span class="no">57</span><span class="tx"> </span></div>
+<div class="cl" data-k="si:58"><span class="no">58</span><span class="tx">    <span class="t-c">// Authenticate the request</span></span></div>
+<div class="cl" data-k="si:59"><span class="no">59</span><span class="tx">    <span class="t-k">const</span> authResult = <span class="t-k">await</span> authenticateApiRequest(request);</span></div>
+<div class="cl" data-k="si:60"><span class="no">60</span><span class="tx">    <span class="t-k">if</span> (!authResult.success) {</span></div>
+<div class="cl" data-k="si:61"><span class="no">61</span><span class="tx">      <span class="t-k">return</span> authResult.response;</span></div>
+<div class="cl" data-k="si:62"><span class="no">62</span><span class="tx">    }</span></div>
+<div class="cl" data-k="si:63"><span class="no">63</span><span class="tx"> </span></div>
+<div class="cl" data-k="si:64"><span class="no">64</span><span class="tx">    <span class="t-k">const</span> { user } = authResult;</span></div>
+<div class="cl" data-k="si:65"><span class="no">65</span><span class="tx"> </span></div>
+<div class="cl" data-k="si:66"><span class="no">66</span><span class="tx">    <span class="t-c">// Parse request body</span></span></div>
+<div class="cl" data-k="si:67"><span class="no">67</span><span class="tx">    <span class="t-k">const</span> body = <span class="t-k">await</span> request.json();</span></div>
+<div class="cl" data-k="si:68"><span class="no">68</span><span class="tx">    <span class="t-k">const</span> { inspector_training_complete } = body;</span></div>
+<div class="cl" data-k="si:69"><span class="no">69</span><span class="tx"> </span></div>
+<div class="cl" data-k="si:70"><span class="no">70</span><span class="tx">    <span class="t-c">// Must provide training completion field</span></span></div>
+<div class="cl" data-k="si:71"><span class="no">71</span><span class="tx">    <span class="t-k">if</span> (inspector_training_complete === <span class="t-k">undefined</span>) {</span></div>
+<div class="cl" data-k="si:72"><span class="no">72</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="si:73"><span class="no">73</span><span class="tx">        {</span></div>
+<div class="cl" data-k="si:74"><span class="no">74</span><span class="tx">          error: <span class="t-s">&quot;Must provide inspector_training_complete field&quot;</span>,</span></div>
+<div class="cl" data-k="si:75"><span class="no">75</span><span class="tx">        },</span></div>
+<div class="cl" data-k="si:76"><span class="no">76</span><span class="tx">        { status: <span class="t-n">400</span>, headers: corsHeaders },</span></div>
+<div class="cl" data-k="si:77"><span class="no">77</span><span class="tx">      );</span></div>
+<div class="cl" data-k="si:78"><span class="no">78</span><span class="tx">    }</span></div>
+<div class="cl" data-k="si:79"><span class="no">79</span><span class="tx"> </span></div>
+<div class="cl" data-k="si:80"><span class="no">80</span><span class="tx">    <span class="t-c">// Validate field type</span></span></div>
+<div class="cl" data-k="si:81"><span class="no">81</span><span class="tx">    <span class="t-k">if</span> (<span class="t-k">typeof</span> inspector_training_complete !== <span class="t-s">&quot;boolean&quot;</span>) {</span></div>
+<div class="cl" data-k="si:82"><span class="no">82</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="si:83"><span class="no">83</span><span class="tx">        { error: <span class="t-s">&quot;inspector_training_complete field must be a boolean value&quot;</span> },</span></div>
+<div class="cl" data-k="si:84"><span class="no">84</span><span class="tx">        { status: <span class="t-n">400</span>, headers: corsHeaders },</span></div>
+<div class="cl" data-k="si:85"><span class="no">85</span><span class="tx">      );</span></div>
+<div class="cl" data-k="si:86"><span class="no">86</span><span class="tx">    }</span></div>
+<div class="cl" data-k="si:87"><span class="no">87</span><span class="tx"> </span></div>
+<div class="cl" data-k="si:88"><span class="no">88</span><span class="tx">    <span class="t-c">// Update training completion status</span></span></div>
+<div class="cl" data-k="si:89"><span class="no">89</span><span class="tx">    <span class="t-k">return</span> <span class="t-k">await</span> updateUserTrainingStatus(</span></div>
+<div class="cl" data-k="si:90"><span class="no">90</span><span class="tx">      user.id,</span></div>
+<div class="cl" data-k="si:91"><span class="no">91</span><span class="tx">      user.email || <span class="t-s">&quot;&quot;</span>,</span></div>
+<div class="cl" data-k="si:92"><span class="no">92</span><span class="tx">      <span class="t-s">&quot;inspector&quot;</span>,</span></div>
+<div class="cl" data-k="si:93"><span class="no">93</span><span class="tx">      inspector_training_complete,</span></div>
+<div class="cl" data-k="si:94"><span class="no">94</span><span class="tx">      corsHeaders,</span></div>
+<div class="cl" data-k="si:95"><span class="no">95</span><span class="tx">    );</span></div>
+<div class="cl" data-k="si:96"><span class="no">96</span><span class="tx">  } <span class="t-k">catch</span> (error) {</span></div>
+<div class="cl" data-k="si:97"><span class="no">97</span><span class="tx">    console.error(<span class="t-s">&quot;Error updating inspector training status:&quot;</span>, error);</span></div>
+<div class="cl" data-k="si:98"><span class="no">98</span><span class="tx">    <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="si:99"><span class="no">99</span><span class="tx">      { error: <span class="t-s">&quot;Internal server error&quot;</span> },</span></div>
+<div class="cl" data-k="si:100"><span class="no">100</span><span class="tx">      { status: <span class="t-n">500</span>, headers: corsHeaders },</span></div>
+<div class="cl" data-k="si:101"><span class="no">101</span><span class="tx">    );</span></div>
+<div class="cl" data-k="si:102"><span class="no">102</span><span class="tx">  }</span></div>
+<div class="cl" data-k="si:103"><span class="no">103</span><span class="tx">}</span></div>
+<div class="file">app/api/profiles/host-status/route.ts</div>
+<div class="cl" data-k="sh:44"><span class="no">44</span><span class="tx"><span class="t-c">// POST endpoint to update user&#x27;s host training completion status</span></span></div>
+<div class="cl" data-k="sh:45"><span class="no">45</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> POST(request: NextRequest) {</span></div>
+<div class="cl" data-k="sh:46"><span class="no">46</span><span class="tx">  <span class="t-k">const</span> corsHeaders = getCorsHeaders(request, [<span class="t-s">&quot;GET&quot;</span>, <span class="t-s">&quot;POST&quot;</span>, <span class="t-s">&quot;OPTIONS&quot;</span>]);</span></div>
+<div class="cl" data-k="sh:47"><span class="no">47</span><span class="tx"> </span></div>
+<div class="cl" data-k="sh:48"><span class="no">48</span><span class="tx">  <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="sh:49"><span class="no">49</span><span class="tx">    <span class="t-c">// Authenticate the request</span></span></div>
+<div class="cl" data-k="sh:50"><span class="no">50</span><span class="tx">    <span class="t-k">const</span> authResult = <span class="t-k">await</span> authenticateApiRequest(request);</span></div>
+<div class="cl" data-k="sh:51"><span class="no">51</span><span class="tx">    <span class="t-k">if</span> (!authResult.success) {</span></div>
+<div class="cl" data-k="sh:52"><span class="no">52</span><span class="tx">      <span class="t-k">return</span> authResult.response;</span></div>
+<div class="cl" data-k="sh:53"><span class="no">53</span><span class="tx">    }</span></div>
+<div class="cl" data-k="sh:54"><span class="no">54</span><span class="tx"> </span></div>
+<div class="cl" data-k="sh:55"><span class="no">55</span><span class="tx">    <span class="t-k">const</span> { user } = authResult;</span></div>
+<div class="cl" data-k="sh:56"><span class="no">56</span><span class="tx"> </span></div>
+<div class="cl" data-k="sh:57"><span class="no">57</span><span class="tx">    <span class="t-c">// Parse request body</span></span></div>
+<div class="cl" data-k="sh:58"><span class="no">58</span><span class="tx">    <span class="t-k">const</span> body = <span class="t-k">await</span> request.json();</span></div>
+<div class="cl" data-k="sh:59"><span class="no">59</span><span class="tx">    <span class="t-k">const</span> { host_training_complete } = body;</span></div>
+<div class="cl" data-k="sh:60"><span class="no">60</span><span class="tx"> </span></div>
+<div class="cl" data-k="sh:61"><span class="no">61</span><span class="tx">    <span class="t-c">// Must provide training completion field</span></span></div>
+<div class="cl" data-k="sh:62"><span class="no">62</span><span class="tx">    <span class="t-k">if</span> (host_training_complete === <span class="t-k">undefined</span>) {</span></div>
+<div class="cl" data-k="sh:63"><span class="no">63</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="sh:64"><span class="no">64</span><span class="tx">        { error: <span class="t-s">&quot;Must provide host_training_complete field&quot;</span> },</span></div>
+<div class="cl" data-k="sh:65"><span class="no">65</span><span class="tx">        { status: <span class="t-n">400</span>, headers: corsHeaders },</span></div>
+<div class="cl" data-k="sh:66"><span class="no">66</span><span class="tx">      );</span></div>
+<div class="cl" data-k="sh:67"><span class="no">67</span><span class="tx">    }</span></div>
+<div class="cl" data-k="sh:68"><span class="no">68</span><span class="tx"> </span></div>
+<div class="cl" data-k="sh:69"><span class="no">69</span><span class="tx">    <span class="t-c">// Validate field type</span></span></div>
+<div class="cl" data-k="sh:70"><span class="no">70</span><span class="tx">    <span class="t-k">if</span> (<span class="t-k">typeof</span> host_training_complete !== <span class="t-s">&quot;boolean&quot;</span>) {</span></div>
+<div class="cl" data-k="sh:71"><span class="no">71</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="sh:72"><span class="no">72</span><span class="tx">        { error: <span class="t-s">&quot;host_training_complete field must be a boolean value&quot;</span> },</span></div>
+<div class="cl" data-k="sh:73"><span class="no">73</span><span class="tx">        { status: <span class="t-n">400</span>, headers: corsHeaders },</span></div>
+<div class="cl" data-k="sh:74"><span class="no">74</span><span class="tx">      );</span></div>
+<div class="cl" data-k="sh:75"><span class="no">75</span><span class="tx">    }</span></div>
+<div class="cl" data-k="sh:76"><span class="no">76</span><span class="tx"> </span></div>
+<div class="cl" data-k="sh:77"><span class="no">77</span><span class="tx">    <span class="t-c">// Update training completion status</span></span></div>
+<div class="cl" data-k="sh:78"><span class="no">78</span><span class="tx">    <span class="t-k">return</span> <span class="t-k">await</span> updateUserTrainingStatus(</span></div>
+<div class="cl" data-k="sh:79"><span class="no">79</span><span class="tx">      user.id,</span></div>
+<div class="cl" data-k="sh:80"><span class="no">80</span><span class="tx">      user.email || <span class="t-s">&quot;&quot;</span>,</span></div>
+<div class="cl" data-k="sh:81"><span class="no">81</span><span class="tx">      <span class="t-s">&quot;host&quot;</span>,</span></div>
+<div class="cl" data-k="sh:82"><span class="no">82</span><span class="tx">      host_training_complete,</span></div>
+<div class="cl" data-k="sh:83"><span class="no">83</span><span class="tx">      corsHeaders,</span></div>
+<div class="cl" data-k="sh:84"><span class="no">84</span><span class="tx">    );</span></div>
+<div class="cl" data-k="sh:85"><span class="no">85</span><span class="tx">  } <span class="t-k">catch</span> (error) {</span></div>
+<div class="cl" data-k="sh:86"><span class="no">86</span><span class="tx">    console.error(<span class="t-s">&quot;Error updating host training status:&quot;</span>, error);</span></div>
+<div class="cl" data-k="sh:87"><span class="no">87</span><span class="tx">    <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="sh:88"><span class="no">88</span><span class="tx">      { error: <span class="t-s">&quot;Internal server error&quot;</span> },</span></div>
+<div class="cl" data-k="sh:89"><span class="no">89</span><span class="tx">      { status: <span class="t-n">500</span>, headers: corsHeaders },</span></div>
+<div class="cl" data-k="sh:90"><span class="no">90</span><span class="tx">    );</span></div>
+<div class="cl" data-k="sh:91"><span class="no">91</span><span class="tx">  }</span></div>
+<div class="cl" data-k="sh:92"><span class="no">92</span><span class="tx">}</span></div>
+<div class="file">app/api/profiles/status-helpers.ts</div>
+<div class="cl" data-k="sx:19"><span class="no">19</span><span class="tx"><span class="t-c">// Map user role type to training completion field</span></span></div>
+<div class="cl" data-k="sx:20"><span class="no">20</span><span class="tx"><span class="t-k">const</span> TRAINING_FIELD_MAP: Record&lt;UserRoleType, TrainingCompleteField&gt; = {</span></div>
+<div class="cl" data-k="sx:21"><span class="no">21</span><span class="tx">  inspector: <span class="t-s">&quot;inspector_training_complete&quot;</span>,</span></div>
+<div class="cl" data-k="sx:22"><span class="no">22</span><span class="tx">  host: <span class="t-s">&quot;host_training_complete&quot;</span>,</span></div>
+<div class="cl" data-k="sx:23"><span class="no">23</span><span class="tx">};</span></div>
+<div class="cl" data-k="sx:24"><span class="no">24</span><span class="tx"> </span></div>
+<div class="cl" data-k="sx:25"><span class="no">25</span><span class="tx"><span class="t-c">/**</span></span></div>
+<div class="cl" data-k="sx:26"><span class="no">26</span><span class="tx"><span class="t-c"> * Get user training completion status</span></span></div>
+<div class="cl" data-k="sx:27"><span class="no">27</span><span class="tx"><span class="t-c"> */</span></span></div>
+<div class="cl" data-k="sx:28"><span class="no">28</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> getUserTrainingStatus(</span></div>
+<div class="cl" data-k="sx:29"><span class="no">29</span><span class="tx">  userId: string,</span></div>
+<div class="cl" data-k="sx:30"><span class="no">30</span><span class="tx">  userEmail: string,</span></div>
+<div class="cl" data-k="sx:31"><span class="no">31</span><span class="tx">  roleType: UserRoleType,</span></div>
+<div class="cl" data-k="sx:32"><span class="no">32</span><span class="tx">  corsHeaders: HeadersInit,</span></div>
+<div class="cl" data-k="sx:33"><span class="no">33</span><span class="tx">) {</span></div>
+<div class="cl" data-k="sx:34"><span class="no">34</span><span class="tx">  <span class="t-k">const</span> trainingField = TRAINING_FIELD_MAP[roleType];</span></div>
+<div class="cl" data-k="sx:35"><span class="no">35</span><span class="tx"> </span></div>
+<div class="cl" data-k="sx:36"><span class="no">36</span><span class="tx">  <span class="t-k">const</span> { data: profile, error: profileError } = <span class="t-k">await</span> supabaseAdmin</span></div>
+<div class="cl" data-k="sx:37"><span class="no">37</span><span class="tx">    <span class="t-m">.from</span>(<span class="t-s">&quot;profiles&quot;</span>)</span></div>
+<div class="cl" data-k="sx:38"><span class="no">38</span><span class="tx">    <span class="t-m">.select</span>(trainingField)</span></div>
+<div class="cl" data-k="sx:39"><span class="no">39</span><span class="tx">    <span class="t-m">.eq</span>(<span class="t-s">&quot;id&quot;</span>, userId)</span></div>
+<div class="cl" data-k="sx:40"><span class="no">40</span><span class="tx">    <span class="t-m">.single</span>();</span></div>
+<div class="cl" data-k="sx:41"><span class="no">41</span><span class="tx"> </span></div>
+<div class="cl" data-k="sx:42"><span class="no">42</span><span class="tx">  <span class="t-k">if</span> (profileError) {</span></div>
+<div class="cl" data-k="sx:43"><span class="no">43</span><span class="tx">    console.error(<span class="t-s">`Error fetching ${roleType} training status:`</span>, profileError);</span></div>
+<div class="cl" data-k="sx:44"><span class="no">44</span><span class="tx">    <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="sx:45"><span class="no">45</span><span class="tx">      { error: <span class="t-s">`Failed to fetch ${roleType} training status`</span> },</span></div>
+<div class="cl" data-k="sx:46"><span class="no">46</span><span class="tx">      { status: <span class="t-n">500</span>, headers: corsHeaders },</span></div>
+<div class="cl" data-k="sx:47"><span class="no">47</span><span class="tx">    );</span></div>
+<div class="cl" data-k="sx:48"><span class="no">48</span><span class="tx">  }</span></div>
+<div class="cl" data-k="sx:49"><span class="no">49</span><span class="tx"> </span></div>
+<div class="cl" data-k="sx:50"><span class="no">50</span><span class="tx">  <span class="t-k">const</span> typedProfile = profile <span class="t-k">as</span> Profile;</span></div>
+<div class="cl" data-k="sx:51"><span class="no">51</span><span class="tx"> </span></div>
+<div class="cl" data-k="sx:52"><span class="no">52</span><span class="tx">  <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="sx:53"><span class="no">53</span><span class="tx">    {</span></div>
+<div class="cl" data-k="sx:54"><span class="no">54</span><span class="tx">      user_id: userId,</span></div>
+<div class="cl" data-k="sx:55"><span class="no">55</span><span class="tx">      user_email: userEmail,</span></div>
+<div class="cl" data-k="sx:56"><span class="no">56</span><span class="tx">      [trainingField]: typedProfile[trainingField] || <span class="t-k">false</span>,</span></div>
+<div class="cl" data-k="sx:57"><span class="no">57</span><span class="tx">      role_type: roleType,</span></div>
+<div class="cl" data-k="sx:58"><span class="no">58</span><span class="tx">    },</span></div>
+<div class="cl" data-k="sx:59"><span class="no">59</span><span class="tx">    { headers: corsHeaders },</span></div>
+<div class="cl" data-k="sx:60"><span class="no">60</span><span class="tx">  );</span></div>
+<div class="cl" data-k="sx:61"><span class="no">61</span><span class="tx">}</span></div>
+<div class="cl" data-k="sx:62"><span class="no">62</span><span class="tx"> </span></div>
+<div class="cl" data-k="sx:63"><span class="no">63</span><span class="tx"><span class="t-c">/**</span></span></div>
+<div class="cl" data-k="sx:64"><span class="no">64</span><span class="tx"><span class="t-c"> * Update user training completion status</span></span></div>
+<div class="cl" data-k="sx:65"><span class="no">65</span><span class="tx"><span class="t-c"> */</span></span></div>
+<div class="cl" data-k="sx:66"><span class="no">66</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> updateUserTrainingStatus(</span></div>
+<div class="cl" data-k="sx:67"><span class="no">67</span><span class="tx">  userId: string,</span></div>
+<div class="cl" data-k="sx:68"><span class="no">68</span><span class="tx">  userEmail: string,</span></div>
+<div class="cl" data-k="sx:69"><span class="no">69</span><span class="tx">  roleType: UserRoleType,</span></div>
+<div class="cl" data-k="sx:70"><span class="no">70</span><span class="tx">  trainingComplete: boolean,</span></div>
+<div class="cl" data-k="sx:71"><span class="no">71</span><span class="tx">  corsHeaders: HeadersInit,</span></div>
+<div class="cl" data-k="sx:72"><span class="no">72</span><span class="tx">) {</span></div>
+<div class="cl" data-k="sx:73"><span class="no">73</span><span class="tx">  <span class="t-k">const</span> trainingField = TRAINING_FIELD_MAP[roleType];</span></div>
+<div class="cl" data-k="sx:74"><span class="no">74</span><span class="tx"> </span></div>
+<div class="cl" data-k="sx:75"><span class="no">75</span><span class="tx">  <span class="t-k">const</span> { data: updatedProfile, error: updateError } = <span class="t-k">await</span> supabaseAdmin</span></div>
+<div class="cl" data-k="sx:76"><span class="no">76</span><span class="tx">    <span class="t-m">.from</span>(<span class="t-s">&quot;profiles&quot;</span>)</span></div>
+<div class="cl" data-k="sx:77"><span class="no">77</span><span class="tx">    <span class="t-m">.update</span>({ [trainingField]: trainingComplete })</span></div>
+<div class="cl" data-k="sx:78"><span class="no">78</span><span class="tx">    <span class="t-m">.eq</span>(<span class="t-s">&quot;id&quot;</span>, userId)</span></div>
+<div class="cl" data-k="sx:79"><span class="no">79</span><span class="tx">    <span class="t-m">.select</span>(trainingField)</span></div>
+<div class="cl" data-k="sx:80"><span class="no">80</span><span class="tx">    <span class="t-m">.single</span>();</span></div>
+<div class="cl" data-k="sx:81"><span class="no">81</span><span class="tx"> </span></div>
+<div class="cl" data-k="sx:82"><span class="no">82</span><span class="tx">  <span class="t-k">if</span> (updateError) {</span></div>
+<div class="cl" data-k="sx:83"><span class="no">83</span><span class="tx">    console.error(<span class="t-s">`Error updating ${roleType} training status:`</span>, updateError);</span></div>
+<div class="cl" data-k="sx:84"><span class="no">84</span><span class="tx">    <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="sx:85"><span class="no">85</span><span class="tx">      { error: <span class="t-s">`Failed to update ${roleType} training status`</span> },</span></div>
+<div class="cl" data-k="sx:86"><span class="no">86</span><span class="tx">      { status: <span class="t-n">500</span>, headers: corsHeaders },</span></div>
+<div class="cl" data-k="sx:87"><span class="no">87</span><span class="tx">    );</span></div>
+<div class="cl" data-k="sx:88"><span class="no">88</span><span class="tx">  }</span></div>
+<div class="cl" data-k="sx:89"><span class="no">89</span><span class="tx"> </span></div>
+<div class="cl" data-k="sx:90"><span class="no">90</span><span class="tx">  <span class="t-k">const</span> typedProfile = updatedProfile <span class="t-k">as</span> Profile;</span></div>
+<div class="cl" data-k="sx:91"><span class="no">91</span><span class="tx"> </span></div>
+<div class="cl" data-k="sx:92"><span class="no">92</span><span class="tx">  <span class="t-k">if</span> (roleType === <span class="t-s">&quot;inspector&quot;</span>) {</span></div>
+<div class="cl" data-k="sx:93"><span class="no">93</span><span class="tx">    <span class="t-k">await</span> syncInspectorLifecycle(userId);</span></div>
+<div class="cl" data-k="sx:94"><span class="no">94</span><span class="tx">  }</span></div>
+<div class="cl" data-k="sx:95"><span class="no">95</span><span class="tx"> </span></div>
+<div class="cl" data-k="sx:96"><span class="no">96</span><span class="tx">  <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="sx:97"><span class="no">97</span><span class="tx">    {</span></div>
+<div class="cl" data-k="sx:98"><span class="no">98</span><span class="tx">      success: <span class="t-k">true</span>,</span></div>
+<div class="cl" data-k="sx:99"><span class="no">99</span><span class="tx">      user_id: userId,</span></div>
+<div class="cl" data-k="sx:100"><span class="no">100</span><span class="tx">      user_email: userEmail,</span></div>
+<div class="cl" data-k="sx:101"><span class="no">101</span><span class="tx">      [trainingField]: typedProfile[trainingField],</span></div>
+<div class="cl" data-k="sx:102"><span class="no">102</span><span class="tx">      role_type: roleType,</span></div>
+<div class="cl" data-k="sx:103"><span class="no">103</span><span class="tx">      message: <span class="t-s">`${</span></span></div>
+<div class="cl" data-k="sx:104"><span class="no">104</span><span class="tx"><span class="t-s">        roleType.charAt(0).toUpperCase() + roleType.slice(1)</span></span></div>
+<div class="cl" data-k="sx:105"><span class="no">105</span><span class="tx"><span class="t-s">      } training ${trainingComplete ? &quot;completed&quot; : &quot;reset&quot;} successfully`</span>,</span></div>
+<div class="cl" data-k="sx:106"><span class="no">106</span><span class="tx">    },</span></div>
+<div class="cl" data-k="sx:107"><span class="no">107</span><span class="tx">    { headers: corsHeaders },</span></div>
+<div class="cl" data-k="sx:108"><span class="no">108</span><span class="tx">  );</span></div>
+<div class="cl" data-k="sx:109"><span class="no">109</span><span class="tx">}</span></div>
+<div class="file">app/api/training-progress/route.ts</div>
+<div class="cl" data-k="lp:1"><span class="no">1</span><span class="tx">﻿/**</span></div>
+<div class="cl" data-k="lp:2"><span class="no">2</span><span class="tx"> * @deprecated Use /api/profiles/training-progress instead</span></div>
+<div class="cl" data-k="lp:3"><span class="no">3</span><span class="tx"> * This route redirects to the <span class="t-k">new</span> endpoint <span class="t-k">for</span> backwards compatibility</span></div>
+<div class="cl" data-k="lp:4"><span class="no">4</span><span class="tx"> */</span></div>
+<div class="cl" data-k="lp:5"><span class="no">5</span><span class="tx"> </span></div>
+<div class="cl" data-k="lp:6"><span class="no">6</span><span class="tx"><span class="t-k">import</span> { NextRequest, NextResponse } <span class="t-k">from</span> <span class="t-s">&quot;next/server&quot;</span>;</span></div>
+<div class="cl" data-k="lp:7"><span class="no">7</span><span class="tx"><span class="t-k">import</span> { getCorsHeaders } <span class="t-k">from</span> <span class="t-s">&quot;@/app/api/cors-config&quot;</span>;</span></div>
+<div class="cl" data-k="lp:8"><span class="no">8</span><span class="tx"> </span></div>
+<div class="cl" data-k="lp:9"><span class="no">9</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> OPTIONS(request: NextRequest) {</span></div>
+<div class="cl" data-k="lp:10"><span class="no">10</span><span class="tx">  console.warn(</span></div>
+<div class="cl" data-k="lp:11"><span class="no">11</span><span class="tx">    <span class="t-s">&quot;[DEPRECATED] OPTIONS /api/training-progress - Use /api/profiles/training-progress instead&quot;</span></span></div>
+<div class="cl" data-k="lp:12"><span class="no">12</span><span class="tx">  );</span></div>
+<div class="cl" data-k="lp:13"><span class="no">13</span><span class="tx"> </span></div>
+<div class="cl" data-k="lp:14"><span class="no">14</span><span class="tx">  <span class="t-c">// Return CORS headers directly - don&#x27;t forward OPTIONS requests</span></span></div>
+<div class="cl" data-k="lp:15"><span class="no">15</span><span class="tx">  <span class="t-k">const</span> corsHeaders = getCorsHeaders(request, [<span class="t-s">&quot;GET&quot;</span>, <span class="t-s">&quot;POST&quot;</span>, <span class="t-s">&quot;OPTIONS&quot;</span>]);</span></div>
+<div class="cl" data-k="lp:16"><span class="no">16</span><span class="tx">  <span class="t-k">return</span> <span class="t-k">new</span> NextResponse(<span class="t-k">null</span>, { status: <span class="t-n">204</span>, headers: corsHeaders });</span></div>
+<div class="cl" data-k="lp:17"><span class="no">17</span><span class="tx">}</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="lp:54"><span class="no">54</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> POST(request: NextRequest) {</span></div>
+<div class="cl" data-k="lp:55"><span class="no">55</span><span class="tx">  console.warn(</span></div>
+<div class="cl" data-k="lp:56"><span class="no">56</span><span class="tx">    <span class="t-s">&quot;[DEPRECATED] POST /api/training-progress - Redirecting to /api/profiles/training-progress/inspector&quot;</span></span></div>
+<div class="cl" data-k="lp:57"><span class="no">57</span><span class="tx">  );</span></div>
+<div class="cl" data-k="lp:58"><span class="no">58</span><span class="tx">  <span class="t-k">const</span> url = <span class="t-k">new</span> URL(request.url);</span></div>
+<div class="cl" data-k="lp:59"><span class="no">59</span><span class="tx">  url.pathname = <span class="t-s">&quot;/api/profiles/training-progress/inspector&quot;</span>;</span></div>
+<div class="cl" data-k="lp:60"><span class="no">60</span><span class="tx">  <span class="t-k">const</span> body = <span class="t-k">await</span> request.text();</span></div>
+<div class="cl" data-k="lp:61"><span class="no">61</span><span class="tx"> </span></div>
+<div class="cl" data-k="lp:62"><span class="no">62</span><span class="tx">  <span class="t-k">const</span> newHeaders = <span class="t-k">new</span> Headers(request.headers);</span></div>
+<div class="cl" data-k="lp:63"><span class="no">63</span><span class="tx">  newHeaders<span class="t-m">.delete</span>(<span class="t-s">&quot;accept-encoding&quot;</span>);</span></div>
+<div class="cl" data-k="lp:64"><span class="no">64</span><span class="tx">  newHeaders<span class="t-m">.delete</span>(<span class="t-s">&quot;content-encoding&quot;</span>);</span></div>
+<div class="cl" data-k="lp:65"><span class="no">65</span><span class="tx">  newHeaders<span class="t-m">.delete</span>(<span class="t-s">&quot;content-length&quot;</span>);</span></div>
+<div class="cl" data-k="lp:66"><span class="no">66</span><span class="tx"> </span></div>
+<div class="cl" data-k="lp:67"><span class="no">67</span><span class="tx">  <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="lp:68"><span class="no">68</span><span class="tx">    <span class="t-k">const</span> response = <span class="t-k">await</span> fetch(</span></div>
+<div class="cl" data-k="lp:69"><span class="no">69</span><span class="tx">      <span class="t-k">new</span> Request(url, { method: <span class="t-s">&quot;POST&quot;</span>, headers: newHeaders, body })</span></div>
+<div class="cl" data-k="lp:70"><span class="no">70</span><span class="tx">    );</span></div>
+<div class="cl" data-k="lp:71"><span class="no">71</span><span class="tx">    <span class="t-k">const</span> data = <span class="t-k">await</span> response.json();</span></div>
+<div class="cl" data-k="lp:72"><span class="no">72</span><span class="tx"> </span></div>
+<div class="cl" data-k="lp:73"><span class="no">73</span><span class="tx">    <span class="t-k">const</span> corsHeaders = getCorsHeaders(request, [<span class="t-s">&quot;GET&quot;</span>, <span class="t-s">&quot;POST&quot;</span>, <span class="t-s">&quot;OPTIONS&quot;</span>]);</span></div>
+<div class="cl" data-k="lp:74"><span class="no">74</span><span class="tx">    <span class="t-k">return</span> NextResponse.json(data, {</span></div>
+<div class="cl" data-k="lp:75"><span class="no">75</span><span class="tx">      status: response.status,</span></div>
+<div class="cl" data-k="lp:76"><span class="no">76</span><span class="tx">      headers: corsHeaders,</span></div>
+<div class="cl" data-k="lp:77"><span class="no">77</span><span class="tx">    });</span></div>
+<div class="cl" data-k="lp:78"><span class="no">78</span><span class="tx">  } <span class="t-k">catch</span> (error) {</span></div>
+<div class="cl" data-k="lp:79"><span class="no">79</span><span class="tx">    console.error(</span></div>
+<div class="cl" data-k="lp:80"><span class="no">80</span><span class="tx">      <span class="t-s">&quot;[DEPRECATED] PUT /api/training-progress - Error forwarding request:&quot;</span>,</span></div>
+<div class="cl" data-k="lp:81"><span class="no">81</span><span class="tx">      error</span></div>
+<div class="cl" data-k="lp:82"><span class="no">82</span><span class="tx">    );</span></div>
+<div class="cl" data-k="lp:83"><span class="no">83</span><span class="tx">    <span class="t-k">const</span> corsHeaders = getCorsHeaders(request, [<span class="t-s">&quot;GET&quot;</span>, <span class="t-s">&quot;POST&quot;</span>, <span class="t-s">&quot;OPTIONS&quot;</span>]);</span></div>
+<div class="cl" data-k="lp:84"><span class="no">84</span><span class="tx">    <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="lp:85"><span class="no">85</span><span class="tx">      { error: <span class="t-s">&quot;Failed to process request&quot;</span> },</span></div>
+<div class="cl" data-k="lp:86"><span class="no">86</span><span class="tx">      { status: <span class="t-n">500</span>, headers: corsHeaders }</span></div>
+<div class="cl" data-k="lp:87"><span class="no">87</span><span class="tx">    );</span></div>
+<div class="cl" data-k="lp:88"><span class="no">88</span><span class="tx">  }</span></div>
+<div class="cl" data-k="lp:89"><span class="no">89</span><span class="tx">}</span></div></div></div>
+    <div class="flowcol"><ol class="flow"><li class="step k-gate">
+  <button type="button" class="box" data-hl="ti:12-16">
+    <span class="tag">CORS</span>
+    <span class="q">Preflight answered with the credentialed CORS headers</span>
+    
+    <p class="note">The allowed request headers are <b>Content-Type, Authorization, X-Requested-With</b>.</p>
+  </button>
+  
+</li><li class="step k-read">
+  <button type="button" class="box" data-hl="ti:18-37,tp:11-59">
+    <span class="tag">Supabase read</span>
+    <span class="q">GET: the user's progress blob</span>
+    <code class="sb">profiles.select(&quot;inspector_training_progress&quot;).eq(&quot;id&quot;, user.id)</code>
+    
+  </button>
+  
+</li><li class="step k-gate">
+  <button type="button" class="box" data-hl="ti:39-49,au:182-201">
+    <span class="tag">Check</span>
+    <span class="q">Inspector POST/PUT: does x-training-api-secret match TRAINING_API_SECRET?</span>
+    <code class="sb">timingSafeEqual(secret, provided padded to the same length) &amp;&amp; same length</code>
+    
+  </button>
+  <div class="fail"><span class="st">401</span> missing or wrong secret</div>
+</li><li class="step k-gate">
+  <button type="button" class="box" data-hl="ti:50-54">
+    <span class="tag">Check</span>
+    <span class="q">…and is the bearer token a live session?</span>
+    
+    
+  </button>
+  <div class="fail"><span class="st">401</span> not logged in</div>
+</li><li class="step k-write">
+  <button type="button" class="box" data-hl="ti:55-80,tp:61-109">
+    <span class="tag">Supabase write</span>
+    <span class="q">Replace the whole blob</span>
+    <code class="sb">profiles.update({ inspector_training_progress: training_progress }).eq(&quot;id&quot;, user.id)</code>
+    <p class="note">POST and PUT do exactly the same thing.</p>
+  </button>
+  
+</li><li class="step k-ask">
+  <button type="button" class="box" data-hl="th:37-72">
+    <span class="tag">Host</span>
+    <span class="q">The host version skips the secret check</span>
+    
+    
+  </button>
+  
+</li><li class="step k-gate">
+  <button type="button" class="box" data-hl="si:47-87">
+    <span class="tag">Completion</span>
+    <span class="q">inspector-status POST: secret, token, and a boolean</span>
+    <code class="sb">{ inspector_training_complete: true }</code>
+    
+  </button>
+  <div class="fail"><span class="st">401 / 400</span> bad secret or token, or not a boolean</div>
+</li><li class="step k-write">
+  <button type="button" class="box" data-hl="si:88-103,sx:19-109">
+    <span class="tag">Completion</span>
+    <span class="q">Set the completion flag</span>
+    <code class="sb">profiles.update({ inspector_training_complete })</code>
+    
+  </button>
+  
+</li><li class="step k-side">
+  <button type="button" class="box" data-hl="tp:94-96,sx:92-94">
+    <span class="tag">Lifecycle</span>
+    <span class="q">Inspector only: reconcile referral codes and HubSpot status</span>
+    <code class="sb">syncInspectorLifecycle(userId)</code>
+    <p class="note">Runs after both the progress update and the completion flag. Finishing training can be the last requirement an inspector needs. Can create the inspector&#x27;s referral codes and updates their HubSpot journey status (see Automatic inspector referral codes). An error from the code generator is not caught here, so the route would answer 500 after its own change was saved.</p>
+  </button>
+  
+</li><li class="step k-ask">
+  <button type="button" class="box" data-hl="sh:44-92">
+    <span class="tag">Host</span>
+    <span class="q">host-status POST takes the token alone</span>
+    
+    
+  </button>
+  
+</li><li class="step k-side">
+  <button type="button" class="box" data-hl="lp:1-17,lp:54-89">
+    <span class="tag">Deprecated</span>
+    <span class="q">Old paths forward the request, headers included, to the new ones</span>
+    <code class="sb">fetch(new Request(url → /api/profiles/training-progress/inspector, { headers, body }))</code>
+    
+  </button>
+  
+</li></ol></div>
+  </div>
+  <div class="incode"><b>In the code</b>Any logged-in user can set <code>host_training_complete</code> or overwrite <code>host_training_progress</code> on themselves with their own token, since the host routes don't ask for the secret. Today that only affects the Host Training banner's colour, so the impact is cosmetic, but it would matter if host training ever gated something.</div><div class="incode"><b>In the code</b><code>x-training-api-secret</code> isn't in the allowed CORS headers, so a browser on the training site can't send it. The training sites must make the inspector write calls from their Worker, not from the page. That's the right place for a shared secret anyway. (How the training sites actually call these isn't in this repo.)</div><div class="incode"><b>In the code</b>When the token check fails, <code>authenticateApiRequest</code> returns its own 401 without the CORS headers, so a training site calling from the browser sees a CORS error rather than a 401.</div><div class="incode"><b>In the code</b>The inspector POST takes <code>getCorsHeaders(request)</code> with the default method list, while the host POST passes <code>["GET", "POST", "OPTIONS"]</code>. The difference only changes the advertised methods.</div><div class="xnote"><h4>Every training route, and what guards its writes</h4>
+<table class="mtable"><thead><tr><th>Route</th><th>Methods</th><th>Reads / writes</th><th>Write needs</th></tr></thead><tbody>
+<tr><td><code>/api/profiles/training-progress/inspector</code></td><td>GET, POST, PUT</td><td><code>profiles.inspector_training_progress</code> (JSON)</td><td>user token <b>+</b> <code>x-training-api-secret</code></td></tr>
+<tr><td><code>/api/profiles/training-progress/host</code></td><td>GET, POST, PUT</td><td><code>profiles.host_training_progress</code> (JSON)</td><td>user token only</td></tr>
+<tr><td><code>/api/profiles/inspector-status</code></td><td>GET, POST</td><td><code>profiles.inspector_training_complete</code> (boolean)</td><td>user token <b>+</b> secret</td></tr>
+<tr><td><code>/api/profiles/host-status</code></td><td>GET, POST</td><td><code>profiles.host_training_complete</code> (boolean)</td><td>user token only</td></tr>
+<tr><td><code>/api/training-progress</code> (deprecated)</td><td>GET, POST</td><td>forwards to <code>…/training-progress/inspector</code> with the same headers</td><td>whatever that route needs</td></tr>
+<tr><td><code>/api/inspector-status</code> (deprecated)</td><td>GET, POST</td><td>forwards to <code>/api/profiles/inspector-status</code></td><td>same</td></tr>
+<tr><td><code>/api/training-auth</code> (deprecated)</td><td>GET</td><td>forwards to exchange-token (<a href="training-signin.html">Signing in to the training sites</a>)</td><td>–</td></tr>
+</tbody></table>
+<p>What the values are used for: <code>inspector_training_complete</code> is one of the four qualification checks (portal home, roadmap <a href="../cards/roadmap.html">Qualification roadmap</a>, and <code>/api/profiles/check-inspector-qualification</code>). <code>inspector_training_progress.percentCompleted</code> fills the green bar on the training button. <code>host_training_complete</code> only changes the Host Training banner's border. <code>isFullyQualifiedHost</code>, which would also check it, has no callers. <code>host_training_progress</code> isn't read by the portal at all.</p></div>
+</section>
+
+<p class="foot">Built from the guestguard-platform-next snapshot dated Sep 24, 2026, the same one as the rest of the guide, and updated Dec 14, 2026 to the master branch as of commit 6795955 (Dec 11, 2026). Line numbers match those files. Notes marked <b>In the code</b> were worked out by reading the source. None of it was run against a live database.</p>
+</div>
+
+<div class="gg-rel"><h2 class="gg-rel-h">Related pages</h2><div class="gg-chips"><a class="gg-chip" href="training-signin.html">How the training site gets the user&#x27;s token</a><a class="gg-chip" href="../cards/training.html">Inspector training card (see Training card)</a><a class="gg-chip" href="../cards/roadmap.html">Inspector qualification roadmap (see Qualification roadmap)</a><a class="gg-chip" href="../concepts/shared.html#callers">How outside callers prove who they are</a></div></div>
+<div class="gg-rel"><h2 class="gg-rel-h">Everything in the same area</h2><div class="gg-chips"><a class="gg-chip gg-chip-area" href="../index.html#area-sign-up-profiles-and-settings">Sign-up, profiles and settings</a></div></div>
+<nav class="gg-pager" aria-label="Previous and next"><a class="gg-prev" href="../platform/training-signin.html"><small>Previous</small>Signing in to the training sites</a><a class="gg-next" href="../foundations/index.html"><small>Next</small>Data and foundations</a></nav>
+</main>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/flows.js"></script>
+</body>
+</html>

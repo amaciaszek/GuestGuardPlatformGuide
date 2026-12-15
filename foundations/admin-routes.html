@@ -1,0 +1,887 @@
+!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The admin API routes not shown elsewhere · GuestGuard Data and foundations</title>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/flows.css"><link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="gg-p-flows">
+<div class="gg-shell">
+
+<aside class="gg-side" id="gg-side">
+<div class="gg-brand"><a href="../index.html"><span class="gg-brand-name">GuestGuard</span><span class="gg-brand-sub">Platform guide</span></a><button class="gg-menu-btn" type="button" id="gg-menu-btn" aria-expanded="false" aria-controls="gg-tree">Menu</button></div>
+<div class="gg-search gg-search-side"><label class="gg-sr" for="gg-q-side">Search the guide</label><input type="search" id="gg-q-side" data-gg-search="gg-res-side" placeholder="Search  ( / )" autocomplete="off"><div class="gg-results gg-results-pop" id="gg-res-side" hidden></div></div>
+<nav class="gg-tree" id="gg-tree" aria-label="Guide">
+<a class="gg-home" href="../index.html">Start here</a>
+<details class="gg-sec"><summary><span>Concepts</span><span class="gg-cnt">18 topics</span></summary>
+<a class="gg-ov" href="../concepts/index.html">Overview</a>
+<a class="gg-gl" href="../concepts/tanstack.html">TanStack</a>
+<ol>
+<li><a class="" href="../concepts/tanstack.html#where"><span>Where TanStack sits</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#sim"><span>Try the cache</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#pattern"><span>The use… hook pattern</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#card"><span>Host property card: &quot;Next inspection&quot;</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#types"><span>Job types and joins</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/access.html">Access</a>
+<ol>
+<li><a class="" href="../concepts/access.html#keys"><span>Keys and row-level security</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/stripe.html">Stripe</a>
+<ol>
+<li><a class="" href="../concepts/stripe.html#modes"><span>Test mode and live mode</span></a></li>
+<li><a class="" href="../concepts/stripe.html#prices"><span>Products, prices and discounts</span></a></li>
+<li><a class="" href="../concepts/stripe.html#money"><span>How money moves (Stripe Connect)</span></a></li>
+<li><a class="" href="../concepts/stripe.html#webhook"><span>The payment webhook, step by step</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/host-tasks.html">Host tasks</a>
+<ol>
+<li><a class="" href="../concepts/host-tasks.html#tasks"><span>A host task&#x27;s life</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-tanstack.html">Around TanStack</a>
+<ol>
+<li><a class="" href="../concepts/around-tanstack.html#auth"><span>Where user.id and the login token come from</span></a></li>
+<li><a class="" href="../concepts/around-tanstack.html#refresh"><span>What refreshes what</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-stripe.html">Around Stripe</a>
+<ol>
+<li><a class="" href="../concepts/around-stripe.html#connect"><span>How a company sets up payouts</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#holds"><span>Payout holds and issue reports</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#practice"><span>Jobs that skip payment</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/shared.html">Shared by both</a>
+<ol>
+<li><a class="" href="../concepts/shared.html#callers"><span>How outside callers prove who they are</span></a></li>
+<li><a class="" href="../concepts/shared.html#env"><span>The settings these pieces need</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Supabase flows</span><span class="gg-cnt">27 pages</span></summary>
+<a class="gg-ov" href="../flows/index.html">Overview</a>
+<a class="gg-gl" href="../flows/index.html#g-jobs">Jobs</a>
+<ol>
+<li><a class="" href="../flows/schedule.html"><span>Host schedules an inspection</span></a></li>
+<li><a class="" href="../flows/company.html"><span>How a job gets a company</span></a></li>
+<li><a class="" href="../flows/assign.html"><span>Manager assigns a job to an inspector</span></a></li>
+<li><a class="" href="../flows/accept.html"><span>Inspector accepts a job</span></a></li>
+<li><a class="" href="../flows/read.html"><span>Reading an inspector&#x27;s jobs</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-pay">Payments</a>
+<ol>
+<li><a class="" href="../flows/checkout.html"><span>Host pays for an inspection</span></a></li>
+<li><a class="" href="../flows/webhook.html"><span>Stripe confirms the payment</span></a></li>
+<li><a class="" href="../flows/payout.html"><span>Company gets paid out</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-promo">Promo codes</a>
+<ol>
+<li><a class="" href="../flows/promovalidate.html"><span>Host checks a promo code</span></a></li>
+<li><a class="" href="../flows/promocreate.html"><span>Admin creates a promo code</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-profiles">Profiles and sign-up</a>
+<ol>
+<li><a class="" href="../flows/signup.html"><span>New user signs up and gets a profile</span></a></li><li><a class="" href="../flows/signin.html"><span>Logging in, email confirmation and password reset</span></a></li>
+<li><a class="" href="../flows/finalize.html"><span>User confirms their name during onboarding</span></a></li>
+<li><a class="" href="../flows/profile.html"><span>Loading a user&#x27;s profile</span></a></li>
+<li><a class="" href="../flows/favorite.html"><span>Guest favorites a property</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-props">Properties</a>
+<ol>
+<li><a class="" href="../flows/addprop.html"><span>Host adds a property</span></a></li>
+<li><a class="" href="../flows/editprop.html"><span>Host edits a property</span></a></li>
+<li><a class="" href="../flows/visibility.html"><span>Host shows or hides a property</span></a></li>
+<li><a class="" href="../flows/search.html"><span>Guest portal property search</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-companies">Companies</a>
+<ol>
+<li><a class="" href="../flows/createco.html"><span>Inspector creates a company</span></a></li>
+<li><a class="" href="../flows/joinco.html"><span>Inspector asks to join a company</span></a></li>
+<li><a class="" href="../flows/approveco.html"><span>Manager approves a join request</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-insp">Inspections and remediations</a>
+<ol>
+<li><a class="" href="../flows/inspdone.html"><span>Inspector submits an inspection</span></a></li>
+<li><a class="" href="../flows/remsubmit.html"><span>Host submits a remediation</span></a></li>
+<li><a class="" href="../flows/remapprove.html"><span>Admin approves a remediation</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-msg">Messaging</a>
+<ol>
+<li><a class="" href="../flows/messages.html"><span>Starting a thread and sending messages</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-email">Emails</a>
+<ol>
+<li><a class="" href="../flows/emails.html"><span>How emails get sent</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Inspections</span><span class="gg-cnt">12 pages</span></summary>
+<a class="gg-ov" href="../inspect/index.html">Overview</a>
+<a class="gg-gl" href="../inspect/index.html#g-run">Running an inspection</a>
+<ol>
+<li><a class="" href="../inspect/init.html"><span>Inspector starts a new inspection</span></a></li>
+<li><a class="" href="../inspect/autosave.html"><span>The inspection form and autosave</span></a></li>
+<li><a class="" href="../inspect/conditional.html"><span>Conditional questions</span></a></li>
+<li><a class="" href="../inspect/scoring.html"><span>Scoring, badges and certification</span></a></li>
+<li><a class="" href="../inspect/rubric.html"><span>Rubric versions</span></a></li>
+<li><a class="" href="../inspect/media.html"><span>Photo and video uploads</span></a></li>
+<li><a class="" href="../inspect/report-cache.html"><span>Report caches: badges and room-by-room</span></a></li>
+<li><a class="" href="../inspect/edit-requests.html"><span>Edit requests: correcting a submitted inspection</span></a></li>
+<li><a class="" href="../inspect/pages.html"><span>The other inspection pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../inspect/index.html#g-review">Review and remediation</a>
+<ol>
+<li><a class="" href="../inspect/review.html"><span>The review page and a single remediation</span></a></li>
+<li><a class="" href="../inspect/products.html"><span>Product recommendations on a remediation</span></a></li>
+<li><a class="" href="../inspect/disapprove.html"><span>Admin disapproves a remediation</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Portals and services</span><span class="gg-cnt">21 pages</span></summary>
+<a class="gg-ov" href="../platform/index.html">Overview</a>
+<a class="gg-gl" href="../platform/index.html#g-inspector">Inspector portal</a>
+<ol>
+<li><a class="" href="../platform/my-inspections.html"><span>My Inspections: the list, the dialog and the map</span></a></li>
+<li><a class="" href="../platform/management.html"><span>The Management page</span></a></li>
+<li><a class="" href="../platform/job-stages.html"><span>Job Stages and Company Roles</span></a></li>
+<li><a class="" href="../platform/admin-pages.html"><span>Admin screens: Create Job, Outstanding Remediations, Promo Codes</span></a></li>
+<li><a class="" href="../platform/legacy.html"><span>What&#x27;s left in inspector-portal/legacy</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-host">Host portal and properties</a>
+<ol>
+<li><a class="" href="../platform/host-portal.html"><span>The host portal page: sorting, paging and the task count</span></a></li>
+<li><a class="" href="../platform/property-form.html"><span>Adding and editing a property: the form and Google address lookup</span></a></li>
+<li><a class="" href="../platform/property-photos.html"><span>Uploading property photos</span></a></li>
+<li><a class="" href="../platform/service-area.html"><span>The service-area check</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-guest">Guest portal</a>
+<ol>
+<li><a class="" href="../platform/guest-search.html"><span>The guest search screen: filters and sorting</span></a></li>
+<li><a class="" href="../platform/guest-map.html"><span>The guest map, clustering and mapBounds</span></a></li>
+<li><a class="" href="../platform/link-search.html"><span>Searching by a pasted Airbnb or VRBO link</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-legal">Legal agreements</a>
+<ol>
+<li><a class="" href="../platform/agreements.html"><span>Agreement versions and the consent rules</span></a></li>
+<li><a class="" href="../platform/signing.html"><span>Signing an agreement</span></a></li>
+<li><a class="" href="../platform/legal-pages.html"><span>The agreements banner and the terms, privacy and confidentiality pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-email">Email</a>
+<ol>
+<li><a class="" href="../platform/email-templates.html"><span>What each email says, and how it reaches SES</span></a></li>
+<li><a class="" href="../platform/reminders.html"><span>Daily reminders and the test route</span></a></li>
+<li><a class="" href="../platform/unsubscribe.html"><span>The unsubscribe page and the referral bonus email</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-verify">ID verification and training sign-in</a>
+<ol>
+<li><a class="" href="../platform/verification.html"><span>Persona ID verification, start to finish</span></a></li>
+<li><a class="" href="../platform/training-signin.html"><span>Signing in to the training sites</span></a></li>
+<li><a class="" href="../platform/training-progress.html"><span>Training progress and completion routes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec" open><summary><span>Data and foundations</span><span class="gg-cnt">18 pages</span></summary>
+<a class="gg-ov" href="../foundations/index.html">Overview</a>
+<a class="gg-gl" href="../foundations/index.html#g-stripe">Stripe extras</a>
+<ol>
+<li><a class="" href="../foundations/connect-status.html"><span>Stripe Connect status</span></a></li>
+<li><a class="" href="../foundations/old-checkouts.html"><span>The older checkouts: subscription, per-property, billing portal</span></a></li>
+<li><a class="" href="../foundations/pricing.html"><span>Where the inspection price comes from</span></a></li>
+<li><a class="" href="../foundations/referrals.html"><span>How referral bonuses work</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-admin">Admin API routes</a>
+<ol>
+<li><a class="on" href="../foundations/admin-routes.html" aria-current="page"><span>The admin API routes not shown elsewhere</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-db">Database (Supabase)</a>
+<ol>
+<li><a class="" href="../foundations/schema-map.html"><span>Schema map: the 29 tables and how they connect</span></a></li>
+<li><a class="" href="../foundations/views.html"><span>The three views and what they join</span></a></li>
+<li><a class="" href="../foundations/functions-triggers.html"><span>Database functions and triggers</span></a></li>
+<li><a class="" href="../foundations/rls.html"><span>Row-level security, table by table</span></a></li>
+<li><a class="" href="../foundations/buckets.html"><span>Storage buckets and who can read or write each</span></a></li>
+<li><a class="" href="../foundations/migrations.html"><span>Migrations: adding one, applying it, and what they leave out</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-mongo">MongoDB</a>
+<ol>
+<li><a class="" href="../foundations/mongo-connection.html"><span>The MongoDB connection</span></a></li>
+<li><a class="" href="../foundations/mongo-models.html"><span>The MongoDB data models</span></a></li>
+<li><a class="" href="../foundations/inspection-document.html"><span>What an inspection document looks like</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-shell">App shell and UI system</a>
+<ol>
+<li><a class="" href="../foundations/app-layout.html"><span>App-wide setup: providers, header, navigation, footer, 404</span></a></li>
+<li><a class="" href="../foundations/theming.html"><span>Look and feel: theming, CSS variables, shadcn/ui and the search dialog</span></a></li>
+<li><a class="" href="../foundations/shared-habits.html"><span>Shared habits: toasts, ConfirmDialog, tooltips, hooks and utils</span></a></li>
+<li><a class="" href="../foundations/types-constants.html"><span>Types and constants</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Async hooks</span><span class="gg-cnt">133</span></summary>
+<a class="gg-ov" href="../hooks/index.html">Overview: Every use… hook, searchable</a>
+<ol>
+<li><a class="" href="../hooks/companies.html"><span>Companies</span></a></li>
+<li><a class="" href="../hooks/inspections.html"><span>Inspections</span></a></li>
+<li><a class="" href="../hooks/jobs.html"><span>Jobs</span></a></li>
+<li><a class="" href="../hooks/messaging.html"><span>Messaging</span></a></li>
+<li><a class="" href="../hooks/products.html"><span>Products</span></a></li>
+<li><a class="" href="../hooks/profiles.html"><span>Profiles</span></a></li>
+<li><a class="" href="../hooks/properties.html"><span>Properties</span></a></li>
+<li><a class="" href="../hooks/remediations.html"><span>Remediations</span></a></li>
+<li><a class="" href="../hooks/tasks.html"><span>Host tasks</span></a></li>
+<li><a class="" href="../hooks/verification.html"><span>Verification</span></a></li>
+<li><a class="" href="../hooks/admin-promo-codes.html"><span>Promo codes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Cards</span><span class="gg-cnt">18 cards</span></summary>
+<a class="gg-ov" href="../cards/index.html">Overview</a>
+<span class="gg-gl">Guests and properties</span>
+<ol>
+<li><a class="" href="../cards/gcard.html"><span>Guest property card</span></a></li>
+<li><a class="" href="../cards/titlecard.html"><span>Property page title card</span></a></li>
+</ol>
+<span class="gg-gl">Inspector portal</span>
+<ol>
+<li><a class="" href="../cards/portal.html"><span>Inspector portal cards</span></a></li>
+<li><a class="" href="../cards/roadmap.html"><span>Qualification roadmap</span></a></li>
+<li><a class="" href="../cards/training.html"><span>Training card</span></a></li>
+</ol>
+<span class="gg-gl">Company page</span>
+<ol>
+<li><a class="" href="../cards/cotiers.html"><span>Info, contact and compliance</span></a></li>
+<li><a class="" href="../cards/licenses.html"><span>Licenses</span></a></li>
+<li><a class="" href="../cards/team.html"><span>Team members</span></a></li>
+<li><a class="" href="../cards/invites.html"><span>Invitation card</span></a></li>
+</ol>
+<span class="gg-gl">Inspections</span>
+<ol>
+<li><a class="" href="../cards/start.html"><span>Inspection start cards</span></a></li>
+<li><a class="" href="../cards/room.html"><span>Room inspection card</span></a></li>
+<li><a class="" href="../cards/status.html"><span>Inspection status card</span></a></li>
+</ol>
+<span class="gg-gl">Settings</span>
+<ol>
+<li><a class="" href="../cards/setname.html"><span>Name card</span></a></li>
+<li><a class="" href="../cards/photo.html"><span>Profile photo card</span></a></li>
+<li><a class="" href="../cards/verify.html"><span>Verification and companies</span></a></li>
+<li><a class="" href="../cards/legal.html"><span>Legal agreements card</span></a></li>
+</ol>
+<span class="gg-gl">Everything else</span>
+<ol>
+<li><a class="" href="../cards/product.html"><span>Store product card</span></a></li>
+<li><a class="" href="../cards/simple.html"><span>The rest of the cards</span></a></li>
+</ol>
+</details>
+</nav></aside>
+
+<main class="gg-main" id="main">
+
+<nav class="gg-crumbs" aria-label="Breadcrumb"><a href="../index.html">Guide</a><span class="gg-sep">/</span><a href="../foundations/index.html">Data and foundations</a><span class="gg-sep">/</span><a href="../foundations/index.html#g-admin">Admin API routes</a><span class="gg-sep">/</span><span aria-current="page"><a href="admin-routes.html">The admin API routes not shown elsewhere</a></span></nav>
+
+<div class="wrap" id="top">
+
+<details class="gg-legend"><summary>Key: step types and status codes</summary><div class="legend">
+    <div>
+      <h3>Step types</h3>
+      <div class="chips">
+        <span class="tag k-gate">Check</span>
+        <span class="tag k-read">Supabase read</span>
+        <span class="tag k-write">Supabase write</span>
+        <span class="tag k-side">Outside service / side effect</span>
+        <span class="tag k-trig">Database trigger</span>
+        <span class="tag k-ask">Open question</span>
+        <span class="tag k-ui">Screen / TanStack / Result</span>
+      </div>
+    </div>
+    <div>
+      <h3>When a check fails, the route returns</h3>
+      <div class="codes">
+        <span>400</span><span>request is missing something or is in the wrong state</span>
+        <span>401</span><span>not logged in, bad secret or bad signature</span>
+        <span>403</span><span>logged in, but not allowed</span>
+        <span>404</span><span>the thing asked for doesn't exist</span>
+        <span>500</span><span>a database write failed, or a setting is missing</span>
+      </div>
+    </div>
+    <div>
+      <h3>Outside services</h3>
+      <p class="note" style="margin:0">This section talks to services outside Supabase: <b>Google Maps / Places</b> (maps, address lookup), <b>Persona</b> (ID checks), <b>Amazon SES</b> (email) and the two <b>training sites</b> on Cloudflare Workers. Their steps are tagged as side effects. Nothing here was run against them.</p>
+    </div>
+  </div></details>
+
+
+<section class="panel" id="lists">
+  <header class="ph">
+    <span class="num">Server routes · GET admin/properties · admin/inspectors · admin/pricing-config</span>
+    <h3>The read-only lists</h3>
+    <p class="lede">Three small reads that feed admin forms. All use the service key after the admin check, so row-level security doesn't apply.</p>
+    <div class="files"><span>Files</span><ul><li><code>lib/utils/userRoles.server.ts</code></li><li><code>app/api/admin/properties/route.ts</code></li><li><code>app/api/admin/inspectors/route.ts</code></li><li><code>app/api/admin/pricing-config/route.ts</code></li></ul></div>
+    
+    <a class="totop" href="index.html#index">↑ Index</a>
+  </header>
+  <div class="split">
+    <div class="codecol"><div class="code" tabindex="0" aria-label="Source code for The read-only lists"><div class="file">lib/utils/userRoles.server.ts</div>
+<div class="cl" data-k="ur:160"><span class="no">160</span><span class="tx"> *</span></div>
+<div class="cl" data-k="ur:161"><span class="no">161</span><span class="tx"> * ⚠️ SERVER-SIDE ONLY — queries profiles via supabaseAdmin</span></div>
+<div class="cl" data-k="ur:162"><span class="no">162</span><span class="tx"> */</span></div>
+<div class="cl" data-k="ur:163"><span class="no">163</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> isPlatformAdmin(userId: string): Promise&lt;boolean&gt; {</span></div>
+<div class="cl" data-k="ur:164"><span class="no">164</span><span class="tx">  <span class="t-k">const</span> { data, error } = <span class="t-k">await</span> supabaseAdmin</span></div>
+<div class="cl" data-k="ur:165"><span class="no">165</span><span class="tx">    <span class="t-m">.from</span>(<span class="t-s">&quot;profiles&quot;</span>)</span></div>
+<div class="cl" data-k="ur:166"><span class="no">166</span><span class="tx">    <span class="t-m">.select</span>(<span class="t-s">&quot;is_platform_admin&quot;</span>)</span></div>
+<div class="cl" data-k="ur:167"><span class="no">167</span><span class="tx">    <span class="t-m">.eq</span>(<span class="t-s">&quot;id&quot;</span>, userId)</span></div>
+<div class="cl" data-k="ur:168"><span class="no">168</span><span class="tx">    <span class="t-m">.single</span>();</span></div>
+<div class="cl" data-k="ur:169"><span class="no">169</span><span class="tx"> </span></div>
+<div class="cl" data-k="ur:170"><span class="no">170</span><span class="tx">  <span class="t-k">if</span> (error || !data) <span class="t-k">return</span> <span class="t-k">false</span>;</span></div>
+<div class="cl" data-k="ur:171"><span class="no">171</span><span class="tx">  <span class="t-k">return</span> data.is_platform_admin === <span class="t-k">true</span>;</span></div>
+<div class="cl" data-k="ur:172"><span class="no">172</span><span class="tx">}</span></div>
+<div class="file">app/api/admin/properties/route.ts</div>
+<div class="cl" data-k="pr:13"><span class="no">13</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> GET(request: NextRequest) {</span></div>
+<div class="cl" data-k="pr:14"><span class="no">14</span><span class="tx">  <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="pr:15"><span class="no">15</span><span class="tx">    <span class="t-k">const</span> auth = <span class="t-k">await</span> authenticateApiRequest(request);</span></div>
+<div class="cl" data-k="pr:16"><span class="no">16</span><span class="tx">    <span class="t-k">if</span> (!auth.success) <span class="t-k">return</span> auth.response;</span></div>
+<div class="cl" data-k="pr:17"><span class="no">17</span><span class="tx"> </span></div>
+<div class="cl" data-k="pr:18"><span class="no">18</span><span class="tx">    <span class="t-k">const</span> isAdmin = <span class="t-k">await</span> isPlatformAdmin(auth.user.id);</span></div>
+<div class="cl" data-k="pr:19"><span class="no">19</span><span class="tx">    <span class="t-k">if</span> (!isAdmin) {</span></div>
+<div class="cl" data-k="pr:20"><span class="no">20</span><span class="tx">      <span class="t-k">return</span> NextResponse.json({ error: <span class="t-s">&quot;Forbidden&quot;</span> }, { status: <span class="t-n">403</span> });</span></div>
+<div class="cl" data-k="pr:21"><span class="no">21</span><span class="tx">    }</span></div>
+<div class="cl" data-k="pr:22"><span class="no">22</span><span class="tx"> </span></div>
+<div class="cl" data-k="pr:23"><span class="no">23</span><span class="tx">    <span class="t-k">const</span> { searchParams } = <span class="t-k">new</span> URL(request.url);</span></div>
+<div class="cl" data-k="pr:24"><span class="no">24</span><span class="tx">    <span class="t-k">const</span> search = searchParams.get(<span class="t-s">&quot;search&quot;</span>)?.trim() ?? <span class="t-s">&quot;&quot;</span>;</span></div>
+<div class="cl" data-k="pr:25"><span class="no">25</span><span class="tx"> </span></div>
+<div class="cl" data-k="pr:26"><span class="no">26</span><span class="tx">    <span class="t-k">let</span> query = supabaseAdmin</span></div>
+<div class="cl" data-k="pr:27"><span class="no">27</span><span class="tx">      <span class="t-m">.from</span>(<span class="t-s">&quot;properties&quot;</span>)</span></div>
+<div class="cl" data-k="pr:28"><span class="no">28</span><span class="tx">      <span class="t-m">.select</span>(</span></div>
+<div class="cl" data-k="pr:29"><span class="no">29</span><span class="tx">        <span class="t-s">&quot;id, property_name, address, city, state, postal_code, property_type, bedrooms, host_id, is_practice&quot;</span>,</span></div>
+<div class="cl" data-k="pr:30"><span class="no">30</span><span class="tx">      )</span></div>
+<div class="cl" data-k="pr:31"><span class="no">31</span><span class="tx">      <span class="t-m">.eq</span>(<span class="t-s">&quot;is_practice&quot;</span>, <span class="t-k">false</span>)</span></div>
+<div class="cl" data-k="pr:32"><span class="no">32</span><span class="tx">      <span class="t-m">.order</span>(<span class="t-s">&quot;city&quot;</span>, { ascending: <span class="t-k">true</span> })</span></div>
+<div class="cl" data-k="pr:33"><span class="no">33</span><span class="tx">      <span class="t-m">.order</span>(<span class="t-s">&quot;address&quot;</span>, { ascending: <span class="t-k">true</span> })</span></div>
+<div class="cl" data-k="pr:34"><span class="no">34</span><span class="tx">      <span class="t-m">.limit</span>(<span class="t-n">200</span>);</span></div>
+<div class="cl" data-k="pr:35"><span class="no">35</span><span class="tx"> </span></div>
+<div class="cl" data-k="pr:36"><span class="no">36</span><span class="tx">    <span class="t-k">if</span> (search) {</span></div>
+<div class="cl" data-k="pr:37"><span class="no">37</span><span class="tx">      <span class="t-c">// Filter across name, address, city, or state using ilike</span></span></div>
+<div class="cl" data-k="pr:38"><span class="no">38</span><span class="tx">      query = query.or(</span></div>
+<div class="cl" data-k="pr:39"><span class="no">39</span><span class="tx">        <span class="t-s">`property_name.ilike.%${search}%,address.ilike.%${search}%,city.ilike.%${search}%,state.ilike.%${search}%`</span>,</span></div>
+<div class="cl" data-k="pr:40"><span class="no">40</span><span class="tx">      );</span></div>
+<div class="cl" data-k="pr:41"><span class="no">41</span><span class="tx">    }</span></div>
+<div class="cl" data-k="pr:42"><span class="no">42</span><span class="tx"> </span></div>
+<div class="cl" data-k="pr:43"><span class="no">43</span><span class="tx">    <span class="t-k">const</span> { data: properties, error } = <span class="t-k">await</span> query;</span></div>
+<div class="cl" data-k="pr:44"><span class="no">44</span><span class="tx"> </span></div>
+<div class="cl" data-k="pr:45"><span class="no">45</span><span class="tx">    <span class="t-k">if</span> (error) {</span></div>
+<div class="cl" data-k="pr:46"><span class="no">46</span><span class="tx">      console.error(<span class="t-s">&quot;[ADMIN] Error fetching properties:&quot;</span>, error);</span></div>
+<div class="cl" data-k="pr:47"><span class="no">47</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="pr:48"><span class="no">48</span><span class="tx">        { error: <span class="t-s">&quot;Failed to fetch properties&quot;</span> },</span></div>
+<div class="cl" data-k="pr:49"><span class="no">49</span><span class="tx">        { status: <span class="t-n">500</span> },</span></div>
+<div class="cl" data-k="pr:50"><span class="no">50</span><span class="tx">      );</span></div>
+<div class="cl" data-k="pr:51"><span class="no">51</span><span class="tx">    }</span></div>
+<div class="cl" data-k="pr:52"><span class="no">52</span><span class="tx"> </span></div>
+<div class="cl" data-k="pr:53"><span class="no">53</span><span class="tx">    <span class="t-k">return</span> NextResponse.json({ properties: properties ?? [] });</span></div>
+<div class="file">app/api/admin/inspectors/route.ts</div>
+<div class="cl" data-k="in:6"><span class="no">6</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> GET(request: NextRequest) {</span></div>
+<div class="cl" data-k="in:7"><span class="no">7</span><span class="tx">  <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="in:8"><span class="no">8</span><span class="tx">    <span class="t-k">const</span> auth = <span class="t-k">await</span> authenticateApiRequest(request);</span></div>
+<div class="cl" data-k="in:9"><span class="no">9</span><span class="tx">    <span class="t-k">if</span> (!auth.success) <span class="t-k">return</span> auth.response;</span></div>
+<div class="cl" data-k="in:10"><span class="no">10</span><span class="tx"> </span></div>
+<div class="cl" data-k="in:11"><span class="no">11</span><span class="tx">    <span class="t-k">const</span> isAdmin = <span class="t-k">await</span> isPlatformAdmin(auth.user.id);</span></div>
+<div class="cl" data-k="in:12"><span class="no">12</span><span class="tx">    <span class="t-k">if</span> (!isAdmin) {</span></div>
+<div class="cl" data-k="in:13"><span class="no">13</span><span class="tx">      <span class="t-k">return</span> NextResponse.json({ error: <span class="t-s">&quot;Forbidden&quot;</span> }, { status: <span class="t-n">403</span> });</span></div>
+<div class="cl" data-k="in:14"><span class="no">14</span><span class="tx">    }</span></div>
+<div class="cl" data-k="in:15"><span class="no">15</span><span class="tx"> </span></div>
+<div class="cl" data-k="in:16"><span class="no">16</span><span class="tx">    <span class="t-k">const</span> { data, error } = <span class="t-k">await</span> supabaseAdmin</span></div>
+<div class="cl" data-k="in:17"><span class="no">17</span><span class="tx">      <span class="t-m">.from</span>(<span class="t-s">&quot;company_employees_with_profiles&quot;</span>)</span></div>
+<div class="cl" data-k="in:18"><span class="no">18</span><span class="tx">      <span class="t-m">.select</span>(<span class="t-s">&quot;employee_id, first_name, last_name, email, company_id, company_name&quot;</span>)</span></div>
+<div class="cl" data-k="in:19"><span class="no">19</span><span class="tx">      <span class="t-m">.eq</span>(<span class="t-s">&quot;status&quot;</span>, <span class="t-s">&quot;active&quot;</span>)</span></div>
+<div class="cl" data-k="in:20"><span class="no">20</span><span class="tx">      <span class="t-m">.in</span>(<span class="t-s">&quot;role&quot;</span>, [<span class="t-s">&quot;admin&quot;</span>, <span class="t-s">&quot;manager&quot;</span>, <span class="t-s">&quot;lead_inspector&quot;</span>, <span class="t-s">&quot;inspector&quot;</span>])</span></div>
+<div class="cl" data-k="in:21"><span class="no">21</span><span class="tx">      <span class="t-m">.order</span>(<span class="t-s">&quot;last_name&quot;</span>, { ascending: <span class="t-k">true</span> });</span></div>
+<div class="cl" data-k="in:22"><span class="no">22</span><span class="tx"> </span></div>
+<div class="cl" data-k="in:23"><span class="no">23</span><span class="tx">    <span class="t-k">if</span> (error) {</span></div>
+<div class="cl" data-k="in:24"><span class="no">24</span><span class="tx">      console.error(<span class="t-s">&quot;[ADMIN INSPECTORS] Error fetching inspectors:&quot;</span>, error);</span></div>
+<div class="cl" data-k="in:25"><span class="no">25</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="in:26"><span class="no">26</span><span class="tx">        { error: <span class="t-s">&quot;Failed to fetch inspectors&quot;</span> },</span></div>
+<div class="cl" data-k="in:27"><span class="no">27</span><span class="tx">        { status: <span class="t-n">500</span> },</span></div>
+<div class="cl" data-k="in:28"><span class="no">28</span><span class="tx">      );</span></div>
+<div class="cl" data-k="in:29"><span class="no">29</span><span class="tx">    }</span></div>
+<div class="cl" data-k="in:30"><span class="no">30</span><span class="tx"> </span></div>
+<div class="cl" data-k="in:31"><span class="no">31</span><span class="tx">    <span class="t-k">const</span> inspectors = (data ?? []).map((row) =&gt; ({</span></div>
+<div class="cl" data-k="in:32"><span class="no">32</span><span class="tx">      id: row.employee_id,</span></div>
+<div class="cl" data-k="in:33"><span class="no">33</span><span class="tx">      first_name: row.first_name,</span></div>
+<div class="cl" data-k="in:34"><span class="no">34</span><span class="tx">      last_name: row.last_name,</span></div>
+<div class="cl" data-k="in:35"><span class="no">35</span><span class="tx">      email: row.email,</span></div>
+<div class="cl" data-k="in:36"><span class="no">36</span><span class="tx">      company_id: row.company_id,</span></div>
+<div class="cl" data-k="in:37"><span class="no">37</span><span class="tx">      company_name: row.company_name,</span></div>
+<div class="cl" data-k="in:38"><span class="no">38</span><span class="tx">    }));</span></div>
+<div class="cl" data-k="in:39"><span class="no">39</span><span class="tx"> </span></div>
+<div class="cl" data-k="in:40"><span class="no">40</span><span class="tx">    <span class="t-k">return</span> NextResponse.json({ inspectors });</span></div>
+<div class="file">app/api/admin/pricing-config/route.ts</div>
+<div class="cl" data-k="pc:11"><span class="no">11</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> GET(request: NextRequest) {</span></div>
+<div class="cl" data-k="pc:12"><span class="no">12</span><span class="tx">  <span class="t-k">const</span> auth = <span class="t-k">await</span> authenticateApiRequest(request);</span></div>
+<div class="cl" data-k="pc:13"><span class="no">13</span><span class="tx">  <span class="t-k">if</span> (!auth.success) <span class="t-k">return</span> auth.response;</span></div>
+<div class="cl" data-k="pc:14"><span class="no">14</span><span class="tx"> </span></div>
+<div class="cl" data-k="pc:15"><span class="no">15</span><span class="tx">  <span class="t-k">const</span> isAdmin = <span class="t-k">await</span> isPlatformAdmin(auth.user.id);</span></div>
+<div class="cl" data-k="pc:16"><span class="no">16</span><span class="tx">  <span class="t-k">if</span> (!isAdmin) {</span></div>
+<div class="cl" data-k="pc:17"><span class="no">17</span><span class="tx">    <span class="t-k">return</span> NextResponse.json({ error: <span class="t-s">&quot;Forbidden&quot;</span> }, { status: <span class="t-n">403</span> });</span></div>
+<div class="cl" data-k="pc:18"><span class="no">18</span><span class="tx">  }</span></div>
+<div class="cl" data-k="pc:19"><span class="no">19</span><span class="tx"> </span></div>
+<div class="cl" data-k="pc:20"><span class="no">20</span><span class="tx">  <span class="t-k">return</span> NextResponse.json({</span></div>
+<div class="cl" data-k="pc:21"><span class="no">21</span><span class="tx">    totalInspectionPrice: Number(process.env.TOTAL_INSPECTION_PRICE ?? <span class="t-n">0</span>),</span></div>
+<div class="cl" data-k="pc:22"><span class="no">22</span><span class="tx">    inspectorPaymentAmount: Number(process.env.INSPECTOR_PAYMENT_AMOUNT ?? <span class="t-n">0</span>),</span></div>
+<div class="cl" data-k="pc:23"><span class="no">23</span><span class="tx">  });</span></div>
+<div class="cl" data-k="pc:24"><span class="no">24</span><span class="tx">}</span></div></div></div>
+    <div class="flowcol"><ol class="flow"><li class="step k-gate">
+  <button type="button" class="box" data-hl="ur:163-172">
+    <span class="tag">Shared</span>
+    <span class="q">Who counts as a platform admin</span>
+    <code class="sb">isPlatformAdmin(userId) → profiles.is_platform_admin === true</code>
+    
+  </button>
+  
+</li><li class="step k-read">
+  <button type="button" class="box" data-hl="pr:13-53">
+    <span class="tag">Supabase read</span>
+    <span class="q">properties: up to 200 non-practice properties, searchable</span>
+    
+    
+  </button>
+  <div class="fail"><span class="st">401 / 403</span> not logged in / not an admin</div>
+</li><li class="step k-read">
+  <button type="button" class="box" data-hl="in:6-40">
+    <span class="tag">Supabase read</span>
+    <span class="q">inspectors: every active member of every company, from the employees-with-profiles view</span>
+    <code class="sb">from(&quot;company_employees_with_profiles&quot;).eq(&quot;status&quot;, &quot;active&quot;).order(&quot;last_name&quot;)</code>
+    <p class="note">Used by the promo form's referrer picker. The company tells it where the bonus goes.</p>
+  </button>
+  
+</li><li class="step k-done">
+  <button type="button" class="box" data-hl="pc:11-24">
+    <span class="tag">Result</span>
+    <span class="q">pricing-config: the two env prices</span>
+    
+    
+  </button>
+  
+</li></ol></div>
+  </div>
+  <div class="incode"><b>In the code</b>An inspector in two companies comes back twice from <code>admin/inspectors</code> (one row per membership) with the same <code>id</code>, which is what the referrer picker needs (inspector + company), but anything keying a list by <code>id</code> alone would collide.</div><div class="xnote"><h4>Every route under <code>/api/admin</code></h4>
+<table class="mtable"><thead><tr><th>Route</th><th>Method</th><th>Called from</th><th>Where it's explained</th></tr></thead><tbody>
+<tr><td><code>admin/properties</code></td><td>GET</td><td>Create Admin Job screen</td><td>panel a. <a href="../platform/admin-pages.html#create">Create Admin Job</a></td></tr>
+<tr><td><code>admin/inspectors</code></td><td>GET</td><td>promo code form (referrer picker)</td><td>panel a</td></tr>
+<tr><td><code>admin/outstanding-remediations</code></td><td>GET</td><td>Outstanding Remediations screen</td><td><a href="../platform/admin-pages.html#backlog">Outstanding Remediations</a></td></tr>
+<tr><td><code>admin/pricing-config</code></td><td>GET</td><td>promo code form</td><td>panel a. <a href="pricing.html">Where the inspection price comes from</a></td></tr>
+<tr><td><code>admin/inspections/finalize-sandbox</code></td><td>POST</td><td>nothing in the app</td><td>panel b</td></tr>
+<tr><td><code>admin/promo-codes</code></td><td>GET, POST</td><td>promo code screen</td><td><a href="../flows/promocreate.html">Admin creates a promo code</a></td></tr>
+<tr><td><code>admin/promo-codes/[id]</code></td><td>PATCH</td><td>the on/off switch</td><td>panel c</td></tr>
+<tr><td><code>admin/promo-codes/check</code></td><td>GET</td><td>promo form uniqueness check</td><td>panel c</td></tr>
+<tr><td><code>admin/create-job</code></td><td>POST</td><td>Create Admin Job</td><td><a href="../platform/admin-pages.html#create">Create Admin Job</a></td></tr>
+<tr><td><code>admin/inspection-edit-requests</code></td><td>GET, POST</td><td>edit review</td><td><a href="../inspect/edit-requests.html">Edit requests: correcting a submitted inspection</a></td></tr>
+</tbody></table>
+<p>Every one starts the same way: <code>authenticateApiRequest</code>, then <code>isPlatformAdmin(user.id)</code> (a read of <code>profiles.is_platform_admin</code> with the service key), then 403.</p></div>
+</section>
+<section class="panel" id="sandbox">
+  <header class="ph">
+    <span class="num">Server route · POST /api/admin/inspections/finalize-sandbox</span>
+    <h3>Releasing a test-mode payout by hand</h3>
+    <p class="lede">Practice and test-mode bookings are paid with Stripe's test key and assigned to <b>SANDBOX_COMPANY_ID</b> by the webhook. This route runs the normal payout code against the test Stripe client, skipping the “completed” and “onboarded” checks, and proves each Stripe object is a test object by fetching it with the test key. Nothing in the app calls it. It's for running by hand.</p>
+    <div class="files"><span>Files</span><ul><li><code>app/api/admin/inspections/finalize-sandbox/route.ts</code></li><li><code>app/api/payments/stripe/webhook/route.ts</code></li></ul></div>
+    
+    <a class="totop" href="index.html#index">↑ Index</a>
+  </header>
+  <div class="split">
+    <div class="codecol"><div class="code" tabindex="0" aria-label="Source code for Releasing a test-mode payout by hand"><div class="file">app/api/admin/inspections/finalize-sandbox/route.ts</div>
+<div class="cl" data-k="fs:11"><span class="no">11</span><span class="tx"><span class="t-k">async</span> <span class="t-k">function</span> verifySandboxCharge(sourceTransaction: string): Promise&lt;<span class="t-k">void</span>&gt; {</span></div>
+<div class="cl" data-k="fs:12"><span class="no">12</span><span class="tx">  <span class="t-k">if</span> (!stripeTest) {</span></div>
+<div class="cl" data-k="fs:13"><span class="no">13</span><span class="tx">    <span class="t-k">throw</span> <span class="t-k">new</span> Error(<span class="t-s">&quot;Stripe test client is not configured.&quot;</span>);</span></div>
+<div class="cl" data-k="fs:14"><span class="no">14</span><span class="tx">  }</span></div>
+<div class="cl" data-k="fs:15"><span class="no">15</span><span class="tx"> </span></div>
+<div class="cl" data-k="fs:16"><span class="no">16</span><span class="tx">  <span class="t-c">// Stripe mode is proven by which API key can retrieve the object.</span></span></div>
+<div class="cl" data-k="fs:17"><span class="no">17</span><span class="tx">  <span class="t-k">await</span> stripeTest.charges.retrieve(sourceTransaction);</span></div>
+<div class="cl" data-k="fs:18"><span class="no">18</span><span class="tx">}</span></div>
+<div class="cl" data-k="fs:19"><span class="no">19</span><span class="tx"> </span></div>
+<div class="cl" data-k="fs:20"><span class="no">20</span><span class="tx"><span class="t-k">async</span> <span class="t-k">function</span> verifySandboxConnectAccount(accountId: string): Promise&lt;<span class="t-k">void</span>&gt; {</span></div>
+<div class="cl" data-k="fs:21"><span class="no">21</span><span class="tx">  <span class="t-k">if</span> (!stripeTest) {</span></div>
+<div class="cl" data-k="fs:22"><span class="no">22</span><span class="tx">    <span class="t-k">throw</span> <span class="t-k">new</span> Error(<span class="t-s">&quot;Stripe test client is not configured.&quot;</span>);</span></div>
+<div class="cl" data-k="fs:23"><span class="no">23</span><span class="tx">  }</span></div>
+<div class="cl" data-k="fs:24"><span class="no">24</span><span class="tx"> </span></div>
+<div class="cl" data-k="fs:25"><span class="no">25</span><span class="tx">  <span class="t-c">// Live Connect accounts cannot be retrieved with the test secret key.</span></span></div>
+<div class="cl" data-k="fs:26"><span class="no">26</span><span class="tx">  <span class="t-k">await</span> stripeTest.accounts.retrieve(accountId);</span></div>
+<div class="cl" data-k="fs:27"><span class="no">27</span><span class="tx">}</span></div>
+<div class="cl" data-k="fs:28"><span class="no">28</span><span class="tx"> </span></div>
+<div class="cl" data-k="fs:29"><span class="no">29</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> POST(request: NextRequest) {</span></div>
+<div class="cl" data-k="fs:30"><span class="no">30</span><span class="tx">  <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="fs:31"><span class="no">31</span><span class="tx">    <span class="t-k">const</span> auth = <span class="t-k">await</span> authenticateApiRequest(request);</span></div>
+<div class="cl" data-k="fs:32"><span class="no">32</span><span class="tx">    <span class="t-k">if</span> (!auth.success) <span class="t-k">return</span> auth.response;</span></div>
+<div class="cl" data-k="fs:33"><span class="no">33</span><span class="tx"> </span></div>
+<div class="cl" data-k="fs:34"><span class="no">34</span><span class="tx">    <span class="t-k">const</span> isAdmin = <span class="t-k">await</span> isPlatformAdmin(auth.user.id);</span></div>
+<div class="cl" data-k="fs:35"><span class="no">35</span><span class="tx">    <span class="t-k">if</span> (!isAdmin) {</span></div>
+<div class="cl" data-k="fs:36"><span class="no">36</span><span class="tx">      <span class="t-k">return</span> NextResponse.json({ error: <span class="t-s">&quot;Forbidden&quot;</span> }, { status: <span class="t-n">403</span> });</span></div>
+<div class="cl" data-k="fs:37"><span class="no">37</span><span class="tx">    }</span></div>
+<div class="cl" data-k="fs:38"><span class="no">38</span><span class="tx"> </span></div>
+<div class="cl" data-k="fs:39"><span class="no">39</span><span class="tx">    <span class="t-k">if</span> (!stripeTest) {</span></div>
+<div class="cl" data-k="fs:40"><span class="no">40</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="fs:41"><span class="no">41</span><span class="tx">        { error: <span class="t-s">&quot;STRIPE_TEST_SECRET_KEY is not configured.&quot;</span> },</span></div>
+<div class="cl" data-k="fs:42"><span class="no">42</span><span class="tx">        { status: <span class="t-n">500</span> },</span></div>
+<div class="cl" data-k="fs:43"><span class="no">43</span><span class="tx">      );</span></div>
+<div class="cl" data-k="fs:44"><span class="no">44</span><span class="tx">    }</span></div>
+<div class="cl" data-k="fs:45"><span class="no">45</span><span class="tx"> </span></div>
+<div class="cl" data-k="fs:46"><span class="no">46</span><span class="tx">    <span class="t-k">const</span> { jobId } = (<span class="t-k">await</span> request.json()) <span class="t-k">as</span> { jobId?: number | string };</span></div>
+<div class="cl" data-k="fs:47"><span class="no">47</span><span class="tx">    <span class="t-k">const</span> parsedJobId = Number(jobId);</span></div>
+<div class="cl" data-k="fs:48"><span class="no">48</span><span class="tx"> </span></div>
+<div class="cl" data-k="fs:49"><span class="no">49</span><span class="tx">    <span class="t-k">if</span> (!Number.isInteger(parsedJobId)) {</span></div>
+<div class="cl" data-k="fs:50"><span class="no">50</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="fs:51"><span class="no">51</span><span class="tx">        { error: <span class="t-s">&quot;A numeric jobId is required.&quot;</span> },</span></div>
+<div class="cl" data-k="fs:52"><span class="no">52</span><span class="tx">        { status: <span class="t-n">400</span> },</span></div>
+<div class="cl" data-k="fs:53"><span class="no">53</span><span class="tx">      );</span></div>
+<div class="cl" data-k="fs:54"><span class="no">54</span><span class="tx">    }</span></div>
+<div class="cl" data-k="fs:55"><span class="no">55</span><span class="tx"> </span></div>
+<div class="cl" data-k="fs:56"><span class="no">56</span><span class="tx">    <span class="t-k">const</span> result = <span class="t-k">await</span> finalizeInspectionPayout({</span></div>
+<div class="cl" data-k="fs:57"><span class="no">57</span><span class="tx">      jobId: parsedJobId,</span></div>
+<div class="cl" data-k="fs:58"><span class="no">58</span><span class="tx">      stripeInstance: stripeTest,</span></div>
+<div class="cl" data-k="fs:59"><span class="no">59</span><span class="tx">      releasedBy: auth.user.id,</span></div>
+<div class="cl" data-k="fs:60"><span class="no">60</span><span class="tx">      requireCompletedStatus: <span class="t-k">false</span>,</span></div>
+<div class="cl" data-k="fs:61"><span class="no">61</span><span class="tx">      requireCompanyOnboarding: <span class="t-k">false</span>,</span></div>
+<div class="cl" data-k="fs:62"><span class="no">62</span><span class="tx">      verifySourceTransaction: verifySandboxCharge,</span></div>
+<div class="cl" data-k="fs:63"><span class="no">63</span><span class="tx">      verifyDestinationAccount: verifySandboxConnectAccount,</span></div>
+<div class="cl" data-k="fs:64"><span class="no">64</span><span class="tx">      logPrefix: <span class="t-s">&quot;[ADMIN FINALIZE SANDBOX]&quot;</span>,</span></div>
+<div class="cl" data-k="fs:65"><span class="no">65</span><span class="tx">    });</span></div>
+<div class="cl" data-k="fs:66"><span class="no">66</span><span class="tx"> </span></div>
+<div class="cl" data-k="fs:67"><span class="no">67</span><span class="tx">    <span class="t-k">return</span> NextResponse.json({</span></div>
+<div class="cl" data-k="fs:68"><span class="no">68</span><span class="tx">      ...result,</span></div>
+<div class="cl" data-k="fs:69"><span class="no">69</span><span class="tx">      message: <span class="t-s">&quot;Sandbox payment successfully released.&quot;</span>,</span></div>
+<div class="cl" data-k="fs:70"><span class="no">70</span><span class="tx">    });</span></div>
+<div class="cl" data-k="fs:71"><span class="no">71</span><span class="tx">  } <span class="t-k">catch</span> (error) {</span></div>
+<div class="cl" data-k="fs:72"><span class="no">72</span><span class="tx">    console.error(<span class="t-s">&quot;[ADMIN FINALIZE SANDBOX] Error finalizing payment:&quot;</span>, error);</span></div>
+<div class="cl" data-k="fs:73"><span class="no">73</span><span class="tx"> </span></div>
+<div class="cl" data-k="fs:74"><span class="no">74</span><span class="tx">    <span class="t-k">if</span> (error <span class="t-k">instanceof</span> Stripe.errors.StripeError) {</span></div>
+<div class="cl" data-k="fs:75"><span class="no">75</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="fs:76"><span class="no">76</span><span class="tx">        {</span></div>
+<div class="cl" data-k="fs:77"><span class="no">77</span><span class="tx">          error: <span class="t-s">`Stripe sandbox error: ${error.message}`</span>,</span></div>
+<div class="cl" data-k="fs:78"><span class="no">78</span><span class="tx">          stripeCode: error.code,</span></div>
+<div class="cl" data-k="fs:79"><span class="no">79</span><span class="tx">          stripeType: error.<span class="t-k">type</span>,</span></div>
+<div class="cl" data-k="fs:80"><span class="no">80</span><span class="tx">        },</span></div>
+<div class="cl" data-k="fs:81"><span class="no">81</span><span class="tx">        { status: <span class="t-n">500</span> },</span></div>
+<div class="cl" data-k="fs:82"><span class="no">82</span><span class="tx">      );</span></div>
+<div class="cl" data-k="fs:83"><span class="no">83</span><span class="tx">    }</span></div>
+<div class="cl" data-k="fs:84"><span class="no">84</span><span class="tx"> </span></div>
+<div class="cl" data-k="fs:85"><span class="no">85</span><span class="tx">    <span class="t-k">if</span> (error <span class="t-k">instanceof</span> PayoutFinalizationError) {</span></div>
+<div class="cl" data-k="fs:86"><span class="no">86</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="fs:87"><span class="no">87</span><span class="tx">        { error: error.message, ...error.details },</span></div>
+<div class="cl" data-k="fs:88"><span class="no">88</span><span class="tx">        { status: error.status },</span></div>
+<div class="cl" data-k="fs:89"><span class="no">89</span><span class="tx">      );</span></div>
+<div class="cl" data-k="fs:90"><span class="no">90</span><span class="tx">    }</span></div>
+<div class="cl" data-k="fs:91"><span class="no">91</span><span class="tx"> </span></div>
+<div class="cl" data-k="fs:92"><span class="no">92</span><span class="tx">    <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="fs:93"><span class="no">93</span><span class="tx">      {</span></div>
+<div class="cl" data-k="fs:94"><span class="no">94</span><span class="tx">        error:</span></div>
+<div class="cl" data-k="fs:95"><span class="no">95</span><span class="tx">          error <span class="t-k">instanceof</span> Error</span></div>
+<div class="cl" data-k="fs:96"><span class="no">96</span><span class="tx">            ? error.message</span></div>
+<div class="cl" data-k="fs:97"><span class="no">97</span><span class="tx">            : <span class="t-s">&quot;Failed to finalize sandbox payment.&quot;</span>,</span></div>
+<div class="cl" data-k="fs:98"><span class="no">98</span><span class="tx">      },</span></div>
+<div class="cl" data-k="fs:99"><span class="no">99</span><span class="tx">      { status: <span class="t-n">500</span> },</span></div>
+<div class="cl" data-k="fs:100"><span class="no">100</span><span class="tx">    );</span></div>
+<div class="cl" data-k="fs:101"><span class="no">101</span><span class="tx">  }</span></div>
+<div class="cl" data-k="fs:102"><span class="no">102</span><span class="tx">}</span></div>
+<div class="file">app/api/payments/stripe/webhook/route.ts</div>
+<div class="cl" data-k="wh:154"><span class="no">154</span><span class="tx">        }</span></div>
+<div class="cl" data-k="wh:155"><span class="no">155</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:156"><span class="no">156</span><span class="tx">        <span class="t-c">// Update the jobs table: mark as paid, store charge ID, set status to open</span></span></div>
+<div class="cl" data-k="wh:157"><span class="no">157</span><span class="tx">        <span class="t-k">const</span> isTestMode = !event.livemode;</span></div>
+<div class="cl" data-k="wh:158"><span class="no">158</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:159"><span class="no">159</span><span class="tx">        <span class="t-k">const</span> { data: paidJob, error: updateError } = <span class="t-k">await</span> supabaseAdmin</span></div>
+<div class="cl" data-k="wh:160"><span class="no">160</span><span class="tx">          <span class="t-m">.from</span>(<span class="t-s">&quot;jobs&quot;</span>)</span></div>
+<div class="cl" data-k="wh:161"><span class="no">161</span><span class="tx">          <span class="t-m">.update</span>({</span></div>
+<div class="cl" data-k="wh:162"><span class="no">162</span><span class="tx">            is_paid: <span class="t-k">true</span>,</span></div>
+<div class="cl" data-k="wh:163"><span class="no">163</span><span class="tx">            status: <span class="t-s">&quot;open&quot;</span>,</span></div>
+<div class="cl" data-k="wh:164"><span class="no">164</span><span class="tx">            ...(chargeId ? { source_transaction: chargeId } : {}),</span></div>
+<div class="cl" data-k="wh:165"><span class="no">165</span><span class="tx">            ...(isTestMode</span></div>
+<div class="cl" data-k="wh:166"><span class="no">166</span><span class="tx">              ? {</span></div>
+<div class="cl" data-k="wh:167"><span class="no">167</span><span class="tx">                  company_id: process.env.SANDBOX_COMPANY_ID!,</span></div>
+<div class="cl" data-k="wh:168"><span class="no">168</span><span class="tx">                  job_type: <span class="t-s">&quot;Practice Inspection&quot;</span>,</span></div>
+<div class="cl" data-k="wh:169"><span class="no">169</span><span class="tx">                }</span></div>
+<div class="cl" data-k="wh:170"><span class="no">170</span><span class="tx">              : {}),</span></div>
+<div class="cl" data-k="wh:171"><span class="no">171</span><span class="tx">          })</span></div></div></div>
+    <div class="flowcol"><ol class="flow"><li class="step k-write">
+  <button type="button" class="box" data-hl="wh:154-171">
+    <span class="tag">Webhook</span>
+    <span class="q">How a job becomes a sandbox job: a test-mode payment</span>
+    <code class="sb">!event.livemode → company_id = SANDBOX_COMPANY_ID, job_type = &quot;Practice Inspection&quot;</code>
+    
+  </button>
+  
+</li><li class="step k-gate">
+  <button type="button" class="box" data-hl="fs:29-54">
+    <span class="tag">Check</span>
+    <span class="q">Platform admin, test key configured, numeric jobId?</span>
+    
+    
+  </button>
+  <div class="fail"><span class="st">401 / 403 / 500 / 400</span> not logged in, not admin, no test key, bad jobId</div>
+</li><li class="step k-side">
+  <button type="button" class="box" data-hl="fs:56-70">
+    <span class="tag">Stripe test</span>
+    <span class="q">Run the shared payout with the test client and looser checks</span>
+    <code class="sb">finalizeInspectionPayout({ stripeInstance: stripeTest, requireCompletedStatus: false, requireCompanyOnboarding: false, … })</code>
+    
+  </button>
+  
+</li><li class="step k-gate">
+  <button type="button" class="box" data-hl="fs:11-27">
+    <span class="tag">Safety</span>
+    <span class="q">The charge and the Connect account must be retrievable with the test key</span>
+    
+    <p class="note">A live charge or live account can't be fetched with a test key, so the call fails before any transfer.</p>
+  </button>
+  
+</li><li class="step k-done">
+  <button type="button" class="box" data-hl="fs:71-102">
+    <span class="tag">Result</span>
+    <span class="q">Stripe and payout errors come back with their details</span>
+    
+    
+  </button>
+  
+</li></ol></div>
+  </div>
+  
+</section>
+<section class="panel" id="promo">
+  <header class="ph">
+    <span class="num">Server routes · PATCH admin/promo-codes/[id] · GET admin/promo-codes/check</span>
+    <h3>Editing and checking promo codes</h3>
+    <p class="lede">Codes are never deleted (jobs point at them). They're switched off. The PATCH accepts a short allow-list of fields and re-runs the referral rules if any referral field changes. The check route answers whether a code is taken, for the form's live uniqueness check.</p>
+    <div class="files"><span>Files</span><ul><li><code>app/api/admin/promo-codes/[id]/route.ts</code></li><li><code>app/api/admin/promo-codes/check/route.ts</code></li></ul></div>
+    
+    <a class="totop" href="index.html#index">↑ Index</a>
+  </header>
+  <div class="split">
+    <div class="codecol"><div class="code" tabindex="0" aria-label="Source code for Editing and checking promo codes"><div class="file">app/api/admin/promo-codes/[id]/route.ts</div>
+<div class="cl" data-k="pa:1"><span class="no">1</span><span class="tx">/**</span></div>
+<div class="cl" data-k="pa:2"><span class="no">2</span><span class="tx"> * Admin: Promo Code — single record operations</span></div>
+<div class="cl" data-k="pa:3"><span class="no">3</span><span class="tx"> *</span></div>
+<div class="cl" data-k="pa:4"><span class="no">4</span><span class="tx"> * PATCH /api/admin/promo-codes/[id] — update is_active, notes, expires_at, max_uses</span></div>
+<div class="cl" data-k="pa:5"><span class="no">5</span><span class="tx"> *</span></div>
+<div class="cl" data-k="pa:6"><span class="no">6</span><span class="tx"> * DELETE is intentionally omitted. Promo codes must be deactivated (is_active=false),</span></div>
+<div class="cl" data-k="pa:7"><span class="no">7</span><span class="tx"> * not deleted, because jobs reference them via promo_code_id for discount record-keeping.</span></div>
+<div class="cl" data-k="pa:8"><span class="no">8</span><span class="tx"> */</span></div>
+<div class="cl" data-k="pa:9"><span class="no">9</span><span class="tx"> </span></div>
+<div class="cl" data-k="pa:10"><span class="no">10</span><span class="tx"><span class="t-k">import</span> { NextRequest, NextResponse } <span class="t-k">from</span> <span class="t-s">&quot;next/server&quot;</span>;</span></div>
+<div class="cl" data-k="pa:11"><span class="no">11</span><span class="tx"><span class="t-k">import</span> { supabaseAdmin } <span class="t-k">from</span> <span class="t-s">&quot;@/lib/utils/supabaseServer&quot;</span>;</span></div>
+<div class="cl" data-k="pa:12"><span class="no">12</span><span class="tx"><span class="t-k">import</span> { authenticateApiRequest } <span class="t-k">from</span> <span class="t-s">&quot;@/app/api/auth-utils&quot;</span>;</span></div>
+<div class="cl" data-k="pa:13"><span class="no">13</span><span class="tx"><span class="t-k">import</span> { isPlatformAdmin } <span class="t-k">from</span> <span class="t-s">&quot;@/lib/utils/userRoles.server&quot;</span>;</span></div>
+<div class="cl" data-k="pa:14"><span class="no">14</span><span class="tx"><span class="t-k">import</span> { validateReferralConfig } <span class="t-k">from</span> <span class="t-s">&quot;@/lib/utils/referralConfig.server&quot;</span>;</span></div>
+<div class="cl" data-k="pa:15"><span class="no">15</span><span class="tx"> </span></div>
+<div class="cl" data-k="pa:16"><span class="no">16</span><span class="tx"><span class="t-c">// ─── PATCH ────────────────────────────────────────────────────────────────────</span></span></div>
+<div class="cl" data-k="pa:17"><span class="no">17</span><span class="tx"> </span></div>
+<div class="cl" data-k="pa:18"><span class="no">18</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> PATCH(</span></div>
+<div class="cl" data-k="pa:19"><span class="no">19</span><span class="tx">  request: NextRequest,</span></div>
+<div class="cl" data-k="pa:20"><span class="no">20</span><span class="tx">  { params }: { params: Promise&lt;{ id: string }&gt; },</span></div>
+<div class="cl" data-k="pa:21"><span class="no">21</span><span class="tx">) {</span></div>
+<div class="cl" data-k="pa:22"><span class="no">22</span><span class="tx">  <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="pa:23"><span class="no">23</span><span class="tx">    <span class="t-k">const</span> auth = <span class="t-k">await</span> authenticateApiRequest(request);</span></div>
+<div class="cl" data-k="pa:24"><span class="no">24</span><span class="tx">    <span class="t-k">if</span> (!auth.success) <span class="t-k">return</span> auth.response;</span></div>
+<div class="cl" data-k="pa:25"><span class="no">25</span><span class="tx"> </span></div>
+<div class="cl" data-k="pa:26"><span class="no">26</span><span class="tx">    <span class="t-k">const</span> isAdmin = <span class="t-k">await</span> isPlatformAdmin(auth.user.id);</span></div>
+<div class="cl" data-k="pa:27"><span class="no">27</span><span class="tx">    <span class="t-k">if</span> (!isAdmin) {</span></div>
+<div class="cl" data-k="pa:28"><span class="no">28</span><span class="tx">      <span class="t-k">return</span> NextResponse.json({ error: <span class="t-s">&quot;Forbidden&quot;</span> }, { status: <span class="t-n">403</span> });</span></div>
+<div class="cl" data-k="pa:29"><span class="no">29</span><span class="tx">    }</span></div>
+<div class="cl" data-k="pa:30"><span class="no">30</span><span class="tx"> </span></div>
+<div class="cl" data-k="pa:31"><span class="no">31</span><span class="tx">    <span class="t-k">const</span> { id } = <span class="t-k">await</span> params;</span></div>
+<div class="cl" data-k="pa:32"><span class="no">32</span><span class="tx"> </span></div>
+<div class="cl" data-k="pa:33"><span class="no">33</span><span class="tx">    <span class="t-k">const</span> body = <span class="t-k">await</span> request.json();</span></div>
+<div class="cl" data-k="pa:34"><span class="no">34</span><span class="tx">    <span class="t-k">const</span> allowedFields = [</span></div>
+<div class="cl" data-k="pa:35"><span class="no">35</span><span class="tx">      <span class="t-s">&quot;is_active&quot;</span>,</span></div>
+<div class="cl" data-k="pa:36"><span class="no">36</span><span class="tx">      <span class="t-s">&quot;notes&quot;</span>,</span></div>
+<div class="cl" data-k="pa:37"><span class="no">37</span><span class="tx">      <span class="t-s">&quot;expires_at&quot;</span>,</span></div>
+<div class="cl" data-k="pa:38"><span class="no">38</span><span class="tx">      <span class="t-s">&quot;max_uses&quot;</span>,</span></div>
+<div class="cl" data-k="pa:39"><span class="no">39</span><span class="tx">      <span class="t-s">&quot;referrer_inspector_id&quot;</span>,</span></div>
+<div class="cl" data-k="pa:40"><span class="no">40</span><span class="tx">      <span class="t-s">&quot;referrer_company_id&quot;</span>,</span></div>
+<div class="cl" data-k="pa:41"><span class="no">41</span><span class="tx">      <span class="t-s">&quot;referral_bonus_cents&quot;</span>,</span></div>
+<div class="cl" data-k="pa:42"><span class="no">42</span><span class="tx">    ];</span></div>
+<div class="cl" data-k="pa:43"><span class="no">43</span><span class="tx"> </span></div>
+<div class="cl" data-k="pa:44"><span class="no">44</span><span class="tx">    <span class="t-k">const</span> updatePayload: Record&lt;string, unknown&gt; = {};</span></div>
+<div class="cl" data-k="pa:45"><span class="no">45</span><span class="tx">    <span class="t-k">for</span> (<span class="t-k">const</span> field <span class="t-k">of</span> allowedFields) {</span></div>
+<div class="cl" data-k="pa:46"><span class="no">46</span><span class="tx">      <span class="t-k">if</span> (Object.prototype.hasOwnProperty.call(body, field)) {</span></div>
+<div class="cl" data-k="pa:47"><span class="no">47</span><span class="tx">        updatePayload[field] = body[field] ?? <span class="t-k">null</span>;</span></div>
+<div class="cl" data-k="pa:48"><span class="no">48</span><span class="tx">      }</span></div>
+<div class="cl" data-k="pa:49"><span class="no">49</span><span class="tx">    }</span></div>
+<div class="cl" data-k="pa:50"><span class="no">50</span><span class="tx"> </span></div>
+<div class="cl" data-k="pa:51"><span class="no">51</span><span class="tx">    <span class="t-k">if</span> (Object.keys(updatePayload).length === <span class="t-n">0</span>) {</span></div>
+<div class="cl" data-k="pa:52"><span class="no">52</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="pa:53"><span class="no">53</span><span class="tx">        {</span></div>
+<div class="cl" data-k="pa:54"><span class="no">54</span><span class="tx">          error:</span></div>
+<div class="cl" data-k="pa:55"><span class="no">55</span><span class="tx">            <span class="t-s">&quot;No updatable fields provided. Allowed: is_active, notes, expires_at, max_uses.&quot;</span>,</span></div>
+<div class="cl" data-k="pa:56"><span class="no">56</span><span class="tx">        },</span></div>
+<div class="cl" data-k="pa:57"><span class="no">57</span><span class="tx">        { status: <span class="t-n">400</span> },</span></div>
+<div class="cl" data-k="pa:58"><span class="no">58</span><span class="tx">      );</span></div>
+<div class="cl" data-k="pa:59"><span class="no">59</span><span class="tx">    }</span></div>
+<div class="cl" data-k="pa:60"><span class="no">60</span><span class="tx"> </span></div>
+<div class="cl" data-k="pa:61"><span class="no">61</span><span class="tx">    <span class="t-k">if</span> (</span></div>
+<div class="cl" data-k="pa:62"><span class="no">62</span><span class="tx">      Object.prototype.hasOwnProperty.call(</span></div>
+<div class="cl" data-k="pa:63"><span class="no">63</span><span class="tx">        updatePayload,</span></div>
+<div class="cl" data-k="pa:64"><span class="no">64</span><span class="tx">        <span class="t-s">&quot;referrer_inspector_id&quot;</span>,</span></div>
+<div class="cl" data-k="pa:65"><span class="no">65</span><span class="tx">      ) ||</span></div>
+<div class="cl" data-k="pa:66"><span class="no">66</span><span class="tx">      Object.prototype.hasOwnProperty.call(</span></div>
+<div class="cl" data-k="pa:67"><span class="no">67</span><span class="tx">        updatePayload,</span></div>
+<div class="cl" data-k="pa:68"><span class="no">68</span><span class="tx">        <span class="t-s">&quot;referrer_company_id&quot;</span>,</span></div>
+<div class="cl" data-k="pa:69"><span class="no">69</span><span class="tx">      ) ||</span></div>
+<div class="cl" data-k="pa:70"><span class="no">70</span><span class="tx">      Object.prototype.hasOwnProperty.call(</span></div>
+<div class="cl" data-k="pa:71"><span class="no">71</span><span class="tx">        updatePayload,</span></div>
+<div class="cl" data-k="pa:72"><span class="no">72</span><span class="tx">        <span class="t-s">&quot;referral_bonus_cents&quot;</span>,</span></div>
+<div class="cl" data-k="pa:73"><span class="no">73</span><span class="tx">      )</span></div>
+<div class="cl" data-k="pa:74"><span class="no">74</span><span class="tx">    ) {</span></div>
+<div class="cl" data-k="pa:75"><span class="no">75</span><span class="tx">      <span class="t-k">const</span> hasReferrerPatch = Object.prototype.hasOwnProperty.call(</span></div>
+<div class="cl" data-k="pa:76"><span class="no">76</span><span class="tx">        updatePayload,</span></div>
+<div class="cl" data-k="pa:77"><span class="no">77</span><span class="tx">        <span class="t-s">&quot;referrer_inspector_id&quot;</span>,</span></div>
+<div class="cl" data-k="pa:78"><span class="no">78</span><span class="tx">      );</span></div>
+<div class="cl" data-k="pa:79"><span class="no">79</span><span class="tx">      <span class="t-k">const</span> hasCompanyPatch = Object.prototype.hasOwnProperty.call(</span></div>
+<div class="cl" data-k="pa:80"><span class="no">80</span><span class="tx">        updatePayload,</span></div>
+<div class="cl" data-k="pa:81"><span class="no">81</span><span class="tx">        <span class="t-s">&quot;referrer_company_id&quot;</span>,</span></div>
+<div class="cl" data-k="pa:82"><span class="no">82</span><span class="tx">      );</span></div>
+<div class="cl" data-k="pa:83"><span class="no">83</span><span class="tx">      <span class="t-k">const</span> hasBonusPatch = Object.prototype.hasOwnProperty.call(</span></div>
+<div class="cl" data-k="pa:84"><span class="no">84</span><span class="tx">        updatePayload,</span></div>
+<div class="cl" data-k="pa:85"><span class="no">85</span><span class="tx">        <span class="t-s">&quot;referral_bonus_cents&quot;</span>,</span></div>
+<div class="cl" data-k="pa:86"><span class="no">86</span><span class="tx">      );</span></div>
+<div class="cl" data-k="pa:87"><span class="no">87</span><span class="tx"> </span></div>
+<div class="cl" data-k="pa:88"><span class="no">88</span><span class="tx">      <span class="t-k">const</span> { data: currentPromo, error: currentError } = <span class="t-k">await</span> supabaseAdmin</span></div>
+<div class="cl" data-k="pa:89"><span class="no">89</span><span class="tx">        <span class="t-m">.from</span>(<span class="t-s">&quot;promo_codes&quot;</span>)</span></div>
+<div class="cl" data-k="pa:90"><span class="no">90</span><span class="tx">        <span class="t-m">.select</span>(</span></div>
+<div class="cl" data-k="pa:91"><span class="no">91</span><span class="tx">          <span class="t-s">&quot;discount_percent, discount_amount_cents, referrer_inspector_id, referrer_company_id, referral_bonus_cents&quot;</span>,</span></div>
+<div class="cl" data-k="pa:92"><span class="no">92</span><span class="tx">        )</span></div>
+<div class="cl" data-k="pa:93"><span class="no">93</span><span class="tx">        <span class="t-m">.eq</span>(<span class="t-s">&quot;id&quot;</span>, id)</span></div>
+<div class="cl" data-k="pa:94"><span class="no">94</span><span class="tx">        <span class="t-m">.single</span>();</span></div>
+<div class="cl" data-k="pa:95"><span class="no">95</span><span class="tx"> </span></div>
+<div class="cl" data-k="pa:96"><span class="no">96</span><span class="tx">      <span class="t-k">if</span> (currentError || !currentPromo) {</span></div>
+<div class="cl" data-k="pa:97"><span class="no">97</span><span class="tx">        <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="pa:98"><span class="no">98</span><span class="tx">          { error: <span class="t-s">&quot;Promo code not found.&quot;</span> },</span></div>
+<div class="cl" data-k="pa:99"><span class="no">99</span><span class="tx">          { status: <span class="t-n">404</span> },</span></div>
+<div class="cl" data-k="pa:100"><span class="no">100</span><span class="tx">        );</span></div>
+<div class="cl" data-k="pa:101"><span class="no">101</span><span class="tx">      }</span></div>
+<div class="cl" data-k="pa:102"><span class="no">102</span><span class="tx"> </span></div>
+<div class="cl" data-k="pa:103"><span class="no">103</span><span class="tx">      <span class="t-k">const</span> referralValidation = <span class="t-k">await</span> validateReferralConfig({</span></div>
+<div class="cl" data-k="pa:104"><span class="no">104</span><span class="tx">        referrerInspectorId: hasReferrerPatch</span></div>
+<div class="cl" data-k="pa:105"><span class="no">105</span><span class="tx">          ? (updatePayload.referrer_inspector_id <span class="t-k">as</span> string | <span class="t-k">null</span>)</span></div>
+<div class="cl" data-k="pa:106"><span class="no">106</span><span class="tx">          : currentPromo.referrer_inspector_id,</span></div>
+<div class="cl" data-k="pa:107"><span class="no">107</span><span class="tx">        referrerCompanyId: hasCompanyPatch</span></div>
+<div class="cl" data-k="pa:108"><span class="no">108</span><span class="tx">          ? (updatePayload.referrer_company_id <span class="t-k">as</span> string | <span class="t-k">null</span>)</span></div>
+<div class="cl" data-k="pa:109"><span class="no">109</span><span class="tx">          : currentPromo.referrer_company_id,</span></div>
+<div class="cl" data-k="pa:110"><span class="no">110</span><span class="tx">        referralBonusCents: hasBonusPatch</span></div>
+<div class="cl" data-k="pa:111"><span class="no">111</span><span class="tx">          ? (updatePayload.referral_bonus_cents <span class="t-k">as</span> number)</span></div>
+<div class="cl" data-k="pa:112"><span class="no">112</span><span class="tx">          : currentPromo.referral_bonus_cents,</span></div>
+<div class="cl" data-k="pa:113"><span class="no">113</span><span class="tx">        discountPercent: currentPromo.discount_percent,</span></div>
+<div class="cl" data-k="pa:114"><span class="no">114</span><span class="tx">        discountAmountCents: currentPromo.discount_amount_cents,</span></div>
+<div class="cl" data-k="pa:115"><span class="no">115</span><span class="tx">      });</span></div>
+<div class="cl" data-k="pa:116"><span class="no">116</span><span class="tx">      <span class="t-k">if</span> (!referralValidation.success) {</span></div>
+<div class="cl" data-k="pa:117"><span class="no">117</span><span class="tx">        <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="pa:118"><span class="no">118</span><span class="tx">          { error: referralValidation.error },</span></div>
+<div class="cl" data-k="pa:119"><span class="no">119</span><span class="tx">          { status: referralValidation.status },</span></div>
+<div class="cl" data-k="pa:120"><span class="no">120</span><span class="tx">        );</span></div>
+<div class="cl" data-k="pa:121"><span class="no">121</span><span class="tx">      }</span></div>
+<div class="cl" data-k="pa:122"><span class="no">122</span><span class="tx">    }</span></div>
+<div class="cl" data-k="pa:123"><span class="no">123</span><span class="tx"> </span></div>
+<div class="cl" data-k="pa:124"><span class="no">124</span><span class="tx">    <span class="t-k">const</span> { data: promo, error } = <span class="t-k">await</span> supabaseAdmin</span></div>
+<div class="cl" data-k="pa:125"><span class="no">125</span><span class="tx">      <span class="t-m">.from</span>(<span class="t-s">&quot;promo_codes&quot;</span>)</span></div>
+<div class="cl" data-k="pa:126"><span class="no">126</span><span class="tx">      <span class="t-m">.update</span>(updatePayload)</span></div>
+<div class="cl" data-k="pa:127"><span class="no">127</span><span class="tx">      <span class="t-m">.eq</span>(<span class="t-s">&quot;id&quot;</span>, id)</span></div>
+<div class="cl" data-k="pa:128"><span class="no">128</span><span class="tx">      <span class="t-m">.select</span>()</span></div>
+<div class="cl" data-k="pa:129"><span class="no">129</span><span class="tx">      <span class="t-m">.single</span>();</span></div>
+<div class="cl" data-k="pa:130"><span class="no">130</span><span class="tx"> </span></div>
+<div class="cl" data-k="pa:131"><span class="no">131</span><span class="tx">    <span class="t-k">if</span> (error) {</span></div>
+<div class="cl" data-k="pa:132"><span class="no">132</span><span class="tx">      <span class="t-k">if</span> (error.code === <span class="t-s">&quot;PGRST116&quot;</span>) {</span></div>
+<div class="cl" data-k="pa:133"><span class="no">133</span><span class="tx">        <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="pa:134"><span class="no">134</span><span class="tx">          { error: <span class="t-s">&quot;Promo code not found.&quot;</span> },</span></div>
+<div class="cl" data-k="pa:135"><span class="no">135</span><span class="tx">          { status: <span class="t-n">404</span> },</span></div>
+<div class="cl" data-k="pa:136"><span class="no">136</span><span class="tx">        );</span></div>
+<div class="cl" data-k="pa:137"><span class="no">137</span><span class="tx">      }</span></div>
+<div class="cl" data-k="pa:138"><span class="no">138</span><span class="tx">      console.error(<span class="t-s">&quot;[ADMIN PROMO CODES] Update error:&quot;</span>, error);</span></div>
+<div class="cl" data-k="pa:139"><span class="no">139</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="pa:140"><span class="no">140</span><span class="tx">        { error: <span class="t-s">&quot;Failed to update promo code&quot;</span>, details: error.message },</span></div>
+<div class="cl" data-k="pa:141"><span class="no">141</span><span class="tx">        { status: <span class="t-n">500</span> },</span></div>
+<div class="cl" data-k="pa:142"><span class="no">142</span><span class="tx">      );</span></div>
+<div class="cl" data-k="pa:143"><span class="no">143</span><span class="tx">    }</span></div>
+<div class="cl" data-k="pa:144"><span class="no">144</span><span class="tx"> </span></div>
+<div class="cl" data-k="pa:145"><span class="no">145</span><span class="tx">    <span class="t-k">return</span> NextResponse.json({ promoCode: promo });</span></div>
+<div class="cl" data-k="pa:146"><span class="no">146</span><span class="tx">  } <span class="t-k">catch</span> (err) {</span></div>
+<div class="cl" data-k="pa:147"><span class="no">147</span><span class="tx">    console.error(<span class="t-s">&quot;[ADMIN PROMO CODES] Unexpected PATCH error:&quot;</span>, err);</span></div>
+<div class="cl" data-k="pa:148"><span class="no">148</span><span class="tx">    <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="pa:149"><span class="no">149</span><span class="tx">      { error: <span class="t-s">&quot;Internal server error&quot;</span> },</span></div>
+<div class="cl" data-k="pa:150"><span class="no">150</span><span class="tx">      { status: <span class="t-n">500</span> },</span></div>
+<div class="cl" data-k="pa:151"><span class="no">151</span><span class="tx">    );</span></div>
+<div class="cl" data-k="pa:152"><span class="no">152</span><span class="tx">  }</span></div>
+<div class="cl" data-k="pa:153"><span class="no">153</span><span class="tx">}</span></div>
+<div class="file">app/api/admin/promo-codes/check/route.ts</div>
+<div class="cl" data-k="ck:12"><span class="no">12</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> GET(request: NextRequest) {</span></div>
+<div class="cl" data-k="ck:13"><span class="no">13</span><span class="tx">  <span class="t-k">const</span> auth = <span class="t-k">await</span> authenticateApiRequest(request);</span></div>
+<div class="cl" data-k="ck:14"><span class="no">14</span><span class="tx">  <span class="t-k">if</span> (!auth.success) <span class="t-k">return</span> auth.response;</span></div>
+<div class="cl" data-k="ck:15"><span class="no">15</span><span class="tx"> </span></div>
+<div class="cl" data-k="ck:16"><span class="no">16</span><span class="tx">  <span class="t-k">const</span> isAdmin = <span class="t-k">await</span> isPlatformAdmin(auth.user.id);</span></div>
+<div class="cl" data-k="ck:17"><span class="no">17</span><span class="tx">  <span class="t-k">if</span> (!isAdmin) {</span></div>
+<div class="cl" data-k="ck:18"><span class="no">18</span><span class="tx">    <span class="t-k">return</span> NextResponse.json({ error: <span class="t-s">&quot;Forbidden&quot;</span> }, { status: <span class="t-n">403</span> });</span></div>
+<div class="cl" data-k="ck:19"><span class="no">19</span><span class="tx">  }</span></div>
+<div class="cl" data-k="ck:20"><span class="no">20</span><span class="tx"> </span></div>
+<div class="cl" data-k="ck:21"><span class="no">21</span><span class="tx">  <span class="t-k">const</span> code = request.nextUrl.searchParams.get(<span class="t-s">&quot;code&quot;</span>)?.trim().toUpperCase();</span></div>
+<div class="cl" data-k="ck:22"><span class="no">22</span><span class="tx">  <span class="t-k">if</span> (!code) {</span></div>
+<div class="cl" data-k="ck:23"><span class="no">23</span><span class="tx">    <span class="t-k">return</span> NextResponse.json({ error: <span class="t-s">&quot;code param required&quot;</span> }, { status: <span class="t-n">400</span> });</span></div>
+<div class="cl" data-k="ck:24"><span class="no">24</span><span class="tx">  }</span></div>
+<div class="cl" data-k="ck:25"><span class="no">25</span><span class="tx"> </span></div>
+<div class="cl" data-k="ck:26"><span class="no">26</span><span class="tx">  <span class="t-k">const</span> { data, error } = <span class="t-k">await</span> supabaseAdmin</span></div>
+<div class="cl" data-k="ck:27"><span class="no">27</span><span class="tx">    <span class="t-m">.from</span>(<span class="t-s">&quot;promo_codes&quot;</span>)</span></div>
+<div class="cl" data-k="ck:28"><span class="no">28</span><span class="tx">    <span class="t-m">.select</span>(<span class="t-s">&quot;id&quot;</span>)</span></div>
+<div class="cl" data-k="ck:29"><span class="no">29</span><span class="tx">    .ilike(<span class="t-s">&quot;code&quot;</span>, code)</span></div>
+<div class="cl" data-k="ck:30"><span class="no">30</span><span class="tx">    <span class="t-m">.maybeSingle</span>();</span></div>
+<div class="cl" data-k="ck:31"><span class="no">31</span><span class="tx"> </span></div>
+<div class="cl" data-k="ck:32"><span class="no">32</span><span class="tx">  <span class="t-k">if</span> (error) {</span></div>
+<div class="cl" data-k="ck:33"><span class="no">33</span><span class="tx">    <span class="t-k">return</span> NextResponse.json({ error: <span class="t-s">&quot;DB error&quot;</span> }, { status: <span class="t-n">500</span> });</span></div>
+<div class="cl" data-k="ck:34"><span class="no">34</span><span class="tx">  }</span></div>
+<div class="cl" data-k="ck:35"><span class="no">35</span><span class="tx"> </span></div>
+<div class="cl" data-k="ck:36"><span class="no">36</span><span class="tx">  <span class="t-k">return</span> NextResponse.json({ exists: !!data });</span></div>
+<div class="cl" data-k="ck:37"><span class="no">37</span><span class="tx">}</span></div></div></div>
+    <div class="flowcol"><ol class="flow"><li class="step k-gate">
+  <button type="button" class="box" data-hl="pa:18-29">
+    <span class="tag">Check</span>
+    <span class="q">Platform admin?</span>
+    
+    
+  </button>
+  <div class="fail"><span class="st">403</span> not an admin</div>
+</li><li class="step k-gate">
+  <button type="button" class="box" data-hl="pa:31-59">
+    <span class="tag">Check</span>
+    <span class="q">Keep only allowed fields</span>
+    <code class="sb">is_active, notes, expires_at, max_uses, referrer_inspector_id, referrer_company_id, referral_bonus_cents</code>
+    
+  </button>
+  <div class="fail"><span class="st">400</span> nothing updatable</div>
+</li><li class="step k-read">
+  <button type="button" class="box" data-hl="pa:61-122">
+    <span class="tag">Supabase read</span>
+    <span class="q">A referral field changed? Merge with the stored code and re-validate</span>
+    
+    
+  </button>
+  <div class="fail"><span class="st">404 / 400</span> no code, or the referral setup isn't valid</div>
+</li><li class="step k-write">
+  <button type="button" class="box" data-hl="pa:124-145">
+    <span class="tag">Supabase write</span>
+    <span class="q">Update and return the code</span>
+    
+    
+  </button>
+  <div class="fail"><span class="st">404 / 500</span> not found, or update failed</div>
+</li><li class="step k-read">
+  <button type="button" class="box" data-hl="ck:12-37">
+    <span class="tag">Check</span>
+    <span class="q">Is this code taken? Upper-cased, compared with ilike</span>
+    <code class="sb">from(&quot;promo_codes&quot;).select(&quot;id&quot;).ilike(&quot;code&quot;, CODE).maybeSingle()</code>
+    
+  </button>
+  
+</li></ol></div>
+  </div>
+  <div class="incode"><b>In the code</b><code>expires_at</code> and <code>max_uses</code> are written as sent, without the checks the create route applies, so a PATCH can set a negative limit or an unparseable date (the database rejects the latter with a 500).</div><div class="incode"><b>In the code</b>The 400 message still lists only four fields, though seven are accepted.</div><div class="incode"><b>In the code</b><code>ilike</code> treats <code>_</code> and <code>%</code> as wildcards, so checking <code>SUMMER_1</code> also matches <code>SUMMERX1</code> and reports it taken. If two codes match, <code>maybeSingle()</code> errors and the check returns 500.</div>
+</section>
+
+<p class="foot">Built from the guestguard-platform-next snapshot dated Sep 24, 2026, the same one as the rest of the guide, and updated Dec 14, 2026 to the master branch as of commit 6795955 (Dec 11, 2026). Line numbers match those files. Notes marked <b>In the code</b> were worked out by reading the source. None of it was run against a live database.</p>
+</div>
+
+<div class="gg-rel"><h2 class="gg-rel-h">Related pages</h2><div class="gg-chips"><a class="gg-chip" href="../platform/admin-pages.html">The admin screens</a><a class="gg-chip" href="../hooks/admin-promo-codes.html">Promo code hooks</a><a class="gg-chip" href="../flows/payout.html">The real payout</a><a class="gg-chip" href="../concepts/around-stripe.html#practice">Jobs that skip payment</a><a class="gg-chip" href="referrals.html">Referral rules the PATCH re-checks</a></div></div>
+<div class="gg-rel"><h2 class="gg-rel-h">Everything in the same area</h2><div class="gg-chips"><a class="gg-chip gg-chip-area" href="../index.html#area-promo-codes">Promo codes</a></div></div>
+<nav class="gg-pager" aria-label="Previous and next"><a class="gg-prev" href="../foundations/referrals.html"><small>Previous</small>How referral bonuses work</a><a class="gg-next" href="../foundations/schema-map.html"><small>Next</small>Schema map: the 29 tables and how they connect</a></nav>
+</main>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/flows.js"></script>
+</body>
+</html>

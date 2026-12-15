@@ -1,0 +1,1411 @@
+!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Inspections: the list, the dialog and the map · GuestGuard Portals and services</title>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/flows.css"><link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="gg-p-flows">
+<div class="gg-shell">
+
+<aside class="gg-side" id="gg-side">
+<div class="gg-brand"><a href="../index.html"><span class="gg-brand-name">GuestGuard</span><span class="gg-brand-sub">Platform guide</span></a><button class="gg-menu-btn" type="button" id="gg-menu-btn" aria-expanded="false" aria-controls="gg-tree">Menu</button></div>
+<div class="gg-search gg-search-side"><label class="gg-sr" for="gg-q-side">Search the guide</label><input type="search" id="gg-q-side" data-gg-search="gg-res-side" placeholder="Search  ( / )" autocomplete="off"><div class="gg-results gg-results-pop" id="gg-res-side" hidden></div></div>
+<nav class="gg-tree" id="gg-tree" aria-label="Guide">
+<a class="gg-home" href="../index.html">Start here</a>
+<details class="gg-sec"><summary><span>Concepts</span><span class="gg-cnt">18 topics</span></summary>
+<a class="gg-ov" href="../concepts/index.html">Overview</a>
+<a class="gg-gl" href="../concepts/tanstack.html">TanStack</a>
+<ol>
+<li><a class="" href="../concepts/tanstack.html#where"><span>Where TanStack sits</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#sim"><span>Try the cache</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#pattern"><span>The use… hook pattern</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#card"><span>Host property card: &quot;Next inspection&quot;</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#types"><span>Job types and joins</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/access.html">Access</a>
+<ol>
+<li><a class="" href="../concepts/access.html#keys"><span>Keys and row-level security</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/stripe.html">Stripe</a>
+<ol>
+<li><a class="" href="../concepts/stripe.html#modes"><span>Test mode and live mode</span></a></li>
+<li><a class="" href="../concepts/stripe.html#prices"><span>Products, prices and discounts</span></a></li>
+<li><a class="" href="../concepts/stripe.html#money"><span>How money moves (Stripe Connect)</span></a></li>
+<li><a class="" href="../concepts/stripe.html#webhook"><span>The payment webhook, step by step</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/host-tasks.html">Host tasks</a>
+<ol>
+<li><a class="" href="../concepts/host-tasks.html#tasks"><span>A host task&#x27;s life</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-tanstack.html">Around TanStack</a>
+<ol>
+<li><a class="" href="../concepts/around-tanstack.html#auth"><span>Where user.id and the login token come from</span></a></li>
+<li><a class="" href="../concepts/around-tanstack.html#refresh"><span>What refreshes what</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-stripe.html">Around Stripe</a>
+<ol>
+<li><a class="" href="../concepts/around-stripe.html#connect"><span>How a company sets up payouts</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#holds"><span>Payout holds and issue reports</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#practice"><span>Jobs that skip payment</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/shared.html">Shared by both</a>
+<ol>
+<li><a class="" href="../concepts/shared.html#callers"><span>How outside callers prove who they are</span></a></li>
+<li><a class="" href="../concepts/shared.html#env"><span>The settings these pieces need</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Supabase flows</span><span class="gg-cnt">27 pages</span></summary>
+<a class="gg-ov" href="../flows/index.html">Overview</a>
+<a class="gg-gl" href="../flows/index.html#g-jobs">Jobs</a>
+<ol>
+<li><a class="" href="../flows/schedule.html"><span>Host schedules an inspection</span></a></li>
+<li><a class="" href="../flows/company.html"><span>How a job gets a company</span></a></li>
+<li><a class="" href="../flows/assign.html"><span>Manager assigns a job to an inspector</span></a></li>
+<li><a class="" href="../flows/accept.html"><span>Inspector accepts a job</span></a></li>
+<li><a class="" href="../flows/read.html"><span>Reading an inspector&#x27;s jobs</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-pay">Payments</a>
+<ol>
+<li><a class="" href="../flows/checkout.html"><span>Host pays for an inspection</span></a></li>
+<li><a class="" href="../flows/webhook.html"><span>Stripe confirms the payment</span></a></li>
+<li><a class="" href="../flows/payout.html"><span>Company gets paid out</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-promo">Promo codes</a>
+<ol>
+<li><a class="" href="../flows/promovalidate.html"><span>Host checks a promo code</span></a></li>
+<li><a class="" href="../flows/promocreate.html"><span>Admin creates a promo code</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-profiles">Profiles and sign-up</a>
+<ol>
+<li><a class="" href="../flows/signup.html"><span>New user signs up and gets a profile</span></a></li><li><a class="" href="../flows/signin.html"><span>Logging in, email confirmation and password reset</span></a></li>
+<li><a class="" href="../flows/finalize.html"><span>User confirms their name during onboarding</span></a></li>
+<li><a class="" href="../flows/profile.html"><span>Loading a user&#x27;s profile</span></a></li>
+<li><a class="" href="../flows/favorite.html"><span>Guest favorites a property</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-props">Properties</a>
+<ol>
+<li><a class="" href="../flows/addprop.html"><span>Host adds a property</span></a></li>
+<li><a class="" href="../flows/editprop.html"><span>Host edits a property</span></a></li>
+<li><a class="" href="../flows/visibility.html"><span>Host shows or hides a property</span></a></li>
+<li><a class="" href="../flows/search.html"><span>Guest portal property search</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-companies">Companies</a>
+<ol>
+<li><a class="" href="../flows/createco.html"><span>Inspector creates a company</span></a></li>
+<li><a class="" href="../flows/joinco.html"><span>Inspector asks to join a company</span></a></li>
+<li><a class="" href="../flows/approveco.html"><span>Manager approves a join request</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-insp">Inspections and remediations</a>
+<ol>
+<li><a class="" href="../flows/inspdone.html"><span>Inspector submits an inspection</span></a></li>
+<li><a class="" href="../flows/remsubmit.html"><span>Host submits a remediation</span></a></li>
+<li><a class="" href="../flows/remapprove.html"><span>Admin approves a remediation</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-msg">Messaging</a>
+<ol>
+<li><a class="" href="../flows/messages.html"><span>Starting a thread and sending messages</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-email">Emails</a>
+<ol>
+<li><a class="" href="../flows/emails.html"><span>How emails get sent</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Inspections</span><span class="gg-cnt">12 pages</span></summary>
+<a class="gg-ov" href="../inspect/index.html">Overview</a>
+<a class="gg-gl" href="../inspect/index.html#g-run">Running an inspection</a>
+<ol>
+<li><a class="" href="../inspect/init.html"><span>Inspector starts a new inspection</span></a></li>
+<li><a class="" href="../inspect/autosave.html"><span>The inspection form and autosave</span></a></li>
+<li><a class="" href="../inspect/conditional.html"><span>Conditional questions</span></a></li>
+<li><a class="" href="../inspect/scoring.html"><span>Scoring, badges and certification</span></a></li>
+<li><a class="" href="../inspect/rubric.html"><span>Rubric versions</span></a></li>
+<li><a class="" href="../inspect/media.html"><span>Photo and video uploads</span></a></li>
+<li><a class="" href="../inspect/report-cache.html"><span>Report caches: badges and room-by-room</span></a></li>
+<li><a class="" href="../inspect/edit-requests.html"><span>Edit requests: correcting a submitted inspection</span></a></li>
+<li><a class="" href="../inspect/pages.html"><span>The other inspection pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../inspect/index.html#g-review">Review and remediation</a>
+<ol>
+<li><a class="" href="../inspect/review.html"><span>The review page and a single remediation</span></a></li>
+<li><a class="" href="../inspect/products.html"><span>Product recommendations on a remediation</span></a></li>
+<li><a class="" href="../inspect/disapprove.html"><span>Admin disapproves a remediation</span></a></li>
+</ol>
+</details>
+<details class="gg-sec" open><summary><span>Portals and services</span><span class="gg-cnt">21 pages</span></summary>
+<a class="gg-ov" href="../platform/index.html">Overview</a>
+<a class="gg-gl" href="../platform/index.html#g-inspector">Inspector portal</a>
+<ol>
+<li><a class="on" href="../platform/my-inspections.html" aria-current="page"><span>My Inspections: the list, the dialog and the map</span></a></li>
+<li><a class="" href="../platform/management.html"><span>The Management page</span></a></li>
+<li><a class="" href="../platform/job-stages.html"><span>Job Stages and Company Roles</span></a></li>
+<li><a class="" href="../platform/admin-pages.html"><span>Admin screens: Create Job, Outstanding Remediations, Promo Codes</span></a></li>
+<li><a class="" href="../platform/legacy.html"><span>What&#x27;s left in inspector-portal/legacy</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-host">Host portal and properties</a>
+<ol>
+<li><a class="" href="../platform/host-portal.html"><span>The host portal page: sorting, paging and the task count</span></a></li>
+<li><a class="" href="../platform/property-form.html"><span>Adding and editing a property: the form and Google address lookup</span></a></li>
+<li><a class="" href="../platform/property-photos.html"><span>Uploading property photos</span></a></li>
+<li><a class="" href="../platform/service-area.html"><span>The service-area check</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-guest">Guest portal</a>
+<ol>
+<li><a class="" href="../platform/guest-search.html"><span>The guest search screen: filters and sorting</span></a></li>
+<li><a class="" href="../platform/guest-map.html"><span>The guest map, clustering and mapBounds</span></a></li>
+<li><a class="" href="../platform/link-search.html"><span>Searching by a pasted Airbnb or VRBO link</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-legal">Legal agreements</a>
+<ol>
+<li><a class="" href="../platform/agreements.html"><span>Agreement versions and the consent rules</span></a></li>
+<li><a class="" href="../platform/signing.html"><span>Signing an agreement</span></a></li>
+<li><a class="" href="../platform/legal-pages.html"><span>The agreements banner and the terms, privacy and confidentiality pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-email">Email</a>
+<ol>
+<li><a class="" href="../platform/email-templates.html"><span>What each email says, and how it reaches SES</span></a></li>
+<li><a class="" href="../platform/reminders.html"><span>Daily reminders and the test route</span></a></li>
+<li><a class="" href="../platform/unsubscribe.html"><span>The unsubscribe page and the referral bonus email</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-verify">ID verification and training sign-in</a>
+<ol>
+<li><a class="" href="../platform/verification.html"><span>Persona ID verification, start to finish</span></a></li>
+<li><a class="" href="../platform/training-signin.html"><span>Signing in to the training sites</span></a></li>
+<li><a class="" href="../platform/training-progress.html"><span>Training progress and completion routes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Data and foundations</span><span class="gg-cnt">18 pages</span></summary>
+<a class="gg-ov" href="../foundations/index.html">Overview</a>
+<a class="gg-gl" href="../foundations/index.html#g-stripe">Stripe extras</a>
+<ol>
+<li><a class="" href="../foundations/connect-status.html"><span>Stripe Connect status</span></a></li>
+<li><a class="" href="../foundations/old-checkouts.html"><span>The older checkouts: subscription, per-property, billing portal</span></a></li>
+<li><a class="" href="../foundations/pricing.html"><span>Where the inspection price comes from</span></a></li>
+<li><a class="" href="../foundations/referrals.html"><span>How referral bonuses work</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-admin">Admin API routes</a>
+<ol>
+<li><a class="" href="../foundations/admin-routes.html"><span>The admin API routes not shown elsewhere</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-db">Database (Supabase)</a>
+<ol>
+<li><a class="" href="../foundations/schema-map.html"><span>Schema map: the 29 tables and how they connect</span></a></li>
+<li><a class="" href="../foundations/views.html"><span>The three views and what they join</span></a></li>
+<li><a class="" href="../foundations/functions-triggers.html"><span>Database functions and triggers</span></a></li>
+<li><a class="" href="../foundations/rls.html"><span>Row-level security, table by table</span></a></li>
+<li><a class="" href="../foundations/buckets.html"><span>Storage buckets and who can read or write each</span></a></li>
+<li><a class="" href="../foundations/migrations.html"><span>Migrations: adding one, applying it, and what they leave out</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-mongo">MongoDB</a>
+<ol>
+<li><a class="" href="../foundations/mongo-connection.html"><span>The MongoDB connection</span></a></li>
+<li><a class="" href="../foundations/mongo-models.html"><span>The MongoDB data models</span></a></li>
+<li><a class="" href="../foundations/inspection-document.html"><span>What an inspection document looks like</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-shell">App shell and UI system</a>
+<ol>
+<li><a class="" href="../foundations/app-layout.html"><span>App-wide setup: providers, header, navigation, footer, 404</span></a></li>
+<li><a class="" href="../foundations/theming.html"><span>Look and feel: theming, CSS variables, shadcn/ui and the search dialog</span></a></li>
+<li><a class="" href="../foundations/shared-habits.html"><span>Shared habits: toasts, ConfirmDialog, tooltips, hooks and utils</span></a></li>
+<li><a class="" href="../foundations/types-constants.html"><span>Types and constants</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Async hooks</span><span class="gg-cnt">133</span></summary>
+<a class="gg-ov" href="../hooks/index.html">Overview: Every use… hook, searchable</a>
+<ol>
+<li><a class="" href="../hooks/companies.html"><span>Companies</span></a></li>
+<li><a class="" href="../hooks/inspections.html"><span>Inspections</span></a></li>
+<li><a class="" href="../hooks/jobs.html"><span>Jobs</span></a></li>
+<li><a class="" href="../hooks/messaging.html"><span>Messaging</span></a></li>
+<li><a class="" href="../hooks/products.html"><span>Products</span></a></li>
+<li><a class="" href="../hooks/profiles.html"><span>Profiles</span></a></li>
+<li><a class="" href="../hooks/properties.html"><span>Properties</span></a></li>
+<li><a class="" href="../hooks/remediations.html"><span>Remediations</span></a></li>
+<li><a class="" href="../hooks/tasks.html"><span>Host tasks</span></a></li>
+<li><a class="" href="../hooks/verification.html"><span>Verification</span></a></li>
+<li><a class="" href="../hooks/admin-promo-codes.html"><span>Promo codes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Cards</span><span class="gg-cnt">18 cards</span></summary>
+<a class="gg-ov" href="../cards/index.html">Overview</a>
+<span class="gg-gl">Guests and properties</span>
+<ol>
+<li><a class="" href="../cards/gcard.html"><span>Guest property card</span></a></li>
+<li><a class="" href="../cards/titlecard.html"><span>Property page title card</span></a></li>
+</ol>
+<span class="gg-gl">Inspector portal</span>
+<ol>
+<li><a class="" href="../cards/portal.html"><span>Inspector portal cards</span></a></li>
+<li><a class="" href="../cards/roadmap.html"><span>Qualification roadmap</span></a></li>
+<li><a class="" href="../cards/training.html"><span>Training card</span></a></li>
+</ol>
+<span class="gg-gl">Company page</span>
+<ol>
+<li><a class="" href="../cards/cotiers.html"><span>Info, contact and compliance</span></a></li>
+<li><a class="" href="../cards/licenses.html"><span>Licenses</span></a></li>
+<li><a class="" href="../cards/team.html"><span>Team members</span></a></li>
+<li><a class="" href="../cards/invites.html"><span>Invitation card</span></a></li>
+</ol>
+<span class="gg-gl">Inspections</span>
+<ol>
+<li><a class="" href="../cards/start.html"><span>Inspection start cards</span></a></li>
+<li><a class="" href="../cards/room.html"><span>Room inspection card</span></a></li>
+<li><a class="" href="../cards/status.html"><span>Inspection status card</span></a></li>
+</ol>
+<span class="gg-gl">Settings</span>
+<ol>
+<li><a class="" href="../cards/setname.html"><span>Name card</span></a></li>
+<li><a class="" href="../cards/photo.html"><span>Profile photo card</span></a></li>
+<li><a class="" href="../cards/verify.html"><span>Verification and companies</span></a></li>
+<li><a class="" href="../cards/legal.html"><span>Legal agreements card</span></a></li>
+</ol>
+<span class="gg-gl">Everything else</span>
+<ol>
+<li><a class="" href="../cards/product.html"><span>Store product card</span></a></li>
+<li><a class="" href="../cards/simple.html"><span>The rest of the cards</span></a></li>
+</ol>
+</details>
+</nav></aside>
+
+<main class="gg-main" id="main">
+
+<nav class="gg-crumbs" aria-label="Breadcrumb"><a href="../index.html">Guide</a><span class="gg-sep">/</span><a href="../platform/index.html">Portals and services</a><span class="gg-sep">/</span><a href="../platform/index.html#g-inspector">Inspector portal</a><span class="gg-sep">/</span><span aria-current="page"><a href="my-inspections.html">My Inspections: the list, the dialog and the map</a></span></nav>
+
+<div class="wrap" id="top">
+
+<details class="gg-legend"><summary>Key: step types and status codes</summary><div class="legend">
+    <div>
+      <h3>Step types</h3>
+      <div class="chips">
+        <span class="tag k-gate">Check</span>
+        <span class="tag k-read">Supabase read</span>
+        <span class="tag k-write">Supabase write</span>
+        <span class="tag k-side">Outside service / side effect</span>
+        <span class="tag k-trig">Database trigger</span>
+        <span class="tag k-ask">Open question</span>
+        <span class="tag k-ui">Screen / TanStack / Result</span>
+      </div>
+    </div>
+    <div>
+      <h3>When a check fails, the route returns</h3>
+      <div class="codes">
+        <span>400</span><span>request is missing something or is in the wrong state</span>
+        <span>401</span><span>not logged in, bad secret or bad signature</span>
+        <span>403</span><span>logged in, but not allowed</span>
+        <span>404</span><span>the thing asked for doesn't exist</span>
+        <span>500</span><span>a database write failed, or a setting is missing</span>
+      </div>
+    </div>
+    <div>
+      <h3>Outside services</h3>
+      <p class="note" style="margin:0">This section talks to services outside Supabase: <b>Google Maps / Places</b> (maps, address lookup), <b>Persona</b> (ID checks), <b>Amazon SES</b> (email) and the two <b>training sites</b> on Cloudflare Workers. Their steps are tagged as side effects. Nothing here was run against them.</p>
+    </div>
+  </div></details>
+
+
+<section class="panel" id="list">
+  <header class="ph">
+    <span class="num">Page · /inspector-portal/my-inspections</span>
+    <h3>The tables and the job dialog</h3>
+    <p class="lede">One read loads every job with the inspector's ID on it. The page splits the result in the browser into an active table and a completed table. Clicking a row opens <b>JobDetailDialog</b> with buttons that depend on the job's status. The same dialog, row and badge are reused on the Management page (<a href="management.html">The Management page</a>).</p>
+    <div class="files"><span>Files</span><ul><li><code>app/inspector-portal/my-inspections/page.tsx</code></li><li><code>app/inspector-portal/my-inspections/_components/MyInspectionsContent.tsx</code></li><li><code>api-clientside/jobs/jobs.ts</code></li><li><code>components/inspector-portal/JobTableRow.tsx</code></li><li><code>components/inspector-portal/jobStatusData.ts</code></li><li><code>components/inspector-portal/JobStatusBadge.tsx</code></li><li><code>components/inspector-portal/JobDetailDialog.tsx</code></li><li><code>api-clientside/inspections/supabaseInspections.ts</code></li></ul></div>
+    
+    <a class="totop" href="index.html#index">↑ Index</a>
+  </header>
+  <div class="split">
+    <div class="codecol"><div class="code" tabindex="0" aria-label="Source code for The tables and the job dialog"><div class="file">app/inspector-portal/my-inspections/page.tsx</div>
+<div class="cl" data-k="pg:11"><span class="no">11</span><span class="tx"><span class="t-k">export</span> <span class="t-k">default</span> <span class="t-k">function</span> MyInspectionsPage() {</span></div>
+<div class="cl" data-k="pg:12"><span class="no">12</span><span class="tx">  <span class="t-k">return</span> (</span></div>
+<div class="cl" data-k="pg:13"><span class="no">13</span><span class="tx">    &lt;ProtectedRoute requireRole=<span class="t-s">&quot;inspector&quot;</span>&gt;</span></div>
+<div class="cl" data-k="pg:14"><span class="no">14</span><span class="tx">      &lt;SelectedJobProvider&gt;</span></div>
+<div class="cl" data-k="pg:15"><span class="no">15</span><span class="tx">        &lt;HeaderWrapper&gt;</span></div>
+<div class="cl" data-k="pg:16"><span class="no">16</span><span class="tx">          &lt;div className=<span class="t-s">&quot;flex flex-col justify-center gap-6 mt-10 items-center px-4 mt-20&quot;</span>&gt;</span></div>
+<div class="cl" data-k="pg:17"><span class="no">17</span><span class="tx">            {/* Back link */}</span></div>
+<div class="cl" data-k="pg:18"><span class="no">18</span><span class="tx">            &lt;div className=<span class="t-s">&quot;w-full max-w-[1200px]&quot;</span>&gt;</span></div>
+<div class="cl" data-k="pg:19"><span class="no">19</span><span class="tx">              &lt;Link</span></div>
+<div class="cl" data-k="pg:20"><span class="no">20</span><span class="tx">                href=<span class="t-s">&quot;/inspector-portal&quot;</span></span></div>
+<div class="cl" data-k="pg:21"><span class="no">21</span><span class="tx">                className=<span class="t-s">&quot;inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors w-fit&quot;</span></span></div>
+<div class="cl" data-k="pg:22"><span class="no">22</span><span class="tx">              &gt;</span></div>
+<div class="cl" data-k="pg:23"><span class="no">23</span><span class="tx">                &lt;ArrowLeft className=<span class="t-s">&quot;h-4 w-4&quot;</span> /&gt;</span></div>
+<div class="cl" data-k="pg:24"><span class="no">24</span><span class="tx">                Back to Portal</span></div>
+<div class="cl" data-k="pg:25"><span class="no">25</span><span class="tx">              &lt;/Link&gt;</span></div>
+<div class="cl" data-k="pg:26"><span class="no">26</span><span class="tx">            &lt;/div&gt;</span></div>
+<div class="cl" data-k="pg:27"><span class="no">27</span><span class="tx"> </span></div>
+<div class="cl" data-k="pg:28"><span class="no">28</span><span class="tx">            {/* Header */}</span></div>
+<div class="cl" data-k="pg:29"><span class="no">29</span><span class="tx">            &lt;div className=<span class="t-s">&quot;w-full max-w-[1200px]&quot;</span>&gt;</span></div>
+<div class="cl" data-k="pg:30"><span class="no">30</span><span class="tx">              &lt;h1 className=<span class="t-s">&quot;text-2xl font-bold&quot;</span>&gt;My Inspections&lt;/h1&gt;</span></div>
+<div class="cl" data-k="pg:31"><span class="no">31</span><span class="tx">              &lt;p className=<span class="t-s">&quot;text-muted-foreground mt-1&quot;</span>&gt;</span></div>
+<div class="cl" data-k="pg:32"><span class="no">32</span><span class="tx">                Your assigned jobs, inspection progress, and messages.</span></div>
+<div class="cl" data-k="pg:33"><span class="no">33</span><span class="tx">              &lt;/p&gt;</span></div>
+<div class="cl" data-k="pg:34"><span class="no">34</span><span class="tx">            &lt;/div&gt;</span></div>
+<div class="cl" data-k="pg:35"><span class="no">35</span><span class="tx"> </span></div>
+<div class="cl" data-k="pg:36"><span class="no">36</span><span class="tx">            {/* Map + Table using shared components */}</span></div>
+<div class="cl" data-k="pg:37"><span class="no">37</span><span class="tx">            &lt;MyInspectionsContent /&gt;</span></div>
+<div class="cl" data-k="pg:38"><span class="no">38</span><span class="tx"> </span></div>
+<div class="cl" data-k="pg:39"><span class="no">39</span><span class="tx">            {/* Inbox */}</span></div>
+<div class="cl" data-k="pg:40"><span class="no">40</span><span class="tx">            &lt;Inbox /&gt;</span></div>
+<div class="cl" data-k="pg:41"><span class="no">41</span><span class="tx">          &lt;/div&gt;</span></div>
+<div class="cl" data-k="pg:42"><span class="no">42</span><span class="tx">        &lt;/HeaderWrapper&gt;</span></div>
+<div class="cl" data-k="pg:43"><span class="no">43</span><span class="tx">      &lt;/SelectedJobProvider&gt;</span></div>
+<div class="cl" data-k="pg:44"><span class="no">44</span><span class="tx">    &lt;/ProtectedRoute&gt;</span></div>
+<div class="cl" data-k="pg:45"><span class="no">45</span><span class="tx">  );</span></div>
+<div class="cl" data-k="pg:46"><span class="no">46</span><span class="tx">}</span></div>
+<div class="file">app/inspector-portal/my-inspections/_components/MyInspectionsContent.tsx</div>
+<div class="cl" data-k="mc:50"><span class="no">50</span><span class="tx"><span class="t-k">const</span> COLUMNS: JobColumnKey[] = [</span></div>
+<div class="cl" data-k="mc:51"><span class="no">51</span><span class="tx">  <span class="t-s">&quot;status&quot;</span>,</span></div>
+<div class="cl" data-k="mc:52"><span class="no">52</span><span class="tx">  <span class="t-s">&quot;accepted_date&quot;</span>,</span></div>
+<div class="cl" data-k="mc:53"><span class="no">53</span><span class="tx">  <span class="t-s">&quot;job_type&quot;</span>,</span></div>
+<div class="cl" data-k="mc:54"><span class="no">54</span><span class="tx">  <span class="t-s">&quot;address&quot;</span>,</span></div>
+<div class="cl" data-k="mc:55"><span class="no">55</span><span class="tx">  <span class="t-s">&quot;city&quot;</span>,</span></div>
+<div class="cl" data-k="mc:56"><span class="no">56</span><span class="tx">  <span class="t-s">&quot;state&quot;</span>,</span></div>
+<div class="cl" data-k="mc:57"><span class="no">57</span><span class="tx">  <span class="t-s">&quot;property_type&quot;</span>,</span></div>
+<div class="cl" data-k="mc:58"><span class="no">58</span><span class="tx">];</span></div>
+<div class="cl" data-k="mc:59"><span class="no">59</span><span class="tx"> </span></div>
+<div class="cl" data-k="mc:60"><span class="no">60</span><span class="tx"><span class="t-k">const</span> COMPLETED_COLUMNS: JobColumnKey[] = [</span></div>
+<div class="cl" data-k="mc:61"><span class="no">61</span><span class="tx">  <span class="t-s">&quot;accepted_date&quot;</span>,</span></div>
+<div class="cl" data-k="mc:62"><span class="no">62</span><span class="tx">  <span class="t-s">&quot;job_type&quot;</span>,</span></div>
+<div class="cl" data-k="mc:63"><span class="no">63</span><span class="tx">  <span class="t-s">&quot;address&quot;</span>,</span></div>
+<div class="cl" data-k="mc:64"><span class="no">64</span><span class="tx">  <span class="t-s">&quot;city&quot;</span>,</span></div>
+<div class="cl" data-k="mc:65"><span class="no">65</span><span class="tx">  <span class="t-s">&quot;state&quot;</span>,</span></div>
+<div class="cl" data-k="mc:66"><span class="no">66</span><span class="tx">  <span class="t-s">&quot;property_type&quot;</span>,</span></div>
+<div class="cl" data-k="mc:67"><span class="no">67</span><span class="tx">];</span></div>
+<div class="cl" data-k="mc:68"><span class="no">68</span><span class="tx"> </span></div>
+<div class="cl" data-k="mc:69"><span class="no">69</span><span class="tx"><span class="t-k">export</span> <span class="t-k">default</span> <span class="t-k">function</span> MyInspectionsContent() {</span></div>
+<div class="cl" data-k="mc:70"><span class="no">70</span><span class="tx">  <span class="t-k">const</span> { user } = useAuth();</span></div>
+<div class="cl" data-k="mc:71"><span class="no">71</span><span class="tx"> </span></div>
+<div class="cl" data-k="mc:72"><span class="no">72</span><span class="tx">  <span class="t-k">const</span> {</span></div>
+<div class="cl" data-k="mc:73"><span class="no">73</span><span class="tx">    data: allJobs,</span></div>
+<div class="cl" data-k="mc:74"><span class="no">74</span><span class="tx">    isLoading,</span></div>
+<div class="cl" data-k="mc:75"><span class="no">75</span><span class="tx">    isError,</span></div>
+<div class="cl" data-k="mc:76"><span class="no">76</span><span class="tx">  } = useJobsByInspectorID(user?.id || <span class="t-s">&quot;&quot;</span>);</span></div>
+<div class="cl" data-k="mc:77"><span class="no">77</span><span class="tx"> </span></div>
+<div class="cl" data-k="mc:78"><span class="no">78</span><span class="tx">  <span class="t-c">// Split into active (assigned/accepted/in_progress) vs completed</span></span></div>
+<div class="cl" data-k="mc:79"><span class="no">79</span><span class="tx">  <span class="t-k">const</span> assignedJobs =</span></div>
+<div class="cl" data-k="mc:80"><span class="no">80</span><span class="tx">    allJobs?<span class="t-m">.filter</span>(</span></div>
+<div class="cl" data-k="mc:81"><span class="no">81</span><span class="tx">      (j) =&gt;</span></div>
+<div class="cl" data-k="mc:82"><span class="no">82</span><span class="tx">        j.status === <span class="t-s">&quot;assigned&quot;</span> ||</span></div>
+<div class="cl" data-k="mc:83"><span class="no">83</span><span class="tx">        j.status === <span class="t-s">&quot;accepted&quot;</span> ||</span></div>
+<div class="cl" data-k="mc:84"><span class="no">84</span><span class="tx">        j.status === <span class="t-s">&quot;in_progress&quot;</span>,</span></div>
+<div class="cl" data-k="mc:85"><span class="no">85</span><span class="tx">    ) || [];</span></div>
+<div class="cl" data-k="mc:86"><span class="no">86</span><span class="tx">  <span class="t-k">const</span> completedJobs =</span></div>
+<div class="cl" data-k="mc:87"><span class="no">87</span><span class="tx">    allJobs?<span class="t-m">.filter</span>(</span></div>
+<div class="cl" data-k="mc:88"><span class="no">88</span><span class="tx">      (j) =&gt; j.status === <span class="t-s">&quot;completed&quot;</span> || j.status === <span class="t-s">&quot;paid_out&quot;</span>,</span></div>
+<div class="cl" data-k="mc:89"><span class="no">89</span><span class="tx">    ) || [];</span></div>
+<div class="cl" data-k="mc:90"><span class="no">90</span><span class="tx"> </span></div>
+<div class="cl" data-k="mc:91"><span class="no">91</span><span class="tx">  <span class="t-k">const</span> [dialogJob, setDialogJob] = useState&lt;FullJob | <span class="t-k">null</span>&gt;(<span class="t-k">null</span>);</span></div>
+<div class="cl" data-k="mc:92"><span class="no">92</span><span class="tx"> </span></div>
+<div class="cl" data-k="mc:93"><span class="no">93</span><span class="tx">  <span class="t-k">return</span> (</span></div>
+<div class="cl" data-k="mc:94"><span class="no">94</span><span class="tx">    &lt;&gt;</span></div>
+<div class="cl" data-k="mc:95"><span class="no">95</span><span class="tx">      {/* Map — only assigned jobs (blue markers) */}</span></div>
+<div class="cl" data-k="mc:96"><span class="no">96</span><span class="tx">      &lt;div className=<span class="t-s">&quot;w-full lg:w-[90%] max-w-[1200px]&quot;</span>&gt;</span></div>
+<div class="cl" data-k="mc:97"><span class="no">97</span><span class="tx">        &lt;PortalMap</span></div>
+<div class="cl" data-k="mc:98"><span class="no">98</span><span class="tx">          assignedJobs={assignedJobs || []}</span></div>
+<div class="cl" data-k="mc:99"><span class="no">99</span><span class="tx">          onMarkerClick={(job) =&gt; setDialogJob(job <span class="t-k">as</span> FullJob)}</span></div>
+<div class="cl" data-k="mc:100"><span class="no">100</span><span class="tx">        /&gt;</span></div>
+<div class="cl" data-k="mc:101"><span class="no">101</span><span class="tx">      &lt;/div&gt;</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="mc:159"><span class="no">159</span><span class="tx">                  {assignedJobs?.map((job) =&gt; (</span></div>
+<div class="cl" data-k="mc:160"><span class="no">160</span><span class="tx">                    &lt;JobTableRow</span></div>
+<div class="cl" data-k="mc:161"><span class="no">161</span><span class="tx">                      key={job.id}</span></div>
+<div class="cl" data-k="mc:162"><span class="no">162</span><span class="tx">                      job={job}</span></div>
+<div class="cl" data-k="mc:163"><span class="no">163</span><span class="tx">                      columns={COLUMNS}</span></div>
+<div class="cl" data-k="mc:164"><span class="no">164</span><span class="tx">                      onClick={() =&gt; setDialogJob(job)}</span></div>
+<div class="cl" data-k="mc:165"><span class="no">165</span><span class="tx">                    /&gt;</span></div>
+<div class="cl" data-k="mc:166"><span class="no">166</span><span class="tx">                  ))}</span></div>
+<div class="cl" data-k="mc:167"><span class="no">167</span><span class="tx">                &lt;/TableBody&gt;</span></div>
+<div class="cl" data-k="mc:168"><span class="no">168</span><span class="tx">              &lt;/Table&gt;</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="mc:238"><span class="no">238</span><span class="tx">      {/* Dialog */}</span></div>
+<div class="cl" data-k="mc:239"><span class="no">239</span><span class="tx">      {dialogJob &amp;&amp; (</span></div>
+<div class="cl" data-k="mc:240"><span class="no">240</span><span class="tx">        &lt;InspectionActions</span></div>
+<div class="cl" data-k="mc:241"><span class="no">241</span><span class="tx">          job={dialogJob}</span></div>
+<div class="cl" data-k="mc:242"><span class="no">242</span><span class="tx">          isOpen={!!dialogJob}</span></div>
+<div class="cl" data-k="mc:243"><span class="no">243</span><span class="tx">          onClose={() =&gt; setDialogJob(<span class="t-k">null</span>)}</span></div>
+<div class="cl" data-k="mc:244"><span class="no">244</span><span class="tx">        /&gt;</span></div>
+<div class="cl" data-k="mc:245"><span class="no">245</span><span class="tx">      )}</span></div>
+<div class="cl" data-k="mc:246"><span class="no">246</span><span class="tx">    &lt;/&gt;</span></div>
+<div class="cl" data-k="mc:247"><span class="no">247</span><span class="tx">  );</span></div>
+<div class="cl" data-k="mc:248"><span class="no">248</span><span class="tx">}</span></div>
+<div class="cl" data-k="mc:249"><span class="no">249</span><span class="tx"> </span></div>
+<div class="cl" data-k="mc:250"><span class="no">250</span><span class="tx"><span class="t-c">// ─── Inspection Action Dialog ───────────────────────────────────</span></span></div>
+<div class="cl" data-k="mc:251"><span class="no">251</span><span class="tx"><span class="t-c">// Wraps JobDetailDialog with inspector-specific actions.</span></span></div>
+<div class="cl" data-k="mc:252"><span class="no">252</span><span class="tx"><span class="t-c">// Two modes:</span></span></div>
+<div class="cl" data-k="mc:253"><span class="no">253</span><span class="tx"><span class="t-c">//  • assigned → inspector must choose a time slot from proposed dates</span></span></div>
+<div class="cl" data-k="mc:254"><span class="no">254</span><span class="tx"><span class="t-c">//  • accepted/in_progress → Contact Host, Start Inspection, Review Inspection</span></span></div>
+<div class="cl" data-k="mc:255"><span class="no">255</span><span class="tx"> </span></div>
+<div class="cl" data-k="mc:256"><span class="no">256</span><span class="tx"><span class="t-k">function</span> InspectionActions({</span></div>
+<div class="cl" data-k="mc:257"><span class="no">257</span><span class="tx">  job,</span></div>
+<div class="cl" data-k="mc:258"><span class="no">258</span><span class="tx">  isOpen,</span></div>
+<div class="cl" data-k="mc:259"><span class="no">259</span><span class="tx">  onClose,</span></div>
+<div class="cl" data-k="mc:260"><span class="no">260</span><span class="tx">}: {</span></div>
+<div class="cl" data-k="mc:261"><span class="no">261</span><span class="tx">  job: FullJob;</span></div>
+<div class="cl" data-k="mc:262"><span class="no">262</span><span class="tx">  isOpen: boolean;</span></div>
+<div class="cl" data-k="mc:263"><span class="no">263</span><span class="tx">  onClose: () =&gt; <span class="t-k">void</span>;</span></div>
+<div class="cl" data-k="mc:264"><span class="no">264</span><span class="tx">}) {</span></div>
+<div class="cl" data-k="mc:265"><span class="no">265</span><span class="tx">  <span class="t-k">const</span> router = useRouter();</span></div>
+<div class="cl" data-k="mc:266"><span class="no">266</span><span class="tx">  <span class="t-k">const</span> { mutateAsync: createThread } = useCreateThread();</span></div>
+<div class="cl" data-k="mc:267"><span class="no">267</span><span class="tx">  <span class="t-k">const</span> { data: hostNames } = useUserNameInfo(job.properties.host_id);</span></div>
+<div class="cl" data-k="mc:268"><span class="no">268</span><span class="tx">  <span class="t-k">const</span> { data: mostRecentInspectionId } =</span></div>
+<div class="cl" data-k="mc:269"><span class="no">269</span><span class="tx">    useMostRecentInspectionIdByPropertyAndInspector(</span></div>
+<div class="cl" data-k="mc:270"><span class="no">270</span><span class="tx">      job.property_id,</span></div>
+<div class="cl" data-k="mc:271"><span class="no">271</span><span class="tx">      job.inspector_id || <span class="t-s">&quot;&quot;</span>,</span></div>
+<div class="cl" data-k="mc:272"><span class="no">272</span><span class="tx">      <span class="t-k">true</span>,</span></div>
+<div class="cl" data-k="mc:273"><span class="no">273</span><span class="tx">    );</span></div>
+<div class="cl" data-k="mc:274"><span class="no">274</span><span class="tx"> </span></div>
+<div class="cl" data-k="mc:275"><span class="no">275</span><span class="tx">  <span class="t-k">const</span> [contactThread, setContactThread] =</span></div>
+<div class="cl" data-k="mc:276"><span class="no">276</span><span class="tx">    useState&lt;ThreadWithReadStatus | <span class="t-k">null</span>&gt;(<span class="t-k">null</span>);</span></div>
+<div class="cl" data-k="mc:277"><span class="no">277</span><span class="tx"> </span></div>
+<div class="cl" data-k="mc:278"><span class="no">278</span><span class="tx">  <span class="t-c">// Time slot selection state (for &#x27;assigned&#x27; jobs)</span></span></div>
+<div class="cl" data-k="mc:279"><span class="no">279</span><span class="tx">  <span class="t-k">const</span> [selectedTimeSlot, setSelectedTimeSlot] = useState&lt;string | <span class="t-k">null</span>&gt;(<span class="t-k">null</span>);</span></div>
+<div class="cl" data-k="mc:280"><span class="no">280</span><span class="tx">  <span class="t-k">const</span> { mutateAsync: acceptJob, isPending: isAccepting } = useAcceptJob();</span></div>
+<div class="cl" data-k="mc:281"><span class="no">281</span><span class="tx"> </span></div>
+<div class="cl" data-k="mc:282"><span class="no">282</span><span class="tx">  <span class="t-k">const</span> needsTimeSlotSelection = job.status === <span class="t-s">&quot;assigned&quot;</span>;</span></div>
+<div class="cl" data-k="mc:283"><span class="no">283</span><span class="tx">  <span class="t-k">const</span> isPractice = isPracticeJob(job.job_type);</span></div>
+<div class="cl" data-k="mc:284"><span class="no">284</span><span class="tx"> </span></div>
+<div class="cl" data-k="mc:285"><span class="no">285</span><span class="tx">  <span class="t-k">const</span> handleConfirmTimeSlot = <span class="t-k">async</span> () =&gt; {</span></div>
+<div class="cl" data-k="mc:286"><span class="no">286</span><span class="tx">    <span class="t-k">if</span> (!selectedTimeSlot) <span class="t-k">return</span>;</span></div>
+<div class="cl" data-k="mc:287"><span class="no">287</span><span class="tx">    <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="mc:288"><span class="no">288</span><span class="tx">      <span class="t-k">await</span> acceptJob({</span></div>
+<div class="cl" data-k="mc:289"><span class="no">289</span><span class="tx">        jobID: job.id,</span></div>
+<div class="cl" data-k="mc:290"><span class="no">290</span><span class="tx">        acceptedDate: <span class="t-k">new</span> Date(selectedTimeSlot),</span></div>
+<div class="cl" data-k="mc:291"><span class="no">291</span><span class="tx">      });</span></div>
+<div class="cl" data-k="mc:292"><span class="no">292</span><span class="tx">      toast.success(<span class="t-s">&quot;Time slot confirmed! The host will be notified.&quot;</span>);</span></div>
+<div class="cl" data-k="mc:293"><span class="no">293</span><span class="tx">      setSelectedTimeSlot(<span class="t-k">null</span>);</span></div>
+<div class="cl" data-k="mc:294"><span class="no">294</span><span class="tx">      onClose();</span></div>
+<div class="cl" data-k="mc:295"><span class="no">295</span><span class="tx">    } <span class="t-k">catch</span> (error) {</span></div>
+<div class="cl" data-k="mc:296"><span class="no">296</span><span class="tx">      toast.error(</span></div>
+<div class="cl" data-k="mc:297"><span class="no">297</span><span class="tx">        error <span class="t-k">instanceof</span> Error ? error.message : <span class="t-s">&quot;Failed to confirm time slot&quot;</span>,</span></div>
+<div class="cl" data-k="mc:298"><span class="no">298</span><span class="tx">      );</span></div>
+<div class="cl" data-k="mc:299"><span class="no">299</span><span class="tx">    }</span></div>
+<div class="cl" data-k="mc:300"><span class="no">300</span><span class="tx">  };</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="mc:302"><span class="no">302</span><span class="tx">  <span class="t-k">return</span> (</span></div>
+<div class="cl" data-k="mc:303"><span class="no">303</span><span class="tx">    &lt;&gt;</span></div>
+<div class="cl" data-k="mc:304"><span class="no">304</span><span class="tx">      &lt;JobDetailDialog</span></div>
+<div class="cl" data-k="mc:305"><span class="no">305</span><span class="tx">        job={job}</span></div>
+<div class="cl" data-k="mc:306"><span class="no">306</span><span class="tx">        isOpen={isOpen}</span></div>
+<div class="cl" data-k="mc:307"><span class="no">307</span><span class="tx">        onClose={onClose}</span></div>
+<div class="cl" data-k="mc:308"><span class="no">308</span><span class="tx">        title={</span></div>
+<div class="cl" data-k="mc:309"><span class="no">309</span><span class="tx">          isPractice</span></div>
+<div class="cl" data-k="mc:310"><span class="no">310</span><span class="tx">            ? <span class="t-s">&quot;Practice Inspection&quot;</span></span></div>
+<div class="cl" data-k="mc:311"><span class="no">311</span><span class="tx">            : needsTimeSlotSelection</span></div>
+<div class="cl" data-k="mc:312"><span class="no">312</span><span class="tx">              ? <span class="t-s">&quot;Choose a Time Slot&quot;</span></span></div>
+<div class="cl" data-k="mc:313"><span class="no">313</span><span class="tx">              : <span class="t-s">&quot;Accepted Inspection&quot;</span></span></div>
+<div class="cl" data-k="mc:314"><span class="no">314</span><span class="tx">        }</span></div>
+<div class="cl" data-k="mc:315"><span class="no">315</span><span class="tx">        statusBadge={</span></div>
+<div class="cl" data-k="mc:316"><span class="no">316</span><span class="tx">          isPractice ? (</span></div>
+<div class="cl" data-k="mc:317"><span class="no">317</span><span class="tx">            &lt;Badge className=<span class="t-s">&quot;bg-teal-100 text-teal-800 border-teal-300 font-normal gap-1&quot;</span>&gt;</span></div>
+<div class="cl" data-k="mc:318"><span class="no">318</span><span class="tx">              Practice</span></div>
+<div class="cl" data-k="mc:319"><span class="no">319</span><span class="tx">            &lt;/Badge&gt;</span></div>
+<div class="cl" data-k="mc:320"><span class="no">320</span><span class="tx">          ) : needsTimeSlotSelection ? (</span></div>
+<div class="cl" data-k="mc:321"><span class="no">321</span><span class="tx">            &lt;JobStatusBadge</span></div>
+<div class="cl" data-k="mc:322"><span class="no">322</span><span class="tx">              status=<span class="t-s">&quot;assigned&quot;</span></span></div>
+<div class="cl" data-k="mc:323"><span class="no">323</span><span class="tx">              label=<span class="t-s">&quot;Action Required&quot;</span></span></div>
+<div class="cl" data-k="mc:324"><span class="no">324</span><span class="tx">              className=<span class="t-s">&quot;gap-1&quot;</span></span></div>
+<div class="cl" data-k="mc:325"><span class="no">325</span><span class="tx">            /&gt;</span></div>
+<div class="cl" data-k="mc:326"><span class="no">326</span><span class="tx">          ) : <span class="t-k">undefined</span></span></div>
+<div class="cl" data-k="mc:327"><span class="no">327</span><span class="tx">        }</span></div>
+<div class="cl" data-k="mc:328"><span class="no">328</span><span class="tx">        onTimeSlotClick={</span></div>
+<div class="cl" data-k="mc:329"><span class="no">329</span><span class="tx">          needsTimeSlotSelection ? setSelectedTimeSlot : <span class="t-k">undefined</span></span></div>
+<div class="cl" data-k="mc:330"><span class="no">330</span><span class="tx">        }</span></div>
+<div class="cl" data-k="mc:331"><span class="no">331</span><span class="tx">        selectedDate={selectedTimeSlot}</span></div>
+<div class="cl" data-k="mc:332"><span class="no">332</span><span class="tx">        disableTimeSlots={isAccepting}</span></div>
+<div class="cl" data-k="mc:333"><span class="no">333</span><span class="tx">      &gt;</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="mc:388"><span class="no">388</span><span class="tx">        ) : needsTimeSlotSelection ? (</span></div>
+<div class="cl" data-k="mc:389"><span class="no">389</span><span class="tx">          /* ── Assigned: time slot selection mode ── */</span></div>
+<div class="cl" data-k="mc:390"><span class="no">390</span><span class="tx">          &lt;&gt;</span></div>
+<div class="cl" data-k="mc:391"><span class="no">391</span><span class="tx">            &lt;p className=<span class="t-s">&quot;text-sm text-muted-foreground&quot;</span>&gt;</span></div>
+<div class="cl" data-k="mc:392"><span class="no">392</span><span class="tx">              Select one <span class="t-k">of</span> the proposed time slots above to confirm the</span></div>
+<div class="cl" data-k="mc:393"><span class="no">393</span><span class="tx">              inspection date. The host will be notified <span class="t-k">of</span> your selection.</span></div>
+<div class="cl" data-k="mc:394"><span class="no">394</span><span class="tx">            &lt;/p&gt;</span></div>
+<div class="cl" data-k="mc:395"><span class="no">395</span><span class="tx"> </span></div>
+<div class="cl" data-k="mc:396"><span class="no">396</span><span class="tx">            &lt;Button</span></div>
+<div class="cl" data-k="mc:397"><span class="no">397</span><span class="tx">              onClick={handleConfirmTimeSlot}</span></div>
+<div class="cl" data-k="mc:398"><span class="no">398</span><span class="tx">              disabled={!selectedTimeSlot || isAccepting}</span></div>
+<div class="cl" data-k="mc:399"><span class="no">399</span><span class="tx">            &gt;</span></div>
+<div class="cl" data-k="mc:400"><span class="no">400</span><span class="tx">              {isAccepting ? <span class="t-s">&quot;Confirming...&quot;</span> : <span class="t-s">&quot;Confirm Time Slot&quot;</span>}</span></div>
+<div class="cl" data-k="mc:401"><span class="no">401</span><span class="tx">            &lt;/Button&gt;</span></div>
+<div class="cl" data-k="mc:402"><span class="no">402</span><span class="tx"> </span></div>
+<div class="cl" data-k="mc:403"><span class="no">403</span><span class="tx">            &lt;Button variant=<span class="t-s">&quot;secondary&quot;</span> onClick={onClose}&gt;</span></div>
+<div class="cl" data-k="mc:404"><span class="no">404</span><span class="tx">              Close</span></div>
+<div class="cl" data-k="mc:405"><span class="no">405</span><span class="tx">            &lt;/Button&gt;</span></div>
+<div class="cl" data-k="mc:406"><span class="no">406</span><span class="tx">          &lt;/&gt;</span></div>
+<div class="cl" data-k="mc:407"><span class="no">407</span><span class="tx">        ) : (</span></div>
+<div class="cl" data-k="mc:408"><span class="no">408</span><span class="tx">          /* ── Accepted: full action buttons ── */</span></div>
+<div class="cl" data-k="mc:409"><span class="no">409</span><span class="tx">          &lt;&gt;</span></div>
+<div class="cl" data-k="mc:410"><span class="no">410</span><span class="tx">            {hostNames &amp;&amp; (</span></div>
+<div class="cl" data-k="mc:411"><span class="no">411</span><span class="tx">              &lt;p className=<span class="t-s">&quot;text-sm text-muted-foreground&quot;</span>&gt;</span></div>
+<div class="cl" data-k="mc:412"><span class="no">412</span><span class="tx">                &lt;strong&gt;Host:&lt;/strong&gt; {hostNames.first_name}{<span class="t-s">&quot; &quot;</span>}</span></div>
+<div class="cl" data-k="mc:413"><span class="no">413</span><span class="tx">                {hostNames.last_name}</span></div>
+<div class="cl" data-k="mc:414"><span class="no">414</span><span class="tx">              &lt;/p&gt;</span></div>
+<div class="cl" data-k="mc:415"><span class="no">415</span><span class="tx">            )}</span></div>
+<div class="cl" data-k="mc:416"><span class="no">416</span><span class="tx"> </span></div>
+<div class="cl" data-k="mc:417"><span class="no">417</span><span class="tx">            &lt;Button</span></div>
+<div class="cl" data-k="mc:418"><span class="no">418</span><span class="tx">              onClick={<span class="t-k">async</span> () =&gt; {</span></div>
+<div class="cl" data-k="mc:419"><span class="no">419</span><span class="tx">                <span class="t-k">const</span> thread = <span class="t-k">await</span> createThread({</span></div>
+<div class="cl" data-k="mc:420"><span class="no">420</span><span class="tx">                  subject: <span class="t-s">&quot;Upcoming Inspection&quot;</span>,</span></div>
+<div class="cl" data-k="mc:421"><span class="no">421</span><span class="tx">                  recipient: job.properties.host_id,</span></div>
+<div class="cl" data-k="mc:422"><span class="no">422</span><span class="tx">                  sender: job.inspector_id!,</span></div>
+<div class="cl" data-k="mc:423"><span class="no">423</span><span class="tx">                  property_id: job.property_id,</span></div>
+<div class="cl" data-k="mc:424"><span class="no">424</span><span class="tx">                });</span></div>
+<div class="cl" data-k="mc:425"><span class="no">425</span><span class="tx">                setContactThread(thread);</span></div>
+<div class="cl" data-k="mc:426"><span class="no">426</span><span class="tx">              }}</span></div>
+<div class="cl" data-k="mc:427"><span class="no">427</span><span class="tx">            &gt;</span></div>
+<div class="cl" data-k="mc:428"><span class="no">428</span><span class="tx">              Contact Host</span></div>
+<div class="cl" data-k="mc:429"><span class="no">429</span><span class="tx">            &lt;/Button&gt;</span></div>
+<div class="cl" data-k="mc:430"><span class="no">430</span><span class="tx"> </span></div>
+<div class="cl" data-k="mc:431"><span class="no">431</span><span class="tx">            {job.status !== <span class="t-s">&quot;completed&quot;</span> &amp;&amp; job.status !== <span class="t-s">&quot;paid_out&quot;</span> &amp;&amp; (</span></div>
+<div class="cl" data-k="mc:432"><span class="no">432</span><span class="tx">              &lt;Button</span></div>
+<div class="cl" data-k="mc:433"><span class="no">433</span><span class="tx">                onClick={() =&gt;</span></div>
+<div class="cl" data-k="mc:434"><span class="no">434</span><span class="tx">                  router.push(</span></div>
+<div class="cl" data-k="mc:435"><span class="no">435</span><span class="tx">                    <span class="t-s">`/inspection/start?propertyId=${job.property_id}&amp;jobId=${job.id}`</span>,</span></div>
+<div class="cl" data-k="mc:436"><span class="no">436</span><span class="tx">                  )</span></div>
+<div class="cl" data-k="mc:437"><span class="no">437</span><span class="tx">                }</span></div>
+<div class="cl" data-k="mc:438"><span class="no">438</span><span class="tx">              &gt;</span></div>
+<div class="cl" data-k="mc:439"><span class="no">439</span><span class="tx">                Start or Resume Inspection</span></div>
+<div class="cl" data-k="mc:440"><span class="no">440</span><span class="tx">              &lt;/Button&gt;</span></div>
+<div class="cl" data-k="mc:441"><span class="no">441</span><span class="tx">            )}</span></div>
+<div class="cl" data-k="mc:442"><span class="no">442</span><span class="tx"> </span></div>
+<div class="cl" data-k="mc:443"><span class="no">443</span><span class="tx">            &lt;Button</span></div>
+<div class="cl" data-k="mc:444"><span class="no">444</span><span class="tx">              onClick={() =&gt; {</span></div>
+<div class="cl" data-k="mc:445"><span class="no">445</span><span class="tx">                <span class="t-k">if</span> (mostRecentInspectionId) {</span></div>
+<div class="cl" data-k="mc:446"><span class="no">446</span><span class="tx">                  router.push(</span></div>
+<div class="cl" data-k="mc:447"><span class="no">447</span><span class="tx">                    <span class="t-s">`/review-inspection?inspectionId=${mostRecentInspectionId}`</span>,</span></div>
+<div class="cl" data-k="mc:448"><span class="no">448</span><span class="tx">                  );</span></div>
+<div class="cl" data-k="mc:449"><span class="no">449</span><span class="tx">                }</span></div>
+<div class="cl" data-k="mc:450"><span class="no">450</span><span class="tx">              }}</span></div>
+<div class="cl" data-k="mc:451"><span class="no">451</span><span class="tx">              disabled={!mostRecentInspectionId}</span></div>
+<div class="cl" data-k="mc:452"><span class="no">452</span><span class="tx">            &gt;</span></div>
+<div class="cl" data-k="mc:453"><span class="no">453</span><span class="tx">              Review Inspection</span></div>
+<div class="cl" data-k="mc:454"><span class="no">454</span><span class="tx">            &lt;/Button&gt;</span></div>
+<div class="cl" data-k="mc:455"><span class="no">455</span><span class="tx"> </span></div>
+<div class="cl" data-k="mc:456"><span class="no">456</span><span class="tx">            {(job.status === <span class="t-s">&quot;completed&quot;</span> || job.status === <span class="t-s">&quot;paid_out&quot;</span>) &amp;&amp; (</span></div>
+<div class="cl" data-k="mc:457"><span class="no">457</span><span class="tx">              &lt;Button</span></div>
+<div class="cl" data-k="mc:458"><span class="no">458</span><span class="tx">                variant=<span class="t-s">&quot;outline&quot;</span></span></div>
+<div class="cl" data-k="mc:459"><span class="no">459</span><span class="tx">                onClick={() =&gt; {</span></div>
+<div class="cl" data-k="mc:460"><span class="no">460</span><span class="tx">                  <span class="t-k">if</span> (mostRecentInspectionId) {</span></div>
+<div class="cl" data-k="mc:461"><span class="no">461</span><span class="tx">                    router.push(</span></div>
+<div class="cl" data-k="mc:462"><span class="no">462</span><span class="tx">                      <span class="t-s">`/inspection/view?supabaseInspectionId=${mostRecentInspectionId}`</span>,</span></div>
+<div class="cl" data-k="mc:463"><span class="no">463</span><span class="tx">                    );</span></div>
+<div class="cl" data-k="mc:464"><span class="no">464</span><span class="tx">                  }</span></div>
+<div class="cl" data-k="mc:465"><span class="no">465</span><span class="tx">                }}</span></div>
+<div class="cl" data-k="mc:466"><span class="no">466</span><span class="tx">                disabled={!mostRecentInspectionId}</span></div>
+<div class="cl" data-k="mc:467"><span class="no">467</span><span class="tx">              &gt;</span></div>
+<div class="cl" data-k="mc:468"><span class="no">468</span><span class="tx">                View Inspection Rubric</span></div>
+<div class="cl" data-k="mc:469"><span class="no">469</span><span class="tx">              &lt;/Button&gt;</span></div>
+<div class="cl" data-k="mc:470"><span class="no">470</span><span class="tx">            )}</span></div>
+<div class="cl" data-k="mc:471"><span class="no">471</span><span class="tx"> </span></div>
+<div class="cl" data-k="mc:472"><span class="no">472</span><span class="tx">            &lt;Button variant=<span class="t-s">&quot;secondary&quot;</span> onClick={onClose}&gt;</span></div>
+<div class="cl" data-k="mc:473"><span class="no">473</span><span class="tx">              Close</span></div>
+<div class="cl" data-k="mc:474"><span class="no">474</span><span class="tx">            &lt;/Button&gt;</span></div>
+<div class="cl" data-k="mc:475"><span class="no">475</span><span class="tx">          &lt;/&gt;</span></div>
+<div class="cl" data-k="mc:476"><span class="no">476</span><span class="tx">        )}</span></div>
+<div class="file">api-clientside/jobs/jobs.ts</div>
+<div class="cl" data-k="jj:6"><span class="no">6</span><span class="tx"><span class="t-k">async</span> <span class="t-k">function</span> fetchJobsByInspectorID(inspectorID: string): Promise&lt;FullJob[]&gt; {</span></div>
+<div class="cl" data-k="jj:7"><span class="no">7</span><span class="tx">  <span class="t-k">const</span> { data, error } = <span class="t-k">await</span> supabase</span></div>
+<div class="cl" data-k="jj:8"><span class="no">8</span><span class="tx">    <span class="t-m">.from</span>(<span class="t-s">&quot;jobs&quot;</span>)</span></div>
+<div class="cl" data-k="jj:9"><span class="no">9</span><span class="tx">    <span class="t-m">.select</span>(<span class="t-s">&quot;*, properties(*), proposed_dates(date)&quot;</span>)</span></div>
+<div class="cl" data-k="jj:10"><span class="no">10</span><span class="tx">    <span class="t-m">.eq</span>(<span class="t-s">&quot;inspector_id&quot;</span>, inspectorID)</span></div>
+<div class="cl" data-k="jj:11"><span class="no">11</span><span class="tx">    <span class="t-m">.order</span>(<span class="t-s">&quot;accepted_date&quot;</span>, { ascending: <span class="t-k">true</span> });</span></div>
+<div class="cl" data-k="jj:12"><span class="no">12</span><span class="tx"> </span></div>
+<div class="cl" data-k="jj:13"><span class="no">13</span><span class="tx">  <span class="t-k">if</span> (error) {</span></div>
+<div class="cl" data-k="jj:14"><span class="no">14</span><span class="tx">    <span class="t-k">throw</span> <span class="t-k">new</span> Error(error.message);</span></div>
+<div class="cl" data-k="jj:15"><span class="no">15</span><span class="tx">  }</span></div>
+<div class="cl" data-k="jj:16"><span class="no">16</span><span class="tx"> </span></div>
+<div class="cl" data-k="jj:17"><span class="no">17</span><span class="tx">  <span class="t-k">return</span> data;</span></div>
+<div class="cl" data-k="jj:18"><span class="no">18</span><span class="tx">}</span></div>
+<div class="cl" data-k="jj:19"><span class="no">19</span><span class="tx"> </span></div>
+<div class="cl" data-k="jj:20"><span class="no">20</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> useJobsByInspectorID(inspectorID: string) {</span></div>
+<div class="cl" data-k="jj:21"><span class="no">21</span><span class="tx">  <span class="t-k">return</span> useQuery&lt;FullJob[], Error&gt;({</span></div>
+<div class="cl" data-k="jj:22"><span class="no">22</span><span class="tx">    queryKey: [<span class="t-s">&quot;jobsByInspector&quot;</span>, inspectorID],</span></div>
+<div class="cl" data-k="jj:23"><span class="no">23</span><span class="tx">    queryFn: () =&gt; fetchJobsByInspectorID(inspectorID),</span></div>
+<div class="cl" data-k="jj:24"><span class="no">24</span><span class="tx">  });</span></div>
+<div class="cl" data-k="jj:25"><span class="no">25</span><span class="tx">}</span></div>
+<div class="file">components/inspector-portal/JobTableRow.tsx</div>
+<div class="cl" data-k="tr:37"><span class="no">37</span><span class="tx"><span class="t-k">function</span> renderCell(job: Job | FullJob, col: JobColumnKey): ReactNode {</span></div>
+<div class="cl" data-k="tr:38"><span class="no">38</span><span class="tx">  <span class="t-k">switch</span> (col) {</span></div>
+<div class="cl" data-k="tr:39"><span class="no">39</span><span class="tx">    <span class="t-k">case</span> <span class="t-s">&quot;ref&quot;</span>:</span></div>
+<div class="cl" data-k="tr:40"><span class="no">40</span><span class="tx">      <span class="t-k">return</span> (</span></div>
+<div class="cl" data-k="tr:41"><span class="no">41</span><span class="tx">        &lt;span className=<span class="t-s">&quot;font-medium text-muted-foreground&quot;</span>&gt;#{job.id}&lt;/span&gt;</span></div>
+<div class="cl" data-k="tr:42"><span class="no">42</span><span class="tx">      );</span></div>
+<div class="cl" data-k="tr:43"><span class="no">43</span><span class="tx"> </span></div>
+<div class="cl" data-k="tr:44"><span class="no">44</span><span class="tx">    <span class="t-k">case</span> <span class="t-s">&quot;job_type&quot;</span>:</span></div>
+<div class="cl" data-k="tr:45"><span class="no">45</span><span class="tx">      <span class="t-k">return</span> isPracticeJob(job.job_type) ? (</span></div>
+<div class="cl" data-k="tr:46"><span class="no">46</span><span class="tx">        &lt;Badge className=<span class="t-s">&quot;font-normal bg-teal-100 text-teal-800 border-teal-300 hover:bg-teal-200&quot;</span>&gt;</span></div>
+<div class="cl" data-k="tr:47"><span class="no">47</span><span class="tx">          Practice</span></div>
+<div class="cl" data-k="tr:48"><span class="no">48</span><span class="tx">        &lt;/Badge&gt;</span></div>
+<div class="cl" data-k="tr:49"><span class="no">49</span><span class="tx">      ) : (</span></div>
+<div class="cl" data-k="tr:50"><span class="no">50</span><span class="tx">        &lt;Badge variant=<span class="t-s">&quot;outline&quot;</span> className=<span class="t-s">&quot;font-normal&quot;</span>&gt;</span></div>
+<div class="cl" data-k="tr:51"><span class="no">51</span><span class="tx">          {job.job_type}</span></div>
+<div class="cl" data-k="tr:52"><span class="no">52</span><span class="tx">        &lt;/Badge&gt;</span></div>
+<div class="cl" data-k="tr:53"><span class="no">53</span><span class="tx">      );</span></div>
+<div class="cl" data-k="tr:54"><span class="no">54</span><span class="tx"> </span></div>
+<div class="cl" data-k="tr:55"><span class="no">55</span><span class="tx">    <span class="t-k">case</span> <span class="t-s">&quot;proposed_dates&quot;</span>: {</span></div>
+<div class="cl" data-k="tr:56"><span class="no">56</span><span class="tx">      <span class="t-k">if</span> (!job.proposed_dates || job.proposed_dates.length === <span class="t-n">0</span>) <span class="t-k">return</span> <span class="t-s">&quot;—&quot;</span>;</span></div>
+<div class="cl" data-k="tr:57"><span class="no">57</span><span class="tx">      <span class="t-k">const</span> uniqueDays = Array<span class="t-m">.from</span>(</span></div>
+<div class="cl" data-k="tr:58"><span class="no">58</span><span class="tx">        <span class="t-k">new</span> Set(</span></div>
+<div class="cl" data-k="tr:59"><span class="no">59</span><span class="tx">          job.proposed_dates.map(({ date }) =&gt;</span></div>
+<div class="cl" data-k="tr:60"><span class="no">60</span><span class="tx">            <span class="t-k">new</span> Date(date).toLocaleDateString(<span class="t-k">undefined</span>, {</span></div>
+<div class="cl" data-k="tr:61"><span class="no">61</span><span class="tx">              month: <span class="t-s">&quot;short&quot;</span>,</span></div>
+<div class="cl" data-k="tr:62"><span class="no">62</span><span class="tx">              day: <span class="t-s">&quot;numeric&quot;</span>,</span></div>
+<div class="cl" data-k="tr:63"><span class="no">63</span><span class="tx">            }),</span></div>
+<div class="cl" data-k="tr:64"><span class="no">64</span><span class="tx">          ),</span></div>
+<div class="cl" data-k="tr:65"><span class="no">65</span><span class="tx">        ),</span></div>
+<div class="cl" data-k="tr:66"><span class="no">66</span><span class="tx">      );</span></div>
+<div class="cl" data-k="tr:67"><span class="no">67</span><span class="tx">      <span class="t-k">return</span> (</span></div>
+<div class="cl" data-k="tr:68"><span class="no">68</span><span class="tx">        uniqueDays.slice(<span class="t-n">0</span>, <span class="t-n">3</span>).join(<span class="t-s">&quot;, &quot;</span>) +</span></div>
+<div class="cl" data-k="tr:69"><span class="no">69</span><span class="tx">        (uniqueDays.length &gt; <span class="t-n">3</span> ? <span class="t-s">&quot; ...&quot;</span> : <span class="t-s">&quot;&quot;</span>)</span></div>
+<div class="cl" data-k="tr:70"><span class="no">70</span><span class="tx">      );</span></div>
+<div class="cl" data-k="tr:71"><span class="no">71</span><span class="tx">    }</span></div>
+<div class="cl" data-k="tr:72"><span class="no">72</span><span class="tx"> </span></div>
+<div class="cl" data-k="tr:73"><span class="no">73</span><span class="tx">    <span class="t-k">case</span> <span class="t-s">&quot;city&quot;</span>:</span></div>
+<div class="cl" data-k="tr:74"><span class="no">74</span><span class="tx">      <span class="t-k">return</span> job.properties.city;</span></div>
+<div class="cl" data-k="tr:75"><span class="no">75</span><span class="tx"> </span></div>
+<div class="cl" data-k="tr:76"><span class="no">76</span><span class="tx">    <span class="t-k">case</span> <span class="t-s">&quot;state&quot;</span>:</span></div>
+<div class="cl" data-k="tr:77"><span class="no">77</span><span class="tx">      <span class="t-k">return</span> job.properties.state;</span></div>
+<div class="cl" data-k="tr:78"><span class="no">78</span><span class="tx"> </span></div>
+<div class="cl" data-k="tr:79"><span class="no">79</span><span class="tx">    <span class="t-k">case</span> <span class="t-s">&quot;location&quot;</span>:</span></div>
+<div class="cl" data-k="tr:80"><span class="no">80</span><span class="tx">      <span class="t-k">return</span> <span class="t-s">`${job.properties.city}, ${job.properties.state}`</span>;</span></div>
+<div class="cl" data-k="tr:81"><span class="no">81</span><span class="tx"> </span></div>
+<div class="cl" data-k="tr:82"><span class="no">82</span><span class="tx">    <span class="t-k">case</span> <span class="t-s">&quot;property_type&quot;</span>:</span></div>
+<div class="cl" data-k="tr:83"><span class="no">83</span><span class="tx">      <span class="t-k">return</span> &lt;span className=<span class="t-s">&quot;capitalize&quot;</span>&gt;{job.properties.property_type}&lt;/span&gt;;</span></div>
+<div class="cl" data-k="tr:84"><span class="no">84</span><span class="tx"> </span></div>
+<div class="cl" data-k="tr:85"><span class="no">85</span><span class="tx">    <span class="t-k">case</span> <span class="t-s">&quot;address&quot;</span>:</span></div>
+<div class="cl" data-k="tr:86"><span class="no">86</span><span class="tx">      <span class="t-k">return</span> <span class="t-s">&quot;address&quot;</span> <span class="t-k">in</span> job.properties</span></div>
+<div class="cl" data-k="tr:87"><span class="no">87</span><span class="tx">        ? (job.properties <span class="t-k">as</span> FullJob[<span class="t-s">&quot;properties&quot;</span>]).address</span></div>
+<div class="cl" data-k="tr:88"><span class="no">88</span><span class="tx">        : <span class="t-s">&quot;—&quot;</span>;</span></div>
+<div class="cl" data-k="tr:89"><span class="no">89</span><span class="tx"> </span></div>
+<div class="cl" data-k="tr:90"><span class="no">90</span><span class="tx">    <span class="t-k">case</span> <span class="t-s">&quot;accepted_date&quot;</span>:</span></div>
+<div class="cl" data-k="tr:91"><span class="no">91</span><span class="tx">      <span class="t-k">return</span> job.accepted_date</span></div>
+<div class="cl" data-k="tr:92"><span class="no">92</span><span class="tx">        ? <span class="t-k">new</span> Date(job.accepted_date).toLocaleString([], {</span></div>
+<div class="cl" data-k="tr:93"><span class="no">93</span><span class="tx">            year: <span class="t-s">&quot;numeric&quot;</span>,</span></div>
+<div class="cl" data-k="tr:94"><span class="no">94</span><span class="tx">            month: <span class="t-s">&quot;short&quot;</span>,</span></div>
+<div class="cl" data-k="tr:95"><span class="no">95</span><span class="tx">            day: <span class="t-s">&quot;numeric&quot;</span>,</span></div>
+<div class="cl" data-k="tr:96"><span class="no">96</span><span class="tx">            hour: <span class="t-s">&quot;numeric&quot;</span>,</span></div>
+<div class="cl" data-k="tr:97"><span class="no">97</span><span class="tx">            minute: <span class="t-s">&quot;2-digit&quot;</span>,</span></div>
+<div class="cl" data-k="tr:98"><span class="no">98</span><span class="tx">          })</span></div>
+<div class="cl" data-k="tr:99"><span class="no">99</span><span class="tx">        : <span class="t-s">&quot;Not Accepted&quot;</span>;</span></div>
+<div class="cl" data-k="tr:100"><span class="no">100</span><span class="tx"> </span></div>
+<div class="cl" data-k="tr:101"><span class="no">101</span><span class="tx">    <span class="t-k">case</span> <span class="t-s">&quot;bedrooms&quot;</span>:</span></div>
+<div class="cl" data-k="tr:102"><span class="no">102</span><span class="tx">      <span class="t-k">return</span> job.properties.bedrooms;</span></div>
+<div class="cl" data-k="tr:103"><span class="no">103</span><span class="tx"> </span></div>
+<div class="cl" data-k="tr:104"><span class="no">104</span><span class="tx">    <span class="t-k">case</span> <span class="t-s">&quot;status&quot;</span>:</span></div>
+<div class="cl" data-k="tr:105"><span class="no">105</span><span class="tx">      <span class="t-k">return</span> &lt;JobStatusBadge status={job.status} /&gt;;</span></div>
+<div class="cl" data-k="tr:106"><span class="no">106</span><span class="tx"> </span></div>
+<div class="cl" data-k="tr:107"><span class="no">107</span><span class="tx">    <span class="t-k">default</span>:</span></div>
+<div class="cl" data-k="tr:108"><span class="no">108</span><span class="tx">      <span class="t-k">return</span> <span class="t-k">null</span>;</span></div>
+<div class="cl" data-k="tr:109"><span class="no">109</span><span class="tx">  }</span></div>
+<div class="cl" data-k="tr:110"><span class="no">110</span><span class="tx">}</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="tr:140"><span class="no">140</span><span class="tx">/** Columns hidden on mobile/tablet — visible from md breakpoint up */</span></div>
+<div class="cl" data-k="tr:141"><span class="no">141</span><span class="tx"><span class="t-k">const</span> HIDDEN_ON_MOBILE: Set&lt;JobColumnKey&gt; = <span class="t-k">new</span> Set([</span></div>
+<div class="cl" data-k="tr:142"><span class="no">142</span><span class="tx">  <span class="t-s">&quot;job_type&quot;</span>,</span></div>
+<div class="cl" data-k="tr:143"><span class="no">143</span><span class="tx">  <span class="t-s">&quot;property_type&quot;</span>,</span></div>
+<div class="cl" data-k="tr:144"><span class="no">144</span><span class="tx">]);</span></div>
+<div class="cl" data-k="tr:145"><span class="no">145</span><span class="tx"> </span></div>
+<div class="cl" data-k="tr:146"><span class="no">146</span><span class="tx">/** Responsive className for a column header or cell */</span></div>
+<div class="cl" data-k="tr:147"><span class="no">147</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> columnClassName(col: JobColumnKey): string {</span></div>
+<div class="cl" data-k="tr:148"><span class="no">148</span><span class="tx">  <span class="t-k">return</span> HIDDEN_ON_MOBILE.has(col) ? <span class="t-s">&quot;hidden md:table-cell&quot;</span> : <span class="t-s">&quot;&quot;</span>;</span></div>
+<div class="cl" data-k="tr:149"><span class="no">149</span><span class="tx">}</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="tr:163"><span class="no">163</span><span class="tx"><span class="t-k">export</span> <span class="t-k">default</span> <span class="t-k">function</span> JobTableRow({</span></div>
+<div class="cl" data-k="tr:164"><span class="no">164</span><span class="tx">  job,</span></div>
+<div class="cl" data-k="tr:165"><span class="no">165</span><span class="tx">  columns,</span></div>
+<div class="cl" data-k="tr:166"><span class="no">166</span><span class="tx">  onClick,</span></div>
+<div class="cl" data-k="tr:167"><span class="no">167</span><span class="tx">  trailingContent,</span></div>
+<div class="cl" data-k="tr:168"><span class="no">168</span><span class="tx">  showMapButton = <span class="t-k">true</span>,</span></div>
+<div class="cl" data-k="tr:169"><span class="no">169</span><span class="tx">}: JobTableRowProps) {</span></div>
+<div class="cl" data-k="tr:170"><span class="no">170</span><span class="tx">  <span class="t-k">const</span> { selectedJobId, setSelectedJobId, focusOnMap } = useSelectedJob();</span></div>
+<div class="cl" data-k="tr:171"><span class="no">171</span><span class="tx">  <span class="t-k">const</span> isSelected = selectedJobId === job.id;</span></div>
+<div class="cl" data-k="tr:172"><span class="no">172</span><span class="tx"> </span></div>
+<div class="cl" data-k="tr:173"><span class="no">173</span><span class="tx">  <span class="t-k">return</span> (</span></div>
+<div class="cl" data-k="tr:174"><span class="no">174</span><span class="tx">    &lt;TableRow</span></div>
+<div class="cl" data-k="tr:175"><span class="no">175</span><span class="tx">      data-job-id={job.id}</span></div>
+<div class="cl" data-k="tr:176"><span class="no">176</span><span class="tx">      className={`cursor-pointer transition-colors ${</span></div>
+<div class="cl" data-k="tr:177"><span class="no">177</span><span class="tx">        isSelected ? <span class="t-s">&quot;bg-accent/60&quot;</span> : <span class="t-s">&quot;hover:bg-[var(--hover-bg)]&quot;</span></span></div>
+<div class="cl" data-k="tr:178"><span class="no">178</span><span class="tx">      }`}</span></div>
+<div class="cl" data-k="tr:179"><span class="no">179</span><span class="tx">      onClick={() =&gt; onClick?.(job)}</span></div>
+<div class="cl" data-k="tr:180"><span class="no">180</span><span class="tx">      onMouseEnter={() =&gt; setSelectedJobId(job.id)}</span></div>
+<div class="cl" data-k="tr:181"><span class="no">181</span><span class="tx">      onMouseLeave={() =&gt; setSelectedJobId(<span class="t-k">null</span>)}</span></div>
+<div class="cl" data-k="tr:182"><span class="no">182</span><span class="tx">    &gt;</span></div>
+<div class="cl" data-k="tr:183"><span class="no">183</span><span class="tx">      {columns.map((col) =&gt; (</span></div>
+<div class="cl" data-k="tr:184"><span class="no">184</span><span class="tx">        &lt;TableCell key={col} className={columnClassName(col)}&gt;</span></div>
+<div class="cl" data-k="tr:185"><span class="no">185</span><span class="tx">          {renderCell(job, col)}</span></div>
+<div class="cl" data-k="tr:186"><span class="no">186</span><span class="tx">        &lt;/TableCell&gt;</span></div>
+<div class="cl" data-k="tr:187"><span class="no">187</span><span class="tx">      ))}</span></div>
+<div class="cl" data-k="tr:188"><span class="no">188</span><span class="tx">      {trailingContent &amp;&amp; &lt;TableCell&gt;{trailingContent}&lt;/TableCell&gt;}</span></div>
+<div class="file">components/inspector-portal/jobStatusData.ts</div>
+<div class="cl" data-k="sd:7"><span class="no">7</span><span class="tx"><span class="t-k">export</span> <span class="t-k">const</span> STATUS_LABELS: Record&lt;JobStatus, string&gt; = {</span></div>
+<div class="cl" data-k="sd:8"><span class="no">8</span><span class="tx">  pending_payment: <span class="t-s">&quot;Pending Payment&quot;</span>,</span></div>
+<div class="cl" data-k="sd:9"><span class="no">9</span><span class="tx">  open: <span class="t-s">&quot;Unassigned&quot;</span>,</span></div>
+<div class="cl" data-k="sd:10"><span class="no">10</span><span class="tx">  assigned: <span class="t-s">&quot;Needs Time Slot&quot;</span>,</span></div>
+<div class="cl" data-k="sd:11"><span class="no">11</span><span class="tx">  accepted: <span class="t-s">&quot;Accepted&quot;</span>,</span></div>
+<div class="cl" data-k="sd:12"><span class="no">12</span><span class="tx">  in_progress: <span class="t-s">&quot;In Progress&quot;</span>,</span></div>
+<div class="cl" data-k="sd:13"><span class="no">13</span><span class="tx">  completed: <span class="t-s">&quot;Completed&quot;</span>,</span></div>
+<div class="cl" data-k="sd:14"><span class="no">14</span><span class="tx">  paid_out: <span class="t-s">&quot;Paid Out&quot;</span>,</span></div>
+<div class="cl" data-k="sd:15"><span class="no">15</span><span class="tx">  cancelled: <span class="t-s">&quot;Cancelled&quot;</span>,</span></div>
+<div class="cl" data-k="sd:16"><span class="no">16</span><span class="tx">};</span></div>
+<div class="cl" data-k="sd:17"><span class="no">17</span><span class="tx"> </span></div>
+<div class="cl" data-k="sd:18"><span class="no">18</span><span class="tx"><span class="t-k">export</span> <span class="t-k">const</span> STATUS_DESCRIPTIONS: Record&lt;JobStatus, string&gt; = {</span></div>
+<div class="cl" data-k="sd:19"><span class="no">19</span><span class="tx">  pending_payment:</span></div>
+<div class="cl" data-k="sd:20"><span class="no">20</span><span class="tx">    <span class="t-s">&quot;The host has not yet completed payment for this inspection.&quot;</span>,</span></div>
+<div class="cl" data-k="sd:21"><span class="no">21</span><span class="tx">  open: <span class="t-s">&quot;Payment received. This job is waiting to be assigned to an inspector.&quot;</span>,</span></div>
+<div class="cl" data-k="sd:22"><span class="no">22</span><span class="tx">  assigned:</span></div>
+<div class="cl" data-k="sd:23"><span class="no">23</span><span class="tx">    <span class="t-s">&quot;An inspector has been assigned but has not yet accepted a time slot.&quot;</span>,</span></div>
+<div class="cl" data-k="sd:24"><span class="no">24</span><span class="tx">  accepted:</span></div>
+<div class="cl" data-k="sd:25"><span class="no">25</span><span class="tx">    <span class="t-s">&quot;The inspector has accepted a time slot and the inspection is scheduled.&quot;</span>,</span></div>
+<div class="cl" data-k="sd:26"><span class="no">26</span><span class="tx">  in_progress: <span class="t-s">&quot;The inspector is currently conducting this inspection.&quot;</span>,</span></div>
+<div class="cl" data-k="sd:27"><span class="no">27</span><span class="tx">  completed: <span class="t-s">&quot;The inspection has been completed and the report is available.&quot;</span>,</span></div>
+<div class="cl" data-k="sd:28"><span class="no">28</span><span class="tx">  paid_out: <span class="t-s">&quot;The company has been paid out for this inspection.&quot;</span>,</span></div>
+<div class="cl" data-k="sd:29"><span class="no">29</span><span class="tx">  cancelled: <span class="t-s">&quot;This inspection has been cancelled.&quot;</span>,</span></div>
+<div class="cl" data-k="sd:30"><span class="no">30</span><span class="tx">};</span></div>
+<div class="file">components/inspector-portal/JobStatusBadge.tsx</div>
+<div class="cl" data-k="sb:21"><span class="no">21</span><span class="tx"><span class="t-k">function</span> statusVariant(</span></div>
+<div class="cl" data-k="sb:22"><span class="no">22</span><span class="tx">  status: JobStatus,</span></div>
+<div class="cl" data-k="sb:23"><span class="no">23</span><span class="tx">): <span class="t-s">&quot;default&quot;</span> | <span class="t-s">&quot;secondary&quot;</span> | <span class="t-s">&quot;destructive&quot;</span> | <span class="t-s">&quot;outline&quot;</span> {</span></div>
+<div class="cl" data-k="sb:24"><span class="no">24</span><span class="tx">  <span class="t-k">switch</span> (status) {</span></div>
+<div class="cl" data-k="sb:25"><span class="no">25</span><span class="tx">    <span class="t-k">case</span> <span class="t-s">&quot;open&quot;</span>:</span></div>
+<div class="cl" data-k="sb:26"><span class="no">26</span><span class="tx">    <span class="t-k">case</span> <span class="t-s">&quot;assigned&quot;</span>:</span></div>
+<div class="cl" data-k="sb:27"><span class="no">27</span><span class="tx">      <span class="t-k">return</span> <span class="t-s">&quot;destructive&quot;</span>;</span></div>
+<div class="cl" data-k="sb:28"><span class="no">28</span><span class="tx">    <span class="t-k">case</span> <span class="t-s">&quot;accepted&quot;</span>:</span></div>
+<div class="cl" data-k="sb:29"><span class="no">29</span><span class="tx">    <span class="t-k">case</span> <span class="t-s">&quot;in_progress&quot;</span>:</span></div>
+<div class="cl" data-k="sb:30"><span class="no">30</span><span class="tx">      <span class="t-k">return</span> <span class="t-s">&quot;default&quot;</span>;</span></div>
+<div class="cl" data-k="sb:31"><span class="no">31</span><span class="tx">    <span class="t-k">case</span> <span class="t-s">&quot;completed&quot;</span>:</span></div>
+<div class="cl" data-k="sb:32"><span class="no">32</span><span class="tx">      <span class="t-k">return</span> <span class="t-s">&quot;secondary&quot;</span>;</span></div>
+<div class="cl" data-k="sb:33"><span class="no">33</span><span class="tx">    <span class="t-k">case</span> <span class="t-s">&quot;paid_out&quot;</span>:</span></div>
+<div class="cl" data-k="sb:34"><span class="no">34</span><span class="tx">      <span class="t-k">return</span> <span class="t-s">&quot;outline&quot;</span>;</span></div>
+<div class="cl" data-k="sb:35"><span class="no">35</span><span class="tx">    <span class="t-k">case</span> <span class="t-s">&quot;pending_payment&quot;</span>:</span></div>
+<div class="cl" data-k="sb:36"><span class="no">36</span><span class="tx">    <span class="t-k">case</span> <span class="t-s">&quot;cancelled&quot;</span>:</span></div>
+<div class="cl" data-k="sb:37"><span class="no">37</span><span class="tx">      <span class="t-k">return</span> <span class="t-s">&quot;secondary&quot;</span>;</span></div>
+<div class="cl" data-k="sb:38"><span class="no">38</span><span class="tx">  }</span></div>
+<div class="cl" data-k="sb:39"><span class="no">39</span><span class="tx">}</span></div>
+<div class="cl" data-k="sb:40"><span class="no">40</span><span class="tx"> </span></div>
+<div class="cl" data-k="sb:41"><span class="no">41</span><span class="tx"><span class="t-k">interface</span> JobStatusBadgeProps {</span></div>
+<div class="cl" data-k="sb:42"><span class="no">42</span><span class="tx">  status: JobStatus;</span></div>
+<div class="cl" data-k="sb:43"><span class="no">43</span><span class="tx">  /** Override the default label (e.g. &quot;Unassigned&quot; instead of &quot;Open&quot;) */</span></div>
+<div class="cl" data-k="sb:44"><span class="no">44</span><span class="tx">  label?: string;</span></div>
+<div class="cl" data-k="sb:45"><span class="no">45</span><span class="tx">  className?: string;</span></div>
+<div class="cl" data-k="sb:46"><span class="no">46</span><span class="tx">  /** Disable the tooltip hover (e.g. when the description is already shown inline) */</span></div>
+<div class="cl" data-k="sb:47"><span class="no">47</span><span class="tx">  disableTooltip?: boolean;</span></div>
+<div class="cl" data-k="sb:48"><span class="no">48</span><span class="tx">}</span></div>
+<div class="cl" data-k="sb:49"><span class="no">49</span><span class="tx"> </span></div>
+<div class="cl" data-k="sb:50"><span class="no">50</span><span class="tx"><span class="t-k">export</span> <span class="t-k">default</span> <span class="t-k">function</span> JobStatusBadge({</span></div>
+<div class="cl" data-k="sb:51"><span class="no">51</span><span class="tx">  status,</span></div>
+<div class="cl" data-k="sb:52"><span class="no">52</span><span class="tx">  label,</span></div>
+<div class="cl" data-k="sb:53"><span class="no">53</span><span class="tx">  className,</span></div>
+<div class="cl" data-k="sb:54"><span class="no">54</span><span class="tx">  disableTooltip = <span class="t-k">false</span>,</span></div>
+<div class="cl" data-k="sb:55"><span class="no">55</span><span class="tx">}: JobStatusBadgeProps) {</span></div>
+<div class="cl" data-k="sb:56"><span class="no">56</span><span class="tx">  <span class="t-k">const</span> badge = (</span></div>
+<div class="cl" data-k="sb:57"><span class="no">57</span><span class="tx">    &lt;Badge</span></div>
+<div class="cl" data-k="sb:58"><span class="no">58</span><span class="tx">      variant={statusVariant(status)}</span></div>
+<div class="cl" data-k="sb:59"><span class="no">59</span><span class="tx">      className={<span class="t-s">`font-normal ${className ?? &quot;&quot;}`</span>}</span></div>
+<div class="cl" data-k="sb:60"><span class="no">60</span><span class="tx">    &gt;</span></div>
+<div class="cl" data-k="sb:61"><span class="no">61</span><span class="tx">      {label ?? STATUS_LABELS[status]}</span></div>
+<div class="cl" data-k="sb:62"><span class="no">62</span><span class="tx">    &lt;/Badge&gt;</span></div>
+<div class="cl" data-k="sb:63"><span class="no">63</span><span class="tx">  );</span></div>
+<div class="cl" data-k="sb:64"><span class="no">64</span><span class="tx"> </span></div>
+<div class="cl" data-k="sb:65"><span class="no">65</span><span class="tx">  <span class="t-k">if</span> (disableTooltip) <span class="t-k">return</span> badge;</span></div>
+<div class="cl" data-k="sb:66"><span class="no">66</span><span class="tx"> </span></div>
+<div class="cl" data-k="sb:67"><span class="no">67</span><span class="tx">  <span class="t-k">return</span> (</span></div>
+<div class="cl" data-k="sb:68"><span class="no">68</span><span class="tx">    &lt;GGTooltip content={STATUS_DESCRIPTIONS[status]} side=<span class="t-s">&quot;top&quot;</span>&gt;</span></div>
+<div class="cl" data-k="sb:69"><span class="no">69</span><span class="tx">      {badge}</span></div>
+<div class="cl" data-k="sb:70"><span class="no">70</span><span class="tx">    &lt;/GGTooltip&gt;</span></div>
+<div class="cl" data-k="sb:71"><span class="no">71</span><span class="tx">  );</span></div>
+<div class="cl" data-k="sb:72"><span class="no">72</span><span class="tx">}</span></div>
+<div class="file">components/inspector-portal/JobDetailDialog.tsx</div>
+<div class="cl" data-k="jd:110"><span class="no">110</span><span class="tx">  <span class="t-k">return</span> (</span></div>
+<div class="cl" data-k="jd:111"><span class="no">111</span><span class="tx">    &lt;Dialog open={isOpen} onOpenChange={(open) =&gt; !open &amp;&amp; onClose()}&gt;</span></div>
+<div class="cl" data-k="jd:112"><span class="no">112</span><span class="tx">      &lt;DialogContent&gt;</span></div>
+<div class="cl" data-k="jd:113"><span class="no">113</span><span class="tx">        &lt;div ref={contentRef}&gt;</span></div>
+<div class="cl" data-k="jd:114"><span class="no">114</span><span class="tx">          &lt;DialogHeader&gt;</span></div>
+<div class="cl" data-k="jd:115"><span class="no">115</span><span class="tx">            &lt;DialogTitle className=<span class="t-s">&quot;flex items-center gap-2 mb-2&quot;</span>&gt;</span></div>
+<div class="cl" data-k="jd:116"><span class="no">116</span><span class="tx">              {title}</span></div>
+<div class="cl" data-k="jd:117"><span class="no">117</span><span class="tx">              {statusBadge}</span></div>
+<div class="cl" data-k="jd:118"><span class="no">118</span><span class="tx">            &lt;/DialogTitle&gt;</span></div>
+<div class="cl" data-k="jd:119"><span class="no">119</span><span class="tx">          &lt;/DialogHeader&gt;</span></div>
+<div class="cl" data-k="jd:120"><span class="no">120</span><span class="tx"> </span></div>
+<div class="cl" data-k="jd:121"><span class="no">121</span><span class="tx">          &lt;div className=<span class="t-s">&quot;space-y-4&quot;</span>&gt;</span></div>
+<div class="cl" data-k="jd:122"><span class="no">122</span><span class="tx">            {/* Property images */}</span></div>
+<div class="cl" data-k="jd:123"><span class="no">123</span><span class="tx">            &lt;div className=<span class="t-s">&quot;w-full&quot;</span>&gt;</span></div>
+<div class="cl" data-k="jd:124"><span class="no">124</span><span class="tx">              &lt;PropertyCarousel propertyId={job.property_id} /&gt;</span></div>
+<div class="cl" data-k="jd:125"><span class="no">125</span><span class="tx">            &lt;/div&gt;</span></div>
+<div class="cl" data-k="jd:126"><span class="no">126</span><span class="tx"> </span></div>
+<div class="cl" data-k="jd:127"><span class="no">127</span><span class="tx">            {/* Location - full width */}</span></div>
+<div class="cl" data-k="jd:128"><span class="no">128</span><span class="tx">            &lt;p&gt;</span></div>
+<div class="cl" data-k="jd:129"><span class="no">129</span><span class="tx">              &lt;strong&gt;Location:&lt;/strong&gt;{<span class="t-s">&quot; &quot;</span>}</span></div>
+<div class="cl" data-k="jd:130"><span class="no">130</span><span class="tx">              {hasAddress</span></div>
+<div class="cl" data-k="jd:131"><span class="no">131</span><span class="tx">                ? <span class="t-s">`${job.properties.address}${job.properties.unit_number ? `</span>, Unit ${job.properties.unit_number}<span class="t-s">` : &quot;&quot;}, ${job.properties.city}, ${job.properties.state}`</span></span></div>
+<div class="cl" data-k="jd:132"><span class="no">132</span><span class="tx">                : <span class="t-s">`${job.properties.city}, ${job.properties.state}`</span>}</span></div>
+<div class="cl" data-k="jd:133"><span class="no">133</span><span class="tx">            &lt;/p&gt;</span></div>
+<div class="cl" data-k="jd:134"><span class="no">134</span><span class="tx"> </span></div>
+<div class="cl" data-k="jd:135"><span class="no">135</span><span class="tx">            {/* Details grid */}</span></div>
+<div class="cl" data-k="jd:136"><span class="no">136</span><span class="tx">            &lt;div className=<span class="t-s">&quot;grid grid-cols-2 gap-x-6 gap-y-2&quot;</span>&gt;</span></div>
+<div class="cl" data-k="jd:137"><span class="no">137</span><span class="tx">              &lt;p&gt;</span></div>
+<div class="cl" data-k="jd:138"><span class="no">138</span><span class="tx">                &lt;strong&gt;Job Type:&lt;/strong&gt; {job.job_type}</span></div>
+<div class="cl" data-k="jd:139"><span class="no">139</span><span class="tx">              &lt;/p&gt;</span></div>
+<div class="cl" data-k="jd:140"><span class="no">140</span><span class="tx">              &lt;p&gt;</span></div>
+<div class="cl" data-k="jd:141"><span class="no">141</span><span class="tx">                &lt;strong&gt;Property Type:&lt;/strong&gt; {job.properties.property_type}</span></div>
+<div class="cl" data-k="jd:142"><span class="no">142</span><span class="tx">              &lt;/p&gt;</span></div>
+<div class="cl" data-k="jd:143"><span class="no">143</span><span class="tx">              &lt;p&gt;</span></div>
+<div class="cl" data-k="jd:144"><span class="no">144</span><span class="tx">                &lt;strong&gt;Bedrooms:&lt;/strong&gt; {job.properties.bedrooms}</span></div>
+<div class="cl" data-k="jd:145"><span class="no">145</span><span class="tx">              &lt;/p&gt;</span></div>
+<div class="cl" data-k="jd:146"><span class="no">146</span><span class="tx">              {job.properties.num_rooms &amp;&amp; (</span></div>
+<div class="cl" data-k="jd:147"><span class="no">147</span><span class="tx">                &lt;p&gt;</span></div>
+<div class="cl" data-k="jd:148"><span class="no">148</span><span class="tx">                  &lt;strong&gt;Total Rooms:&lt;/strong&gt; {job.properties.num_rooms}</span></div>
+<div class="cl" data-k="jd:149"><span class="no">149</span><span class="tx">                &lt;/p&gt;</span></div>
+<div class="cl" data-k="jd:150"><span class="no">150</span><span class="tx">              )}</span></div>
+<div class="cl" data-k="jd:151"><span class="no">151</span><span class="tx">              {job.properties.square_footage &amp;&amp; (</span></div>
+<div class="cl" data-k="jd:152"><span class="no">152</span><span class="tx">                &lt;p&gt;</span></div>
+<div class="cl" data-k="jd:153"><span class="no">153</span><span class="tx">                  &lt;strong&gt;Sq. Ft.:&lt;/strong&gt;{<span class="t-s">&quot; &quot;</span>}</span></div>
+<div class="cl" data-k="jd:154"><span class="no">154</span><span class="tx">                  {job.properties.square_footage.toLocaleString()}</span></div>
+<div class="cl" data-k="jd:155"><span class="no">155</span><span class="tx">                &lt;/p&gt;</span></div>
+<div class="cl" data-k="jd:156"><span class="no">156</span><span class="tx">              )}</span></div>
+<div class="cl" data-k="jd:157"><span class="no">157</span><span class="tx">              {job.accepted_date &amp;&amp; (</span></div>
+<div class="cl" data-k="jd:158"><span class="no">158</span><span class="tx">                &lt;p&gt;</span></div>
+<div class="cl" data-k="jd:159"><span class="no">159</span><span class="tx">                  &lt;strong&gt;Inspection Date:&lt;/strong&gt;{<span class="t-s">&quot; &quot;</span>}</span></div>
+<div class="cl" data-k="jd:160"><span class="no">160</span><span class="tx">                  {<span class="t-k">new</span> Date(job.accepted_date).toLocaleString([], {</span></div>
+<div class="cl" data-k="jd:161"><span class="no">161</span><span class="tx">                    year: <span class="t-s">&quot;numeric&quot;</span>,</span></div>
+<div class="cl" data-k="jd:162"><span class="no">162</span><span class="tx">                    month: <span class="t-s">&quot;short&quot;</span>,</span></div>
+<div class="cl" data-k="jd:163"><span class="no">163</span><span class="tx">                    day: <span class="t-s">&quot;numeric&quot;</span>,</span></div>
+<div class="cl" data-k="jd:164"><span class="no">164</span><span class="tx">                    hour: <span class="t-s">&quot;numeric&quot;</span>,</span></div>
+<div class="cl" data-k="jd:165"><span class="no">165</span><span class="tx">                    minute: <span class="t-s">&quot;2-digit&quot;</span>,</span></div>
+<div class="cl" data-k="jd:166"><span class="no">166</span><span class="tx">                  })}</span></div>
+<div class="cl" data-k="jd:167"><span class="no">167</span><span class="tx">                &lt;/p&gt;</span></div>
+<div class="cl" data-k="jd:168"><span class="no">168</span><span class="tx">              )}</span></div>
+<div class="cl" data-k="jd:169"><span class="no">169</span><span class="tx">            &lt;/div&gt;</span></div>
+<div class="cl" data-k="jd:170"><span class="no">170</span><span class="tx"> </span></div>
+<div class="cl" data-k="jd:171"><span class="no">171</span><span class="tx">            {/* Proposed dates */}</span></div>
+<div class="cl" data-k="jd:172"><span class="no">172</span><span class="tx">            {!job.accepted_date &amp;&amp; proposedDates.length &gt; <span class="t-n">0</span> &amp;&amp; (</span></div>
+<div class="cl" data-k="jd:173"><span class="no">173</span><span class="tx">              &lt;ProposedDatesDisplay</span></div>
+<div class="cl" data-k="jd:174"><span class="no">174</span><span class="tx">                proposedDates={proposedDates}</span></div>
+<div class="cl" data-k="jd:175"><span class="no">175</span><span class="tx">                onTimeClick={onTimeSlotClick}</span></div>
+<div class="cl" data-k="jd:176"><span class="no">176</span><span class="tx">                selectedDate={selectedDate}</span></div>
+<div class="cl" data-k="jd:177"><span class="no">177</span><span class="tx">                disableButtons={disableTimeSlots}</span></div>
+<div class="cl" data-k="jd:178"><span class="no">178</span><span class="tx">                title={</span></div>
+<div class="cl" data-k="jd:179"><span class="no">179</span><span class="tx">                  onTimeSlotClick</span></div>
+<div class="cl" data-k="jd:180"><span class="no">180</span><span class="tx">                    ? <span class="t-s">&quot;Available Time Slots&quot;</span></span></div>
+<div class="cl" data-k="jd:181"><span class="no">181</span><span class="tx">                    : <span class="t-s">&quot;Proposed Time Slots&quot;</span></span></div>
+<div class="cl" data-k="jd:182"><span class="no">182</span><span class="tx">                }</span></div>
+<div class="cl" data-k="jd:183"><span class="no">183</span><span class="tx">                showCount</span></div>
+<div class="cl" data-k="jd:184"><span class="no">184</span><span class="tx">              /&gt;</span></div>
+<div class="cl" data-k="jd:185"><span class="no">185</span><span class="tx">            )}</span></div>
+<div class="cl" data-k="jd:186"><span class="no">186</span><span class="tx">          &lt;/div&gt;</span></div>
+<div class="cl" data-k="jd:187"><span class="no">187</span><span class="tx"> </span></div>
+<div class="cl" data-k="jd:188"><span class="no">188</span><span class="tx">          {/* Action slot — callers inject context-specific buttons */}</span></div>
+<div class="cl" data-k="jd:189"><span class="no">189</span><span class="tx">          {children ? (</span></div>
+<div class="cl" data-k="jd:190"><span class="no">190</span><span class="tx">            &lt;div className=<span class="t-s">&quot;mt-4 flex flex-col gap-3&quot;</span>&gt;{children}&lt;/div&gt;</span></div>
+<div class="cl" data-k="jd:191"><span class="no">191</span><span class="tx">          ) : (</span></div>
+<div class="cl" data-k="jd:192"><span class="no">192</span><span class="tx">            &lt;div className=<span class="t-s">&quot;mt-4 flex justify-end&quot;</span>&gt;</span></div>
+<div class="cl" data-k="jd:193"><span class="no">193</span><span class="tx">              &lt;Button variant=<span class="t-s">&quot;secondary&quot;</span> onClick={onClose}&gt;</span></div>
+<div class="cl" data-k="jd:194"><span class="no">194</span><span class="tx">                Close</span></div>
+<div class="cl" data-k="jd:195"><span class="no">195</span><span class="tx">              &lt;/Button&gt;</span></div>
+<div class="cl" data-k="jd:196"><span class="no">196</span><span class="tx">            &lt;/div&gt;</span></div>
+<div class="cl" data-k="jd:197"><span class="no">197</span><span class="tx">          )}</span></div>
+<div class="cl" data-k="jd:198"><span class="no">198</span><span class="tx">        &lt;/div&gt;</span></div>
+<div class="file">api-clientside/inspections/supabaseInspections.ts</div>
+<div class="cl" data-k="si:59"><span class="no">59</span><span class="tx"><span class="t-c">// Get the most recent inspection ID for a property and inspector</span></span></div>
+<div class="cl" data-k="si:60"><span class="no">60</span><span class="tx"><span class="t-k">async</span> <span class="t-k">function</span> fetchMostRecentInspectionIdByPropertyAndInspector(</span></div>
+<div class="cl" data-k="si:61"><span class="no">61</span><span class="tx">  propertyId: string,</span></div>
+<div class="cl" data-k="si:62"><span class="no">62</span><span class="tx">  inspectorId: string,</span></div>
+<div class="cl" data-k="si:63"><span class="no">63</span><span class="tx">  completed?: boolean,</span></div>
+<div class="cl" data-k="si:64"><span class="no">64</span><span class="tx">): Promise&lt;string | <span class="t-k">null</span>&gt; {</span></div>
+<div class="cl" data-k="si:65"><span class="no">65</span><span class="tx">  <span class="t-k">let</span> query = supabase</span></div>
+<div class="cl" data-k="si:66"><span class="no">66</span><span class="tx">    <span class="t-m">.from</span>(<span class="t-s">&quot;inspections&quot;</span>)</span></div>
+<div class="cl" data-k="si:67"><span class="no">67</span><span class="tx">    <span class="t-m">.select</span>(<span class="t-s">&quot;id&quot;</span>)</span></div>
+<div class="cl" data-k="si:68"><span class="no">68</span><span class="tx">    <span class="t-m">.eq</span>(<span class="t-s">&quot;property_id&quot;</span>, propertyId)</span></div>
+<div class="cl" data-k="si:69"><span class="no">69</span><span class="tx">    <span class="t-m">.eq</span>(<span class="t-s">&quot;inspector_id&quot;</span>, inspectorId)</span></div>
+<div class="cl" data-k="si:70"><span class="no">70</span><span class="tx">    <span class="t-m">.order</span>(<span class="t-s">&quot;created_at&quot;</span>, { ascending: <span class="t-k">false</span> })</span></div>
+<div class="cl" data-k="si:71"><span class="no">71</span><span class="tx">    <span class="t-m">.limit</span>(<span class="t-n">1</span>);</span></div>
+<div class="cl" data-k="si:72"><span class="no">72</span><span class="tx"> </span></div>
+<div class="cl" data-k="si:73"><span class="no">73</span><span class="tx">  <span class="t-k">if</span> (completed) {</span></div>
+<div class="cl" data-k="si:74"><span class="no">74</span><span class="tx">    query = query<span class="t-m">.eq</span>(<span class="t-s">&quot;completed&quot;</span>, completed);</span></div>
+<div class="cl" data-k="si:75"><span class="no">75</span><span class="tx">  }</span></div>
+<div class="cl" data-k="si:76"><span class="no">76</span><span class="tx"> </span></div>
+<div class="cl" data-k="si:77"><span class="no">77</span><span class="tx">  <span class="t-k">const</span> { data, error } = <span class="t-k">await</span> query<span class="t-m">.single</span>();</span></div>
+<div class="cl" data-k="si:78"><span class="no">78</span><span class="tx"> </span></div>
+<div class="cl" data-k="si:79"><span class="no">79</span><span class="tx">  <span class="t-k">if</span> (error) {</span></div>
+<div class="cl" data-k="si:80"><span class="no">80</span><span class="tx">    <span class="t-c">// If no inspection found, return null instead of throwing</span></span></div>
+<div class="cl" data-k="si:81"><span class="no">81</span><span class="tx">    <span class="t-k">if</span> (error.code === <span class="t-s">&quot;PGRST116&quot;</span>) <span class="t-k">return</span> <span class="t-k">null</span>;</span></div>
+<div class="cl" data-k="si:82"><span class="no">82</span><span class="tx">    <span class="t-k">throw</span> error;</span></div>
+<div class="cl" data-k="si:83"><span class="no">83</span><span class="tx">  }</span></div>
+<div class="cl" data-k="si:84"><span class="no">84</span><span class="tx"> </span></div>
+<div class="cl" data-k="si:85"><span class="no">85</span><span class="tx">  <span class="t-k">return</span> data?.id || <span class="t-k">null</span>;</span></div>
+<div class="cl" data-k="si:86"><span class="no">86</span><span class="tx">}</span></div>
+<div class="cl" data-k="si:87"><span class="no">87</span><span class="tx"> </span></div>
+<div class="cl" data-k="si:88"><span class="no">88</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> useMostRecentInspectionIdByPropertyAndInspector(</span></div>
+<div class="cl" data-k="si:89"><span class="no">89</span><span class="tx">  propertyId: string,</span></div>
+<div class="cl" data-k="si:90"><span class="no">90</span><span class="tx">  inspectorId: string,</span></div>
+<div class="cl" data-k="si:91"><span class="no">91</span><span class="tx">  completed?: boolean,</span></div>
+<div class="cl" data-k="si:92"><span class="no">92</span><span class="tx">) {</span></div>
+<div class="cl" data-k="si:93"><span class="no">93</span><span class="tx">  <span class="t-k">return</span> useQuery({</span></div>
+<div class="cl" data-k="si:94"><span class="no">94</span><span class="tx">    queryKey: [<span class="t-s">&quot;most-recent-inspection&quot;</span>, propertyId, inspectorId],</span></div>
+<div class="cl" data-k="si:95"><span class="no">95</span><span class="tx">    queryFn: () =&gt;</span></div>
+<div class="cl" data-k="si:96"><span class="no">96</span><span class="tx">      fetchMostRecentInspectionIdByPropertyAndInspector(</span></div>
+<div class="cl" data-k="si:97"><span class="no">97</span><span class="tx">        propertyId,</span></div>
+<div class="cl" data-k="si:98"><span class="no">98</span><span class="tx">        inspectorId,</span></div>
+<div class="cl" data-k="si:99"><span class="no">99</span><span class="tx">        completed,</span></div>
+<div class="cl" data-k="si:100"><span class="no">100</span><span class="tx">      ),</span></div>
+<div class="cl" data-k="si:101"><span class="no">101</span><span class="tx">    enabled: !!(propertyId &amp;&amp; inspectorId),</span></div>
+<div class="cl" data-k="si:102"><span class="no">102</span><span class="tx">  });</span></div>
+<div class="cl" data-k="si:103"><span class="no">103</span><span class="tx">}</span></div></div></div>
+    <div class="flowcol"><ol class="flow"><li class="step k-gate">
+  <button type="button" class="box" data-hl="pg:11-46">
+    <span class="tag">Screen</span>
+    <span class="q">Inspectors only. The selection context wraps the whole page</span>
+    <code class="sb">&lt;ProtectedRoute requireRole=&quot;inspector&quot;&gt;&lt;SelectedJobProvider&gt;…</code>
+    <p class="note"><b>ProtectedRoute</b> also sends an unverified inspector to ID verification (<a href="verification.html">Persona ID verification, start to finish</a>).</p>
+  </button>
+  
+</li><li class="step k-read">
+  <button type="button" class="box" data-hl="jj:6-25,mc:69-76">
+    <span class="tag">Supabase read</span>
+    <span class="q">Read every job assigned to this inspector, with its property and proposed dates</span>
+    <code class="sb">useJobsByInspectorID(user.id)  →  [&quot;jobsByInspector&quot;, id]  →  from(&quot;jobs&quot;).select(&quot;*, properties(*), proposed_dates(date)&quot;).eq(&quot;inspector_id&quot;, id)</code>
+    <p class="note">Browser client, so row-level security decides what comes back. Sorted by <b>accepted_date</b>, oldest first.</p>
+  </button>
+  
+</li><li class="step k-gate">
+  <button type="button" class="box" data-hl="mc:78-89">
+    <span class="tag">Filter</span>
+    <span class="q">Split in the browser: active vs completed</span>
+    <code class="sb">active = assigned | accepted | in_progress   ·   completed = completed | paid_out</code>
+    <p class="note">Jobs in any other status (cancelled, for example) aren't shown anywhere on this page.</p>
+  </button>
+  
+</li><li class="step k-ui">
+  <button type="button" class="box" data-hl="mc:50-67,mc:159-168,tr:37-110,tr:140-149,tr:163-188">
+    <span class="tag">Screen</span>
+    <span class="q">Each row is a JobTableRow with the chosen columns</span>
+    <code class="sb">COLUMNS = status, accepted_date, job_type, address, city, state, property_type</code>
+    <p class="note">The completed table drops the status column. Job type and property type are hidden below the <b>md</b> breakpoint. Practice jobs show a teal “Practice” badge instead of the job type.</p>
+  </button>
+  
+</li><li class="step k-ui">
+  <button type="button" class="box" data-hl="sd:7-30,sb:21-72">
+    <span class="tag">Screen</span>
+    <span class="q">Status badge: label, colour and a tooltip from jobStatusData</span>
+    <code class="sb">assigned → “Needs Time Slot” (red)  ·  accepted → “Accepted”  ·  paid_out → “Paid Out” (outline)</code>
+    <p class="note">Labels and descriptions live in a plain module so server components can import them too.</p>
+  </button>
+  
+</li><li class="step k-ui">
+  <button type="button" class="box" data-hl="mc:238-248,jd:110-198">
+    <span class="tag">Screen</span>
+    <span class="q">Click a row: the dialog shows photos, address, details and the proposed dates</span>
+    <code class="sb">&lt;JobDetailDialog job title statusBadge onTimeSlotClick selectedDate&gt;{action buttons}&lt;/JobDetailDialog&gt;</code>
+    <p class="note">Proposed dates show only while the job has no <b>accepted_date</b>. They become buttons only when the caller passes <b>onTimeSlotClick</b>.</p>
+  </button>
+  
+</li><li class="step k-gate">
+  <button type="button" class="box" data-hl="mc:302-333">
+    <span class="tag">Check</span>
+    <span class="q">Which buttons? Practice, assigned, or anything else</span>
+    <code class="sb">isPractice ? … : job.status === &quot;assigned&quot; ? choose a slot : contact / start / review</code>
+    
+  </button>
+  
+</li><li class="step k-cache">
+  <button type="button" class="box" data-hl="mc:278-300,mc:388-406">
+    <span class="tag">Assigned</span>
+    <span class="q">Pick a slot and confirm: the accept route</span>
+    <code class="sb">useAcceptJob().mutateAsync({ jobID, acceptedDate: new Date(slot) })  →  POST /api/jobs/accept</code>
+    <p class="note">The route is <a href="../flows/accept.html">Inspector accepts a job</a>. It emails the host <b>inspector_accepted</b> (<a href="email-templates.html">What each email says, and how it reaches SES</a>).</p>
+  </button>
+  
+</li><li class="step k-write">
+  <button type="button" class="box" data-hl="mc:407-429">
+    <span class="tag">Accepted</span>
+    <span class="q">Contact Host opens a message thread</span>
+    <code class="sb">useCreateThread({ subject: &quot;Upcoming Inspection&quot;, recipient: host_id, sender: inspector_id, property_id })</code>
+    <p class="note">Threads are <a href="../flows/messages.html">Starting a thread and sending messages</a>.</p>
+  </button>
+  
+</li><li class="step k-ui">
+  <button type="button" class="box" data-hl="mc:431-441">
+    <span class="tag">Accepted</span>
+    <span class="q">Start or Resume goes to /inspection/start with the job</span>
+    <code class="sb">/inspection/start?propertyId=…&amp;jobId=…</code>
+    <p class="note">Hidden once the job is completed or paid out. What happens next is <a href="../inspect/init.html">Inspector starts a new inspection</a>.</p>
+  </button>
+  
+</li><li class="step k-read">
+  <button type="button" class="box" data-hl="mc:265-273,si:59-103,mc:443-470">
+    <span class="tag">Supabase read</span>
+    <span class="q">Review and View look up the newest completed inspection at that property by this inspector</span>
+    <code class="sb">from(&quot;inspections&quot;).select(&quot;id&quot;).eq(&quot;property_id&quot;).eq(&quot;inspector_id&quot;).eq(&quot;completed&quot;, true).order(&quot;created_at&quot;, desc).limit(1)</code>
+    
+  </button>
+  
+</li></ol></div>
+  </div>
+  <div class="incode"><b>In the code</b>The Review and View buttons aren't tied to the job. They find the newest <i>completed</i> inspection by this inspector at this property, so on a second job at the same address (a re-inspection) they open the earlier report until the new one is submitted. The cache key <code>["most-recent-inspection", propertyId, inspectorId]</code> leaves out the <code>completed</code> flag, so another caller asking without it would share the same cached answer.</div><div class="incode"><b>In the code</b>A completed job opens with the title “Accepted Inspection”, because the title only distinguishes practice, assigned and everything else.</div><div class="incode"><b>In the code</b>The completed table has no error branch: if the read fails, it says “No completed inspections yet.”</div>
+</section>
+<section class="panel" id="map">
+  <header class="ph">
+    <span class="num">Shared components · PortalMap + SelectedJobContext</span>
+    <h3>The map and the hover sync</h3>
+    <p class="lede">A small React context holds which job is highlighted and, separately, a one-off request to pan the map. Table rows and map markers both read and write it, so hovering either one highlights the other. <b>PortalMap</b> takes jobs as props. My Inspections passes only the active jobs, as blue markers.</p>
+    <div class="files"><span>Files</span><ul><li><code>components/inspector-portal/SelectedJobContext.tsx</code></li><li><code>components/inspector-portal/PortalMap.tsx</code></li><li><code>components/inspector-portal/JobTableRow.tsx</code></li><li><code>components/google-maps/MapZoomControls.tsx</code></li></ul></div>
+    
+    <a class="totop" href="index.html#index">↑ Index</a>
+  </header>
+  <div class="split">
+    <div class="codecol"><div class="code" tabindex="0" aria-label="Source code for The map and the hover sync"><div class="file">components/inspector-portal/SelectedJobContext.tsx</div>
+<div class="cl" data-k="sj:20"><span class="no">20</span><span class="tx"><span class="t-k">interface</span> MapFocusTarget {</span></div>
+<div class="cl" data-k="sj:21"><span class="no">21</span><span class="tx">  jobId: number;</span></div>
+<div class="cl" data-k="sj:22"><span class="no">22</span><span class="tx">  lat: number;</span></div>
+<div class="cl" data-k="sj:23"><span class="no">23</span><span class="tx">  lng: number;</span></div>
+<div class="cl" data-k="sj:24"><span class="no">24</span><span class="tx">}</span></div>
+<div class="cl" data-k="sj:25"><span class="no">25</span><span class="tx"> </span></div>
+<div class="cl" data-k="sj:26"><span class="no">26</span><span class="tx"><span class="t-k">interface</span> SelectedJobContextType {</span></div>
+<div class="cl" data-k="sj:27"><span class="no">27</span><span class="tx">  selectedJobId: number | <span class="t-k">null</span>;</span></div>
+<div class="cl" data-k="sj:28"><span class="no">28</span><span class="tx">  setSelectedJobId: (id: number | <span class="t-k">null</span>) =&gt; <span class="t-k">void</span>;</span></div>
+<div class="cl" data-k="sj:29"><span class="no">29</span><span class="tx">  /** Set a job + coordinates for the map to pan/zoom to */</span></div>
+<div class="cl" data-k="sj:30"><span class="no">30</span><span class="tx">  focusOnMap: (target: MapFocusTarget) =&gt; <span class="t-k">void</span>;</span></div>
+<div class="cl" data-k="sj:31"><span class="no">31</span><span class="tx">  /** The current focus target (consumed by PortalMap) */</span></div>
+<div class="cl" data-k="sj:32"><span class="no">32</span><span class="tx">  mapFocusTarget: MapFocusTarget | <span class="t-k">null</span>;</span></div>
+<div class="cl" data-k="sj:33"><span class="no">33</span><span class="tx">  /** Clear focus after the map has finished panning */</span></div>
+<div class="cl" data-k="sj:34"><span class="no">34</span><span class="tx">  clearMapFocus: () =&gt; <span class="t-k">void</span>;</span></div>
+<div class="cl" data-k="sj:35"><span class="no">35</span><span class="tx">}</span></div>
+<div class="cl" data-k="sj:36"><span class="no">36</span><span class="tx"> </span></div>
+<div class="cl" data-k="sj:37"><span class="no">37</span><span class="tx"><span class="t-k">const</span> SelectedJobContext = createContext&lt;SelectedJobContextType | <span class="t-k">null</span>&gt;(<span class="t-k">null</span>);</span></div>
+<div class="cl" data-k="sj:38"><span class="no">38</span><span class="tx"> </span></div>
+<div class="cl" data-k="sj:39"><span class="no">39</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> SelectedJobProvider({ children }: { children: ReactNode }) {</span></div>
+<div class="cl" data-k="sj:40"><span class="no">40</span><span class="tx">  <span class="t-k">const</span> [selectedJobId, setSelectedJobId] = useState&lt;number | <span class="t-k">null</span>&gt;(<span class="t-k">null</span>);</span></div>
+<div class="cl" data-k="sj:41"><span class="no">41</span><span class="tx">  <span class="t-k">const</span> [mapFocusTarget, setMapFocusTarget] = useState&lt;MapFocusTarget | <span class="t-k">null</span>&gt;(</span></div>
+<div class="cl" data-k="sj:42"><span class="no">42</span><span class="tx">    <span class="t-k">null</span>,</span></div>
+<div class="cl" data-k="sj:43"><span class="no">43</span><span class="tx">  );</span></div>
+<div class="cl" data-k="sj:44"><span class="no">44</span><span class="tx"> </span></div>
+<div class="cl" data-k="sj:45"><span class="no">45</span><span class="tx">  <span class="t-k">const</span> focusOnMap = useCallback((target: MapFocusTarget) =&gt; {</span></div>
+<div class="cl" data-k="sj:46"><span class="no">46</span><span class="tx">    setMapFocusTarget(target);</span></div>
+<div class="cl" data-k="sj:47"><span class="no">47</span><span class="tx">    setSelectedJobId(target.jobId);</span></div>
+<div class="cl" data-k="sj:48"><span class="no">48</span><span class="tx">  }, []);</span></div>
+<div class="cl" data-k="sj:49"><span class="no">49</span><span class="tx"> </span></div>
+<div class="cl" data-k="sj:50"><span class="no">50</span><span class="tx">  <span class="t-k">const</span> clearMapFocus = useCallback(() =&gt; {</span></div>
+<div class="cl" data-k="sj:51"><span class="no">51</span><span class="tx">    setMapFocusTarget(<span class="t-k">null</span>);</span></div>
+<div class="cl" data-k="sj:52"><span class="no">52</span><span class="tx">  }, []);</span></div>
+<div class="cl" data-k="sj:53"><span class="no">53</span><span class="tx"> </span></div>
+<div class="cl" data-k="sj:54"><span class="no">54</span><span class="tx">  <span class="t-k">return</span> (</span></div>
+<div class="cl" data-k="sj:55"><span class="no">55</span><span class="tx">    &lt;SelectedJobContext.Provider</span></div>
+<div class="cl" data-k="sj:56"><span class="no">56</span><span class="tx">      value={{</span></div>
+<div class="cl" data-k="sj:57"><span class="no">57</span><span class="tx">        selectedJobId,</span></div>
+<div class="cl" data-k="sj:58"><span class="no">58</span><span class="tx">        setSelectedJobId,</span></div>
+<div class="cl" data-k="sj:59"><span class="no">59</span><span class="tx">        focusOnMap,</span></div>
+<div class="cl" data-k="sj:60"><span class="no">60</span><span class="tx">        mapFocusTarget,</span></div>
+<div class="cl" data-k="sj:61"><span class="no">61</span><span class="tx">        clearMapFocus,</span></div>
+<div class="cl" data-k="sj:62"><span class="no">62</span><span class="tx">      }}</span></div>
+<div class="cl" data-k="sj:63"><span class="no">63</span><span class="tx">    &gt;</span></div>
+<div class="cl" data-k="sj:64"><span class="no">64</span><span class="tx">      {children}</span></div>
+<div class="cl" data-k="sj:65"><span class="no">65</span><span class="tx">    &lt;/SelectedJobContext.Provider&gt;</span></div>
+<div class="cl" data-k="sj:66"><span class="no">66</span><span class="tx">  );</span></div>
+<div class="cl" data-k="sj:67"><span class="no">67</span><span class="tx">}</span></div>
+<div class="cl" data-k="sj:68"><span class="no">68</span><span class="tx"> </span></div>
+<div class="cl" data-k="sj:69"><span class="no">69</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> useSelectedJob() {</span></div>
+<div class="cl" data-k="sj:70"><span class="no">70</span><span class="tx">  <span class="t-k">const</span> ctx = useContext(SelectedJobContext);</span></div>
+<div class="cl" data-k="sj:71"><span class="no">71</span><span class="tx">  <span class="t-k">if</span> (!ctx) {</span></div>
+<div class="cl" data-k="sj:72"><span class="no">72</span><span class="tx">    <span class="t-k">throw</span> <span class="t-k">new</span> Error(<span class="t-s">&quot;useSelectedJob must be used within a SelectedJobProvider&quot;</span>);</span></div>
+<div class="cl" data-k="sj:73"><span class="no">73</span><span class="tx">  }</span></div>
+<div class="cl" data-k="sj:74"><span class="no">74</span><span class="tx">  <span class="t-k">return</span> ctx;</span></div>
+<div class="cl" data-k="sj:75"><span class="no">75</span><span class="tx">}</span></div>
+<div class="file">app/inspector-portal/my-inspections/_components/MyInspectionsContent.tsx</div>
+<div class="cl" data-k="mc:95"><span class="no">95</span><span class="tx">      {/* Map — only assigned jobs (blue markers) */}</span></div>
+<div class="cl" data-k="mc:96"><span class="no">96</span><span class="tx">      &lt;div className=<span class="t-s">&quot;w-full lg:w-[90%] max-w-[1200px]&quot;</span>&gt;</span></div>
+<div class="cl" data-k="mc:97"><span class="no">97</span><span class="tx">        &lt;PortalMap</span></div>
+<div class="cl" data-k="mc:98"><span class="no">98</span><span class="tx">          assignedJobs={assignedJobs || []}</span></div>
+<div class="cl" data-k="mc:99"><span class="no">99</span><span class="tx">          onMarkerClick={(job) =&gt; setDialogJob(job <span class="t-k">as</span> FullJob)}</span></div>
+<div class="cl" data-k="mc:100"><span class="no">100</span><span class="tx">        /&gt;</span></div>
+<div class="cl" data-k="mc:101"><span class="no">101</span><span class="tx">      &lt;/div&gt;</span></div>
+<div class="file">components/inspector-portal/PortalMap.tsx</div>
+<div class="cl" data-k="pm:29"><span class="no">29</span><span class="tx"><span class="t-k">interface</span> PortalMapProps {</span></div>
+<div class="cl" data-k="pm:30"><span class="no">30</span><span class="tx">  /** Jobs without an assigned inspector (green markers) */</span></div>
+<div class="cl" data-k="pm:31"><span class="no">31</span><span class="tx">  unassignedJobs?: (Job | FullJob)[];</span></div>
+<div class="cl" data-k="pm:32"><span class="no">32</span><span class="tx">  /** Jobs with an assigned inspector (blue markers) */</span></div>
+<div class="cl" data-k="pm:33"><span class="no">33</span><span class="tx">  assignedJobs?: (Job | FullJob)[];</span></div>
+<div class="cl" data-k="pm:34"><span class="no">34</span><span class="tx">  /** Callback when a marker is clicked */</span></div>
+<div class="cl" data-k="pm:35"><span class="no">35</span><span class="tx">  onMarkerClick?: (job: Job | FullJob) =&gt; <span class="t-k">void</span>;</span></div>
+<div class="cl" data-k="pm:36"><span class="no">36</span><span class="tx">  /** Optional fixed center point (e.g., company HQ) — falls back to job centroid */</span></div>
+<div class="cl" data-k="pm:37"><span class="no">37</span><span class="tx">  center?: { lat: number; lng: number } | <span class="t-k">null</span>;</span></div>
+<div class="cl" data-k="pm:38"><span class="no">38</span><span class="tx">  /** Optional extra markers rendered inside the map (e.g., company HQ pin) */</span></div>
+<div class="cl" data-k="pm:39"><span class="no">39</span><span class="tx">  extraMarkers?: ReactNode;</span></div>
+<div class="cl" data-k="pm:40"><span class="no">40</span><span class="tx">  /** Optional header bar rendered above the map inside the card */</span></div>
+<div class="cl" data-k="pm:41"><span class="no">41</span><span class="tx">  header?: ReactNode;</span></div>
+<div class="cl" data-k="pm:42"><span class="no">42</span><span class="tx">  /** Optional footer rendered below the map inside the card */</span></div>
+<div class="cl" data-k="pm:43"><span class="no">43</span><span class="tx">  footer?: ReactNode;</span></div>
+<div class="cl" data-k="pm:44"><span class="no">44</span><span class="tx">}</span></div>
+<div class="cl" data-k="pm:45"><span class="no">45</span><span class="tx"> </span></div>
+<div class="cl" data-k="pm:46"><span class="no">46</span><span class="tx"><span class="t-c">// Boston, MA — default fallback when there are no jobs or explicit center</span></span></div>
+<div class="cl" data-k="pm:47"><span class="no">47</span><span class="tx"><span class="t-k">const</span> DEFAULT_CENTER = { lat: <span class="t-n">42.3601</span>, lng: -<span class="t-n">71.0589</span> };</span></div>
+<div class="cl" data-k="pm:48"><span class="no">48</span><span class="tx"> </span></div>
+<div class="cl" data-k="pm:49"><span class="no">49</span><span class="tx"><span class="t-c">// ─── Component ──────────────────────────────────────────────────</span></span></div>
+<div class="cl" data-k="pm:50"><span class="no">50</span><span class="tx"> </span></div>
+<div class="cl" data-k="pm:51"><span class="no">51</span><span class="tx"><span class="t-k">export</span> <span class="t-k">default</span> <span class="t-k">function</span> PortalMap({</span></div>
+<div class="cl" data-k="pm:52"><span class="no">52</span><span class="tx">  unassignedJobs = [],</span></div>
+<div class="cl" data-k="pm:53"><span class="no">53</span><span class="tx">  assignedJobs = [],</span></div>
+<div class="cl" data-k="pm:54"><span class="no">54</span><span class="tx">  onMarkerClick,</span></div>
+<div class="cl" data-k="pm:55"><span class="no">55</span><span class="tx">  center,</span></div>
+<div class="cl" data-k="pm:56"><span class="no">56</span><span class="tx">  extraMarkers,</span></div>
+<div class="cl" data-k="pm:57"><span class="no">57</span><span class="tx">  header,</span></div>
+<div class="cl" data-k="pm:58"><span class="no">58</span><span class="tx">  footer,</span></div>
+<div class="cl" data-k="pm:59"><span class="no">59</span><span class="tx">}: PortalMapProps) {</span></div>
+<div class="cl" data-k="pm:60"><span class="no">60</span><span class="tx">  <span class="t-k">const</span> { theme } = useTheme();</span></div>
+<div class="cl" data-k="pm:61"><span class="no">61</span><span class="tx">  <span class="t-k">const</span> { selectedJobId, setSelectedJobId } = useSelectedJob();</span></div>
+<div class="cl" data-k="pm:62"><span class="no">62</span><span class="tx">  <span class="t-k">const</span> [manualZoom, setManualZoom] = useState&lt;number | <span class="t-k">undefined</span>&gt;(<span class="t-k">undefined</span>);</span></div>
+<div class="cl" data-k="pm:63"><span class="no">63</span><span class="tx"> </span></div>
+<div class="cl" data-k="pm:64"><span class="no">64</span><span class="tx">  <span class="t-c">// Compute map center</span></span></div>
+<div class="cl" data-k="pm:65"><span class="no">65</span><span class="tx">  <span class="t-k">const</span> mapCenter = useMemo(() =&gt; {</span></div>
+<div class="cl" data-k="pm:66"><span class="no">66</span><span class="tx">    <span class="t-k">if</span> (center) <span class="t-k">return</span> center;</span></div>
+<div class="cl" data-k="pm:67"><span class="no">67</span><span class="tx">    <span class="t-k">const</span> allJobs = [...unassignedJobs, ...assignedJobs];</span></div>
+<div class="cl" data-k="pm:68"><span class="no">68</span><span class="tx">    <span class="t-k">if</span> (allJobs.length === <span class="t-n">0</span>) <span class="t-k">return</span> DEFAULT_CENTER;</span></div>
+<div class="cl" data-k="pm:69"><span class="no">69</span><span class="tx">    <span class="t-k">return</span> {</span></div>
+<div class="cl" data-k="pm:70"><span class="no">70</span><span class="tx">      lat: allJobs[<span class="t-n">0</span>].properties.lat,</span></div>
+<div class="cl" data-k="pm:71"><span class="no">71</span><span class="tx">      lng: allJobs[<span class="t-n">0</span>].properties.lng,</span></div>
+<div class="cl" data-k="pm:72"><span class="no">72</span><span class="tx">    };</span></div>
+<div class="cl" data-k="pm:73"><span class="no">73</span><span class="tx">  }, [center, unassignedJobs, assignedJobs]);</span></div>
+<div class="cl" data-k="pm:74"><span class="no">74</span><span class="tx"> </span></div>
+<div class="cl" data-k="pm:75"><span class="no">75</span><span class="tx">  <span class="t-k">const</span> defaultZoom = <span class="t-n">10</span>;</span></div>
+<div class="cl" data-k="pm:76"><span class="no">76</span><span class="tx">  <span class="t-k">const</span> mapZoom = manualZoom ?? defaultZoom;</span></div>
+<div class="cl" data-k="pm:77"><span class="no">77</span><span class="tx"> </span></div>
+<div class="cl" data-k="pm:78"><span class="no">78</span><span class="tx">  <span class="t-c">// Reset zoom when center changes</span></span></div>
+<div class="cl" data-k="pm:79"><span class="no">79</span><span class="tx">  useEffect(() =&gt; {</span></div>
+<div class="cl" data-k="pm:80"><span class="no">80</span><span class="tx">    setManualZoom(<span class="t-k">undefined</span>);</span></div>
+<div class="cl" data-k="pm:81"><span class="no">81</span><span class="tx">  }, [center?.lat, center?.lng]);</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="pm:83"><span class="no">83</span><span class="tx">  <span class="t-k">return</span> (</span></div>
+<div class="cl" data-k="pm:84"><span class="no">84</span><span class="tx">    &lt;Card className=<span class="t-s">&quot;overflow-hidden&quot;</span>&gt;</span></div>
+<div class="cl" data-k="pm:85"><span class="no">85</span><span class="tx">      {header}</span></div>
+<div class="cl" data-k="pm:86"><span class="no">86</span><span class="tx"> </span></div>
+<div class="cl" data-k="pm:87"><span class="no">87</span><span class="tx">      &lt;APIProvider apiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY!}&gt;</span></div>
+<div class="cl" data-k="pm:88"><span class="no">88</span><span class="tx">        &lt;Map</span></div>
+<div class="cl" data-k="pm:89"><span class="no">89</span><span class="tx">          className=<span class="t-s">&quot;w-full h-[400px] relative&quot;</span></span></div>
+<div class="cl" data-k="pm:90"><span class="no">90</span><span class="tx">          defaultCenter={mapCenter}</span></div>
+<div class="cl" data-k="pm:91"><span class="no">91</span><span class="tx">          defaultZoom={mapZoom}</span></div>
+<div class="cl" data-k="pm:92"><span class="no">92</span><span class="tx">          gestureHandling=<span class="t-s">&quot;greedy&quot;</span></span></div>
+<div class="cl" data-k="pm:93"><span class="no">93</span><span class="tx">          disableDefaultUI</span></div>
+<div class="cl" data-k="pm:94"><span class="no">94</span><span class="tx">          mapId={process.env.NEXT_PUBLIC_GOOGLE_MAPS_ID!}</span></div>
+<div class="cl" data-k="pm:95"><span class="no">95</span><span class="tx">          colorScheme={theme === <span class="t-s">&quot;dark&quot;</span> ? <span class="t-s">&quot;DARK&quot;</span> : <span class="t-s">&quot;LIGHT&quot;</span>}</span></div>
+<div class="cl" data-k="pm:96"><span class="no">96</span><span class="tx">          fullscreenControl</span></div>
+<div class="cl" data-k="pm:97"><span class="no">97</span><span class="tx">        &gt;</span></div>
+<div class="cl" data-k="pm:98"><span class="no">98</span><span class="tx">          &lt;MapController center={mapCenter} zoom={mapZoom} /&gt;</span></div>
+<div class="cl" data-k="pm:99"><span class="no">99</span><span class="tx"> </span></div>
+<div class="cl" data-k="pm:100"><span class="no">100</span><span class="tx">          &lt;MapZoomControls</span></div>
+<div class="cl" data-k="pm:101"><span class="no">101</span><span class="tx">            zoom={mapZoom}</span></div>
+<div class="cl" data-k="pm:102"><span class="no">102</span><span class="tx">            onZoomChange={setManualZoom}</span></div>
+<div class="cl" data-k="pm:103"><span class="no">103</span><span class="tx">            className=<span class="t-s">&quot;absolute bottom-4 right-4 z-10&quot;</span></span></div>
+<div class="cl" data-k="pm:104"><span class="no">104</span><span class="tx">          /&gt;</span></div>
+<div class="cl" data-k="pm:105"><span class="no">105</span><span class="tx"> </span></div>
+<div class="cl" data-k="pm:106"><span class="no">106</span><span class="tx">          &lt;MapResetButtonInner center={mapCenter} /&gt;</span></div>
+<div class="cl" data-k="pm:107"><span class="no">107</span><span class="tx"> </span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="pm:136"><span class="no">136</span><span class="tx">          {assignedJobs.map((job) =&gt; (</span></div>
+<div class="cl" data-k="pm:137"><span class="no">137</span><span class="tx">            &lt;AdvancedMarker</span></div>
+<div class="cl" data-k="pm:138"><span class="no">138</span><span class="tx">              key={<span class="t-s">`a-${job.id}`</span>}</span></div>
+<div class="cl" data-k="pm:139"><span class="no">139</span><span class="tx">              position={{</span></div>
+<div class="cl" data-k="pm:140"><span class="no">140</span><span class="tx">                lat: job.properties.lat,</span></div>
+<div class="cl" data-k="pm:141"><span class="no">141</span><span class="tx">                lng: job.properties.lng,</span></div>
+<div class="cl" data-k="pm:142"><span class="no">142</span><span class="tx">              }}</span></div>
+<div class="cl" data-k="pm:143"><span class="no">143</span><span class="tx">              onClick={() =&gt; onMarkerClick?.(job)}</span></div>
+<div class="cl" data-k="pm:144"><span class="no">144</span><span class="tx">              zIndex={selectedJobId === job.id ? <span class="t-n">49</span> : <span class="t-n">1</span>}</span></div>
+<div class="cl" data-k="pm:145"><span class="no">145</span><span class="tx">            &gt;</span></div>
+<div class="cl" data-k="pm:146"><span class="no">146</span><span class="tx">              &lt;div</span></div>
+<div class="cl" data-k="pm:147"><span class="no">147</span><span class="tx">                onMouseOver={() =&gt; setSelectedJobId(job.id)}</span></div>
+<div class="cl" data-k="pm:148"><span class="no">148</span><span class="tx">                onMouseOut={() =&gt; setSelectedJobId(<span class="t-k">null</span>)}</span></div>
+<div class="cl" data-k="pm:149"><span class="no">149</span><span class="tx">                className={`bg-[<span class="t-k">var</span>(--ggPrimary)] p-<span class="t-n">2</span> rounded-full shadow-lg flex items-center justify-center transition-all duration-<span class="t-n">200</span> cursor-pointer ${</span></div>
+<div class="cl" data-k="pm:150"><span class="no">150</span><span class="tx">                  selectedJobId === job.id</span></div>
+<div class="cl" data-k="pm:151"><span class="no">151</span><span class="tx">                    ? <span class="t-s">&quot;ring-4 ring-yellow-400 scale-125&quot;</span></span></div>
+<div class="cl" data-k="pm:152"><span class="no">152</span><span class="tx">                    : <span class="t-s">&quot;scale-100&quot;</span></span></div>
+<div class="cl" data-k="pm:153"><span class="no">153</span><span class="tx">                } hover:scale-<span class="t-n">125</span>`}</span></div>
+<div class="cl" data-k="pm:154"><span class="no">154</span><span class="tx">              &gt;</span></div>
+<div class="cl" data-k="pm:155"><span class="no">155</span><span class="tx">                &lt;House className=<span class="t-s">&quot;text-white w-5 h-5&quot;</span> /&gt;</span></div>
+<div class="cl" data-k="pm:156"><span class="no">156</span><span class="tx">              &lt;/div&gt;</span></div>
+<div class="cl" data-k="pm:157"><span class="no">157</span><span class="tx">            &lt;/AdvancedMarker&gt;</span></div>
+<div class="cl" data-k="pm:158"><span class="no">158</span><span class="tx">          ))}</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="pm:169"><span class="no">169</span><span class="tx"><span class="t-k">function</span> MapController({</span></div>
+<div class="cl" data-k="pm:170"><span class="no">170</span><span class="tx">  center,</span></div>
+<div class="cl" data-k="pm:171"><span class="no">171</span><span class="tx">  zoom,</span></div>
+<div class="cl" data-k="pm:172"><span class="no">172</span><span class="tx">}: {</span></div>
+<div class="cl" data-k="pm:173"><span class="no">173</span><span class="tx">  center: { lat: number; lng: number };</span></div>
+<div class="cl" data-k="pm:174"><span class="no">174</span><span class="tx">  zoom: number;</span></div>
+<div class="cl" data-k="pm:175"><span class="no">175</span><span class="tx">}) {</span></div>
+<div class="cl" data-k="pm:176"><span class="no">176</span><span class="tx">  <span class="t-k">const</span> map = useMap();</span></div>
+<div class="cl" data-k="pm:177"><span class="no">177</span><span class="tx">  <span class="t-k">const</span> { mapFocusTarget, clearMapFocus } = useSelectedJob();</span></div>
+<div class="cl" data-k="pm:178"><span class="no">178</span><span class="tx"> </span></div>
+<div class="cl" data-k="pm:179"><span class="no">179</span><span class="tx">  <span class="t-c">// Pan to default center when center prop changes</span></span></div>
+<div class="cl" data-k="pm:180"><span class="no">180</span><span class="tx">  useEffect(() =&gt; {</span></div>
+<div class="cl" data-k="pm:181"><span class="no">181</span><span class="tx">    <span class="t-k">if</span> (map &amp;&amp; center) {</span></div>
+<div class="cl" data-k="pm:182"><span class="no">182</span><span class="tx">      map.panTo(center);</span></div>
+<div class="cl" data-k="pm:183"><span class="no">183</span><span class="tx">      map.setZoom(zoom);</span></div>
+<div class="cl" data-k="pm:184"><span class="no">184</span><span class="tx">    }</span></div>
+<div class="cl" data-k="pm:185"><span class="no">185</span><span class="tx">  }, [center.lat, center.lng]);</span></div>
+<div class="cl" data-k="pm:186"><span class="no">186</span><span class="tx"> </span></div>
+<div class="cl" data-k="pm:187"><span class="no">187</span><span class="tx">  <span class="t-c">// Pan + zoom to focused job when triggered from table</span></span></div>
+<div class="cl" data-k="pm:188"><span class="no">188</span><span class="tx">  useEffect(() =&gt; {</span></div>
+<div class="cl" data-k="pm:189"><span class="no">189</span><span class="tx">    <span class="t-k">if</span> (map &amp;&amp; mapFocusTarget) {</span></div>
+<div class="cl" data-k="pm:190"><span class="no">190</span><span class="tx">      map.panTo({ lat: mapFocusTarget.lat, lng: mapFocusTarget.lng });</span></div>
+<div class="cl" data-k="pm:191"><span class="no">191</span><span class="tx">      map.setZoom(<span class="t-n">10</span>);</span></div>
+<div class="cl" data-k="pm:192"><span class="no">192</span><span class="tx">      clearMapFocus();</span></div>
+<div class="cl" data-k="pm:193"><span class="no">193</span><span class="tx">    }</span></div>
+<div class="cl" data-k="pm:194"><span class="no">194</span><span class="tx">  }, [map, mapFocusTarget, clearMapFocus]);</span></div>
+<div class="cl" data-k="pm:195"><span class="no">195</span><span class="tx"> </span></div>
+<div class="cl" data-k="pm:196"><span class="no">196</span><span class="tx">  <span class="t-k">return</span> <span class="t-k">null</span>;</span></div>
+<div class="cl" data-k="pm:197"><span class="no">197</span><span class="tx">}</span></div>
+<div class="cl" data-k="pm:198"><span class="no">198</span><span class="tx"> </span></div>
+<div class="cl" data-k="pm:199"><span class="no">199</span><span class="tx"><span class="t-c">// ─── Reset Button Wrapper ───────────────────────────────────────</span></span></div>
+<div class="cl" data-k="pm:200"><span class="no">200</span><span class="tx"> </span></div>
+<div class="cl" data-k="pm:201"><span class="no">201</span><span class="tx"><span class="t-k">function</span> MapResetButtonInner({</span></div>
+<div class="cl" data-k="pm:202"><span class="no">202</span><span class="tx">  center,</span></div>
+<div class="cl" data-k="pm:203"><span class="no">203</span><span class="tx">}: {</span></div>
+<div class="cl" data-k="pm:204"><span class="no">204</span><span class="tx">  center: { lat: number; lng: number };</span></div>
+<div class="cl" data-k="pm:205"><span class="no">205</span><span class="tx">}) {</span></div>
+<div class="cl" data-k="pm:206"><span class="no">206</span><span class="tx">  <span class="t-k">const</span> map = useMap();</span></div>
+<div class="cl" data-k="pm:207"><span class="no">207</span><span class="tx"> </span></div>
+<div class="cl" data-k="pm:208"><span class="no">208</span><span class="tx">  <span class="t-k">return</span> (</span></div>
+<div class="cl" data-k="pm:209"><span class="no">209</span><span class="tx">    &lt;MapResetButton</span></div>
+<div class="cl" data-k="pm:210"><span class="no">210</span><span class="tx">      className=<span class="t-s">&quot;absolute top-4 left-4 z-10&quot;</span></span></div>
+<div class="cl" data-k="pm:211"><span class="no">211</span><span class="tx">      onClick={() =&gt; {</span></div>
+<div class="cl" data-k="pm:212"><span class="no">212</span><span class="tx">        <span class="t-k">if</span> (map) {</span></div>
+<div class="cl" data-k="pm:213"><span class="no">213</span><span class="tx">          map.panTo(center);</span></div>
+<div class="cl" data-k="pm:214"><span class="no">214</span><span class="tx">          map.setZoom(<span class="t-n">10</span>);</span></div>
+<div class="cl" data-k="pm:215"><span class="no">215</span><span class="tx">        }</span></div>
+<div class="cl" data-k="pm:216"><span class="no">216</span><span class="tx">      }}</span></div>
+<div class="cl" data-k="pm:217"><span class="no">217</span><span class="tx">    /&gt;</span></div>
+<div class="cl" data-k="pm:218"><span class="no">218</span><span class="tx">  );</span></div>
+<div class="cl" data-k="pm:219"><span class="no">219</span><span class="tx">}</span></div>
+<div class="file">components/inspector-portal/JobTableRow.tsx</div>
+<div class="cl" data-k="tr:170"><span class="no">170</span><span class="tx">  <span class="t-k">const</span> { selectedJobId, setSelectedJobId, focusOnMap } = useSelectedJob();</span></div>
+<div class="cl" data-k="tr:171"><span class="no">171</span><span class="tx">  <span class="t-k">const</span> isSelected = selectedJobId === job.id;</span></div>
+<div class="cl" data-k="tr:172"><span class="no">172</span><span class="tx"> </span></div>
+<div class="cl" data-k="tr:173"><span class="no">173</span><span class="tx">  <span class="t-k">return</span> (</span></div>
+<div class="cl" data-k="tr:174"><span class="no">174</span><span class="tx">    &lt;TableRow</span></div>
+<div class="cl" data-k="tr:175"><span class="no">175</span><span class="tx">      data-job-id={job.id}</span></div>
+<div class="cl" data-k="tr:176"><span class="no">176</span><span class="tx">      className={`cursor-pointer transition-colors ${</span></div>
+<div class="cl" data-k="tr:177"><span class="no">177</span><span class="tx">        isSelected ? <span class="t-s">&quot;bg-accent/60&quot;</span> : <span class="t-s">&quot;hover:bg-[var(--hover-bg)]&quot;</span></span></div>
+<div class="cl" data-k="tr:178"><span class="no">178</span><span class="tx">      }`}</span></div>
+<div class="cl" data-k="tr:179"><span class="no">179</span><span class="tx">      onClick={() =&gt; onClick?.(job)}</span></div>
+<div class="cl" data-k="tr:180"><span class="no">180</span><span class="tx">      onMouseEnter={() =&gt; setSelectedJobId(job.id)}</span></div>
+<div class="cl" data-k="tr:181"><span class="no">181</span><span class="tx">      onMouseLeave={() =&gt; setSelectedJobId(<span class="t-k">null</span>)}</span></div>
+<div class="cl" data-k="tr:182"><span class="no">182</span><span class="tx">    &gt;</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="tr:189"><span class="no">189</span><span class="tx">      {showMapButton &amp;&amp; (</span></div>
+<div class="cl" data-k="tr:190"><span class="no">190</span><span class="tx">        &lt;TableCell&gt;</span></div>
+<div class="cl" data-k="tr:191"><span class="no">191</span><span class="tx">          &lt;Button</span></div>
+<div class="cl" data-k="tr:192"><span class="no">192</span><span class="tx">            variant=<span class="t-s">&quot;ghost&quot;</span></span></div>
+<div class="cl" data-k="tr:193"><span class="no">193</span><span class="tx">            size=<span class="t-s">&quot;sm&quot;</span></span></div>
+<div class="cl" data-k="tr:194"><span class="no">194</span><span class="tx">            className=<span class="t-s">&quot;h-7 px-2 text-xs text-muted-foreground hover:text-foreground gap-1&quot;</span></span></div>
+<div class="cl" data-k="tr:195"><span class="no">195</span><span class="tx">            onClick={(e) =&gt; {</span></div>
+<div class="cl" data-k="tr:196"><span class="no">196</span><span class="tx">              e.stopPropagation();</span></div>
+<div class="cl" data-k="tr:197"><span class="no">197</span><span class="tx">              focusOnMap({</span></div>
+<div class="cl" data-k="tr:198"><span class="no">198</span><span class="tx">                jobId: job.id,</span></div>
+<div class="cl" data-k="tr:199"><span class="no">199</span><span class="tx">                lat: job.properties.lat,</span></div>
+<div class="cl" data-k="tr:200"><span class="no">200</span><span class="tx">                lng: job.properties.lng,</span></div>
+<div class="cl" data-k="tr:201"><span class="no">201</span><span class="tx">              });</span></div>
+<div class="cl" data-k="tr:202"><span class="no">202</span><span class="tx">            }}</span></div>
+<div class="cl" data-k="tr:203"><span class="no">203</span><span class="tx">          &gt;</span></div>
+<div class="cl" data-k="tr:204"><span class="no">204</span><span class="tx">            &lt;MapPin className=<span class="t-s">&quot;h-3 w-3&quot;</span> /&gt;</span></div>
+<div class="cl" data-k="tr:205"><span class="no">205</span><span class="tx">            Center Map</span></div>
+<div class="cl" data-k="tr:206"><span class="no">206</span><span class="tx">          &lt;/Button&gt;</span></div>
+<div class="cl" data-k="tr:207"><span class="no">207</span><span class="tx">        &lt;/TableCell&gt;</span></div>
+<div class="cl" data-k="tr:208"><span class="no">208</span><span class="tx">      )}</span></div>
+<div class="file">components/google-maps/MapZoomControls.tsx</div>
+<div class="cl" data-k="zc:24"><span class="no">24</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> MapZoomControls({</span></div>
+<div class="cl" data-k="zc:25"><span class="no">25</span><span class="tx">  zoom,</span></div>
+<div class="cl" data-k="zc:26"><span class="no">26</span><span class="tx">  onZoomChange,</span></div>
+<div class="cl" data-k="zc:27"><span class="no">27</span><span class="tx">  minZoom = <span class="t-n">1</span>,</span></div>
+<div class="cl" data-k="zc:28"><span class="no">28</span><span class="tx">  maxZoom = <span class="t-n">21</span>,</span></div>
+<div class="cl" data-k="zc:29"><span class="no">29</span><span class="tx">  className,</span></div>
+<div class="cl" data-k="zc:30"><span class="no">30</span><span class="tx">}: MapZoomControlsProps) {</span></div>
+<div class="cl" data-k="zc:31"><span class="no">31</span><span class="tx">  <span class="t-k">const</span> handleZoomIn = () =&gt; {</span></div>
+<div class="cl" data-k="zc:32"><span class="no">32</span><span class="tx">    <span class="t-k">if</span> (zoom &lt; maxZoom) {</span></div>
+<div class="cl" data-k="zc:33"><span class="no">33</span><span class="tx">      onZoomChange(zoom + <span class="t-n">1</span>);</span></div>
+<div class="cl" data-k="zc:34"><span class="no">34</span><span class="tx">    }</span></div>
+<div class="cl" data-k="zc:35"><span class="no">35</span><span class="tx">  };</span></div>
+<div class="cl" data-k="zc:36"><span class="no">36</span><span class="tx"> </span></div>
+<div class="cl" data-k="zc:37"><span class="no">37</span><span class="tx">  <span class="t-k">const</span> handleZoomOut = () =&gt; {</span></div>
+<div class="cl" data-k="zc:38"><span class="no">38</span><span class="tx">    <span class="t-k">if</span> (zoom &gt; minZoom) {</span></div>
+<div class="cl" data-k="zc:39"><span class="no">39</span><span class="tx">      onZoomChange(zoom - <span class="t-n">1</span>);</span></div>
+<div class="cl" data-k="zc:40"><span class="no">40</span><span class="tx">    }</span></div>
+<div class="cl" data-k="zc:41"><span class="no">41</span><span class="tx">  };</span></div></div></div>
+    <div class="flowcol"><ol class="flow"><li class="step k-ui">
+  <button type="button" class="box" data-hl="sj:20-75">
+    <span class="tag">Context</span>
+    <span class="q">Two pieces of state: the highlighted job, and a pending pan request</span>
+    <code class="sb">selectedJobId · mapFocusTarget { jobId, lat, lng } · focusOnMap() · clearMapFocus()</code>
+    <p class="note"><b>focusOnMap</b> sets both. There's no server data here.</p>
+  </button>
+  
+</li><li class="step k-ui">
+  <button type="button" class="box" data-hl="mc:95-101,pm:29-44">
+    <span class="tag">Screen</span>
+    <span class="q">My Inspections gives the map only the active jobs</span>
+    <code class="sb">&lt;PortalMap assignedJobs={assignedJobs} onMarkerClick={setDialogJob} /&gt;</code>
+    <p class="note">Management passes unassigned jobs too (green markers) and a company HQ center.</p>
+  </button>
+  
+</li><li class="step k-gate">
+  <button type="button" class="box" data-hl="pm:46-81">
+    <span class="tag">Check</span>
+    <span class="q">Where to center: the center prop, else the first job, else Boston</span>
+    <code class="sb">center ?? { lat: jobs[0].properties.lat, lng: jobs[0].properties.lng } ?? DEFAULT_CENTER</code>
+    <p class="note">Zoom starts at 10.</p>
+  </button>
+  
+</li><li class="step k-ui">
+  <button type="button" class="box" data-hl="pm:136-158">
+    <span class="tag">Screen</span>
+    <span class="q">One AdvancedMarker per job. Hovering it sets selectedJobId</span>
+    <code class="sb">onMouseOver={() =&gt; setSelectedJobId(job.id)} · ring + scale when selected</code>
+    <p class="note">Clicking a marker opens the same dialog as clicking the row.</p>
+  </button>
+  
+</li><li class="step k-ui">
+  <button type="button" class="box" data-hl="tr:170-182">
+    <span class="tag">Screen</span>
+    <span class="q">Hovering a row highlights the row and its marker</span>
+    <code class="sb">onMouseEnter={() =&gt; setSelectedJobId(job.id)}</code>
+    
+  </button>
+  
+</li><li class="step k-ui">
+  <button type="button" class="box" data-hl="tr:189-208,pm:187-194">
+    <span class="tag">Screen</span>
+    <span class="q">Center Map on a row asks the map to pan there</span>
+    <code class="sb">focusOnMap({ jobId, lat, lng })  →  MapController: panTo + setZoom(10) → clearMapFocus()</code>
+    
+  </button>
+  
+</li><li class="step k-ui">
+  <button type="button" class="box" data-hl="pm:169-185,pm:199-219">
+    <span class="tag">Screen</span>
+    <span class="q">When the center changes, pan back. Reset does the same by hand</span>
+    
+    
+  </button>
+  
+</li><li class="step k-ask">
+  <button type="button" class="box" data-hl="zc:24-41,pm:62-81,pm:83-107,pm:179-185">
+    <span class="tag">Open question</span>
+    <span class="q">Do the + / − buttons change the map's zoom?</span>
+    <code class="sb">MapZoomControls → setManualZoom(zoom ± 1)  ·  &lt;Map defaultZoom={mapZoom}&gt;</code>
+    <p class="note">Reading the code, probably not. See below.</p>
+  </button>
+  
+</li></ol></div>
+  </div>
+  <div class="incode"><b>In the code</b>The zoom buttons only update <code>manualZoom</code> state. <code>&lt;Map&gt;</code> gets it as <code>defaultZoom</code>, which the library reads once, and <code>MapController</code> only calls <code>map.setZoom</code> when the center's coordinates change. Nothing passes the new value to the map, so the buttons look like they do nothing (scroll and pinch zoom still work). The guest map does it differently: its handler calls <code>map.setZoom(zoom)</code> whenever the state changes (<a href="guest-map.html">The guest map, clustering and mapBounds</a>). Not run. Worked out from the code.</div><div class="incode"><b>In the code</b>The prop comment says the map falls back to the jobs' centroid. It actually uses the first job in the list.</div><div class="incode"><b>In the code</b>Center Map is on completed rows too, but completed jobs have no marker on this page, so the map pans to an empty spot.</div>
+</section>
+
+<p class="foot">Built from the guestguard-platform-next snapshot dated Sep 24, 2026, the same one as the rest of the guide, and updated Dec 14, 2026 to the master branch as of commit 6795955 (Dec 11, 2026). Line numbers match those files. Notes marked <b>In the code</b> were worked out by reading the source. None of it was run against a live database.</p>
+</div>
+
+<div class="gg-rel"><h2 class="gg-rel-h">Related pages</h2><div class="gg-chips"><a class="gg-chip" href="../flows/accept.html">Inspector accepts a job</a><a class="gg-chip" href="../flows/read.html">Reading an inspector&#x27;s jobs</a><a class="gg-chip" href="../inspect/init.html">What Start does</a><a class="gg-chip" href="../cards/portal.html">Inspector portal cards (see Inspector portal cards)</a><a class="gg-chip" href="../hooks/jobs.html">Jobs hooks</a><a class="gg-chip" href="management.html">The Management page uses the same parts</a></div></div>
+<div class="gg-rel"><h2 class="gg-rel-h">Everything in the same area</h2><div class="gg-chips"><a class="gg-chip gg-chip-area" href="../index.html#area-inspector-portal-and-training">Inspector portal and training</a></div></div>
+<nav class="gg-pager" aria-label="Previous and next"><a class="gg-prev" href="../platform/index.html"><small>Previous</small>Portals and services</a><a class="gg-next" href="../platform/management.html"><small>Next</small>The Management page</a></nav>
+</main>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/flows.js"></script>
+</body>
+</html>

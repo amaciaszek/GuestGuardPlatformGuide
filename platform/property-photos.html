@@ -1,0 +1,960 @@
+!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Uploading property photos · GuestGuard Portals and services</title>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/flows.css"><link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="gg-p-flows">
+<div class="gg-shell">
+
+<aside class="gg-side" id="gg-side">
+<div class="gg-brand"><a href="../index.html"><span class="gg-brand-name">GuestGuard</span><span class="gg-brand-sub">Platform guide</span></a><button class="gg-menu-btn" type="button" id="gg-menu-btn" aria-expanded="false" aria-controls="gg-tree">Menu</button></div>
+<div class="gg-search gg-search-side"><label class="gg-sr" for="gg-q-side">Search the guide</label><input type="search" id="gg-q-side" data-gg-search="gg-res-side" placeholder="Search  ( / )" autocomplete="off"><div class="gg-results gg-results-pop" id="gg-res-side" hidden></div></div>
+<nav class="gg-tree" id="gg-tree" aria-label="Guide">
+<a class="gg-home" href="../index.html">Start here</a>
+<details class="gg-sec"><summary><span>Concepts</span><span class="gg-cnt">18 topics</span></summary>
+<a class="gg-ov" href="../concepts/index.html">Overview</a>
+<a class="gg-gl" href="../concepts/tanstack.html">TanStack</a>
+<ol>
+<li><a class="" href="../concepts/tanstack.html#where"><span>Where TanStack sits</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#sim"><span>Try the cache</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#pattern"><span>The use… hook pattern</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#card"><span>Host property card: &quot;Next inspection&quot;</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#types"><span>Job types and joins</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/access.html">Access</a>
+<ol>
+<li><a class="" href="../concepts/access.html#keys"><span>Keys and row-level security</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/stripe.html">Stripe</a>
+<ol>
+<li><a class="" href="../concepts/stripe.html#modes"><span>Test mode and live mode</span></a></li>
+<li><a class="" href="../concepts/stripe.html#prices"><span>Products, prices and discounts</span></a></li>
+<li><a class="" href="../concepts/stripe.html#money"><span>How money moves (Stripe Connect)</span></a></li>
+<li><a class="" href="../concepts/stripe.html#webhook"><span>The payment webhook, step by step</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/host-tasks.html">Host tasks</a>
+<ol>
+<li><a class="" href="../concepts/host-tasks.html#tasks"><span>A host task&#x27;s life</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-tanstack.html">Around TanStack</a>
+<ol>
+<li><a class="" href="../concepts/around-tanstack.html#auth"><span>Where user.id and the login token come from</span></a></li>
+<li><a class="" href="../concepts/around-tanstack.html#refresh"><span>What refreshes what</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-stripe.html">Around Stripe</a>
+<ol>
+<li><a class="" href="../concepts/around-stripe.html#connect"><span>How a company sets up payouts</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#holds"><span>Payout holds and issue reports</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#practice"><span>Jobs that skip payment</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/shared.html">Shared by both</a>
+<ol>
+<li><a class="" href="../concepts/shared.html#callers"><span>How outside callers prove who they are</span></a></li>
+<li><a class="" href="../concepts/shared.html#env"><span>The settings these pieces need</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Supabase flows</span><span class="gg-cnt">27 pages</span></summary>
+<a class="gg-ov" href="../flows/index.html">Overview</a>
+<a class="gg-gl" href="../flows/index.html#g-jobs">Jobs</a>
+<ol>
+<li><a class="" href="../flows/schedule.html"><span>Host schedules an inspection</span></a></li>
+<li><a class="" href="../flows/company.html"><span>How a job gets a company</span></a></li>
+<li><a class="" href="../flows/assign.html"><span>Manager assigns a job to an inspector</span></a></li>
+<li><a class="" href="../flows/accept.html"><span>Inspector accepts a job</span></a></li>
+<li><a class="" href="../flows/read.html"><span>Reading an inspector&#x27;s jobs</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-pay">Payments</a>
+<ol>
+<li><a class="" href="../flows/checkout.html"><span>Host pays for an inspection</span></a></li>
+<li><a class="" href="../flows/webhook.html"><span>Stripe confirms the payment</span></a></li>
+<li><a class="" href="../flows/payout.html"><span>Company gets paid out</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-promo">Promo codes</a>
+<ol>
+<li><a class="" href="../flows/promovalidate.html"><span>Host checks a promo code</span></a></li>
+<li><a class="" href="../flows/promocreate.html"><span>Admin creates a promo code</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-profiles">Profiles and sign-up</a>
+<ol>
+<li><a class="" href="../flows/signup.html"><span>New user signs up and gets a profile</span></a></li><li><a class="" href="../flows/signin.html"><span>Logging in, email confirmation and password reset</span></a></li>
+<li><a class="" href="../flows/finalize.html"><span>User confirms their name during onboarding</span></a></li>
+<li><a class="" href="../flows/profile.html"><span>Loading a user&#x27;s profile</span></a></li>
+<li><a class="" href="../flows/favorite.html"><span>Guest favorites a property</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-props">Properties</a>
+<ol>
+<li><a class="" href="../flows/addprop.html"><span>Host adds a property</span></a></li>
+<li><a class="" href="../flows/editprop.html"><span>Host edits a property</span></a></li>
+<li><a class="" href="../flows/visibility.html"><span>Host shows or hides a property</span></a></li>
+<li><a class="" href="../flows/search.html"><span>Guest portal property search</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-companies">Companies</a>
+<ol>
+<li><a class="" href="../flows/createco.html"><span>Inspector creates a company</span></a></li>
+<li><a class="" href="../flows/joinco.html"><span>Inspector asks to join a company</span></a></li>
+<li><a class="" href="../flows/approveco.html"><span>Manager approves a join request</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-insp">Inspections and remediations</a>
+<ol>
+<li><a class="" href="../flows/inspdone.html"><span>Inspector submits an inspection</span></a></li>
+<li><a class="" href="../flows/remsubmit.html"><span>Host submits a remediation</span></a></li>
+<li><a class="" href="../flows/remapprove.html"><span>Admin approves a remediation</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-msg">Messaging</a>
+<ol>
+<li><a class="" href="../flows/messages.html"><span>Starting a thread and sending messages</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-email">Emails</a>
+<ol>
+<li><a class="" href="../flows/emails.html"><span>How emails get sent</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Inspections</span><span class="gg-cnt">12 pages</span></summary>
+<a class="gg-ov" href="../inspect/index.html">Overview</a>
+<a class="gg-gl" href="../inspect/index.html#g-run">Running an inspection</a>
+<ol>
+<li><a class="" href="../inspect/init.html"><span>Inspector starts a new inspection</span></a></li>
+<li><a class="" href="../inspect/autosave.html"><span>The inspection form and autosave</span></a></li>
+<li><a class="" href="../inspect/conditional.html"><span>Conditional questions</span></a></li>
+<li><a class="" href="../inspect/scoring.html"><span>Scoring, badges and certification</span></a></li>
+<li><a class="" href="../inspect/rubric.html"><span>Rubric versions</span></a></li>
+<li><a class="" href="../inspect/media.html"><span>Photo and video uploads</span></a></li>
+<li><a class="" href="../inspect/report-cache.html"><span>Report caches: badges and room-by-room</span></a></li>
+<li><a class="" href="../inspect/edit-requests.html"><span>Edit requests: correcting a submitted inspection</span></a></li>
+<li><a class="" href="../inspect/pages.html"><span>The other inspection pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../inspect/index.html#g-review">Review and remediation</a>
+<ol>
+<li><a class="" href="../inspect/review.html"><span>The review page and a single remediation</span></a></li>
+<li><a class="" href="../inspect/products.html"><span>Product recommendations on a remediation</span></a></li>
+<li><a class="" href="../inspect/disapprove.html"><span>Admin disapproves a remediation</span></a></li>
+</ol>
+</details>
+<details class="gg-sec" open><summary><span>Portals and services</span><span class="gg-cnt">21 pages</span></summary>
+<a class="gg-ov" href="../platform/index.html">Overview</a>
+<a class="gg-gl" href="../platform/index.html#g-inspector">Inspector portal</a>
+<ol>
+<li><a class="" href="../platform/my-inspections.html"><span>My Inspections: the list, the dialog and the map</span></a></li>
+<li><a class="" href="../platform/management.html"><span>The Management page</span></a></li>
+<li><a class="" href="../platform/job-stages.html"><span>Job Stages and Company Roles</span></a></li>
+<li><a class="" href="../platform/admin-pages.html"><span>Admin screens: Create Job, Outstanding Remediations, Promo Codes</span></a></li>
+<li><a class="" href="../platform/legacy.html"><span>What&#x27;s left in inspector-portal/legacy</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-host">Host portal and properties</a>
+<ol>
+<li><a class="" href="../platform/host-portal.html"><span>The host portal page: sorting, paging and the task count</span></a></li>
+<li><a class="" href="../platform/property-form.html"><span>Adding and editing a property: the form and Google address lookup</span></a></li>
+<li><a class="on" href="../platform/property-photos.html" aria-current="page"><span>Uploading property photos</span></a></li>
+<li><a class="" href="../platform/service-area.html"><span>The service-area check</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-guest">Guest portal</a>
+<ol>
+<li><a class="" href="../platform/guest-search.html"><span>The guest search screen: filters and sorting</span></a></li>
+<li><a class="" href="../platform/guest-map.html"><span>The guest map, clustering and mapBounds</span></a></li>
+<li><a class="" href="../platform/link-search.html"><span>Searching by a pasted Airbnb or VRBO link</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-legal">Legal agreements</a>
+<ol>
+<li><a class="" href="../platform/agreements.html"><span>Agreement versions and the consent rules</span></a></li>
+<li><a class="" href="../platform/signing.html"><span>Signing an agreement</span></a></li>
+<li><a class="" href="../platform/legal-pages.html"><span>The agreements banner and the terms, privacy and confidentiality pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-email">Email</a>
+<ol>
+<li><a class="" href="../platform/email-templates.html"><span>What each email says, and how it reaches SES</span></a></li>
+<li><a class="" href="../platform/reminders.html"><span>Daily reminders and the test route</span></a></li>
+<li><a class="" href="../platform/unsubscribe.html"><span>The unsubscribe page and the referral bonus email</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-verify">ID verification and training sign-in</a>
+<ol>
+<li><a class="" href="../platform/verification.html"><span>Persona ID verification, start to finish</span></a></li>
+<li><a class="" href="../platform/training-signin.html"><span>Signing in to the training sites</span></a></li>
+<li><a class="" href="../platform/training-progress.html"><span>Training progress and completion routes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Data and foundations</span><span class="gg-cnt">18 pages</span></summary>
+<a class="gg-ov" href="../foundations/index.html">Overview</a>
+<a class="gg-gl" href="../foundations/index.html#g-stripe">Stripe extras</a>
+<ol>
+<li><a class="" href="../foundations/connect-status.html"><span>Stripe Connect status</span></a></li>
+<li><a class="" href="../foundations/old-checkouts.html"><span>The older checkouts: subscription, per-property, billing portal</span></a></li>
+<li><a class="" href="../foundations/pricing.html"><span>Where the inspection price comes from</span></a></li>
+<li><a class="" href="../foundations/referrals.html"><span>How referral bonuses work</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-admin">Admin API routes</a>
+<ol>
+<li><a class="" href="../foundations/admin-routes.html"><span>The admin API routes not shown elsewhere</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-db">Database (Supabase)</a>
+<ol>
+<li><a class="" href="../foundations/schema-map.html"><span>Schema map: the 29 tables and how they connect</span></a></li>
+<li><a class="" href="../foundations/views.html"><span>The three views and what they join</span></a></li>
+<li><a class="" href="../foundations/functions-triggers.html"><span>Database functions and triggers</span></a></li>
+<li><a class="" href="../foundations/rls.html"><span>Row-level security, table by table</span></a></li>
+<li><a class="" href="../foundations/buckets.html"><span>Storage buckets and who can read or write each</span></a></li>
+<li><a class="" href="../foundations/migrations.html"><span>Migrations: adding one, applying it, and what they leave out</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-mongo">MongoDB</a>
+<ol>
+<li><a class="" href="../foundations/mongo-connection.html"><span>The MongoDB connection</span></a></li>
+<li><a class="" href="../foundations/mongo-models.html"><span>The MongoDB data models</span></a></li>
+<li><a class="" href="../foundations/inspection-document.html"><span>What an inspection document looks like</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-shell">App shell and UI system</a>
+<ol>
+<li><a class="" href="../foundations/app-layout.html"><span>App-wide setup: providers, header, navigation, footer, 404</span></a></li>
+<li><a class="" href="../foundations/theming.html"><span>Look and feel: theming, CSS variables, shadcn/ui and the search dialog</span></a></li>
+<li><a class="" href="../foundations/shared-habits.html"><span>Shared habits: toasts, ConfirmDialog, tooltips, hooks and utils</span></a></li>
+<li><a class="" href="../foundations/types-constants.html"><span>Types and constants</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Async hooks</span><span class="gg-cnt">133</span></summary>
+<a class="gg-ov" href="../hooks/index.html">Overview: Every use… hook, searchable</a>
+<ol>
+<li><a class="" href="../hooks/companies.html"><span>Companies</span></a></li>
+<li><a class="" href="../hooks/inspections.html"><span>Inspections</span></a></li>
+<li><a class="" href="../hooks/jobs.html"><span>Jobs</span></a></li>
+<li><a class="" href="../hooks/messaging.html"><span>Messaging</span></a></li>
+<li><a class="" href="../hooks/products.html"><span>Products</span></a></li>
+<li><a class="" href="../hooks/profiles.html"><span>Profiles</span></a></li>
+<li><a class="" href="../hooks/properties.html"><span>Properties</span></a></li>
+<li><a class="" href="../hooks/remediations.html"><span>Remediations</span></a></li>
+<li><a class="" href="../hooks/tasks.html"><span>Host tasks</span></a></li>
+<li><a class="" href="../hooks/verification.html"><span>Verification</span></a></li>
+<li><a class="" href="../hooks/admin-promo-codes.html"><span>Promo codes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Cards</span><span class="gg-cnt">18 cards</span></summary>
+<a class="gg-ov" href="../cards/index.html">Overview</a>
+<span class="gg-gl">Guests and properties</span>
+<ol>
+<li><a class="" href="../cards/gcard.html"><span>Guest property card</span></a></li>
+<li><a class="" href="../cards/titlecard.html"><span>Property page title card</span></a></li>
+</ol>
+<span class="gg-gl">Inspector portal</span>
+<ol>
+<li><a class="" href="../cards/portal.html"><span>Inspector portal cards</span></a></li>
+<li><a class="" href="../cards/roadmap.html"><span>Qualification roadmap</span></a></li>
+<li><a class="" href="../cards/training.html"><span>Training card</span></a></li>
+</ol>
+<span class="gg-gl">Company page</span>
+<ol>
+<li><a class="" href="../cards/cotiers.html"><span>Info, contact and compliance</span></a></li>
+<li><a class="" href="../cards/licenses.html"><span>Licenses</span></a></li>
+<li><a class="" href="../cards/team.html"><span>Team members</span></a></li>
+<li><a class="" href="../cards/invites.html"><span>Invitation card</span></a></li>
+</ol>
+<span class="gg-gl">Inspections</span>
+<ol>
+<li><a class="" href="../cards/start.html"><span>Inspection start cards</span></a></li>
+<li><a class="" href="../cards/room.html"><span>Room inspection card</span></a></li>
+<li><a class="" href="../cards/status.html"><span>Inspection status card</span></a></li>
+</ol>
+<span class="gg-gl">Settings</span>
+<ol>
+<li><a class="" href="../cards/setname.html"><span>Name card</span></a></li>
+<li><a class="" href="../cards/photo.html"><span>Profile photo card</span></a></li>
+<li><a class="" href="../cards/verify.html"><span>Verification and companies</span></a></li>
+<li><a class="" href="../cards/legal.html"><span>Legal agreements card</span></a></li>
+</ol>
+<span class="gg-gl">Everything else</span>
+<ol>
+<li><a class="" href="../cards/product.html"><span>Store product card</span></a></li>
+<li><a class="" href="../cards/simple.html"><span>The rest of the cards</span></a></li>
+</ol>
+</details>
+</nav></aside>
+
+<main class="gg-main" id="main">
+
+<nav class="gg-crumbs" aria-label="Breadcrumb"><a href="../index.html">Guide</a><span class="gg-sep">/</span><a href="../platform/index.html">Portals and services</a><span class="gg-sep">/</span><a href="../platform/index.html#g-host">Host portal and properties</a><span class="gg-sep">/</span><span aria-current="page"><a href="property-photos.html">Uploading property photos</a></span></nav>
+
+<div class="wrap" id="top">
+
+<details class="gg-legend"><summary>Key: step types and status codes</summary><div class="legend">
+    <div>
+      <h3>Step types</h3>
+      <div class="chips">
+        <span class="tag k-gate">Check</span>
+        <span class="tag k-read">Supabase read</span>
+        <span class="tag k-write">Supabase write</span>
+        <span class="tag k-side">Outside service / side effect</span>
+        <span class="tag k-trig">Database trigger</span>
+        <span class="tag k-ask">Open question</span>
+        <span class="tag k-ui">Screen / TanStack / Result</span>
+      </div>
+    </div>
+    <div>
+      <h3>When a check fails, the route returns</h3>
+      <div class="codes">
+        <span>400</span><span>request is missing something or is in the wrong state</span>
+        <span>401</span><span>not logged in, bad secret or bad signature</span>
+        <span>403</span><span>logged in, but not allowed</span>
+        <span>404</span><span>the thing asked for doesn't exist</span>
+        <span>500</span><span>a database write failed, or a setting is missing</span>
+      </div>
+    </div>
+    <div>
+      <h3>Outside services</h3>
+      <p class="note" style="margin:0">This section talks to services outside Supabase: <b>Google Maps / Places</b> (maps, address lookup), <b>Persona</b> (ID checks), <b>Amazon SES</b> (email) and the two <b>training sites</b> on Cloudflare Workers. Their steps are tagged as side effects. Nothing here was run against them.</p>
+    </div>
+  </div></details>
+
+
+<section class="panel" id="upload">
+  <header class="ph">
+    <span class="num">Browser → Storage → POST /api/properties/images</span>
+    <h3>From file picker to property_images row</h3>
+    <p class="lede">The files never pass through a Next.js route (the comment cites Vercel's 4.5 MB body limit). The browser writes them to Storage itself, which row-level security allows only inside the caller's own folder, and then sends the list of paths to a route that writes the table rows.</p>
+    <div class="files"><span>Files</span><ul><li><code>app/properties/(form)/_components/ImageUploadArea.tsx</code></li><li><code>lib/utils/imageCompression.ts</code></li><li><code>app/properties/(form)/_components/PropertyImagesGrid.tsx</code></li><li><code>api-clientside/properties/imageUpload.ts</code></li><li><code>supabase/migrations/20260228000000_property_photos_rls.sql</code></li><li><code>app/api/properties/images/route.ts</code></li><li><code>app/api/properties/db/propertyImages.server.ts</code></li><li><code>api-clientside/properties/images.ts</code></li></ul></div>
+    
+    <a class="totop" href="index.html#index">↑ Index</a>
+  </header>
+  <div class="split">
+    <div class="codecol"><div class="code" tabindex="0" aria-label="Source code for From file picker to property_images row"><div class="file">app/properties/(form)/_components/ImageUploadArea.tsx</div>
+<div class="cl" data-k="ua:34"><span class="no">34</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> ImageUploadArea({</span></div>
+<div class="cl" data-k="ua:35"><span class="no">35</span><span class="tx">  onFilesAdded,</span></div>
+<div class="cl" data-k="ua:36"><span class="no">36</span><span class="tx">  currentCount,</span></div>
+<div class="cl" data-k="ua:37"><span class="no">37</span><span class="tx">  maxFiles,</span></div>
+<div class="cl" data-k="ua:38"><span class="no">38</span><span class="tx">  maxSizeMB = <span class="t-n">10</span>,</span></div>
+<div class="cl" data-k="ua:39"><span class="no">39</span><span class="tx">  acceptedTypes = [</span></div>
+<div class="cl" data-k="ua:40"><span class="no">40</span><span class="tx">    <span class="t-s">&quot;image/jpeg&quot;</span>,</span></div>
+<div class="cl" data-k="ua:41"><span class="no">41</span><span class="tx">    <span class="t-s">&quot;image/jpg&quot;</span>,</span></div>
+<div class="cl" data-k="ua:42"><span class="no">42</span><span class="tx">    <span class="t-s">&quot;image/png&quot;</span>,</span></div>
+<div class="cl" data-k="ua:43"><span class="no">43</span><span class="tx">    <span class="t-s">&quot;image/webp&quot;</span>,</span></div>
+<div class="cl" data-k="ua:44"><span class="no">44</span><span class="tx">    <span class="t-s">&quot;image/heic&quot;</span>,</span></div>
+<div class="cl" data-k="ua:45"><span class="no">45</span><span class="tx">    <span class="t-s">&quot;image/heif&quot;</span>,</span></div>
+<div class="cl" data-k="ua:46"><span class="no">46</span><span class="tx">    <span class="t-s">&quot;image/avif&quot;</span>,</span></div>
+<div class="cl" data-k="ua:47"><span class="no">47</span><span class="tx">  ],</span></div>
+<div class="cl" data-k="ua:48"><span class="no">48</span><span class="tx">  disabled = <span class="t-k">false</span>,</span></div>
+<div class="cl" data-k="ua:49"><span class="no">49</span><span class="tx">  compressionEnabled = <span class="t-k">true</span>,</span></div>
+<div class="cl" data-k="ua:50"><span class="no">50</span><span class="tx">}: ImageUploadAreaProps) {</span></div>
+<div class="cl" data-k="ua:51"><span class="no">51</span><span class="tx">  <span class="t-k">const</span> [isDragOver, setIsDragOver] = useState(<span class="t-k">false</span>);</span></div>
+<div class="cl" data-k="ua:52"><span class="no">52</span><span class="tx">  <span class="t-k">const</span> [isCompressing, setIsCompressing] = useState(<span class="t-k">false</span>);</span></div>
+<div class="cl" data-k="ua:53"><span class="no">53</span><span class="tx">  <span class="t-k">const</span> fileInputRef = useRef&lt;HTMLInputElement&gt;(<span class="t-k">null</span>);</span></div>
+<div class="cl" data-k="ua:54"><span class="no">54</span><span class="tx"> </span></div>
+<div class="cl" data-k="ua:55"><span class="no">55</span><span class="tx">  <span class="t-k">const</span> validateFile = (file: File): string | <span class="t-k">null</span> =&gt; {</span></div>
+<div class="cl" data-k="ua:56"><span class="no">56</span><span class="tx">    <span class="t-k">const</span> typeOk = acceptedTypes.includes(file.<span class="t-k">type</span>);</span></div>
+<div class="cl" data-k="ua:57"><span class="no">57</span><span class="tx">    <span class="t-c">// Fallback: check file extension when MIME type is empty or generic</span></span></div>
+<div class="cl" data-k="ua:58"><span class="no">58</span><span class="tx">    <span class="t-c">// (iPhones sometimes report HEIC photos with empty or &quot;application/octet-stream&quot; type)</span></span></div>
+<div class="cl" data-k="ua:59"><span class="no">59</span><span class="tx">    <span class="t-k">const</span> ext = <span class="t-s">&quot;.&quot;</span> + file.name.split(<span class="t-s">&quot;.&quot;</span>).pop()?.toLowerCase();</span></div>
+<div class="cl" data-k="ua:60"><span class="no">60</span><span class="tx">    <span class="t-k">const</span> extOk = IMAGE_EXTENSIONS.includes(ext);</span></div>
+<div class="cl" data-k="ua:61"><span class="no">61</span><span class="tx"> </span></div>
+<div class="cl" data-k="ua:62"><span class="no">62</span><span class="tx">    <span class="t-k">if</span> (!typeOk &amp;&amp; !extOk) {</span></div>
+<div class="cl" data-k="ua:63"><span class="no">63</span><span class="tx">      <span class="t-k">return</span> <span class="t-s">`&quot;${file.name}&quot; is not a supported image type. Please use JPEG, PNG, WebP, or HEIC.`</span>;</span></div>
+<div class="cl" data-k="ua:64"><span class="no">64</span><span class="tx">    }</span></div>
+<div class="cl" data-k="ua:65"><span class="no">65</span><span class="tx">    <span class="t-k">if</span> (file.size &gt; maxSizeMB * <span class="t-n">1024</span> * <span class="t-n">1024</span>) {</span></div>
+<div class="cl" data-k="ua:66"><span class="no">66</span><span class="tx">      <span class="t-k">return</span> <span class="t-s">`&quot;${file.name}&quot; is too large (${(file.size / 1024 / 1024).toFixed(1)}MB). Max ${maxSizeMB}MB.`</span>;</span></div>
+<div class="cl" data-k="ua:67"><span class="no">67</span><span class="tx">    }</span></div>
+<div class="cl" data-k="ua:68"><span class="no">68</span><span class="tx">    <span class="t-k">return</span> <span class="t-k">null</span>;</span></div>
+<div class="cl" data-k="ua:69"><span class="no">69</span><span class="tx">  };</span></div>
+<div class="cl" data-k="ua:70"><span class="no">70</span><span class="tx"> </span></div>
+<div class="cl" data-k="ua:71"><span class="no">71</span><span class="tx">  <span class="t-k">const</span> processFiles = useCallback(</span></div>
+<div class="cl" data-k="ua:72"><span class="no">72</span><span class="tx">    <span class="t-k">async</span> (fileList: FileList) =&gt; {</span></div>
+<div class="cl" data-k="ua:73"><span class="no">73</span><span class="tx">      <span class="t-k">const</span> validFiles: File[] = [];</span></div>
+<div class="cl" data-k="ua:74"><span class="no">74</span><span class="tx">      <span class="t-k">const</span> errors: string[] = [];</span></div>
+<div class="cl" data-k="ua:75"><span class="no">75</span><span class="tx"> </span></div>
+<div class="cl" data-k="ua:76"><span class="no">76</span><span class="tx">      <span class="t-k">for</span> (<span class="t-k">const</span> file <span class="t-k">of</span> Array<span class="t-m">.from</span>(fileList)) {</span></div>
+<div class="cl" data-k="ua:77"><span class="no">77</span><span class="tx">        <span class="t-k">const</span> validationError = validateFile(file);</span></div>
+<div class="cl" data-k="ua:78"><span class="no">78</span><span class="tx">        <span class="t-k">if</span> (validationError) {</span></div>
+<div class="cl" data-k="ua:79"><span class="no">79</span><span class="tx">          errors.push(<span class="t-s">`${file.name}: ${validationError}`</span>);</span></div>
+<div class="cl" data-k="ua:80"><span class="no">80</span><span class="tx">          <span class="t-k">continue</span>;</span></div>
+<div class="cl" data-k="ua:81"><span class="no">81</span><span class="tx">        }</span></div>
+<div class="cl" data-k="ua:82"><span class="no">82</span><span class="tx"> </span></div>
+<div class="cl" data-k="ua:83"><span class="no">83</span><span class="tx">        <span class="t-k">if</span> (currentCount + validFiles.length &gt;= maxFiles) {</span></div>
+<div class="cl" data-k="ua:84"><span class="no">84</span><span class="tx">          errors.push(<span class="t-s">`Maximum ${maxFiles} files allowed`</span>);</span></div>
+<div class="cl" data-k="ua:85"><span class="no">85</span><span class="tx">          <span class="t-k">break</span>;</span></div>
+<div class="cl" data-k="ua:86"><span class="no">86</span><span class="tx">        }</span></div>
+<div class="cl" data-k="ua:87"><span class="no">87</span><span class="tx"> </span></div>
+<div class="cl" data-k="ua:88"><span class="no">88</span><span class="tx">        validFiles.push(file);</span></div>
+<div class="cl" data-k="ua:89"><span class="no">89</span><span class="tx">      }</span></div>
+<div class="cl" data-k="ua:90"><span class="no">90</span><span class="tx"> </span></div>
+<div class="cl" data-k="ua:91"><span class="no">91</span><span class="tx">      <span class="t-k">if</span> (errors.length &gt; <span class="t-n">0</span>) {</span></div>
+<div class="cl" data-k="ua:92"><span class="no">92</span><span class="tx">        errors.forEach((err) =&gt; toast.error(err));</span></div>
+<div class="cl" data-k="ua:93"><span class="no">93</span><span class="tx">      }</span></div>
+<div class="cl" data-k="ua:94"><span class="no">94</span><span class="tx"> </span></div>
+<div class="cl" data-k="ua:95"><span class="no">95</span><span class="tx">      <span class="t-k">if</span> (validFiles.length &gt; <span class="t-n">0</span>) {</span></div>
+<div class="cl" data-k="ua:96"><span class="no">96</span><span class="tx">        <span class="t-c">// Compress images if enabled</span></span></div>
+<div class="cl" data-k="ua:97"><span class="no">97</span><span class="tx">        <span class="t-k">if</span> (compressionEnabled) {</span></div>
+<div class="cl" data-k="ua:98"><span class="no">98</span><span class="tx">          setIsCompressing(<span class="t-k">true</span>);</span></div>
+<div class="cl" data-k="ua:99"><span class="no">99</span><span class="tx">          <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="ua:100"><span class="no">100</span><span class="tx">            <span class="t-k">const</span> compressedFiles = <span class="t-k">await</span> Promise.all(</span></div>
+<div class="cl" data-k="ua:101"><span class="no">101</span><span class="tx">              validFiles.map((file) =&gt;</span></div>
+<div class="cl" data-k="ua:102"><span class="no">102</span><span class="tx">                compressImage(file, {</span></div>
+<div class="cl" data-k="ua:103"><span class="no">103</span><span class="tx">                  maxWidth: <span class="t-n">1920</span>,</span></div>
+<div class="cl" data-k="ua:104"><span class="no">104</span><span class="tx">                  maxHeight: <span class="t-n">1920</span>,</span></div>
+<div class="cl" data-k="ua:105"><span class="no">105</span><span class="tx">                  quality: <span class="t-n">0.85</span>,</span></div>
+<div class="cl" data-k="ua:106"><span class="no">106</span><span class="tx">                }),</span></div>
+<div class="cl" data-k="ua:107"><span class="no">107</span><span class="tx">              ),</span></div>
+<div class="cl" data-k="ua:108"><span class="no">108</span><span class="tx">            );</span></div>
+<div class="cl" data-k="ua:109"><span class="no">109</span><span class="tx">            onFilesAdded(compressedFiles);</span></div>
+<div class="cl" data-k="ua:110"><span class="no">110</span><span class="tx">          } <span class="t-k">catch</span> (error) {</span></div>
+<div class="cl" data-k="ua:111"><span class="no">111</span><span class="tx">            console.error(<span class="t-s">&quot;Compression error:&quot;</span>, error);</span></div>
+<div class="cl" data-k="ua:112"><span class="no">112</span><span class="tx">            <span class="t-c">// Fallback to original files if compression fails</span></span></div>
+<div class="cl" data-k="ua:113"><span class="no">113</span><span class="tx">            onFilesAdded(validFiles);</span></div>
+<div class="cl" data-k="ua:114"><span class="no">114</span><span class="tx">          } <span class="t-k">finally</span> {</span></div>
+<div class="cl" data-k="ua:115"><span class="no">115</span><span class="tx">            setIsCompressing(<span class="t-k">false</span>);</span></div>
+<div class="cl" data-k="ua:116"><span class="no">116</span><span class="tx">          }</span></div>
+<div class="cl" data-k="ua:117"><span class="no">117</span><span class="tx">        } <span class="t-k">else</span> {</span></div>
+<div class="cl" data-k="ua:118"><span class="no">118</span><span class="tx">          onFilesAdded(validFiles);</span></div>
+<div class="cl" data-k="ua:119"><span class="no">119</span><span class="tx">        }</span></div>
+<div class="cl" data-k="ua:120"><span class="no">120</span><span class="tx">      }</span></div>
+<div class="cl" data-k="ua:121"><span class="no">121</span><span class="tx">    },</span></div>
+<div class="file">lib/utils/imageCompression.ts</div>
+<div class="cl" data-k="ic:13"><span class="no">13</span><span class="tx"><span class="t-k">const</span> DEFAULT_OPTIONS: Required&lt;CompressionOptions&gt; = {</span></div>
+<div class="cl" data-k="ic:14"><span class="no">14</span><span class="tx">  maxWidth: <span class="t-n">1920</span>,</span></div>
+<div class="cl" data-k="ic:15"><span class="no">15</span><span class="tx">  maxHeight: <span class="t-n">1920</span>,</span></div>
+<div class="cl" data-k="ic:16"><span class="no">16</span><span class="tx">  quality: <span class="t-n">0.85</span>,</span></div>
+<div class="cl" data-k="ic:17"><span class="no">17</span><span class="tx">  mimeType: <span class="t-s">&quot;image/jpeg&quot;</span>,</span></div>
+<div class="cl" data-k="ic:18"><span class="no">18</span><span class="tx">};</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="ic:31"><span class="no">31</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> compressImage(</span></div>
+<div class="cl" data-k="ic:32"><span class="no">32</span><span class="tx">  file: File,</span></div>
+<div class="cl" data-k="ic:33"><span class="no">33</span><span class="tx">  options: CompressionOptions = {}</span></div>
+<div class="cl" data-k="ic:34"><span class="no">34</span><span class="tx">): Promise&lt;File&gt; {</span></div>
+<div class="cl" data-k="ic:35"><span class="no">35</span><span class="tx">  <span class="t-k">const</span> opts = { ...DEFAULT_OPTIONS, ...options };</span></div>
+<div class="cl" data-k="ic:36"><span class="no">36</span><span class="tx"> </span></div>
+<div class="cl" data-k="ic:37"><span class="no">37</span><span class="tx">  <span class="t-k">return</span> <span class="t-k">new</span> Promise((resolve, reject) =&gt; {</span></div>
+<div class="cl" data-k="ic:38"><span class="no">38</span><span class="tx">    <span class="t-k">const</span> reader = <span class="t-k">new</span> FileReader();</span></div>
+<div class="cl" data-k="ic:39"><span class="no">39</span><span class="tx">    reader.readAsDataURL(file);</span></div>
+<div class="cl" data-k="ic:40"><span class="no">40</span><span class="tx"> </span></div>
+<div class="cl" data-k="ic:41"><span class="no">41</span><span class="tx">    reader.onload = (event) =&gt; {</span></div>
+<div class="cl" data-k="ic:42"><span class="no">42</span><span class="tx">      <span class="t-k">const</span> img = <span class="t-k">new</span> Image();</span></div>
+<div class="cl" data-k="ic:43"><span class="no">43</span><span class="tx">      img.src = event.target?.result <span class="t-k">as</span> string;</span></div>
+<div class="cl" data-k="ic:44"><span class="no">44</span><span class="tx"> </span></div>
+<div class="cl" data-k="ic:45"><span class="no">45</span><span class="tx">      img.onload = () =&gt; {</span></div>
+<div class="cl" data-k="ic:46"><span class="no">46</span><span class="tx">        <span class="t-k">const</span> canvas = document.createElement(<span class="t-s">&quot;canvas&quot;</span>);</span></div>
+<div class="cl" data-k="ic:47"><span class="no">47</span><span class="tx">        <span class="t-k">const</span> ctx = canvas.getContext(<span class="t-s">&quot;2d&quot;</span>);</span></div>
+<div class="cl" data-k="ic:48"><span class="no">48</span><span class="tx"> </span></div>
+<div class="cl" data-k="ic:49"><span class="no">49</span><span class="tx">        <span class="t-k">if</span> (!ctx) {</span></div>
+<div class="cl" data-k="ic:50"><span class="no">50</span><span class="tx">          reject(<span class="t-k">new</span> Error(<span class="t-s">&quot;Could not get canvas context&quot;</span>));</span></div>
+<div class="cl" data-k="ic:51"><span class="no">51</span><span class="tx">          <span class="t-k">return</span>;</span></div>
+<div class="cl" data-k="ic:52"><span class="no">52</span><span class="tx">        }</span></div>
+<div class="cl" data-k="ic:53"><span class="no">53</span><span class="tx"> </span></div>
+<div class="cl" data-k="ic:54"><span class="no">54</span><span class="tx">        <span class="t-c">// Calculate new dimensions while maintaining aspect ratio</span></span></div>
+<div class="cl" data-k="ic:55"><span class="no">55</span><span class="tx">        <span class="t-k">let</span> width = img.width;</span></div>
+<div class="cl" data-k="ic:56"><span class="no">56</span><span class="tx">        <span class="t-k">let</span> height = img.height;</span></div>
+<div class="cl" data-k="ic:57"><span class="no">57</span><span class="tx"> </span></div>
+<div class="cl" data-k="ic:58"><span class="no">58</span><span class="tx">        <span class="t-k">if</span> (width &gt; height) {</span></div>
+<div class="cl" data-k="ic:59"><span class="no">59</span><span class="tx">          <span class="t-k">if</span> (width &gt; opts.maxWidth) {</span></div>
+<div class="cl" data-k="ic:60"><span class="no">60</span><span class="tx">            height = (height * opts.maxWidth) / width;</span></div>
+<div class="cl" data-k="ic:61"><span class="no">61</span><span class="tx">            width = opts.maxWidth;</span></div>
+<div class="cl" data-k="ic:62"><span class="no">62</span><span class="tx">          }</span></div>
+<div class="cl" data-k="ic:63"><span class="no">63</span><span class="tx">        } <span class="t-k">else</span> {</span></div>
+<div class="cl" data-k="ic:64"><span class="no">64</span><span class="tx">          <span class="t-k">if</span> (height &gt; opts.maxHeight) {</span></div>
+<div class="cl" data-k="ic:65"><span class="no">65</span><span class="tx">            width = (width * opts.maxHeight) / height;</span></div>
+<div class="cl" data-k="ic:66"><span class="no">66</span><span class="tx">            height = opts.maxHeight;</span></div>
+<div class="cl" data-k="ic:67"><span class="no">67</span><span class="tx">          }</span></div>
+<div class="cl" data-k="ic:68"><span class="no">68</span><span class="tx">        }</span></div>
+<div class="cl" data-k="ic:69"><span class="no">69</span><span class="tx"> </span></div>
+<div class="cl" data-k="ic:70"><span class="no">70</span><span class="tx">        canvas.width = width;</span></div>
+<div class="cl" data-k="ic:71"><span class="no">71</span><span class="tx">        canvas.height = height;</span></div>
+<div class="cl" data-k="ic:72"><span class="no">72</span><span class="tx"> </span></div>
+<div class="cl" data-k="ic:73"><span class="no">73</span><span class="tx">        <span class="t-c">// Draw image with high quality settings</span></span></div>
+<div class="cl" data-k="ic:74"><span class="no">74</span><span class="tx">        ctx.imageSmoothingEnabled = <span class="t-k">true</span>;</span></div>
+<div class="cl" data-k="ic:75"><span class="no">75</span><span class="tx">        ctx.imageSmoothingQuality = <span class="t-s">&quot;high&quot;</span>;</span></div>
+<div class="cl" data-k="ic:76"><span class="no">76</span><span class="tx">        ctx.drawImage(img, <span class="t-n">0</span>, <span class="t-n">0</span>, width, height);</span></div>
+<div class="cl" data-k="ic:77"><span class="no">77</span><span class="tx"> </span></div>
+<div class="cl" data-k="ic:78"><span class="no">78</span><span class="tx">        <span class="t-c">// Convert to blob with compression</span></span></div>
+<div class="cl" data-k="ic:79"><span class="no">79</span><span class="tx">        canvas.toBlob(</span></div>
+<div class="cl" data-k="ic:80"><span class="no">80</span><span class="tx">          (blob) =&gt; {</span></div>
+<div class="cl" data-k="ic:81"><span class="no">81</span><span class="tx">            <span class="t-k">if</span> (!blob) {</span></div>
+<div class="cl" data-k="ic:82"><span class="no">82</span><span class="tx">              reject(<span class="t-k">new</span> Error(<span class="t-s">&quot;Canvas toBlob failed&quot;</span>));</span></div>
+<div class="cl" data-k="ic:83"><span class="no">83</span><span class="tx">              <span class="t-k">return</span>;</span></div>
+<div class="cl" data-k="ic:84"><span class="no">84</span><span class="tx">            }</span></div>
+<div class="cl" data-k="ic:85"><span class="no">85</span><span class="tx"> </span></div>
+<div class="cl" data-k="ic:86"><span class="no">86</span><span class="tx">            <span class="t-c">// Create new file with compressed blob</span></span></div>
+<div class="cl" data-k="ic:87"><span class="no">87</span><span class="tx">            <span class="t-k">const</span> compressedFile = <span class="t-k">new</span> File([blob], file.name, {</span></div>
+<div class="cl" data-k="ic:88"><span class="no">88</span><span class="tx">              <span class="t-k">type</span>: opts.mimeType,</span></div>
+<div class="cl" data-k="ic:89"><span class="no">89</span><span class="tx">              lastModified: Date.now(),</span></div>
+<div class="cl" data-k="ic:90"><span class="no">90</span><span class="tx">            });</span></div>
+<div class="cl" data-k="ic:91"><span class="no">91</span><span class="tx"> </span></div>
+<div class="cl" data-k="ic:92"><span class="no">92</span><span class="tx">            resolve(compressedFile);</span></div>
+<div class="cl" data-k="ic:93"><span class="no">93</span><span class="tx">          },</span></div>
+<div class="cl" data-k="ic:94"><span class="no">94</span><span class="tx">          opts.mimeType,</span></div>
+<div class="cl" data-k="ic:95"><span class="no">95</span><span class="tx">          opts.quality</span></div>
+<div class="cl" data-k="ic:96"><span class="no">96</span><span class="tx">        );</span></div>
+<div class="file">app/properties/(form)/_components/PropertyImagesGrid.tsx</div>
+<div class="cl" data-k="ig:109"><span class="no">109</span><span class="tx">  <span class="t-c">// Helper to notify parent of order changes</span></span></div>
+<div class="cl" data-k="ig:110"><span class="no">110</span><span class="tx">  <span class="t-k">const</span> notifyOrderChange = useCallback(</span></div>
+<div class="cl" data-k="ig:111"><span class="no">111</span><span class="tx">    (images: CombinedImage[]) =&gt; {</span></div>
+<div class="cl" data-k="ig:112"><span class="no">112</span><span class="tx">      <span class="t-k">const</span> displayOrders: Record&lt;string, number&gt; = {};</span></div>
+<div class="cl" data-k="ig:113"><span class="no">113</span><span class="tx">      images.forEach((img, index) =&gt; {</span></div>
+<div class="cl" data-k="ig:114"><span class="no">114</span><span class="tx">        <span class="t-k">if</span> (!img.isNew) {</span></div>
+<div class="cl" data-k="ig:115"><span class="no">115</span><span class="tx">          displayOrders[<span class="t-s">`existing-${img.name}`</span>] = index;</span></div>
+<div class="cl" data-k="ig:116"><span class="no">116</span><span class="tx">        }</span></div>
+<div class="cl" data-k="ig:117"><span class="no">117</span><span class="tx">      });</span></div>
+<div class="cl" data-k="ig:118"><span class="no">118</span><span class="tx">      onDisplayOrdersChange?.(displayOrders);</span></div>
+<div class="cl" data-k="ig:119"><span class="no">119</span><span class="tx">    },</span></div>
+<div class="cl" data-k="ig:120"><span class="no">120</span><span class="tx">    [onDisplayOrdersChange],</span></div>
+<div class="cl" data-k="ig:121"><span class="no">121</span><span class="tx">  );</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="ig:155"><span class="no">155</span><span class="tx">  <span class="t-k">const</span> updateCaptions = (newCaptions: Record&lt;string, string&gt;) =&gt; {</span></div>
+<div class="cl" data-k="ig:156"><span class="no">156</span><span class="tx">    setCaptions(newCaptions);</span></div>
+<div class="cl" data-k="ig:157"><span class="no">157</span><span class="tx"> </span></div>
+<div class="cl" data-k="ig:158"><span class="no">158</span><span class="tx">    <span class="t-c">// Create filename-based mappings for new images</span></span></div>
+<div class="cl" data-k="ig:159"><span class="no">159</span><span class="tx">    <span class="t-k">const</span> captionsWithFilenames = { ...newCaptions };</span></div>
+<div class="cl" data-k="ig:160"><span class="no">160</span><span class="tx">    allImages.forEach((img) =&gt; {</span></div>
+<div class="cl" data-k="ig:161"><span class="no">161</span><span class="tx">      <span class="t-k">if</span> (img.isNew &amp;&amp; newCaptions[img.id]) {</span></div>
+<div class="cl" data-k="ig:162"><span class="no">162</span><span class="tx">        captionsWithFilenames[img.file.name] = newCaptions[img.id];</span></div>
+<div class="cl" data-k="ig:163"><span class="no">163</span><span class="tx">      }</span></div>
+<div class="cl" data-k="ig:164"><span class="no">164</span><span class="tx">    });</span></div>
+<div class="cl" data-k="ig:165"><span class="no">165</span><span class="tx"> </span></div>
+<div class="cl" data-k="ig:166"><span class="no">166</span><span class="tx">    onCaptionsChange?.(captionsWithFilenames);</span></div>
+<div class="cl" data-k="ig:167"><span class="no">167</span><span class="tx">  };</span></div>
+<div class="file">api-clientside/properties/imageUpload.ts</div>
+<div class="cl" data-k="up:1"><span class="no">1</span><span class="tx">/**</span></div>
+<div class="cl" data-k="up:2"><span class="no">2</span><span class="tx"> * Property Image Upload - Direct to Supabase Storage</span></div>
+<div class="cl" data-k="up:3"><span class="no">3</span><span class="tx"> *</span></div>
+<div class="cl" data-k="up:4"><span class="no">4</span><span class="tx"> * Uploads images directly from the client to Supabase Storage,</span></div>
+<div class="cl" data-k="up:5"><span class="no">5</span><span class="tx"> * bypassing the API route payload limit (Vercel 4.5MB cap).</span></div>
+<div class="cl" data-k="up:6"><span class="no">6</span><span class="tx"> * After upload, saves metadata via a lightweight API route.</span></div>
+<div class="cl" data-k="up:7"><span class="no">7</span><span class="tx"> *</span></div>
+<div class="cl" data-k="up:8"><span class="no">8</span><span class="tx"> * Storage path format: {userId}/{propertyId}/{uuid}</span></div>
+<div class="cl" data-k="up:9"><span class="no">9</span><span class="tx"> * Bucket: property_photos</span></div>
+<div class="cl" data-k="up:10"><span class="no">10</span><span class="tx"> */</span></div>
+<div class="cl" data-k="up:11"><span class="no">11</span><span class="tx"> </span></div>
+<div class="cl" data-k="up:12"><span class="no">12</span><span class="tx"><span class="t-k">import</span> { supabase } <span class="t-k">from</span> <span class="t-s">&quot;@/lib/utils/supabaseClient&quot;</span>;</span></div>
+<div class="cl" data-k="up:13"><span class="no">13</span><span class="tx"><span class="t-k">import</span> { v4 <span class="t-k">as</span> uuidv4 } <span class="t-k">from</span> <span class="t-s">&quot;uuid&quot;</span>;</span></div>
+<div class="cl" data-k="up:14"><span class="no">14</span><span class="tx"> </span></div>
+<div class="cl" data-k="up:15"><span class="no">15</span><span class="tx"><span class="t-k">export</span> <span class="t-k">interface</span> UploadedImageMeta {</span></div>
+<div class="cl" data-k="up:16"><span class="no">16</span><span class="tx">  storage_path: string;</span></div>
+<div class="cl" data-k="up:17"><span class="no">17</span><span class="tx">  caption?: string;</span></div>
+<div class="cl" data-k="up:18"><span class="no">18</span><span class="tx">  display_order: number;</span></div>
+<div class="cl" data-k="up:19"><span class="no">19</span><span class="tx">}</span></div>
+<div class="cl" data-k="up:20"><span class="no">20</span><span class="tx"> </span></div>
+<div class="cl" data-k="up:21"><span class="no">21</span><span class="tx">/**</span></div>
+<div class="cl" data-k="up:22"><span class="no">22</span><span class="tx"> * Upload a single image file directly to Supabase Storage.</span></div>
+<div class="cl" data-k="up:23"><span class="no">23</span><span class="tx"> * Returns the storage path (used to save metadata separately).</span></div>
+<div class="cl" data-k="up:24"><span class="no">24</span><span class="tx"> */</span></div>
+<div class="cl" data-k="up:25"><span class="no">25</span><span class="tx"><span class="t-k">async</span> <span class="t-k">function</span> uploadFileToStorage(</span></div>
+<div class="cl" data-k="up:26"><span class="no">26</span><span class="tx">  file: File,</span></div>
+<div class="cl" data-k="up:27"><span class="no">27</span><span class="tx">  userId: string,</span></div>
+<div class="cl" data-k="up:28"><span class="no">28</span><span class="tx">  propertyId: string,</span></div>
+<div class="cl" data-k="up:29"><span class="no">29</span><span class="tx">): Promise&lt;string&gt; {</span></div>
+<div class="cl" data-k="up:30"><span class="no">30</span><span class="tx">  <span class="t-k">const</span> fileName = uuidv4();</span></div>
+<div class="cl" data-k="up:31"><span class="no">31</span><span class="tx">  <span class="t-k">const</span> storagePath = <span class="t-s">`${userId}/${propertyId}/${fileName}`</span>;</span></div>
+<div class="cl" data-k="up:32"><span class="no">32</span><span class="tx"> </span></div>
+<div class="cl" data-k="up:33"><span class="no">33</span><span class="tx">  <span class="t-k">const</span> { error } = <span class="t-k">await</span> supabase.storage</span></div>
+<div class="cl" data-k="up:34"><span class="no">34</span><span class="tx">    <span class="t-m">.from</span>(<span class="t-s">&quot;property_photos&quot;</span>)</span></div>
+<div class="cl" data-k="up:35"><span class="no">35</span><span class="tx">    <span class="t-m">.upload</span>(storagePath, file, {</span></div>
+<div class="cl" data-k="up:36"><span class="no">36</span><span class="tx">      cacheControl: <span class="t-s">&quot;3600&quot;</span>,</span></div>
+<div class="cl" data-k="up:37"><span class="no">37</span><span class="tx">      upsert: <span class="t-k">false</span>,</span></div>
+<div class="cl" data-k="up:38"><span class="no">38</span><span class="tx">    });</span></div>
+<div class="cl" data-k="up:39"><span class="no">39</span><span class="tx"> </span></div>
+<div class="cl" data-k="up:40"><span class="no">40</span><span class="tx">  <span class="t-k">if</span> (error) {</span></div>
+<div class="cl" data-k="up:41"><span class="no">41</span><span class="tx">    <span class="t-k">throw</span> <span class="t-k">new</span> Error(<span class="t-s">`Storage upload failed for ${file.name}: ${error.message}`</span>);</span></div>
+<div class="cl" data-k="up:42"><span class="no">42</span><span class="tx">  }</span></div>
+<div class="cl" data-k="up:43"><span class="no">43</span><span class="tx"> </span></div>
+<div class="cl" data-k="up:44"><span class="no">44</span><span class="tx">  <span class="t-k">return</span> storagePath;</span></div>
+<div class="cl" data-k="up:45"><span class="no">45</span><span class="tx">}</span></div>
+<div class="cl" data-k="up:46"><span class="no">46</span><span class="tx"> </span></div>
+<div class="cl" data-k="up:47"><span class="no">47</span><span class="tx">/**</span></div>
+<div class="cl" data-k="up:48"><span class="no">48</span><span class="tx"> * Upload multiple images to storage and save their metadata.</span></div>
+<div class="cl" data-k="up:49"><span class="no">49</span><span class="tx"> *</span></div>
+<div class="cl" data-k="up:50"><span class="no">50</span><span class="tx"> * 1. Uploads each file directly to Supabase Storage (client → Storage, no API route)</span></div>
+<div class="cl" data-k="up:51"><span class="no">51</span><span class="tx"> * 2. Calls POST /api/properties/images to save metadata rows</span></div>
+<div class="cl" data-k="up:52"><span class="no">52</span><span class="tx"> *</span></div>
+<div class="cl" data-k="up:53"><span class="no">53</span><span class="tx"> * @returns Array of successfully saved metadata entries</span></div>
+<div class="cl" data-k="up:54"><span class="no">54</span><span class="tx"> */</span></div>
+<div class="cl" data-k="up:55"><span class="no">55</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> uploadPropertyImages({</span></div>
+<div class="cl" data-k="up:56"><span class="no">56</span><span class="tx">  files,</span></div>
+<div class="cl" data-k="up:57"><span class="no">57</span><span class="tx">  userId,</span></div>
+<div class="cl" data-k="up:58"><span class="no">58</span><span class="tx">  propertyId,</span></div>
+<div class="cl" data-k="up:59"><span class="no">59</span><span class="tx">  captions = {},</span></div>
+<div class="cl" data-k="up:60"><span class="no">60</span><span class="tx">  startDisplayOrder = <span class="t-n">0</span>,</span></div>
+<div class="cl" data-k="up:61"><span class="no">61</span><span class="tx">}: {</span></div>
+<div class="cl" data-k="up:62"><span class="no">62</span><span class="tx">  files: File[];</span></div>
+<div class="cl" data-k="up:63"><span class="no">63</span><span class="tx">  userId: string;</span></div>
+<div class="cl" data-k="up:64"><span class="no">64</span><span class="tx">  propertyId: string;</span></div>
+<div class="cl" data-k="up:65"><span class="no">65</span><span class="tx">  captions?: Record&lt;string, string&gt;;</span></div>
+<div class="cl" data-k="up:66"><span class="no">66</span><span class="tx">  startDisplayOrder?: number;</span></div>
+<div class="cl" data-k="up:67"><span class="no">67</span><span class="tx">}): Promise&lt;UploadedImageMeta[]&gt; {</span></div>
+<div class="cl" data-k="up:68"><span class="no">68</span><span class="tx">  <span class="t-k">if</span> (files.length === <span class="t-n">0</span>) <span class="t-k">return</span> [];</span></div>
+<div class="cl" data-k="up:69"><span class="no">69</span><span class="tx"> </span></div>
+<div class="cl" data-k="up:70"><span class="no">70</span><span class="tx">  <span class="t-c">// Step 1: Upload all files to storage in parallel</span></span></div>
+<div class="cl" data-k="up:71"><span class="no">71</span><span class="tx">  <span class="t-k">const</span> uploadResults = <span class="t-k">await</span> Promise.allSettled(</span></div>
+<div class="cl" data-k="up:72"><span class="no">72</span><span class="tx">    files.map(<span class="t-k">async</span> (file, index) =&gt; {</span></div>
+<div class="cl" data-k="up:73"><span class="no">73</span><span class="tx">      <span class="t-k">const</span> storagePath = <span class="t-k">await</span> uploadFileToStorage(file, userId, propertyId);</span></div>
+<div class="cl" data-k="up:74"><span class="no">74</span><span class="tx">      <span class="t-k">return</span> {</span></div>
+<div class="cl" data-k="up:75"><span class="no">75</span><span class="tx">        storage_path: storagePath,</span></div>
+<div class="cl" data-k="up:76"><span class="no">76</span><span class="tx">        caption: captions[file.name],</span></div>
+<div class="cl" data-k="up:77"><span class="no">77</span><span class="tx">        display_order: startDisplayOrder + index,</span></div>
+<div class="cl" data-k="up:78"><span class="no">78</span><span class="tx">      } satisfies UploadedImageMeta;</span></div>
+<div class="cl" data-k="up:79"><span class="no">79</span><span class="tx">    }),</span></div>
+<div class="cl" data-k="up:80"><span class="no">80</span><span class="tx">  );</span></div>
+<div class="cl" data-k="up:81"><span class="no">81</span><span class="tx"> </span></div>
+<div class="cl" data-k="up:82"><span class="no">82</span><span class="tx">  <span class="t-c">// Collect successful uploads</span></span></div>
+<div class="cl" data-k="up:83"><span class="no">83</span><span class="tx">  <span class="t-k">const</span> successfulUploads: UploadedImageMeta[] = [];</span></div>
+<div class="cl" data-k="up:84"><span class="no">84</span><span class="tx">  <span class="t-k">const</span> failedUploads: string[] = [];</span></div>
+<div class="cl" data-k="up:85"><span class="no">85</span><span class="tx"> </span></div>
+<div class="cl" data-k="up:86"><span class="no">86</span><span class="tx">  <span class="t-k">for</span> (<span class="t-k">let</span> i = <span class="t-n">0</span>; i &lt; uploadResults.length; i++) {</span></div>
+<div class="cl" data-k="up:87"><span class="no">87</span><span class="tx">    <span class="t-k">const</span> result = uploadResults[i];</span></div>
+<div class="cl" data-k="up:88"><span class="no">88</span><span class="tx">    <span class="t-k">if</span> (result.status === <span class="t-s">&quot;fulfilled&quot;</span>) {</span></div>
+<div class="cl" data-k="up:89"><span class="no">89</span><span class="tx">      successfulUploads.push(result.value);</span></div>
+<div class="cl" data-k="up:90"><span class="no">90</span><span class="tx">    } <span class="t-k">else</span> {</span></div>
+<div class="cl" data-k="up:91"><span class="no">91</span><span class="tx">      failedUploads.push(</span></div>
+<div class="cl" data-k="up:92"><span class="no">92</span><span class="tx">        <span class="t-s">`${files[i].name}: ${result.reason?.message || &quot;Unknown error&quot;}`</span>,</span></div>
+<div class="cl" data-k="up:93"><span class="no">93</span><span class="tx">      );</span></div>
+<div class="cl" data-k="up:94"><span class="no">94</span><span class="tx">    }</span></div>
+<div class="cl" data-k="up:95"><span class="no">95</span><span class="tx">  }</span></div>
+<div class="cl" data-k="up:96"><span class="no">96</span><span class="tx"> </span></div>
+<div class="cl" data-k="up:97"><span class="no">97</span><span class="tx">  <span class="t-k">if</span> (failedUploads.length &gt; <span class="t-n">0</span>) {</span></div>
+<div class="cl" data-k="up:98"><span class="no">98</span><span class="tx">    console.error(<span class="t-s">&quot;Some images failed to upload:&quot;</span>, failedUploads);</span></div>
+<div class="cl" data-k="up:99"><span class="no">99</span><span class="tx">  }</span></div>
+<div class="cl" data-k="up:100"><span class="no">100</span><span class="tx"> </span></div>
+<div class="cl" data-k="up:101"><span class="no">101</span><span class="tx">  <span class="t-k">if</span> (successfulUploads.length === <span class="t-n">0</span>) {</span></div>
+<div class="cl" data-k="up:102"><span class="no">102</span><span class="tx">    <span class="t-k">throw</span> <span class="t-k">new</span> Error(<span class="t-s">&quot;All image uploads failed&quot;</span>);</span></div>
+<div class="cl" data-k="up:103"><span class="no">103</span><span class="tx">  }</span></div>
+<div class="cl" data-k="up:104"><span class="no">104</span><span class="tx"> </span></div>
+<div class="cl" data-k="up:105"><span class="no">105</span><span class="tx">  <span class="t-c">// Step 2: Save metadata via lightweight API route</span></span></div>
+<div class="cl" data-k="up:106"><span class="no">106</span><span class="tx">  <span class="t-k">const</span> { data: session } = <span class="t-k">await</span> supabase.auth.getSession();</span></div>
+<div class="cl" data-k="up:107"><span class="no">107</span><span class="tx">  <span class="t-k">const</span> token = session?.session?.access_token;</span></div>
+<div class="cl" data-k="up:108"><span class="no">108</span><span class="tx"> </span></div>
+<div class="cl" data-k="up:109"><span class="no">109</span><span class="tx">  <span class="t-k">if</span> (!token) {</span></div>
+<div class="cl" data-k="up:110"><span class="no">110</span><span class="tx">    <span class="t-k">throw</span> <span class="t-k">new</span> Error(<span class="t-s">&quot;Authentication required&quot;</span>);</span></div>
+<div class="cl" data-k="up:111"><span class="no">111</span><span class="tx">  }</span></div>
+<div class="cl" data-k="up:112"><span class="no">112</span><span class="tx"> </span></div>
+<div class="cl" data-k="up:113"><span class="no">113</span><span class="tx">  <span class="t-k">const</span> response = <span class="t-k">await</span> fetch(<span class="t-s">&quot;/api/properties/images&quot;</span>, {</span></div>
+<div class="cl" data-k="up:114"><span class="no">114</span><span class="tx">    method: <span class="t-s">&quot;POST&quot;</span>,</span></div>
+<div class="cl" data-k="up:115"><span class="no">115</span><span class="tx">    headers: {</span></div>
+<div class="cl" data-k="up:116"><span class="no">116</span><span class="tx">      <span class="t-s">&quot;Content-Type&quot;</span>: <span class="t-s">&quot;application/json&quot;</span>,</span></div>
+<div class="cl" data-k="up:117"><span class="no">117</span><span class="tx">      Authorization: <span class="t-s">`Bearer ${token}`</span>,</span></div>
+<div class="cl" data-k="up:118"><span class="no">118</span><span class="tx">    },</span></div>
+<div class="cl" data-k="up:119"><span class="no">119</span><span class="tx">    body: JSON.stringify({</span></div>
+<div class="cl" data-k="up:120"><span class="no">120</span><span class="tx">      propertyId,</span></div>
+<div class="cl" data-k="up:121"><span class="no">121</span><span class="tx">      images: successfulUploads,</span></div>
+<div class="cl" data-k="up:122"><span class="no">122</span><span class="tx">    }),</span></div>
+<div class="cl" data-k="up:123"><span class="no">123</span><span class="tx">  });</span></div>
+<div class="cl" data-k="up:124"><span class="no">124</span><span class="tx"> </span></div>
+<div class="cl" data-k="up:125"><span class="no">125</span><span class="tx">  <span class="t-k">if</span> (!response.ok) {</span></div>
+<div class="cl" data-k="up:126"><span class="no">126</span><span class="tx">    <span class="t-k">const</span> error = <span class="t-k">await</span> response.json();</span></div>
+<div class="cl" data-k="up:127"><span class="no">127</span><span class="tx">    <span class="t-k">throw</span> <span class="t-k">new</span> Error(error.error || <span class="t-s">&quot;Failed to save image metadata&quot;</span>);</span></div>
+<div class="cl" data-k="up:128"><span class="no">128</span><span class="tx">  }</span></div>
+<div class="cl" data-k="up:129"><span class="no">129</span><span class="tx"> </span></div>
+<div class="cl" data-k="up:130"><span class="no">130</span><span class="tx">  <span class="t-k">return</span> successfulUploads;</span></div>
+<div class="cl" data-k="up:131"><span class="no">131</span><span class="tx">}</span></div>
+<div class="file">supabase/migrations/20260228000000_property_photos_rls.sql</div>
+<div class="cl" data-k="rl:6"><span class="no">6</span><span class="tx"><span class="t-c">-- Update bucket to include HEIC/HEIF mime types</span></span></div>
+<div class="cl" data-k="rl:7"><span class="no">7</span><span class="tx">update storage.buckets</span></div>
+<div class="cl" data-k="rl:8"><span class="no">8</span><span class="tx">set allowed_mime_types = array[</span></div>
+<div class="cl" data-k="rl:9"><span class="no">9</span><span class="tx">  <span class="t-s">&#x27;image/jpeg&#x27;</span>, <span class="t-s">&#x27;image/jpg&#x27;</span>, <span class="t-s">&#x27;image/png&#x27;</span>, <span class="t-s">&#x27;image/webp&#x27;</span>, <span class="t-s">&#x27;image/gif&#x27;</span>,</span></div>
+<div class="cl" data-k="rl:10"><span class="no">10</span><span class="tx">  <span class="t-s">&#x27;image/heic&#x27;</span>, <span class="t-s">&#x27;image/heif&#x27;</span>, <span class="t-s">&#x27;image/avif&#x27;</span></span></div>
+<div class="cl" data-k="rl:11"><span class="no">11</span><span class="tx">]</span></div>
+<div class="cl" data-k="rl:12"><span class="no">12</span><span class="tx"><span class="t-k">where</span> id = <span class="t-s">&#x27;property_photos&#x27;</span>;</span></div>
+<div class="cl" data-k="rl:13"><span class="no">13</span><span class="tx"> </span></div>
+<div class="cl" data-k="rl:14"><span class="no">14</span><span class="tx"><span class="t-c">-- Policy: Anyone can view property photos (public bucket)</span></span></div>
+<div class="cl" data-k="rl:15"><span class="no">15</span><span class="tx"><span class="t-k">create</span> <span class="t-k">policy</span> <span class="t-s">&quot;Public read access for property photos&quot;</span></span></div>
+<div class="cl" data-k="rl:16"><span class="no">16</span><span class="tx"><span class="t-k">on</span> storage.objects <span class="t-k">for</span> <span class="t-k">select</span></span></div>
+<div class="cl" data-k="rl:17"><span class="no">17</span><span class="tx"><span class="t-k">using</span> (bucket_id = <span class="t-s">&#x27;property_photos&#x27;</span>);</span></div>
+<div class="cl" data-k="rl:18"><span class="no">18</span><span class="tx"> </span></div>
+<div class="cl" data-k="rl:19"><span class="no">19</span><span class="tx"><span class="t-c">-- Policy: Authenticated users can upload photos to their own folder</span></span></div>
+<div class="cl" data-k="rl:20"><span class="no">20</span><span class="tx"><span class="t-c">-- Storage path format: {userId}/{propertyId}/{filename}</span></span></div>
+<div class="cl" data-k="rl:21"><span class="no">21</span><span class="tx"><span class="t-c">-- Checks that first path segment matches the authenticated user&#x27;s ID</span></span></div>
+<div class="cl" data-k="rl:22"><span class="no">22</span><span class="tx"><span class="t-k">create</span> <span class="t-k">policy</span> <span class="t-s">&quot;Users can upload their own property photos&quot;</span></span></div>
+<div class="cl" data-k="rl:23"><span class="no">23</span><span class="tx"><span class="t-k">on</span> storage.objects <span class="t-k">for</span> <span class="t-k">insert</span></span></div>
+<div class="cl" data-k="rl:24"><span class="no">24</span><span class="tx"><span class="t-k">with</span> <span class="t-k">check</span> (</span></div>
+<div class="cl" data-k="rl:25"><span class="no">25</span><span class="tx">  bucket_id = <span class="t-s">&#x27;property_photos&#x27;</span></span></div>
+<div class="cl" data-k="rl:26"><span class="no">26</span><span class="tx">  <span class="t-k">and</span> auth.uid()::text = split_part(name, <span class="t-s">&#x27;/&#x27;</span>, <span class="t-n">1</span>)</span></div>
+<div class="cl" data-k="rl:27"><span class="no">27</span><span class="tx">);</span></div>
+<div class="file">app/api/properties/images/route.ts</div>
+<div class="cl" data-k="ir:26"><span class="no">26</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> POST(request: NextRequest) {</span></div>
+<div class="cl" data-k="ir:27"><span class="no">27</span><span class="tx">  <span class="t-k">const</span> auth = <span class="t-k">await</span> authenticateApiRequest(request);</span></div>
+<div class="cl" data-k="ir:28"><span class="no">28</span><span class="tx">  <span class="t-k">if</span> (!auth.success) <span class="t-k">return</span> auth.response;</span></div>
+<div class="cl" data-k="ir:29"><span class="no">29</span><span class="tx"> </span></div>
+<div class="cl" data-k="ir:30"><span class="no">30</span><span class="tx">  <span class="t-k">try</span> {</span></div>
+<div class="cl" data-k="ir:31"><span class="no">31</span><span class="tx">    <span class="t-k">const</span> body = (<span class="t-k">await</span> request.json()) <span class="t-k">as</span> SaveImageMetaRequest;</span></div>
+<div class="cl" data-k="ir:32"><span class="no">32</span><span class="tx">    <span class="t-k">const</span> { propertyId, images } = body;</span></div>
+<div class="cl" data-k="ir:33"><span class="no">33</span><span class="tx"> </span></div>
+<div class="cl" data-k="ir:34"><span class="no">34</span><span class="tx">    <span class="t-k">if</span> (!propertyId || !images || images.length === <span class="t-n">0</span>) {</span></div>
+<div class="cl" data-k="ir:35"><span class="no">35</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="ir:36"><span class="no">36</span><span class="tx">        { error: <span class="t-s">&quot;propertyId and images are required&quot;</span> },</span></div>
+<div class="cl" data-k="ir:37"><span class="no">37</span><span class="tx">        { status: <span class="t-n">400</span> },</span></div>
+<div class="cl" data-k="ir:38"><span class="no">38</span><span class="tx">      );</span></div>
+<div class="cl" data-k="ir:39"><span class="no">39</span><span class="tx">    }</span></div>
+<div class="cl" data-k="ir:40"><span class="no">40</span><span class="tx"> </span></div>
+<div class="cl" data-k="ir:41"><span class="no">41</span><span class="tx">    <span class="t-c">// Verify user owns the property</span></span></div>
+<div class="cl" data-k="ir:42"><span class="no">42</span><span class="tx">    <span class="t-k">const</span> { data: property, error: fetchError } = <span class="t-k">await</span> supabaseAdmin</span></div>
+<div class="cl" data-k="ir:43"><span class="no">43</span><span class="tx">      <span class="t-m">.from</span>(<span class="t-s">&quot;properties&quot;</span>)</span></div>
+<div class="cl" data-k="ir:44"><span class="no">44</span><span class="tx">      <span class="t-m">.select</span>(<span class="t-s">&quot;host_id&quot;</span>)</span></div>
+<div class="cl" data-k="ir:45"><span class="no">45</span><span class="tx">      <span class="t-m">.eq</span>(<span class="t-s">&quot;id&quot;</span>, propertyId)</span></div>
+<div class="cl" data-k="ir:46"><span class="no">46</span><span class="tx">      <span class="t-m">.single</span>();</span></div>
+<div class="cl" data-k="ir:47"><span class="no">47</span><span class="tx"> </span></div>
+<div class="cl" data-k="ir:48"><span class="no">48</span><span class="tx">    <span class="t-k">if</span> (fetchError || !property) {</span></div>
+<div class="cl" data-k="ir:49"><span class="no">49</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="ir:50"><span class="no">50</span><span class="tx">        { error: <span class="t-s">&quot;Property not found&quot;</span> },</span></div>
+<div class="cl" data-k="ir:51"><span class="no">51</span><span class="tx">        { status: <span class="t-n">404</span> },</span></div>
+<div class="cl" data-k="ir:52"><span class="no">52</span><span class="tx">      );</span></div>
+<div class="cl" data-k="ir:53"><span class="no">53</span><span class="tx">    }</span></div>
+<div class="cl" data-k="ir:54"><span class="no">54</span><span class="tx"> </span></div>
+<div class="cl" data-k="ir:55"><span class="no">55</span><span class="tx">    <span class="t-k">if</span> (property.host_id !== auth.user.id) {</span></div>
+<div class="cl" data-k="ir:56"><span class="no">56</span><span class="tx">      <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="ir:57"><span class="no">57</span><span class="tx">        { error: <span class="t-s">&quot;Unauthorized: You don&#x27;t own this property&quot;</span> },</span></div>
+<div class="cl" data-k="ir:58"><span class="no">58</span><span class="tx">        { status: <span class="t-n">403</span> },</span></div>
+<div class="cl" data-k="ir:59"><span class="no">59</span><span class="tx">      );</span></div>
+<div class="cl" data-k="ir:60"><span class="no">60</span><span class="tx">    }</span></div>
+<div class="cl" data-k="ir:61"><span class="no">61</span><span class="tx"> </span></div>
+<div class="cl" data-k="ir:62"><span class="no">62</span><span class="tx">    <span class="t-c">// Verify each storage path belongs to this user (prevent path injection)</span></span></div>
+<div class="cl" data-k="ir:63"><span class="no">63</span><span class="tx">    <span class="t-k">const</span> userPrefix = <span class="t-s">`${auth.user.id}/${propertyId}/`</span>;</span></div>
+<div class="cl" data-k="ir:64"><span class="no">64</span><span class="tx">    <span class="t-k">for</span> (<span class="t-k">const</span> img <span class="t-k">of</span> images) {</span></div>
+<div class="cl" data-k="ir:65"><span class="no">65</span><span class="tx">      <span class="t-k">if</span> (!img.storage_path.startsWith(userPrefix)) {</span></div>
+<div class="cl" data-k="ir:66"><span class="no">66</span><span class="tx">        <span class="t-k">return</span> NextResponse.json(</span></div>
+<div class="cl" data-k="ir:67"><span class="no">67</span><span class="tx">          { error: <span class="t-s">&quot;Invalid storage path&quot;</span> },</span></div>
+<div class="cl" data-k="ir:68"><span class="no">68</span><span class="tx">          { status: <span class="t-n">400</span> },</span></div>
+<div class="cl" data-k="ir:69"><span class="no">69</span><span class="tx">        );</span></div>
+<div class="cl" data-k="ir:70"><span class="no">70</span><span class="tx">      }</span></div>
+<div class="cl" data-k="ir:71"><span class="no">71</span><span class="tx">    }</span></div>
+<div class="cl" data-k="ir:72"><span class="no">72</span><span class="tx"> </span></div>
+<div class="cl" data-k="ir:73"><span class="no">73</span><span class="tx">    <span class="t-c">// Insert metadata rows</span></span></div>
+<div class="cl" data-k="ir:74"><span class="no">74</span><span class="tx">    <span class="t-k">const</span> results = <span class="t-k">await</span> Promise.allSettled(</span></div>
+<div class="cl" data-k="ir:75"><span class="no">75</span><span class="tx">      images.map((img) =&gt;</span></div>
+<div class="cl" data-k="ir:76"><span class="no">76</span><span class="tx">        insertPropertyImage({</span></div>
+<div class="cl" data-k="ir:77"><span class="no">77</span><span class="tx">          property_id: parseInt(propertyId, <span class="t-n">10</span>),</span></div>
+<div class="cl" data-k="ir:78"><span class="no">78</span><span class="tx">          storage_path: img.storage_path,</span></div>
+<div class="cl" data-k="ir:79"><span class="no">79</span><span class="tx">          display_order: img.display_order,</span></div>
+<div class="cl" data-k="ir:80"><span class="no">80</span><span class="tx">          caption: img.caption,</span></div>
+<div class="cl" data-k="ir:81"><span class="no">81</span><span class="tx">          uploaded_by: auth.user.id,</span></div>
+<div class="cl" data-k="ir:82"><span class="no">82</span><span class="tx">        }),</span></div>
+<div class="cl" data-k="ir:83"><span class="no">83</span><span class="tx">      ),</span></div>
+<div class="cl" data-k="ir:84"><span class="no">84</span><span class="tx">    );</span></div>
+<div class="cl" data-k="ir:85"><span class="no">85</span><span class="tx"> </span></div>
+<div class="cl" data-k="ir:86"><span class="no">86</span><span class="tx">    <span class="t-k">const</span> succeeded = results<span class="t-m">.filter</span>((r) =&gt; r.status === <span class="t-s">&quot;fulfilled&quot;</span>).length;</span></div>
+<div class="cl" data-k="ir:87"><span class="no">87</span><span class="tx">    <span class="t-k">const</span> failed = results<span class="t-m">.filter</span>((r) =&gt; r.status === <span class="t-s">&quot;rejected&quot;</span>).length;</span></div>
+<div class="cl" data-k="ir:88"><span class="no">88</span><span class="tx"> </span></div>
+<div class="cl" data-k="ir:89"><span class="no">89</span><span class="tx">    <span class="t-k">if</span> (failed &gt; <span class="t-n">0</span>) {</span></div>
+<div class="cl" data-k="ir:90"><span class="no">90</span><span class="tx">      console.error(</span></div>
+<div class="cl" data-k="ir:91"><span class="no">91</span><span class="tx">        <span class="t-s">&quot;[PROPERTY_IMAGES] Some metadata inserts failed:&quot;</span>,</span></div>
+<div class="cl" data-k="ir:92"><span class="no">92</span><span class="tx">        results</span></div>
+<div class="cl" data-k="ir:93"><span class="no">93</span><span class="tx">          <span class="t-m">.filter</span>((r) =&gt; r.status === <span class="t-s">&quot;rejected&quot;</span>)</span></div>
+<div class="cl" data-k="ir:94"><span class="no">94</span><span class="tx">          .map((r) =&gt; (r <span class="t-k">as</span> PromiseRejectedResult).reason?.message),</span></div>
+<div class="cl" data-k="ir:95"><span class="no">95</span><span class="tx">      );</span></div>
+<div class="cl" data-k="ir:96"><span class="no">96</span><span class="tx">    }</span></div>
+<div class="cl" data-k="ir:97"><span class="no">97</span><span class="tx"> </span></div>
+<div class="cl" data-k="ir:98"><span class="no">98</span><span class="tx">    <span class="t-k">return</span> NextResponse.json({</span></div>
+<div class="cl" data-k="ir:99"><span class="no">99</span><span class="tx">      success: <span class="t-k">true</span>,</span></div>
+<div class="cl" data-k="ir:100"><span class="no">100</span><span class="tx">      saved: succeeded,</span></div>
+<div class="cl" data-k="ir:101"><span class="no">101</span><span class="tx">      failed,</span></div>
+<div class="cl" data-k="ir:102"><span class="no">102</span><span class="tx">    });</span></div>
+<div class="file">app/api/properties/db/propertyImages.server.ts</div>
+<div class="cl" data-k="ps:26"><span class="no">26</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> insertPropertyImage(</span></div>
+<div class="cl" data-k="ps:27"><span class="no">27</span><span class="tx">  data: PropertyImageInsert</span></div>
+<div class="cl" data-k="ps:28"><span class="no">28</span><span class="tx">): Promise&lt;PropertyImage&gt; {</span></div>
+<div class="cl" data-k="ps:29"><span class="no">29</span><span class="tx">  <span class="t-k">const</span> { data: image, error } = <span class="t-k">await</span> supabaseAdmin</span></div>
+<div class="cl" data-k="ps:30"><span class="no">30</span><span class="tx">    <span class="t-m">.from</span>(<span class="t-s">&quot;property_images&quot;</span>)</span></div>
+<div class="cl" data-k="ps:31"><span class="no">31</span><span class="tx">    <span class="t-m">.insert</span>(data)</span></div>
+<div class="cl" data-k="ps:32"><span class="no">32</span><span class="tx">    <span class="t-m">.select</span>()</span></div>
+<div class="cl" data-k="ps:33"><span class="no">33</span><span class="tx">    <span class="t-m">.single</span>();</span></div>
+<div class="cl" data-k="ps:34"><span class="no">34</span><span class="tx"> </span></div>
+<div class="cl" data-k="ps:35"><span class="no">35</span><span class="tx">  <span class="t-k">if</span> (error) {</span></div>
+<div class="cl" data-k="ps:36"><span class="no">36</span><span class="tx">    <span class="t-k">throw</span> <span class="t-k">new</span> Error(<span class="t-s">`Failed to insert property image: ${error.message}`</span>);</span></div>
+<div class="cl" data-k="ps:37"><span class="no">37</span><span class="tx">  }</span></div>
+<div class="cl" data-k="ps:38"><span class="no">38</span><span class="tx"> </span></div>
+<div class="cl" data-k="ps:39"><span class="no">39</span><span class="tx">  <span class="t-k">return</span> image;</span></div>
+<div class="cl" data-k="ps:40"><span class="no">40</span><span class="tx">}</span></div>
+<div class="cl" data-k="ps:41"><span class="no">41</span><span class="tx"> </span></div>
+<div class="cl" data-k="ps:42"><span class="no">42</span><span class="tx">/**</span></div>
+<div class="cl" data-k="ps:43"><span class="no">43</span><span class="tx"> * Get the next available display_order for a property</span></div>
+<div class="cl" data-k="ps:44"><span class="no">44</span><span class="tx"> * SERVER-ONLY: Used during insert operations</span></div>
+<div class="file">api-clientside/properties/images.ts</div>
+<div class="cl" data-k="gi:25"><span class="no">25</span><span class="tx"><span class="t-k">async</span> <span class="t-k">function</span> getPropertyImages(propertyId: number): Promise&lt;PropertyImage[]&gt; {</span></div>
+<div class="cl" data-k="gi:26"><span class="no">26</span><span class="tx">  <span class="t-k">const</span> { data, error } = <span class="t-k">await</span> supabase</span></div>
+<div class="cl" data-k="gi:27"><span class="no">27</span><span class="tx">    <span class="t-m">.from</span>(<span class="t-s">&quot;property_images&quot;</span>)</span></div>
+<div class="cl" data-k="gi:28"><span class="no">28</span><span class="tx">    <span class="t-m">.select</span>(<span class="t-s">&quot;*&quot;</span>)</span></div>
+<div class="cl" data-k="gi:29"><span class="no">29</span><span class="tx">    <span class="t-m">.eq</span>(<span class="t-s">&quot;property_id&quot;</span>, propertyId)</span></div>
+<div class="cl" data-k="gi:30"><span class="no">30</span><span class="tx">    <span class="t-m">.order</span>(<span class="t-s">&quot;display_order&quot;</span>, { ascending: <span class="t-k">true</span> });</span></div>
+<div class="cl" data-k="gi:31"><span class="no">31</span><span class="tx"> </span></div>
+<div class="cl" data-k="gi:32"><span class="no">32</span><span class="tx">  <span class="t-k">if</span> (error) {</span></div>
+<div class="cl" data-k="gi:33"><span class="no">33</span><span class="tx">    <span class="t-k">throw</span> <span class="t-k">new</span> Error(<span class="t-s">`Failed to fetch property images: ${error.message}`</span>);</span></div>
+<div class="cl" data-k="gi:34"><span class="no">34</span><span class="tx">  }</span></div>
+<div class="cl" data-k="gi:35"><span class="no">35</span><span class="tx"> </span></div>
+<div class="cl" data-k="gi:36"><span class="no">36</span><span class="tx">  <span class="t-k">return</span> data || [];</span></div>
+<div class="cl" data-k="gi:37"><span class="no">37</span><span class="tx">}</span></div>
+<div class="cl" data-k="gi:38"><span class="no">38</span><span class="tx"> </span></div>
+<div class="cl" data-k="gi:39"><span class="no">39</span><span class="tx">/**</span></div>
+<div class="cl" data-k="gi:40"><span class="no">40</span><span class="tx"> * Get public URL for an image storage path</span></div>
+<div class="cl" data-k="gi:41"><span class="no">41</span><span class="tx"> * Client-safe operation (no database access)</span></div>
+<div class="cl" data-k="gi:42"><span class="no">42</span><span class="tx"> */</span></div>
+<div class="cl" data-k="gi:43"><span class="no">43</span><span class="tx"><span class="t-k">function</span> getImagePublicUrl(storagePath: string): string {</span></div>
+<div class="cl" data-k="gi:44"><span class="no">44</span><span class="tx">  <span class="t-k">const</span> { data } = supabase.storage</span></div>
+<div class="cl" data-k="gi:45"><span class="no">45</span><span class="tx">    <span class="t-m">.from</span>(<span class="t-s">&quot;property_photos&quot;</span>)</span></div>
+<div class="cl" data-k="gi:46"><span class="no">46</span><span class="tx">    <span class="t-m">.getPublicUrl</span>(storagePath);</span></div>
+<div class="cl" data-k="gi:47"><span class="no">47</span><span class="tx"> </span></div>
+<div class="cl" data-k="gi:48"><span class="no">48</span><span class="tx">  <span class="t-k">return</span> data.publicUrl;</span></div>
+<div class="cl" data-k="gi:49"><span class="no">49</span><span class="tx">}</span></div>
+<div class="cl" data-k="gi:50"><span class="no">50</span><span class="tx"> </span></div>
+<div class="cl" data-k="gi:51"><span class="no">51</span><span class="tx">/**</span></div>
+<div class="cl" data-k="gi:52"><span class="no">52</span><span class="tx"> * Get property images with public URLs</span></div>
+<div class="cl" data-k="gi:53"><span class="no">53</span><span class="tx"> * Uses client-side Supabase with RLS</span></div>
+<div class="cl" data-k="gi:54"><span class="no">54</span><span class="tx"> * @param propertyId - The property ID</span></div>
+<div class="cl" data-k="gi:55"><span class="no">55</span><span class="tx"> * @param imageSize - Size variant: &#x27;thumbnail&#x27; (400px) or &#x27;full&#x27; (original)</span></div>
+<div class="cl" data-k="gi:56"><span class="no">56</span><span class="tx"> */</span></div>
+<div class="cl" data-k="gi:57"><span class="no">57</span><span class="tx"><span class="t-k">export</span> <span class="t-k">async</span> <span class="t-k">function</span> getPropertyImagesWithUrls(</span></div>
+<div class="cl" data-k="gi:58"><span class="no">58</span><span class="tx">  propertyId: number,</span></div>
+<div class="cl" data-k="gi:59"><span class="no">59</span><span class="tx">  imageSize: <span class="t-s">&quot;thumbnail&quot;</span> | <span class="t-s">&quot;full&quot;</span> = <span class="t-s">&quot;full&quot;</span>,</span></div>
+<div class="cl" data-k="gi:60"><span class="no">60</span><span class="tx">): Promise&lt;PropertyImageWithUrl[]&gt; {</span></div>
+<div class="cl" data-k="gi:61"><span class="no">61</span><span class="tx">  <span class="t-k">const</span> images = <span class="t-k">await</span> getPropertyImages(propertyId);</span></div>
+<div class="cl" data-k="gi:62"><span class="no">62</span><span class="tx"> </span></div>
+<div class="cl" data-k="gi:63"><span class="no">63</span><span class="tx">  <span class="t-k">return</span> images.map((image) =&gt; {</span></div>
+<div class="cl" data-k="gi:64"><span class="no">64</span><span class="tx">    <span class="t-k">const</span> pathParts = image.storage_path.split(<span class="t-s">&quot;/&quot;</span>);</span></div>
+<div class="cl" data-k="gi:65"><span class="no">65</span><span class="tx">    <span class="t-k">const</span> name = pathParts[pathParts.length - <span class="t-n">1</span>];</span></div>
+<div class="cl" data-k="gi:66"><span class="no">66</span><span class="tx"> </span></div>
+<div class="cl" data-k="gi:67"><span class="no">67</span><span class="tx">    <span class="t-k">let</span> url = getImagePublicUrl(image.storage_path);</span></div>
+<div class="cl" data-k="gi:68"><span class="no">68</span><span class="tx"> </span></div>
+<div class="cl" data-k="gi:69"><span class="no">69</span><span class="tx">    <span class="t-c">// Apply thumbnail transformation if requested</span></span></div>
+<div class="cl" data-k="gi:70"><span class="no">70</span><span class="tx">    <span class="t-c">// Next.js Image component will handle width based on sizes attribute</span></span></div>
+<div class="cl" data-k="gi:71"><span class="no">71</span><span class="tx">    <span class="t-k">if</span> (imageSize === <span class="t-s">&quot;thumbnail&quot;</span>) {</span></div>
+<div class="cl" data-k="gi:72"><span class="no">72</span><span class="tx">      url = transformSupabaseImage(url, {</span></div>
+<div class="cl" data-k="gi:73"><span class="no">73</span><span class="tx">        quality: <span class="t-n">70</span>,</span></div>
+<div class="cl" data-k="gi:74"><span class="no">74</span><span class="tx">        resize: <span class="t-s">&quot;cover&quot;</span>,</span></div>
+<div class="cl" data-k="gi:75"><span class="no">75</span><span class="tx">      });</span></div>
+<div class="cl" data-k="gi:76"><span class="no">76</span><span class="tx">    }</span></div>
+<div class="cl" data-k="gi:77"><span class="no">77</span><span class="tx"> </span></div>
+<div class="cl" data-k="gi:78"><span class="no">78</span><span class="tx">    <span class="t-k">return</span> {</span></div>
+<div class="cl" data-k="gi:79"><span class="no">79</span><span class="tx">      ...image,</span></div>
+<div class="cl" data-k="gi:80"><span class="no">80</span><span class="tx">      url,</span></div>
+<div class="cl" data-k="gi:81"><span class="no">81</span><span class="tx">      name,</span></div>
+<div class="cl" data-k="gi:82"><span class="no">82</span><span class="tx">    };</span></div>
+<div class="cl" data-k="gi:83"><span class="no">83</span><span class="tx">  });</span></div>
+<div class="cl" data-k="gi:84"><span class="no">84</span><span class="tx">}</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="gi:104"><span class="no">104</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> useGetImages({</span></div>
+<div class="cl" data-k="gi:105"><span class="no">105</span><span class="tx">  propertyId,</span></div>
+<div class="cl" data-k="gi:106"><span class="no">106</span><span class="tx">  enabled = <span class="t-k">true</span>,</span></div>
+<div class="cl" data-k="gi:107"><span class="no">107</span><span class="tx">  imageSize = <span class="t-s">&quot;full&quot;</span>,</span></div>
+<div class="cl" data-k="gi:108"><span class="no">108</span><span class="tx">  refetchOnWindowFocus,</span></div>
+<div class="cl" data-k="gi:109"><span class="no">109</span><span class="tx">  staleTime,</span></div>
+<div class="cl" data-k="gi:110"><span class="no">110</span><span class="tx">}: GetImageArgs) {</span></div>
+<div class="cl" data-k="gi:111"><span class="no">111</span><span class="tx">  <span class="t-k">const</span> propertyIdNum =</span></div>
+<div class="cl" data-k="gi:112"><span class="no">112</span><span class="tx">    <span class="t-k">typeof</span> propertyId === <span class="t-s">&quot;string&quot;</span> ? parseInt(propertyId) : propertyId;</span></div>
+<div class="cl" data-k="gi:113"><span class="no">113</span><span class="tx"> </span></div>
+<div class="cl" data-k="gi:114"><span class="no">114</span><span class="tx">  <span class="t-k">return</span> useQuery&lt;PropertyImageWithUrl[], Error&gt;({</span></div>
+<div class="cl" data-k="gi:115"><span class="no">115</span><span class="tx">    queryKey: [<span class="t-s">&quot;property-images&quot;</span>, propertyIdNum, imageSize],</span></div>
+<div class="cl" data-k="gi:116"><span class="no">116</span><span class="tx">    queryFn: () =&gt; getPropertyImagesWithUrls(propertyIdNum, imageSize),</span></div>
+<div class="cl" data-k="gi:117"><span class="no">117</span><span class="tx">    enabled: enabled &amp;&amp; !isNaN(propertyIdNum) &amp;&amp; propertyIdNum &gt; <span class="t-n">0</span>,</span></div>
+<div class="cl" data-k="gi:118"><span class="no">118</span><span class="tx">    refetchOnWindowFocus,</span></div>
+<div class="cl" data-k="gi:119"><span class="no">119</span><span class="tx">    staleTime,</span></div>
+<div class="cl" data-k="gi:120"><span class="no">120</span><span class="tx">  });</span></div>
+<div class="cl" data-k="gi:121"><span class="no">121</span><span class="tx">}</span></div></div></div>
+    <div class="flowcol"><ol class="flow"><li class="step k-gate">
+  <button type="button" class="box" data-hl="ua:34-90">
+    <span class="tag">Check</span>
+    <span class="q">Image type (or extension, for iPhone files) and 10 MB each. 10 photos in all</span>
+    
+    
+  </button>
+  
+</li><li class="step k-ui">
+  <button type="button" class="box" data-hl="ua:95-121,ic:13-18,ic:31-96">
+    <span class="tag">Browser</span>
+    <span class="q">Shrink to 1920 px and re-encode as JPEG at 0.85</span>
+    <code class="sb">compressImage(file, { maxWidth: 1920, maxHeight: 1920, quality: 0.85 })  →  canvas.toBlob(&quot;image/jpeg&quot;)</code>
+    <p class="note">If any file in the batch can't be compressed, the whole batch is kept as originals.</p>
+  </button>
+  
+</li><li class="step k-ui">
+  <button type="button" class="box" data-hl="ig:109-121,ig:155-167">
+    <span class="tag">Form</span>
+    <span class="q">Captions for new photos are keyed by file name</span>
+    <code class="sb">captionsWithFilenames[img.file.name] = caption</code>
+    <p class="note">Order is only recorded for existing photos (see Host edits a property applies it).</p>
+  </button>
+  
+</li><li class="step k-side">
+  <button type="button" class="box" data-hl="up:21-45,up:55-80,rl:19-27">
+    <span class="tag">Storage</span>
+    <span class="q">Upload every file in parallel to {user}/{property}/{uuid}</span>
+    <code class="sb">supabase.storage.from(&quot;property_photos&quot;).upload(path, file, { upsert: false })</code>
+    <p class="note">Browser client, so the bucket's insert policy applies: first path segment must be <b>auth.uid()</b>.</p>
+  </button>
+  
+</li><li class="step k-gate">
+  <button type="button" class="box" data-hl="up:82-103">
+    <span class="tag">Check</span>
+    <span class="q">Keep the ones that worked. Give up only if none did</span>
+    <code class="sb">Promise.allSettled(…)  ·  all failed → throw &quot;All image uploads failed&quot;</code>
+    
+  </button>
+  
+</li><li class="step k-cache">
+  <button type="button" class="box" data-hl="up:105-131">
+    <span class="tag">Request</span>
+    <span class="q">POST the paths, captions and orders</span>
+    <code class="sb">POST /api/properties/images  { propertyId, images: [{ storage_path, caption, display_order }] }</code>
+    
+  </button>
+  
+</li><li class="step k-gate">
+  <button type="button" class="box" data-hl="ir:26-39">
+    <span class="tag">Check</span>
+    <span class="q">Logged in, with a property ID and at least one image?</span>
+    
+    
+  </button>
+  <div class="fail"><span class="st">401 / 400</span> not logged in, or nothing to save</div>
+</li><li class="step k-read">
+  <button type="button" class="box" data-hl="ir:41-60">
+    <span class="tag">Supabase read</span>
+    <span class="q">Is the caller the property's host?</span>
+    <code class="sb">supabaseAdmin.from(&quot;properties&quot;).select(&quot;host_id&quot;).eq(&quot;id&quot;, propertyId)</code>
+    
+  </button>
+  <div class="fail"><span class="st">404 / 403</span> no such property, or not the owner</div>
+</li><li class="step k-gate">
+  <button type="button" class="box" data-hl="ir:62-71">
+    <span class="tag">Check</span>
+    <span class="q">Every path starts with {caller}/{propertyId}/ ?</span>
+    
+    
+  </button>
+  <div class="fail"><span class="st">400</span> invalid storage path</div>
+</li><li class="step k-write">
+  <button type="button" class="box" data-hl="ir:73-96,ps:26-44">
+    <span class="tag">Supabase write</span>
+    <span class="q">Insert one property_images row per path</span>
+    <code class="sb">insertPropertyImage({ property_id, storage_path, display_order, caption, uploaded_by })</code>
+    
+  </button>
+  
+</li><li class="step k-done">
+  <button type="button" class="box" data-hl="ir:98-102">
+    <span class="tag">Result</span>
+    <span class="q">Return how many saved and how many failed</span>
+    <code class="sb">{ success: true, saved, failed }</code>
+    
+  </button>
+  
+</li><li class="step k-read">
+  <button type="button" class="box" data-hl="gi:25-84,gi:104-121">
+    <span class="tag">Reading</span>
+    <span class="q">Anyone can list a property's photos, in display order, as public URLs</span>
+    <code class="sb">useGetImages({ propertyId, imageSize })  →  [&quot;property-images&quot;, id, size]  →  from(&quot;property_images&quot;).order(&quot;display_order&quot;)</code>
+    
+  </button>
+  
+</li></ol></div>
+  </div>
+  <div class="incode"><b>In the code</b>New photos are numbered from 0 (<code>startDisplayOrder</code> is never passed), so in edit mode they share order numbers with the existing photos and their position in the grid is ignored. With ties, the order they come back in isn't defined. <code>getNextDisplayOrder</code> in the server helpers would give the right starting number. Nothing calls it.</div><div class="incode"><b>In the code</b>Partial failures are quiet. If some files fail to upload, the rest are saved and the form reports success. The failures are only logged in the console. If some row inserts fail, the route still returns 200 with <code>failed &gt; 0</code>, which the client doesn't read, and those files stay in the bucket with no row pointing at them.</div><div class="incode"><b>In the code</b>Captions are matched by file name, so two new photos with the same name (two <code>IMG_0001.jpg</code> from different folders) get the same caption.</div><div class="incode"><b>In the code</b>Desktop Chrome and Firefox can't decode HEIC in an <code>&lt;img&gt;</code>, so <code>compressImage</code> fails on an iPhone photo there and the whole batch, not just that file, uploads uncompressed. Safari decodes HEIC and compresses normally. Inferred from browser behaviour, not tested here.</div><div class="incode"><b>In the code</b>The route trusts that the paths exist. It checks the prefix but never looks in the bucket, so a row can point at a file that was never uploaded.</div><div class="xnote"><h4>How a property's photos are laid out</h4>
+<table class="mtable"><thead><tr><th>Where</th><th>What</th><th>Who can read / write</th></tr></thead><tbody>
+<tr><td>Storage bucket <code>property_photos</code></td><td>One object per photo at <code>{hostUserId}/{propertyId}/{uuid}</code>, no file extension. Always JPEG unless compression failed.</td><td>Public read. Insert, update and delete only where the first path segment is the caller's user ID (<code>20260228000000_property_photos_rls.sql</code>).</td></tr>
+<tr><td>Table <code>property_images</code></td><td><code>id</code> uuid · <code>property_id</code> int · <code>storage_path</code> · <code>display_order</code> int · <code>caption</code> · <code>uploaded_at</code> · <code>uploaded_by</code></td><td>Anyone can select (<code>using (true)</code>). No insert/update/delete policies, so writes go through server routes with the service key.</td></tr>
+<tr><td>URLs</td><td><code>getPublicUrl(storage_path)</code>. Thumbnails add Supabase's image transform (quality 70, cover)</td><td>Public, no signing</td></tr>
+</tbody></table>
+<p>Server helpers in <code>app/api/properties/db/propertyImages.server.ts</code>: <code>insertPropertyImage</code> (this flow) and <code>deletePropertyImageByPath</code> (the edit route, <a href="../flows/editprop.html">Host edits a property</a>) are used. <code>getNextDisplayOrder</code>, <code>uploadImage</code>, <code>updatePropertyImage</code>, <code>reorderPropertyImages</code>, <code>deletePropertyImageById</code> and <code>deleteAllPropertyImages</code> have no callers. <code>components/forms/ImageUpload/</code> is an older uploader that nothing imports.</p></div>
+</section>
+
+<p class="foot">Built from the guestguard-platform-next snapshot dated Sep 24, 2026, the same one as the rest of the guide, and updated Dec 14, 2026 to the master branch as of commit 6795955 (Dec 11, 2026). Line numbers match those files. Notes marked <b>In the code</b> were worked out by reading the source. None of it was run against a live database.</p>
+</div>
+
+<div class="gg-rel"><h2 class="gg-rel-h">Related pages</h2><div class="gg-chips"><a class="gg-chip" href="property-form.html">The form that calls this</a><a class="gg-chip" href="../flows/editprop.html">Deleting and reordering photos (edit route)</a><a class="gg-chip" href="../hooks/properties.html#hook-useGetImages">useGetImages</a><a class="gg-chip" href="../concepts/access.html#keys">Keys and row-level security</a><a class="gg-chip" href="../inspect/media.html">Inspection photos use a different bucket</a></div></div>
+<div class="gg-rel"><h2 class="gg-rel-h">Everything in the same area</h2><div class="gg-chips"><a class="gg-chip gg-chip-area" href="../index.html#area-properties">Properties</a></div></div>
+<nav class="gg-pager" aria-label="Previous and next"><a class="gg-prev" href="../platform/property-form.html"><small>Previous</small>Adding and editing a property: the form and Google address lookup</a><a class="gg-next" href="../platform/service-area.html"><small>Next</small>The service-area check</a></nav>
+</main>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/flows.js"></script>
+</body>
+</html>

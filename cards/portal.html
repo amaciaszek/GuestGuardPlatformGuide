@@ -1,0 +1,532 @@
+!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inspector portal cards · GuestGuard Cards</title>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/guide.css"><link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="gg-p-cards">
+<div class="gg-shell">
+<aside class="gg-side" id="gg-side">
+<div class="gg-brand"><a href="../index.html"><span class="gg-brand-name">GuestGuard</span><span class="gg-brand-sub">Platform guide</span></a><button class="gg-menu-btn" type="button" id="gg-menu-btn" aria-expanded="false" aria-controls="gg-tree">Menu</button></div>
+<div class="gg-search gg-search-side"><label class="gg-sr" for="gg-q-side">Search the guide</label><input type="search" id="gg-q-side" data-gg-search="gg-res-side" placeholder="Search  ( / )" autocomplete="off"><div class="gg-results gg-results-pop" id="gg-res-side" hidden></div></div>
+<nav class="gg-tree" id="gg-tree" aria-label="Guide">
+<a class="gg-home" href="../index.html">Start here</a>
+<details class="gg-sec"><summary><span>Concepts</span><span class="gg-cnt">18 topics</span></summary>
+<a class="gg-ov" href="../concepts/index.html">Overview</a>
+<a class="gg-gl" href="../concepts/tanstack.html">TanStack</a>
+<ol>
+<li><a class="" href="../concepts/tanstack.html#where"><span>Where TanStack sits</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#sim"><span>Try the cache</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#pattern"><span>The use… hook pattern</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#card"><span>Host property card: &quot;Next inspection&quot;</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#types"><span>Job types and joins</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/access.html">Access</a>
+<ol>
+<li><a class="" href="../concepts/access.html#keys"><span>Keys and row-level security</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/stripe.html">Stripe</a>
+<ol>
+<li><a class="" href="../concepts/stripe.html#modes"><span>Test mode and live mode</span></a></li>
+<li><a class="" href="../concepts/stripe.html#prices"><span>Products, prices and discounts</span></a></li>
+<li><a class="" href="../concepts/stripe.html#money"><span>How money moves (Stripe Connect)</span></a></li>
+<li><a class="" href="../concepts/stripe.html#webhook"><span>The payment webhook, step by step</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/host-tasks.html">Host tasks</a>
+<ol>
+<li><a class="" href="../concepts/host-tasks.html#tasks"><span>A host task&#x27;s life</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-tanstack.html">Around TanStack</a>
+<ol>
+<li><a class="" href="../concepts/around-tanstack.html#auth"><span>Where user.id and the login token come from</span></a></li>
+<li><a class="" href="../concepts/around-tanstack.html#refresh"><span>What refreshes what</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-stripe.html">Around Stripe</a>
+<ol>
+<li><a class="" href="../concepts/around-stripe.html#connect"><span>How a company sets up payouts</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#holds"><span>Payout holds and issue reports</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#practice"><span>Jobs that skip payment</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/shared.html">Shared by both</a>
+<ol>
+<li><a class="" href="../concepts/shared.html#callers"><span>How outside callers prove who they are</span></a></li>
+<li><a class="" href="../concepts/shared.html#env"><span>The settings these pieces need</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Supabase flows</span><span class="gg-cnt">27 pages</span></summary>
+<a class="gg-ov" href="../flows/index.html">Overview</a>
+<a class="gg-gl" href="../flows/index.html#g-jobs">Jobs</a>
+<ol>
+<li><a class="" href="../flows/schedule.html"><span>Host schedules an inspection</span></a></li>
+<li><a class="" href="../flows/company.html"><span>How a job gets a company</span></a></li>
+<li><a class="" href="../flows/assign.html"><span>Manager assigns a job to an inspector</span></a></li>
+<li><a class="" href="../flows/accept.html"><span>Inspector accepts a job</span></a></li>
+<li><a class="" href="../flows/read.html"><span>Reading an inspector&#x27;s jobs</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-pay">Payments</a>
+<ol>
+<li><a class="" href="../flows/checkout.html"><span>Host pays for an inspection</span></a></li>
+<li><a class="" href="../flows/webhook.html"><span>Stripe confirms the payment</span></a></li>
+<li><a class="" href="../flows/payout.html"><span>Company gets paid out</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-promo">Promo codes</a>
+<ol>
+<li><a class="" href="../flows/promovalidate.html"><span>Host checks a promo code</span></a></li>
+<li><a class="" href="../flows/promocreate.html"><span>Admin creates a promo code</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-profiles">Profiles and sign-up</a>
+<ol>
+<li><a class="" href="../flows/signup.html"><span>New user signs up and gets a profile</span></a></li><li><a class="" href="../flows/signin.html"><span>Logging in, email confirmation and password reset</span></a></li>
+<li><a class="" href="../flows/finalize.html"><span>User confirms their name during onboarding</span></a></li>
+<li><a class="" href="../flows/profile.html"><span>Loading a user&#x27;s profile</span></a></li>
+<li><a class="" href="../flows/favorite.html"><span>Guest favorites a property</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-props">Properties</a>
+<ol>
+<li><a class="" href="../flows/addprop.html"><span>Host adds a property</span></a></li>
+<li><a class="" href="../flows/editprop.html"><span>Host edits a property</span></a></li>
+<li><a class="" href="../flows/visibility.html"><span>Host shows or hides a property</span></a></li>
+<li><a class="" href="../flows/search.html"><span>Guest portal property search</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-companies">Companies</a>
+<ol>
+<li><a class="" href="../flows/createco.html"><span>Inspector creates a company</span></a></li>
+<li><a class="" href="../flows/joinco.html"><span>Inspector asks to join a company</span></a></li>
+<li><a class="" href="../flows/approveco.html"><span>Manager approves a join request</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-insp">Inspections and remediations</a>
+<ol>
+<li><a class="" href="../flows/inspdone.html"><span>Inspector submits an inspection</span></a></li>
+<li><a class="" href="../flows/remsubmit.html"><span>Host submits a remediation</span></a></li>
+<li><a class="" href="../flows/remapprove.html"><span>Admin approves a remediation</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-msg">Messaging</a>
+<ol>
+<li><a class="" href="../flows/messages.html"><span>Starting a thread and sending messages</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-email">Emails</a>
+<ol>
+<li><a class="" href="../flows/emails.html"><span>How emails get sent</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Inspections</span><span class="gg-cnt">12 pages</span></summary>
+<a class="gg-ov" href="../inspect/index.html">Overview</a>
+<a class="gg-gl" href="../inspect/index.html#g-run">Running an inspection</a>
+<ol>
+<li><a class="" href="../inspect/init.html"><span>Inspector starts a new inspection</span></a></li>
+<li><a class="" href="../inspect/autosave.html"><span>The inspection form and autosave</span></a></li>
+<li><a class="" href="../inspect/conditional.html"><span>Conditional questions</span></a></li>
+<li><a class="" href="../inspect/scoring.html"><span>Scoring, badges and certification</span></a></li>
+<li><a class="" href="../inspect/rubric.html"><span>Rubric versions</span></a></li>
+<li><a class="" href="../inspect/media.html"><span>Photo and video uploads</span></a></li>
+<li><a class="" href="../inspect/report-cache.html"><span>Report caches: badges and room-by-room</span></a></li>
+<li><a class="" href="../inspect/edit-requests.html"><span>Edit requests: correcting a submitted inspection</span></a></li>
+<li><a class="" href="../inspect/pages.html"><span>The other inspection pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../inspect/index.html#g-review">Review and remediation</a>
+<ol>
+<li><a class="" href="../inspect/review.html"><span>The review page and a single remediation</span></a></li>
+<li><a class="" href="../inspect/products.html"><span>Product recommendations on a remediation</span></a></li>
+<li><a class="" href="../inspect/disapprove.html"><span>Admin disapproves a remediation</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Portals and services</span><span class="gg-cnt">21 pages</span></summary>
+<a class="gg-ov" href="../platform/index.html">Overview</a>
+<a class="gg-gl" href="../platform/index.html#g-inspector">Inspector portal</a>
+<ol>
+<li><a class="" href="../platform/my-inspections.html"><span>My Inspections: the list, the dialog and the map</span></a></li>
+<li><a class="" href="../platform/management.html"><span>The Management page</span></a></li>
+<li><a class="" href="../platform/job-stages.html"><span>Job Stages and Company Roles</span></a></li>
+<li><a class="" href="../platform/admin-pages.html"><span>Admin screens: Create Job, Outstanding Remediations, Promo Codes</span></a></li>
+<li><a class="" href="../platform/legacy.html"><span>What&#x27;s left in inspector-portal/legacy</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-host">Host portal and properties</a>
+<ol>
+<li><a class="" href="../platform/host-portal.html"><span>The host portal page: sorting, paging and the task count</span></a></li>
+<li><a class="" href="../platform/property-form.html"><span>Adding and editing a property: the form and Google address lookup</span></a></li>
+<li><a class="" href="../platform/property-photos.html"><span>Uploading property photos</span></a></li>
+<li><a class="" href="../platform/service-area.html"><span>The service-area check</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-guest">Guest portal</a>
+<ol>
+<li><a class="" href="../platform/guest-search.html"><span>The guest search screen: filters and sorting</span></a></li>
+<li><a class="" href="../platform/guest-map.html"><span>The guest map, clustering and mapBounds</span></a></li>
+<li><a class="" href="../platform/link-search.html"><span>Searching by a pasted Airbnb or VRBO link</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-legal">Legal agreements</a>
+<ol>
+<li><a class="" href="../platform/agreements.html"><span>Agreement versions and the consent rules</span></a></li>
+<li><a class="" href="../platform/signing.html"><span>Signing an agreement</span></a></li>
+<li><a class="" href="../platform/legal-pages.html"><span>The agreements banner and the terms, privacy and confidentiality pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-email">Email</a>
+<ol>
+<li><a class="" href="../platform/email-templates.html"><span>What each email says, and how it reaches SES</span></a></li>
+<li><a class="" href="../platform/reminders.html"><span>Daily reminders and the test route</span></a></li>
+<li><a class="" href="../platform/unsubscribe.html"><span>The unsubscribe page and the referral bonus email</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-verify">ID verification and training sign-in</a>
+<ol>
+<li><a class="" href="../platform/verification.html"><span>Persona ID verification, start to finish</span></a></li>
+<li><a class="" href="../platform/training-signin.html"><span>Signing in to the training sites</span></a></li>
+<li><a class="" href="../platform/training-progress.html"><span>Training progress and completion routes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Data and foundations</span><span class="gg-cnt">18 pages</span></summary>
+<a class="gg-ov" href="../foundations/index.html">Overview</a>
+<a class="gg-gl" href="../foundations/index.html#g-stripe">Stripe extras</a>
+<ol>
+<li><a class="" href="../foundations/connect-status.html"><span>Stripe Connect status</span></a></li>
+<li><a class="" href="../foundations/old-checkouts.html"><span>The older checkouts: subscription, per-property, billing portal</span></a></li>
+<li><a class="" href="../foundations/pricing.html"><span>Where the inspection price comes from</span></a></li>
+<li><a class="" href="../foundations/referrals.html"><span>How referral bonuses work</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-admin">Admin API routes</a>
+<ol>
+<li><a class="" href="../foundations/admin-routes.html"><span>The admin API routes not shown elsewhere</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-db">Database (Supabase)</a>
+<ol>
+<li><a class="" href="../foundations/schema-map.html"><span>Schema map: the 29 tables and how they connect</span></a></li>
+<li><a class="" href="../foundations/views.html"><span>The three views and what they join</span></a></li>
+<li><a class="" href="../foundations/functions-triggers.html"><span>Database functions and triggers</span></a></li>
+<li><a class="" href="../foundations/rls.html"><span>Row-level security, table by table</span></a></li>
+<li><a class="" href="../foundations/buckets.html"><span>Storage buckets and who can read or write each</span></a></li>
+<li><a class="" href="../foundations/migrations.html"><span>Migrations: adding one, applying it, and what they leave out</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-mongo">MongoDB</a>
+<ol>
+<li><a class="" href="../foundations/mongo-connection.html"><span>The MongoDB connection</span></a></li>
+<li><a class="" href="../foundations/mongo-models.html"><span>The MongoDB data models</span></a></li>
+<li><a class="" href="../foundations/inspection-document.html"><span>What an inspection document looks like</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-shell">App shell and UI system</a>
+<ol>
+<li><a class="" href="../foundations/app-layout.html"><span>App-wide setup: providers, header, navigation, footer, 404</span></a></li>
+<li><a class="" href="../foundations/theming.html"><span>Look and feel: theming, CSS variables, shadcn/ui and the search dialog</span></a></li>
+<li><a class="" href="../foundations/shared-habits.html"><span>Shared habits: toasts, ConfirmDialog, tooltips, hooks and utils</span></a></li>
+<li><a class="" href="../foundations/types-constants.html"><span>Types and constants</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Async hooks</span><span class="gg-cnt">133</span></summary>
+<a class="gg-ov" href="../hooks/index.html">Overview: Every use… hook, searchable</a>
+<ol>
+<li><a class="" href="../hooks/companies.html"><span>Companies</span></a></li>
+<li><a class="" href="../hooks/inspections.html"><span>Inspections</span></a></li>
+<li><a class="" href="../hooks/jobs.html"><span>Jobs</span></a></li>
+<li><a class="" href="../hooks/messaging.html"><span>Messaging</span></a></li>
+<li><a class="" href="../hooks/products.html"><span>Products</span></a></li>
+<li><a class="" href="../hooks/profiles.html"><span>Profiles</span></a></li>
+<li><a class="" href="../hooks/properties.html"><span>Properties</span></a></li>
+<li><a class="" href="../hooks/remediations.html"><span>Remediations</span></a></li>
+<li><a class="" href="../hooks/tasks.html"><span>Host tasks</span></a></li>
+<li><a class="" href="../hooks/verification.html"><span>Verification</span></a></li>
+<li><a class="" href="../hooks/admin-promo-codes.html"><span>Promo codes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec" open><summary><span>Cards</span><span class="gg-cnt">18 cards</span></summary>
+<a class="gg-ov" href="../cards/index.html">Overview</a>
+<span class="gg-gl">Guests and properties</span>
+<ol>
+<li><a class="" href="../cards/gcard.html"><span>Guest property card</span></a></li>
+<li><a class="" href="../cards/titlecard.html"><span>Property page title card</span></a></li>
+</ol>
+<span class="gg-gl">Inspector portal</span>
+<ol>
+<li><a class="on" href="../cards/portal.html" aria-current="page"><span>Inspector portal cards</span></a></li>
+<li><a class="" href="../cards/roadmap.html"><span>Qualification roadmap</span></a></li>
+<li><a class="" href="../cards/training.html"><span>Training card</span></a></li>
+</ol>
+<span class="gg-gl">Company page</span>
+<ol>
+<li><a class="" href="../cards/cotiers.html"><span>Info, contact and compliance</span></a></li>
+<li><a class="" href="../cards/licenses.html"><span>Licenses</span></a></li>
+<li><a class="" href="../cards/team.html"><span>Team members</span></a></li>
+<li><a class="" href="../cards/invites.html"><span>Invitation card</span></a></li>
+</ol>
+<span class="gg-gl">Inspections</span>
+<ol>
+<li><a class="" href="../cards/start.html"><span>Inspection start cards</span></a></li>
+<li><a class="" href="../cards/room.html"><span>Room inspection card</span></a></li>
+<li><a class="" href="../cards/status.html"><span>Inspection status card</span></a></li>
+</ol>
+<span class="gg-gl">Settings</span>
+<ol>
+<li><a class="" href="../cards/setname.html"><span>Name card</span></a></li>
+<li><a class="" href="../cards/photo.html"><span>Profile photo card</span></a></li>
+<li><a class="" href="../cards/verify.html"><span>Verification and companies</span></a></li>
+<li><a class="" href="../cards/legal.html"><span>Legal agreements card</span></a></li>
+</ol>
+<span class="gg-gl">Everything else</span>
+<ol>
+<li><a class="" href="../cards/product.html"><span>Store product card</span></a></li>
+<li><a class="" href="../cards/simple.html"><span>The rest of the cards</span></a></li>
+</ol>
+</details>
+</nav></aside>
+<main class="gg-main" id="main">
+<nav class="gg-crumbs" aria-label="Breadcrumb"><a href="../index.html">Guide</a><span class="gg-sep">/</span><a href="../cards/index.html">Cards</a><span class="gg-sep">/</span><span aria-current="page">Inspector portal</span><span class="gg-sep">/</span><span aria-current="page">Inspector portal cards</span></nav>
+<div class="wrap" id="top">
+<section class="c" id="portal">
+    <h3>Inspector portal cards</h3>
+    <p>The landing page at <code class="i">/inspector-portal</code>. It decides whether you're ready to inspect and, if so, which shortcut cards you get.</p>
+    <div class="files"><b>Files</b> <code class="i">app/inspector-portal/page.tsx</code> <code class="i">lib/utils/inspectorQualification.ts</code> <code class="i">app/inspector-portal/_components/PortalCards.tsx</code> <code class="i">app/inspector-portal/_components/ReferralCodesCard.tsx</code></div>
+    <div class="dia"><div class="cardgrid"><div class="mockcol"><div class="dl">On screen</div><div class="mock"><div class="mk-tile b">My Inspections →</div><div class="mk-tile a">Management →<small>leadership only</small></div><div class="mk-tile s">Your Referral Codes<small>only with codes, two rows tall</small></div>
+      <div class="mk-tile g">Inspector Training</div><div class="mk-tile s">Settings →</div>
+      <div class="mk-tile r">Outstanding Remediations →<small>platform admin</small></div><div class="mk-tile o">Admin Tools<small>platform admin</small></div></div></div><div class="flowcol"><div class="dl">Where the data comes from</div><div class="hooks auto"><div class="node n-db">useUserProfile<small>key <code>["userProfile", userID]</code><br><code>profiles</code>: verified, training, platform admin</small></div><div class="node n-srv">useCompanyMemberships<small>key <code>["companyMemberships"]</code><br>GET <code>/api/profiles/company-membership</code></small></div><div class="node n-db">useUserConsents<small>key <code>["userConsents"]</code><br><code>user_consents</code>: signed agreements</small></div><div class="node n-srv">useInspectorPromoCodes<small>key <code>["promoCodes", "inspector", id]</code><br>GET <code>/api/promo-codes</code>: the referral card</small></div></div><div class="dl">What it decides</div><div class="decide auto"><div class="node n-gate"><span class="q">Fully qualified?</span>No → only the qualification roadmap</div><div class="node n-gate"><span class="q">Admin, manager or lead inspector anywhere?</span>Show the Management card</div><div class="node n-gate"><span class="q">is_platform_admin?</span>Show the two admin cards</div></div><div class="dl">What you can do</div><div class="hooks auto"><div class="node n-ui">Each card is a link<small>My Inspections, Management, Settings, admin pages</small></div><div class="node n-ui">Training<small>Opens the training platform (see <a class="gg-xref" href="../cards/training.html">Training card</a>)</small></div></div></div></div></div><h4 class="cnh">The page: who sees what</h4><div class="cn"><div class="codestack"><div class="code"><div class="file">app/inspector-portal/page.tsx</div>
+<div class="cl" data-sid="pa" data-n="18"><span class="mk0"></span><span class="no">18</span><span class="tx"><span class="t-k">export</span> default <span class="t-k">function</span> InspectorPortalPage() {</span></div>
+<div class="cl" data-sid="pa" data-n="19"><span class="mk" data-m="1">1</span><span class="no">19</span><span class="tx">  <span class="t-k">const</span> { user } = useAuth();</span></div>
+<div class="cl" data-sid="pa" data-n="20"><span class="mk0"></span><span class="no">20</span><span class="tx">  <span class="t-k">const</span> { data: userProfile, isLoading: isLoadingProfile } = useUserProfile(</span></div>
+<div class="cl" data-sid="pa" data-n="21"><span class="mk0"></span><span class="no">21</span><span class="tx">    user?.id || <span class="t-s">&quot;&quot;</span>,</span></div>
+<div class="cl" data-sid="pa" data-n="22"><span class="mk0"></span><span class="no">22</span><span class="tx">  );</span></div>
+<div class="cl" data-sid="pa" data-n="23"><span class="mk0"></span><span class="no">23</span><span class="tx">  <span class="t-k">const</span> { data: membershipsData, isLoading: isLoadingMemberships } =</span></div>
+<div class="cl" data-sid="pa" data-n="24"><span class="mk0"></span><span class="no">24</span><span class="tx">    useCompanyMemberships();</span></div>
+<div class="cl" data-sid="pa" data-n="25"><span class="mk0"></span><span class="no">25</span><span class="tx">  <span class="t-k">const</span> { data: consents, isLoading: isLoadingConsents } = useUserConsents();</span></div>
+<div class="cl" data-sid="pa" data-n="26"><span class="mk0"></span><span class="no">26</span><span class="tx"> </span></div>
+<div class="cl" data-sid="pa" data-n="27"><span class="mk" data-m="2">2</span><span class="no">27</span><span class="tx">  <span class="t-c">// Check if inspector is fully qualified (same logic as InspectorRoadmap)</span></span></div>
+<div class="cl" data-sid="pa" data-n="28"><span class="mk0"></span><span class="no">28</span><span class="tx">  <span class="t-k">const</span> memberships = membershipsData?.memberships || [];</span></div>
+<div class="cl" data-sid="pa" data-n="29"><span class="mk0"></span><span class="no">29</span><span class="tx"> </span></div>
+<div class="cl" data-sid="pa" data-n="30"><span class="mk0"></span><span class="no">30</span><span class="tx">  <span class="t-k">const</span> isFullyQualified = isInspectorPortalQualified(userProfile, memberships, consents);</span></div>
+<div class="cl" data-sid="pa" data-n="31"><span class="mk0"></span><span class="no">31</span><span class="tx">  <span class="t-k">const</span> isLoading =</span></div>
+<div class="cl" data-sid="pa" data-n="32"><span class="mk0"></span><span class="no">32</span><span class="tx">    isLoadingProfile || isLoadingMemberships || isLoadingConsents;</span></div>
+<div class="cl" data-sid="pa" data-n="33"><span class="mk0"></span><span class="no">33</span><span class="tx"> </span></div>
+<div class="cl" data-sid="pa" data-n="34"><span class="mk" data-m="6">6</span><span class="no">34</span><span class="tx">  <span class="t-c">// Determine if user has management permissions in any company</span></span></div>
+<div class="cl" data-sid="pa" data-n="35"><span class="mk0"></span><span class="no">35</span><span class="tx">  <span class="t-k">const</span> hasManagementAccess = memberships.some(</span></div>
+<div class="cl" data-sid="pa" data-n="36"><span class="mk0"></span><span class="no">36</span><span class="tx">    (m) =&gt;</span></div>
+<div class="cl" data-sid="pa" data-n="37"><span class="mk0"></span><span class="no">37</span><span class="tx">      m.employmentStatus === <span class="t-s">&quot;active&quot;</span> &amp;&amp;</span></div>
+<div class="cl" data-sid="pa" data-n="38"><span class="mk0"></span><span class="no">38</span><span class="tx">      m.company.status === <span class="t-s">&quot;active&quot;</span> &amp;&amp;</span></div>
+<div class="cl" data-sid="pa" data-n="39"><span class="mk0"></span><span class="no">39</span><span class="tx">      [<span class="t-s">&quot;admin&quot;</span>, <span class="t-s">&quot;manager&quot;</span>, <span class="t-s">&quot;lead_inspector&quot;</span>].includes(m.role),</span></div>
+<div class="cl" data-sid="pa" data-n="40"><span class="mk0"></span><span class="no">40</span><span class="tx">  );</span></div>
+<div class="cl" data-sid="pa" data-n="41"><span class="mk0"></span><span class="no">41</span><span class="tx"> </span></div>
+<div class="cl" data-sid="pa" data-n="42"><span class="mk0"></span><span class="no">42</span><span class="tx">  <span class="t-k">return</span> (</span></div>
+<div class="cl" data-sid="pa" data-n="43"><span class="mk" data-m="7">7</span><span class="no">43</span><span class="tx">    &lt;ProtectedRoute requireRole=<span class="t-s">&quot;inspector&quot;</span>&gt;</span></div>
+<div class="cl" data-sid="pa" data-n="44"><span class="mk0"></span><span class="no">44</span><span class="tx">      &lt;HeaderWrapper&gt;</span></div>
+<div class="cl" data-sid="pa" data-n="45"><span class="mk0"></span><span class="no">45</span><span class="tx">        &lt;div className=<span class="t-s">&quot;flex flex-col justify-center gap-6 mt-10 items-center px-4 mt-20&quot;</span>&gt;</span></div>
+<div class="cl" data-sid="pa" data-n="46"><span class="mk0"></span><span class="no">46</span><span class="tx">          {isLoading ? (</span></div>
+<div class="cl" data-sid="pa" data-n="47"><span class="mk0"></span><span class="no">47</span><span class="tx">            &lt;div className=<span class="t-s">&quot;flex items-center justify-center py-12&quot;</span>&gt;</span></div>
+<div class="cl" data-sid="pa" data-n="48"><span class="mk0"></span><span class="no">48</span><span class="tx">              &lt;Loader2 className=<span class="t-s">&quot;h-8 w-8 animate-spin text-muted-foreground&quot;</span> /&gt;</span></div>
+<div class="cl" data-sid="pa" data-n="49"><span class="mk0"></span><span class="no">49</span><span class="tx">            &lt;/div&gt;</span></div>
+<div class="cl" data-sid="pa" data-n="50"><span class="mk" data-m="8">8</span><span class="no">50</span><span class="tx">          ) : !isFullyQualified ? (</span></div>
+<div class="cl" data-sid="pa" data-n="51"><span class="mk0"></span><span class="no">51</span><span class="tx">            &lt;div className=<span class="t-s">&quot;w-full max-w-4xl&quot;</span>&gt;</span></div>
+<div class="cl" data-sid="pa" data-n="52"><span class="mk0"></span><span class="no">52</span><span class="tx">              &lt;InspectorRoadmap /&gt;</span></div>
+<div class="cl" data-sid="pa" data-n="53"><span class="mk0"></span><span class="no">53</span><span class="tx">            &lt;/div&gt;</span></div>
+<div class="cl" data-sid="pa" data-n="54"><span class="mk" data-m="9">9</span><span class="no">54</span><span class="tx">          ) : (</span></div>
+<div class="cl" data-sid="pa" data-n="55"><span class="mk0"></span><span class="no">55</span><span class="tx">            &lt;&gt;</span></div>
+<div class="cl" data-sid="pa" data-n="56"><span class="mk0"></span><span class="no">56</span><span class="tx">              &lt;LegalAgreementsBanner returnTo=<span class="t-s">&quot;/inspector-portal&quot;</span> /&gt;</span></div>
+<div class="cl" data-sid="pa" data-n="57"><span class="mk0"></span><span class="no">57</span><span class="tx"> </span></div>
+<div class="cl" data-sid="pa" data-n="58"><span class="mk0"></span><span class="no">58</span><span class="tx">              {<span class="t-c">/* Roadmap - hidden once complete */</span>}</span></div>
+<div class="cl" data-sid="pa" data-n="59"><span class="mk0"></span><span class="no">59</span><span class="tx">              &lt;div className=<span class="t-s">&quot;w-full max-w-4xl&quot;</span>&gt;</span></div>
+<div class="cl" data-sid="pa" data-n="60"><span class="mk0"></span><span class="no">60</span><span class="tx">                &lt;InspectorRoadmap hideWhenComplete /&gt;</span></div>
+<div class="cl" data-sid="pa" data-n="61"><span class="mk0"></span><span class="no">61</span><span class="tx">              &lt;/div&gt;</span></div>
+<div class="cl" data-sid="pa" data-n="62"><span class="mk0"></span><span class="no">62</span><span class="tx"> </span></div>
+<div class="cl" data-sid="pa" data-n="63"><span class="mk0"></span><span class="no">63</span><span class="tx">              {<span class="t-c">/* Portal Navigation Cards */</span>}</span></div>
+<div class="cl" data-sid="pa" data-n="64"><span class="mk0"></span><span class="no">64</span><span class="tx">              &lt;PortalCards</span></div>
+<div class="cl" data-sid="pa" data-n="65"><span class="mk0"></span><span class="no">65</span><span class="tx">                hasManagementAccess={hasManagementAccess}</span></div>
+<div class="cl" data-sid="pa" data-n="66"><span class="mk0"></span><span class="no">66</span><span class="tx">                isPlatformAdmin={</span></div>
+<div class="cl" data-sid="pa" data-n="67"><span class="mk0"></span><span class="no">67</span><span class="tx">                  (userProfile <span class="t-k">as</span> Profile | <span class="t-k">undefined</span>)?.is_platform_admin ===</span></div>
+<div class="cl" data-sid="pa" data-n="68"><span class="mk0"></span><span class="no">68</span><span class="tx">                  <span class="t-k">true</span></span></div>
+<div class="cl" data-sid="pa" data-n="69"><span class="mk0"></span><span class="no">69</span><span class="tx">                }</span></div>
+<div class="cl" data-sid="pa" data-n="70"><span class="mk0"></span><span class="no">70</span><span class="tx">              /&gt;</span></div>
+<div class="cl" data-sid="pa" data-n="71"><span class="mk0"></span><span class="no">71</span><span class="tx">            &lt;/&gt;</span></div>
+<div class="cl" data-sid="pa" data-n="72"><span class="mk0"></span><span class="no">72</span><span class="tx">          )}</span></div>
+<div class="cl" data-sid="pa" data-n="73"><span class="mk0"></span><span class="no">73</span><span class="tx">        &lt;/div&gt;</span></div>
+<div class="cl" data-sid="pa" data-n="74"><span class="mk0"></span><span class="no">74</span><span class="tx">      &lt;/HeaderWrapper&gt;</span></div>
+<div class="cl" data-sid="pa" data-n="75"><span class="mk0"></span><span class="no">75</span><span class="tx">    &lt;/ProtectedRoute&gt;</span></div>
+<div class="cl" data-sid="pa" data-n="76"><span class="mk0"></span><span class="no">76</span><span class="tx">  );</span></div>
+<div class="cl" data-sid="pa" data-n="77"><span class="mk0"></span><span class="no">77</span><span class="tx">}</span></div></div><div class="code"><div class="file">lib/utils/inspectorQualification.ts</div>
+<div class="cl" data-sid="pq" data-n="20"><span class="mk0"></span><span class="no">20</span><span class="tx"><span class="t-k">export</span> <span class="t-k">function</span> isInspectorPortalQualified(</span></div>
+<div class="cl" data-sid="pq" data-n="21"><span class="mk0"></span><span class="no">21</span><span class="tx">  profile: {</span></div>
+<div class="cl" data-sid="pq" data-n="22"><span class="mk0"></span><span class="no">22</span><span class="tx">    id_verification_status?: string | <span class="t-k">null</span>;</span></div>
+<div class="cl" data-sid="pq" data-n="23"><span class="mk0"></span><span class="no">23</span><span class="tx">    inspector_training_complete?: boolean | <span class="t-k">null</span>;</span></div>
+<div class="cl" data-sid="pq" data-n="24"><span class="mk0"></span><span class="no">24</span><span class="tx">  } | <span class="t-k">null</span> | <span class="t-k">undefined</span>,</span></div>
+<div class="cl" data-sid="pq" data-n="25"><span class="mk0"></span><span class="no">25</span><span class="tx">  memberships: readonly InspectorMembership[],</span></div>
+<div class="cl" data-sid="pq" data-n="26"><span class="mk0"></span><span class="no">26</span><span class="tx">  consents: UserConsent[] | <span class="t-k">undefined</span>,</span></div>
+<div class="cl" data-sid="pq" data-n="27"><span class="mk0"></span><span class="no">27</span><span class="tx">): boolean {</span></div>
+<div class="cl" data-sid="pq" data-n="28"><span class="mk" data-m="4">4</span><span class="no">28</span><span class="tx">  <span class="t-k">const</span> active = memberships<span class="t-m">.filter</span>(</span></div>
+<div class="cl" data-sid="pq" data-n="29"><span class="mk0"></span><span class="no">29</span><span class="tx">    (membership) =&gt;</span></div>
+<div class="cl" data-sid="pq" data-n="30"><span class="mk0"></span><span class="no">30</span><span class="tx">      membership.employmentStatus === <span class="t-s">&quot;active&quot;</span> &amp;&amp;</span></div>
+<div class="cl" data-sid="pq" data-n="31"><span class="mk0"></span><span class="no">31</span><span class="tx">      membership.company.status === <span class="t-s">&quot;active&quot;</span>,</span></div>
+<div class="cl" data-sid="pq" data-n="32"><span class="mk0"></span><span class="no">32</span><span class="tx">  );</span></div>
+<div class="cl" data-sid="pq" data-n="33"><span class="mk0"></span><span class="no">33</span><span class="tx">  <span class="t-k">const</span> admins = active<span class="t-m">.filter</span>((membership) =&gt; membership.role === <span class="t-s">&quot;admin&quot;</span>);</span></div>
+<div class="cl" data-sid="pq" data-n="34"><span class="mk0"></span><span class="no">34</span><span class="tx"> </span></div>
+<div class="cl" data-sid="pq" data-n="35"><span class="mk0"></span><span class="no">35</span><span class="tx">  <span class="t-k">return</span> (</span></div>
+<div class="cl" data-sid="pq" data-n="36"><span class="mk" data-m="3">3</span><span class="no">36</span><span class="tx">    profile?.id_verification_status === <span class="t-s">&quot;completed&quot;</span> &amp;&amp;</span></div>
+<div class="cl" data-sid="pq" data-n="37"><span class="mk0"></span><span class="no">37</span><span class="tx">    profile.inspector_training_complete === <span class="t-k">true</span> &amp;&amp;</span></div>
+<div class="cl" data-sid="pq" data-n="38"><span class="mk0"></span><span class="no">38</span><span class="tx">    active.length &gt; <span class="t-n">0</span> &amp;&amp;</span></div>
+<div class="cl" data-sid="pq" data-n="39"><span class="mk" data-m="5">5</span><span class="no">39</span><span class="tx">    isAgreementSatisfied(consents, <span class="t-s">&quot;inspector_msa&quot;</span>) &amp;&amp;</span></div>
+<div class="cl" data-sid="pq" data-n="40"><span class="mk0"></span><span class="no">40</span><span class="tx">    (admins.length === <span class="t-n">0</span> ||</span></div>
+<div class="cl" data-sid="pq" data-n="41"><span class="mk0"></span><span class="no">41</span><span class="tx">      admins.some((membership) =&gt;</span></div>
+<div class="cl" data-sid="pq" data-n="42"><span class="mk0"></span><span class="no">42</span><span class="tx">        isAgreementSatisfied(consents, <span class="t-s">&quot;company_msa&quot;</span>, membership.company.id),</span></div>
+<div class="cl" data-sid="pq" data-n="43"><span class="mk0"></span><span class="no">43</span><span class="tx">      ))</span></div>
+<div class="cl" data-sid="pq" data-n="44"><span class="mk0"></span><span class="no">44</span><span class="tx">  );</span></div>
+<div class="cl" data-sid="pq" data-n="45"><span class="mk0"></span><span class="no">45</span><span class="tx">}</span></div></div></div><ol class="notes"><li><button type="button" class="note-btn" data-sid="pa" data-lines="19-25"><span class="mk">1</span><span><b>Three queries</b><span class="nt">Profile from Supabase directly. Memberships come through a server route, which joins each membership to its company. Signed agreements come from Supabase directly.</span></span></button></li><li><button type="button" class="note-btn" data-sid="pa" data-lines="27-32"><span class="mk">2</span><span><b>One shared check</b><span class="nt">The rules live in <b>isInspectorPortalQualified</b> in <code class="i">lib/utils/inspectorQualification.ts</code> (second excerpt), moved out of this page on Nov 24, 2026. The same function decides who gets automatic referral codes and the HubSpot <b>ready_for_jobs</b> status, so the three stay in step. <b>isLoading</b> waits for all three queries.</span></span></button></li><li><button type="button" class="note-btn" data-sid="pq" data-lines="36-37"><span class="mk">3</span><span><b>Verified and trained</b><span class="nt">Two fields on the profile. Training is marked complete by the training platform, not by this app.</span></span></button></li><li><button type="button" class="note-btn" data-sid="pq" data-lines="28-33"><span class="mk">4</span><span><b>An active company</b><span class="nt">Both the person's membership <b>and</b> the company itself must be active. A member of a company still awaiting verification doesn't count.</span></span></button></li><li><button type="button" class="note-btn" data-sid="pq" data-lines="38-43"><span class="mk">5</span><span><b>Agreements</b><span class="nt">Everyone needs the inspector MSA. Company admins also need the company MSA for at least one company they run. All of lines 36 to 43 must hold for the inspector to count as fully qualified.</span></span></button></li><li><button type="button" class="note-btn" data-sid="pa" data-lines="34-40"><span class="mk">6</span><span><b>Management access</b><span class="nt">Any active membership as admin, manager or lead inspector.</span></span></button></li><li><button type="button" class="note-btn" data-sid="pa" data-lines="43"><span class="mk">7</span><span><b>Inspectors only</b><span class="nt"><b>ProtectedRoute requireRole="inspector"</b> sends anyone else away before the page shows.</span></span></button></li><li><button type="button" class="note-btn" data-sid="pa" data-lines="50-53"><span class="mk">8</span><span><b>Not qualified yet</b><span class="nt">Only the roadmap (see Qualification roadmap) appears, with its steps to finish.</span></span></button></li><li><button type="button" class="note-btn" data-sid="pa" data-lines="54-71"><span class="mk">9</span><span><b>Qualified</b><span class="nt">The legal banner (a reminder listing any agreements still to sign), the roadmap (which hides itself once complete) and the cards.</span></span></button></li></ol></div><h4 class="cnh">The cards</h4><div class="cn"><div class="codestack"><div class="code"><div class="file">app/inspector-portal/_components/PortalCards.tsx</div>
+<div class="cl" data-sid="pb" data-n="33"><span class="mk" data-m="10">10</span><span class="no">33</span><span class="tx"><span class="t-k">function</span> PortalCard({</span></div>
+<div class="cl" data-sid="pb" data-n="34"><span class="mk0"></span><span class="no">34</span><span class="tx">  href,</span></div>
+<div class="cl" data-sid="pb" data-n="35"><span class="mk0"></span><span class="no">35</span><span class="tx">  icon,</span></div>
+<div class="cl" data-sid="pb" data-n="36"><span class="mk0"></span><span class="no">36</span><span class="tx">  title,</span></div>
+<div class="cl" data-sid="pb" data-n="37"><span class="mk0"></span><span class="no">37</span><span class="tx">  description,</span></div>
+<div class="cl" data-sid="pb" data-n="38"><span class="mk0"></span><span class="no">38</span><span class="tx">  accent,</span></div>
+<div class="cl" data-sid="pb" data-n="39"><span class="mk0"></span><span class="no">39</span><span class="tx">  stats,</span></div>
+<div class="cl" data-sid="pb" data-n="40"><span class="mk0"></span><span class="no">40</span><span class="tx">}: PortalCardProps) {</span></div>
+<div class="cl" data-sid="pb" data-n="41"><span class="mk0"></span><span class="no">41</span><span class="tx">  <span class="t-k">return</span> (</span></div>
+<div class="cl" data-sid="pb" data-n="42"><span class="mk0"></span><span class="no">42</span><span class="tx">    &lt;Link href={href} className=<span class="t-s">&quot;group block h-full&quot;</span>&gt;</span></div>
+<div class="cl" data-sid="pb" data-n="43"><span class="mk0"></span><span class="no">43</span><span class="tx">      &lt;div</span></div>
+<div class="cl" data-sid="pb" data-n="44"><span class="mk0"></span><span class="no">44</span><span class="tx">        className={cn(</span></div>
+<div class="cl" data-sid="pb" data-n="45"><span class="mk0"></span><span class="no">45</span><span class="tx">          <span class="t-s">&quot;relative overflow-hidden rounded-xl border border-border bg-card p-6 h-full&quot;</span>,</span></div>
+<div class="cl" data-sid="pb" data-n="46"><span class="mk0"></span><span class="no">46</span><span class="tx">          <span class="t-s">&quot;transition-all duration-200 ease-out&quot;</span>,</span></div>
+<div class="cl" data-sid="pb" data-n="47"><span class="mk0"></span><span class="no">47</span><span class="tx">          <span class="t-s">&quot;hover:shadow-lg hover:border-border/80 hover:-translate-y-0.5&quot;</span>,</span></div>
+<div class="cl" data-sid="pb" data-n="48"><span class="mk0"></span><span class="no">48</span><span class="tx">          <span class="t-s">&quot;active:translate-y-0 active:shadow-md&quot;</span>,</span></div>
+<div class="cl" data-sid="pb" data-n="49"><span class="mk0"></span><span class="no">49</span><span class="tx">        )}</span></div>
+<div class="cl" data-sid="pb" data-n="50"><span class="mk0"></span><span class="no">50</span><span class="tx">      &gt;</span></div>
+<div class="cl" data-sid="pb" data-n="51"><span class="mk0"></span><span class="no">51</span><span class="tx">        {<span class="t-c">/* Accent gradient bar at top */</span>}</span></div>
+<div class="cl" data-sid="pb" data-n="52"><span class="mk0"></span><span class="no">52</span><span class="tx">        &lt;div className={cn(<span class="t-s">&quot;absolute inset-x-0 top-0 h-1&quot;</span>, accent)} /&gt;</span></div>
+<div class="cl" data-sid="pb" data-n="53"><span class="mk0"></span><span class="no">53</span><span class="tx"> </span></div>
+<div class="cl" data-sid="pb" data-n="54"><span class="mk0"></span><span class="no">54</span><span class="tx">        &lt;div className=<span class="t-s">&quot;flex items-start justify-between gap-4&quot;</span>&gt;</span></div>
+<div class="cl" data-sid="pb" data-n="55"><span class="mk0"></span><span class="no">55</span><span class="tx">          &lt;div className=<span class="t-s">&quot;flex-1 space-y-3&quot;</span>&gt;</span></div>
+<div class="cl" data-sid="pb" data-n="56"><span class="mk0"></span><span class="no">56</span><span class="tx">            {<span class="t-c">/* Icon + Title */</span>}</span></div>
+<div class="cl" data-sid="pb" data-n="57"><span class="mk0"></span><span class="no">57</span><span class="tx">            &lt;div className=<span class="t-s">&quot;flex items-center gap-3&quot;</span>&gt;</span></div>
+<div class="cl" data-sid="pb" data-n="58"><span class="mk0"></span><span class="no">58</span><span class="tx">              &lt;div</span></div>
+<div class="cl" data-sid="pb" data-n="59"><span class="mk0"></span><span class="no">59</span><span class="tx">                className={cn(</span></div>
+<div class="cl" data-sid="pb" data-n="60"><span class="mk0"></span><span class="no">60</span><span class="tx">                  <span class="t-s">&quot;flex h-10 w-10 shrink-0 items-center justify-center rounded-lg&quot;</span>,</span></div>
+<div class="cl" data-sid="pb" data-n="61"><span class="mk0"></span><span class="no">61</span><span class="tx">                  <span class="t-s">&quot;bg-muted/50&quot;</span>,</span></div>
+<div class="cl" data-sid="pb" data-n="62"><span class="mk0"></span><span class="no">62</span><span class="tx">                )}</span></div>
+<div class="cl" data-sid="pb" data-n="63"><span class="mk0"></span><span class="no">63</span><span class="tx">              &gt;</span></div>
+<div class="cl" data-sid="pb" data-n="64"><span class="mk0"></span><span class="no">64</span><span class="tx">                {icon}</span></div>
+<div class="cl" data-sid="pb" data-n="65"><span class="mk0"></span><span class="no">65</span><span class="tx">              &lt;/div&gt;</span></div>
+<div class="cl" data-sid="pb" data-n="66"><span class="mk0"></span><span class="no">66</span><span class="tx">              &lt;h3 className=<span class="t-s">&quot;font-semibold text-lg text-foreground&quot;</span>&gt;{title}&lt;/h3&gt;</span></div>
+<div class="cl" data-sid="pb" data-n="67"><span class="mk0"></span><span class="no">67</span><span class="tx">            &lt;/div&gt;</span></div>
+<div class="cl" data-sid="pb" data-n="68"><span class="mk0"></span><span class="no">68</span><span class="tx"> </span></div>
+<div class="cl" data-sid="pb" data-n="69"><span class="mk0"></span><span class="no">69</span><span class="tx">            {<span class="t-c">/* Description */</span>}</span></div>
+<div class="cl" data-sid="pb" data-n="70"><span class="mk0"></span><span class="no">70</span><span class="tx">            &lt;p className=<span class="t-s">&quot;text-sm text-muted-foreground leading-relaxed&quot;</span>&gt;</span></div>
+<div class="cl" data-sid="pb" data-n="71"><span class="mk0"></span><span class="no">71</span><span class="tx">              {description}</span></div>
+<div class="cl" data-sid="pb" data-n="72"><span class="mk0"></span><span class="no">72</span><span class="tx">            &lt;/p&gt;</span></div>
+<div class="cl" data-sid="pb" data-n="73"><span class="mk0"></span><span class="no">73</span><span class="tx"> </span></div>
+<div class="cl" data-sid="pb" data-n="74"><span class="mk0"></span><span class="no">74</span><span class="tx">            {<span class="t-c">/* Stats row */</span>}</span></div>
+<div class="cl" data-sid="pb" data-n="75"><span class="mk0"></span><span class="no">75</span><span class="tx">            {stats &amp;&amp; (</span></div>
+<div class="cl" data-sid="pb" data-n="76"><span class="mk0"></span><span class="no">76</span><span class="tx">              &lt;div className=<span class="t-s">&quot;flex items-center gap-4 pt-1&quot;</span>&gt;{stats}&lt;/div&gt;</span></div>
+<div class="cl" data-sid="pb" data-n="77"><span class="mk0"></span><span class="no">77</span><span class="tx">            )}</span></div>
+<div class="cl" data-sid="pb" data-n="78"><span class="mk0"></span><span class="no">78</span><span class="tx">          &lt;/div&gt;</span></div>
+<div class="cl" data-sid="pb" data-n="79"><span class="mk0"></span><span class="no">79</span><span class="tx"> </span></div>
+<div class="cl" data-sid="pb" data-n="80"><span class="mk0"></span><span class="no">80</span><span class="tx">          {<span class="t-c">/* Arrow */</span>}</span></div>
+<div class="cl" data-sid="pb" data-n="81"><span class="mk0"></span><span class="no">81</span><span class="tx">          &lt;ArrowRight className=<span class="t-s">&quot;h-5 w-5 text-muted-foreground/50 mt-1 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-foreground&quot;</span> /&gt;</span></div>
+<div class="cl" data-sid="pb" data-n="82"><span class="mk0"></span><span class="no">82</span><span class="tx">        &lt;/div&gt;</span></div>
+<div class="cl" data-sid="pb" data-n="83"><span class="mk0"></span><span class="no">83</span><span class="tx">      &lt;/div&gt;</span></div>
+<div class="cl" data-sid="pb" data-n="84"><span class="mk0"></span><span class="no">84</span><span class="tx">    &lt;/Link&gt;</span></div>
+<div class="cl" data-sid="pb" data-n="85"><span class="mk0"></span><span class="no">85</span><span class="tx">  );</span></div>
+<div class="cl" data-sid="pb" data-n="86"><span class="mk0"></span><span class="no">86</span><span class="tx">}</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-sid="pb" data-n="97"><span class="mk0"></span><span class="no">97</span><span class="tx"><span class="t-c">/** Combined admin card with two distinct action buttons */</span></span></div>
+<div class="cl" data-sid="pb" data-n="98"><span class="mk0"></span><span class="no">98</span><span class="tx"><span class="t-k">function</span> AdminActionsCard() {</span></div>
+<div class="cl" data-sid="pb" data-n="99"><span class="mk0"></span><span class="no">99</span><span class="tx">  <span class="t-k">return</span> (</span></div>
+<div class="cl" data-sid="pb" data-n="100"><span class="mk0"></span><span class="no">100</span><span class="tx">    &lt;div</span></div>
+<div class="cl" data-sid="pb" data-n="101"><span class="mk0"></span><span class="no">101</span><span class="tx">      className={cn(</span></div>
+<div class="cl" data-sid="pb" data-n="102"><span class="mk0"></span><span class="no">102</span><span class="tx">        <span class="t-s">&quot;relative overflow-hidden rounded-xl border border-border bg-card p-6 h-full&quot;</span>,</span></div>
+<div class="cl" data-sid="pb" data-n="103"><span class="mk0"></span><span class="no">103</span><span class="tx">        <span class="t-s">&quot;transition-all duration-200 ease-out&quot;</span>,</span></div>
+<div class="cl" data-sid="pb" data-n="104"><span class="mk0"></span><span class="no">104</span><span class="tx">      )}</span></div>
+<div class="cl" data-sid="pb" data-n="105"><span class="mk0"></span><span class="no">105</span><span class="tx">    &gt;</span></div>
+<div class="cl" data-sid="pb" data-n="106"><span class="mk0"></span><span class="no">106</span><span class="tx">      {<span class="t-c">/* Accent gradient bar */</span>}</span></div>
+<div class="cl" data-sid="pb" data-n="107"><span class="mk0"></span><span class="no">107</span><span class="tx">      &lt;div className=<span class="t-s">&quot;absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-orange-500 to-amber-500&quot;</span> /&gt;</span></div>
+<div class="cl" data-sid="pb" data-n="108"><span class="mk0"></span><span class="no">108</span><span class="tx"> </span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-sid="pb" data-n="153"><span class="mk0"></span><span class="no">153</span><span class="tx"><span class="t-k">export</span> default <span class="t-k">function</span> PortalCards({</span></div>
+<div class="cl" data-sid="pb" data-n="154"><span class="mk0"></span><span class="no">154</span><span class="tx">  hasManagementAccess,</span></div>
+<div class="cl" data-sid="pb" data-n="155"><span class="mk0"></span><span class="no">155</span><span class="tx">  isPlatformAdmin,</span></div>
+<div class="cl" data-sid="pb" data-n="156"><span class="mk0"></span><span class="no">156</span><span class="tx">}: PortalCardsProps) {</span></div>
+<div class="cl" data-sid="pb" data-n="157"><span class="mk0"></span><span class="no">157</span><span class="tx">  <span class="t-k">return</span> (</span></div>
+<div class="cl" data-sid="pb" data-n="158"><span class="mk0"></span><span class="no">158</span><span class="tx">    &lt;div className=<span class="t-s">&quot;w-full max-w-3xl&quot;</span>&gt;</span></div>
+<div class="cl" data-sid="pb" data-n="159"><span class="mk0"></span><span class="no">159</span><span class="tx">      {<span class="t-c">/* Rows after the first share one height, so the cards beside the</span></span></div>
+<div class="cl" data-sid="pb" data-n="160"><span class="mk0"></span><span class="no">160</span><span class="tx"><span class="t-c">          two-row referral card come out even */</span>}</span></div>
+<div class="cl" data-sid="pb" data-n="161"><span class="mk0"></span><span class="no">161</span><span class="tx">      &lt;div className=<span class="t-s">&quot;grid grid-cols-1 sm:grid-cols-2 sm:grid-rows-[auto] sm:auto-rows-fr gap-4&quot;</span>&gt;</span></div>
+<div class="cl" data-sid="pb" data-n="162"><span class="mk" data-m="11">11</span><span class="no">162</span><span class="tx">        {<span class="t-c">/* My Inspections - always visible */</span>}</span></div>
+<div class="cl" data-sid="pb" data-n="163"><span class="mk0"></span><span class="no">163</span><span class="tx">        &lt;PortalCard</span></div>
+<div class="cl" data-sid="pb" data-n="164"><span class="mk0"></span><span class="no">164</span><span class="tx">          href=<span class="t-s">&quot;/inspector-portal/my-inspections&quot;</span></span></div>
+<div class="cl" data-sid="pb" data-n="165"><span class="mk0"></span><span class="no">165</span><span class="tx">          icon={</span></div>
+<div class="cl" data-sid="pb" data-n="166"><span class="mk0"></span><span class="no">166</span><span class="tx">            &lt;ClipboardList className=<span class="t-s">&quot;h-5 w-5 text-blue-600 dark:text-blue-400&quot;</span> /&gt;</span></div>
+<div class="cl" data-sid="pb" data-n="167"><span class="mk0"></span><span class="no">167</span><span class="tx">          }</span></div>
+<div class="cl" data-sid="pb" data-n="168"><span class="mk0"></span><span class="no">168</span><span class="tx">          title=<span class="t-s">&quot;My Inspections&quot;</span></span></div>
+<div class="cl" data-sid="pb" data-n="169"><span class="mk0"></span><span class="no">169</span><span class="tx">          description=<span class="t-s">&quot;View your assigned jobs, track progress, and manage active inspections.&quot;</span></span></div>
+<div class="cl" data-sid="pb" data-n="170"><span class="mk0"></span><span class="no">170</span><span class="tx">          accent=<span class="t-s">&quot;bg-gradient-to-r from-blue-500 to-blue-600&quot;</span></span></div>
+<div class="cl" data-sid="pb" data-n="171"><span class="mk0"></span><span class="no">171</span><span class="tx">          stats={</span></div>
+<div class="cl" data-sid="pb" data-n="172"><span class="mk0"></span><span class="no">172</span><span class="tx">            &lt;StatBadge</span></div>
+<div class="cl" data-sid="pb" data-n="173"><span class="mk0"></span><span class="no">173</span><span class="tx">              icon={&lt;MapPin className=<span class="t-s">&quot;h-3.5 w-3.5&quot;</span> /&gt;}</span></div>
+<div class="cl" data-sid="pb" data-n="174"><span class="mk0"></span><span class="no">174</span><span class="tx">              label=<span class="t-s">&quot;Map &amp; list view&quot;</span></span></div>
+<div class="cl" data-sid="pb" data-n="175"><span class="mk0"></span><span class="no">175</span><span class="tx">            /&gt;</span></div>
+<div class="cl" data-sid="pb" data-n="176"><span class="mk0"></span><span class="no">176</span><span class="tx">          }</span></div>
+<div class="cl" data-sid="pb" data-n="177"><span class="mk0"></span><span class="no">177</span><span class="tx">        /&gt;</span></div>
+<div class="cl" data-sid="pb" data-n="178"><span class="mk0"></span><span class="no">178</span><span class="tx"> </span></div>
+<div class="cl" data-sid="pb" data-n="179"><span class="mk" data-m="12">12</span><span class="no">179</span><span class="tx">        {<span class="t-c">/* Management Portal - leadership only */</span>}</span></div>
+<div class="cl" data-sid="pb" data-n="180"><span class="mk0"></span><span class="no">180</span><span class="tx">        {hasManagementAccess &amp;&amp; (</span></div>
+<div class="cl" data-sid="pb" data-n="181"><span class="mk0"></span><span class="no">181</span><span class="tx">          &lt;PortalCard</span></div>
+<div class="cl" data-sid="pb" data-n="182"><span class="mk0"></span><span class="no">182</span><span class="tx">            href=<span class="t-s">&quot;/inspector-portal/management&quot;</span></span></div>
+<div class="cl" data-sid="pb" data-n="183"><span class="mk0"></span><span class="no">183</span><span class="tx">            icon={</span></div>
+<div class="cl" data-sid="pb" data-n="184"><span class="mk0"></span><span class="no">184</span><span class="tx">              &lt;Users className=<span class="t-s">&quot;h-5 w-5 text-amber-600 dark:text-amber-400&quot;</span> /&gt;</span></div>
+<div class="cl" data-sid="pb" data-n="185"><span class="mk0"></span><span class="no">185</span><span class="tx">            }</span></div>
+<div class="cl" data-sid="pb" data-n="186"><span class="mk0"></span><span class="no">186</span><span class="tx">            title=<span class="t-s">&quot;Management&quot;</span></span></div>
+<div class="cl" data-sid="pb" data-n="187"><span class="mk0"></span><span class="no">187</span><span class="tx">            description=<span class="t-s">&quot;Assign jobs to inspectors, review workloads, and manage your team&#x27;s pipeline.&quot;</span></span></div>
+<div class="cl" data-sid="pb" data-n="188"><span class="mk0"></span><span class="no">188</span><span class="tx">            accent=<span class="t-s">&quot;bg-gradient-to-r from-amber-500 to-orange-500&quot;</span></span></div>
+<div class="cl" data-sid="pb" data-n="189"><span class="mk0"></span><span class="no">189</span><span class="tx">            stats={</span></div>
+<div class="cl" data-sid="pb" data-n="190"><span class="mk0"></span><span class="no">190</span><span class="tx">              &lt;StatBadge</span></div>
+<div class="cl" data-sid="pb" data-n="191"><span class="mk0"></span><span class="no">191</span><span class="tx">                icon={&lt;Briefcase className=<span class="t-s">&quot;h-3.5 w-3.5&quot;</span> /&gt;}</span></div>
+<div class="cl" data-sid="pb" data-n="192"><span class="mk0"></span><span class="no">192</span><span class="tx">                label=<span class="t-s">&quot;Assign &amp; manage jobs&quot;</span></span></div>
+<div class="cl" data-sid="pb" data-n="193"><span class="mk0"></span><span class="no">193</span><span class="tx">              /&gt;</span></div>
+<div class="cl" data-sid="pb" data-n="194"><span class="mk0"></span><span class="no">194</span><span class="tx">            }</span></div>
+<div class="cl" data-sid="pb" data-n="195"><span class="mk0"></span><span class="no">195</span><span class="tx">          /&gt;</span></div>
+<div class="cl" data-sid="pb" data-n="196"><span class="mk0"></span><span class="no">196</span><span class="tx">        )}</span></div>
+<div class="cl" data-sid="pb" data-n="197"><span class="mk0"></span><span class="no">197</span><span class="tx"> </span></div>
+<div class="cl" data-sid="pb" data-n="198"><span class="mk" data-m="13">13</span><span class="no">198</span><span class="tx">        {<span class="t-c">/* Referral Codes - two rows tall, only shown once the inspector has a code.</span></span></div>
+<div class="cl" data-sid="pb" data-n="199"><span class="mk0"></span><span class="no">199</span><span class="tx"><span class="t-c">            Without Management it takes the slot beside My Inspections */</span>}</span></div>
+<div class="cl" data-sid="pb" data-n="200"><span class="mk0"></span><span class="no">200</span><span class="tx">        &lt;ReferralCodesCard /&gt;</span></div>
+<div class="cl" data-sid="pb" data-n="201"><span class="mk0"></span><span class="no">201</span><span class="tx"> </span></div>
+<div class="cl" data-sid="pb" data-n="202"><span class="mk" data-m="14">14</span><span class="no">202</span><span class="tx">        {<span class="t-c">/* Inspector Training */</span>}</span></div>
+<div class="cl" data-sid="pb" data-n="203"><span class="mk0"></span><span class="no">203</span><span class="tx">        &lt;InspectorTrainingCard /&gt;</span></div>
+<div class="cl" data-sid="pb" data-n="204"><span class="mk0"></span><span class="no">204</span><span class="tx"> </span></div>
+<div class="cl" data-sid="pb" data-n="205"><span class="mk" data-m="15">15</span><span class="no">205</span><span class="tx">        {<span class="t-c">/* Settings */</span>}</span></div>
+<div class="cl" data-sid="pb" data-n="206"><span class="mk0"></span><span class="no">206</span><span class="tx">        &lt;PortalCard</span></div>
+<div class="cl" data-sid="pb" data-n="207"><span class="mk0"></span><span class="no">207</span><span class="tx">          href=<span class="t-s">&quot;/settings&quot;</span></span></div>
+<div class="cl" data-sid="pb" data-n="208"><span class="mk0"></span><span class="no">208</span><span class="tx">          icon={</span></div>
+<div class="cl" data-sid="pb" data-n="209"><span class="mk0"></span><span class="no">209</span><span class="tx">            &lt;Settings className=<span class="t-s">&quot;h-5 w-5 text-slate-600 dark:text-slate-400&quot;</span> /&gt;</span></div>
+<div class="cl" data-sid="pb" data-n="210"><span class="mk0"></span><span class="no">210</span><span class="tx">          }</span></div>
+<div class="cl" data-sid="pb" data-n="211"><span class="mk0"></span><span class="no">211</span><span class="tx">          title=<span class="t-s">&quot;Settings&quot;</span></span></div>
+<div class="cl" data-sid="pb" data-n="212"><span class="mk0"></span><span class="no">212</span><span class="tx">          description=<span class="t-s">&quot;Update your profile, credentials, and account preferences.&quot;</span></span></div>
+<div class="cl" data-sid="pb" data-n="213"><span class="mk0"></span><span class="no">213</span><span class="tx">          accent=<span class="t-s">&quot;bg-gradient-to-r from-slate-400 to-slate-500&quot;</span></span></div>
+<div class="cl" data-sid="pb" data-n="214"><span class="mk0"></span><span class="no">214</span><span class="tx">        /&gt;</span></div>
+<div class="cl" data-sid="pb" data-n="215"><span class="mk0"></span><span class="no">215</span><span class="tx"> </span></div>
+<div class="cl" data-sid="pb" data-n="216"><span class="mk" data-m="16">16</span><span class="no">216</span><span class="tx">        {<span class="t-c">/* Admin: Outstanding Remediations */</span>}</span></div>
+<div class="cl" data-sid="pb" data-n="217"><span class="mk0"></span><span class="no">217</span><span class="tx">        {isPlatformAdmin &amp;&amp; (</span></div>
+<div class="cl" data-sid="pb" data-n="218"><span class="mk0"></span><span class="no">218</span><span class="tx">          &lt;PortalCard</span></div>
+<div class="cl" data-sid="pb" data-n="219"><span class="mk0"></span><span class="no">219</span><span class="tx">            href=<span class="t-s">&quot;/inspector-portal/admin-remediations&quot;</span></span></div>
+<div class="cl" data-sid="pb" data-n="220"><span class="mk0"></span><span class="no">220</span><span class="tx">            icon={</span></div>
+<div class="cl" data-sid="pb" data-n="221"><span class="mk0"></span><span class="no">221</span><span class="tx">              &lt;ShieldCheck className=<span class="t-s">&quot;h-5 w-5 text-rose-600 dark:text-rose-400&quot;</span> /&gt;</span></div>
+<div class="cl" data-sid="pb" data-n="222"><span class="mk0"></span><span class="no">222</span><span class="tx">            }</span></div>
+<div class="cl" data-sid="pb" data-n="223"><span class="mk0"></span><span class="no">223</span><span class="tx">            title=<span class="t-s">&quot;Outstanding Remediations&quot;</span></span></div>
+<div class="cl" data-sid="pb" data-n="224"><span class="mk0"></span><span class="no">224</span><span class="tx">            description=<span class="t-s">&quot;View all inspections with pending remediations that need admin review or approval.&quot;</span></span></div>
+<div class="cl" data-sid="pb" data-n="225"><span class="mk0"></span><span class="no">225</span><span class="tx">            accent=<span class="t-s">&quot;bg-gradient-to-r from-rose-500 to-pink-500&quot;</span></span></div>
+<div class="cl" data-sid="pb" data-n="226"><span class="mk0"></span><span class="no">226</span><span class="tx">            stats={</span></div>
+<div class="cl" data-sid="pb" data-n="227"><span class="mk0"></span><span class="no">227</span><span class="tx">              &lt;StatBadge</span></div>
+<div class="cl" data-sid="pb" data-n="228"><span class="mk0"></span><span class="no">228</span><span class="tx">                icon={&lt;ClipboardList className=<span class="t-s">&quot;h-3.5 w-3.5&quot;</span> /&gt;}</span></div>
+<div class="cl" data-sid="pb" data-n="229"><span class="mk0"></span><span class="no">229</span><span class="tx">                label=<span class="t-s">&quot;Admin only&quot;</span></span></div>
+<div class="cl" data-sid="pb" data-n="230"><span class="mk0"></span><span class="no">230</span><span class="tx">              /&gt;</span></div>
+<div class="cl" data-sid="pb" data-n="231"><span class="mk0"></span><span class="no">231</span><span class="tx">            }</span></div>
+<div class="cl" data-sid="pb" data-n="232"><span class="mk0"></span><span class="no">232</span><span class="tx">          /&gt;</span></div>
+<div class="cl" data-sid="pb" data-n="233"><span class="mk0"></span><span class="no">233</span><span class="tx">        )}</span></div>
+<div class="cl" data-sid="pb" data-n="234"><span class="mk0"></span><span class="no">234</span><span class="tx"> </span></div>
+<div class="cl" data-sid="pb" data-n="235"><span class="mk0"></span><span class="no">235</span><span class="tx">        {<span class="t-c">/* Admin Tools: Schedule Admin Inspection + Promo Codes */</span>}</span></div>
+<div class="cl" data-sid="pb" data-n="236"><span class="mk0"></span><span class="no">236</span><span class="tx">        {isPlatformAdmin &amp;&amp; &lt;AdminActionsCard /&gt;}</span></div>
+<div class="cl" data-sid="pb" data-n="237"><span class="mk0"></span><span class="no">237</span><span class="tx">      &lt;/div&gt;</span></div>
+<div class="cl" data-sid="pb" data-n="238"><span class="mk0"></span><span class="no">238</span><span class="tx">    &lt;/div&gt;</span></div>
+<div class="cl" data-sid="pb" data-n="239"><span class="mk0"></span><span class="no">239</span><span class="tx">  );</span></div>
+<div class="cl" data-sid="pb" data-n="240"><span class="mk0"></span><span class="no">240</span><span class="tx">}</span></div></div></div><ol class="notes"><li><button type="button" class="note-btn" data-sid="pb" data-lines="33-86"><span class="mk">10</span><span><b>PortalCard</b><span class="nt">A <b>Link</b> wrapped around a styled box: coloured bar, icon, title, description, optional stat line and an arrow. No data of its own.</span></span></button></li><li><button type="button" class="note-btn" data-sid="pb" data-lines="162-177"><span class="mk">11</span><span><b>My Inspections</b><span class="nt">Always shown.</span></span></button></li><li><button type="button" class="note-btn" data-sid="pb" data-lines="179-196"><span class="mk">12</span><span><b>Management</b><span class="nt">Only with <b>hasManagementAccess</b> from the page.</span></span></button></li><li><button type="button" class="note-btn" data-sid="pb" data-lines="198-200"><span class="mk">13</span><span><b>Your Referral Codes</b><span class="nt"><b>ReferralCodesCard</b> loads the inspector's own codes with <b>useInspectorPromoCodes</b> (GET <code class="i">/api/promo-codes</code>). It renders nothing while loading, on an error or with no codes, so inspectors outside the program see no card. With codes it is two grid rows tall (line 161 makes the other rows match) and lists every code, longest expiry first. Each row shows the code with a copy button, the host discount, the inspector's bonus, the payout company, a Valid / Inactive / Expired / Out of uses badge, the expiry date and the use count. A <b>How referrals work</b> button opens a dialog with the program's rules and FAQs. Since Nov 24, 2026 the codes are created automatically (see <a class="gg-xref" href="../foundations/referrals.html">How referral bonuses work</a>).</span></span></button></li><li><button type="button" class="note-btn" data-sid="pb" data-lines="202-203"><span class="mk">14</span><span><b>Training</b><span class="nt">Its own component because it reads the profile (see Training card).</span></span></button></li><li><button type="button" class="note-btn" data-sid="pb" data-lines="205-214"><span class="mk">15</span><span><b>Settings</b><span class="nt">Always shown.</span></span></button></li><li><button type="button" class="note-btn" data-sid="pb" data-lines="216-236"><span class="mk">16</span><span><b>Platform admin cards</b><span class="nt">Outstanding Remediations, and <b>AdminActionsCard</b> (lines 98 to 151) with links to schedule an admin inspection and to manage promo codes.</span></span></button></li></ol></div><div class="incode"><b>In the code</b>Hiding a card is a convenience, not the security. Each admin page checks <b>is_platform_admin</b> again, and every <code class="i">/api/admin/…</code> route checks it on the server. Also, the qualification rules here are written a second time in <code class="i">components/InspectorRoadmap.tsx</code> (the page's own comment says so). Change one, change both. Note that <b>lead_inspector</b> counts as management here, while <code class="i">getPermissionTier</code> on the company page treats it as a regular employee.</div>
+    <a class="top" href="#top">↑ Back to the top</a>
+  </section>
+</div>
+<div class="gg-rel"><h2 class="gg-rel-h">Hooks on this page</h2><div class="gg-chips"><a class="gg-chip" href="../hooks/profiles.html#hook-useUserProfile"><code>useUserProfile</code></a><a class="gg-chip" href="../hooks/profiles.html#hook-useCompanyMemberships"><code>useCompanyMemberships</code></a><a class="gg-chip" href="../hooks/profiles.html#hook-useUserConsents"><code>useUserConsents</code></a></div></div><div class="gg-rel"><h2 class="gg-rel-h">Portal and service flows</h2><div class="gg-chips"><a class="gg-chip" href="../platform/my-inspections.html">My Inspections</a><a class="gg-chip" href="../platform/management.html">The Management page</a><a class="gg-chip" href="../platform/job-stages.html">Job Stages and Company Roles</a><a class="gg-chip" href="../platform/admin-pages.html">The admin screens</a></div></div><div class="gg-rel"><h2 class="gg-rel-h">Everything in the same area</h2><div class="gg-chips"><a class="gg-chip gg-chip-area" href="../index.html#area-inspector-portal-and-training">Inspector portal and training</a></div></div>
+<nav class="gg-pager" aria-label="Previous and next"><a class="gg-prev" href="../cards/titlecard.html"><small>Previous</small>21. Property page title card</a><a class="gg-next" href="../cards/roadmap.html"><small>Next</small>23. Qualification roadmap</a></nav>
+</main>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/guide.js"></script>
+</body>
+</html>

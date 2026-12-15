@@ -1,0 +1,847 @@
+!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Database functions and triggers · GuestGuard Data and foundations</title>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/flows.css"><link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="gg-p-flows">
+<div class="gg-shell">
+
+<aside class="gg-side" id="gg-side">
+<div class="gg-brand"><a href="../index.html"><span class="gg-brand-name">GuestGuard</span><span class="gg-brand-sub">Platform guide</span></a><button class="gg-menu-btn" type="button" id="gg-menu-btn" aria-expanded="false" aria-controls="gg-tree">Menu</button></div>
+<div class="gg-search gg-search-side"><label class="gg-sr" for="gg-q-side">Search the guide</label><input type="search" id="gg-q-side" data-gg-search="gg-res-side" placeholder="Search  ( / )" autocomplete="off"><div class="gg-results gg-results-pop" id="gg-res-side" hidden></div></div>
+<nav class="gg-tree" id="gg-tree" aria-label="Guide">
+<a class="gg-home" href="../index.html">Start here</a>
+<details class="gg-sec"><summary><span>Concepts</span><span class="gg-cnt">18 topics</span></summary>
+<a class="gg-ov" href="../concepts/index.html">Overview</a>
+<a class="gg-gl" href="../concepts/tanstack.html">TanStack</a>
+<ol>
+<li><a class="" href="../concepts/tanstack.html#where"><span>Where TanStack sits</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#sim"><span>Try the cache</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#pattern"><span>The use… hook pattern</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#card"><span>Host property card: &quot;Next inspection&quot;</span></a></li>
+<li><a class="" href="../concepts/tanstack.html#types"><span>Job types and joins</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/access.html">Access</a>
+<ol>
+<li><a class="" href="../concepts/access.html#keys"><span>Keys and row-level security</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/stripe.html">Stripe</a>
+<ol>
+<li><a class="" href="../concepts/stripe.html#modes"><span>Test mode and live mode</span></a></li>
+<li><a class="" href="../concepts/stripe.html#prices"><span>Products, prices and discounts</span></a></li>
+<li><a class="" href="../concepts/stripe.html#money"><span>How money moves (Stripe Connect)</span></a></li>
+<li><a class="" href="../concepts/stripe.html#webhook"><span>The payment webhook, step by step</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/host-tasks.html">Host tasks</a>
+<ol>
+<li><a class="" href="../concepts/host-tasks.html#tasks"><span>A host task&#x27;s life</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-tanstack.html">Around TanStack</a>
+<ol>
+<li><a class="" href="../concepts/around-tanstack.html#auth"><span>Where user.id and the login token come from</span></a></li>
+<li><a class="" href="../concepts/around-tanstack.html#refresh"><span>What refreshes what</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/around-stripe.html">Around Stripe</a>
+<ol>
+<li><a class="" href="../concepts/around-stripe.html#connect"><span>How a company sets up payouts</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#holds"><span>Payout holds and issue reports</span></a></li>
+<li><a class="" href="../concepts/around-stripe.html#practice"><span>Jobs that skip payment</span></a></li>
+</ol>
+<a class="gg-gl" href="../concepts/shared.html">Shared by both</a>
+<ol>
+<li><a class="" href="../concepts/shared.html#callers"><span>How outside callers prove who they are</span></a></li>
+<li><a class="" href="../concepts/shared.html#env"><span>The settings these pieces need</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Supabase flows</span><span class="gg-cnt">27 pages</span></summary>
+<a class="gg-ov" href="../flows/index.html">Overview</a>
+<a class="gg-gl" href="../flows/index.html#g-jobs">Jobs</a>
+<ol>
+<li><a class="" href="../flows/schedule.html"><span>Host schedules an inspection</span></a></li>
+<li><a class="" href="../flows/company.html"><span>How a job gets a company</span></a></li>
+<li><a class="" href="../flows/assign.html"><span>Manager assigns a job to an inspector</span></a></li>
+<li><a class="" href="../flows/accept.html"><span>Inspector accepts a job</span></a></li>
+<li><a class="" href="../flows/read.html"><span>Reading an inspector&#x27;s jobs</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-pay">Payments</a>
+<ol>
+<li><a class="" href="../flows/checkout.html"><span>Host pays for an inspection</span></a></li>
+<li><a class="" href="../flows/webhook.html"><span>Stripe confirms the payment</span></a></li>
+<li><a class="" href="../flows/payout.html"><span>Company gets paid out</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-promo">Promo codes</a>
+<ol>
+<li><a class="" href="../flows/promovalidate.html"><span>Host checks a promo code</span></a></li>
+<li><a class="" href="../flows/promocreate.html"><span>Admin creates a promo code</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-profiles">Profiles and sign-up</a>
+<ol>
+<li><a class="" href="../flows/signup.html"><span>New user signs up and gets a profile</span></a></li><li><a class="" href="../flows/signin.html"><span>Logging in, email confirmation and password reset</span></a></li>
+<li><a class="" href="../flows/finalize.html"><span>User confirms their name during onboarding</span></a></li>
+<li><a class="" href="../flows/profile.html"><span>Loading a user&#x27;s profile</span></a></li>
+<li><a class="" href="../flows/favorite.html"><span>Guest favorites a property</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-props">Properties</a>
+<ol>
+<li><a class="" href="../flows/addprop.html"><span>Host adds a property</span></a></li>
+<li><a class="" href="../flows/editprop.html"><span>Host edits a property</span></a></li>
+<li><a class="" href="../flows/visibility.html"><span>Host shows or hides a property</span></a></li>
+<li><a class="" href="../flows/search.html"><span>Guest portal property search</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-companies">Companies</a>
+<ol>
+<li><a class="" href="../flows/createco.html"><span>Inspector creates a company</span></a></li>
+<li><a class="" href="../flows/joinco.html"><span>Inspector asks to join a company</span></a></li>
+<li><a class="" href="../flows/approveco.html"><span>Manager approves a join request</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-insp">Inspections and remediations</a>
+<ol>
+<li><a class="" href="../flows/inspdone.html"><span>Inspector submits an inspection</span></a></li>
+<li><a class="" href="../flows/remsubmit.html"><span>Host submits a remediation</span></a></li>
+<li><a class="" href="../flows/remapprove.html"><span>Admin approves a remediation</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-msg">Messaging</a>
+<ol>
+<li><a class="" href="../flows/messages.html"><span>Starting a thread and sending messages</span></a></li>
+</ol>
+<a class="gg-gl" href="../flows/index.html#g-email">Emails</a>
+<ol>
+<li><a class="" href="../flows/emails.html"><span>How emails get sent</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Inspections</span><span class="gg-cnt">12 pages</span></summary>
+<a class="gg-ov" href="../inspect/index.html">Overview</a>
+<a class="gg-gl" href="../inspect/index.html#g-run">Running an inspection</a>
+<ol>
+<li><a class="" href="../inspect/init.html"><span>Inspector starts a new inspection</span></a></li>
+<li><a class="" href="../inspect/autosave.html"><span>The inspection form and autosave</span></a></li>
+<li><a class="" href="../inspect/conditional.html"><span>Conditional questions</span></a></li>
+<li><a class="" href="../inspect/scoring.html"><span>Scoring, badges and certification</span></a></li>
+<li><a class="" href="../inspect/rubric.html"><span>Rubric versions</span></a></li>
+<li><a class="" href="../inspect/media.html"><span>Photo and video uploads</span></a></li>
+<li><a class="" href="../inspect/report-cache.html"><span>Report caches: badges and room-by-room</span></a></li>
+<li><a class="" href="../inspect/edit-requests.html"><span>Edit requests: correcting a submitted inspection</span></a></li>
+<li><a class="" href="../inspect/pages.html"><span>The other inspection pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../inspect/index.html#g-review">Review and remediation</a>
+<ol>
+<li><a class="" href="../inspect/review.html"><span>The review page and a single remediation</span></a></li>
+<li><a class="" href="../inspect/products.html"><span>Product recommendations on a remediation</span></a></li>
+<li><a class="" href="../inspect/disapprove.html"><span>Admin disapproves a remediation</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Portals and services</span><span class="gg-cnt">21 pages</span></summary>
+<a class="gg-ov" href="../platform/index.html">Overview</a>
+<a class="gg-gl" href="../platform/index.html#g-inspector">Inspector portal</a>
+<ol>
+<li><a class="" href="../platform/my-inspections.html"><span>My Inspections: the list, the dialog and the map</span></a></li>
+<li><a class="" href="../platform/management.html"><span>The Management page</span></a></li>
+<li><a class="" href="../platform/job-stages.html"><span>Job Stages and Company Roles</span></a></li>
+<li><a class="" href="../platform/admin-pages.html"><span>Admin screens: Create Job, Outstanding Remediations, Promo Codes</span></a></li>
+<li><a class="" href="../platform/legacy.html"><span>What&#x27;s left in inspector-portal/legacy</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-host">Host portal and properties</a>
+<ol>
+<li><a class="" href="../platform/host-portal.html"><span>The host portal page: sorting, paging and the task count</span></a></li>
+<li><a class="" href="../platform/property-form.html"><span>Adding and editing a property: the form and Google address lookup</span></a></li>
+<li><a class="" href="../platform/property-photos.html"><span>Uploading property photos</span></a></li>
+<li><a class="" href="../platform/service-area.html"><span>The service-area check</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-guest">Guest portal</a>
+<ol>
+<li><a class="" href="../platform/guest-search.html"><span>The guest search screen: filters and sorting</span></a></li>
+<li><a class="" href="../platform/guest-map.html"><span>The guest map, clustering and mapBounds</span></a></li>
+<li><a class="" href="../platform/link-search.html"><span>Searching by a pasted Airbnb or VRBO link</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-legal">Legal agreements</a>
+<ol>
+<li><a class="" href="../platform/agreements.html"><span>Agreement versions and the consent rules</span></a></li>
+<li><a class="" href="../platform/signing.html"><span>Signing an agreement</span></a></li>
+<li><a class="" href="../platform/legal-pages.html"><span>The agreements banner and the terms, privacy and confidentiality pages</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-email">Email</a>
+<ol>
+<li><a class="" href="../platform/email-templates.html"><span>What each email says, and how it reaches SES</span></a></li>
+<li><a class="" href="../platform/reminders.html"><span>Daily reminders and the test route</span></a></li>
+<li><a class="" href="../platform/unsubscribe.html"><span>The unsubscribe page and the referral bonus email</span></a></li>
+</ol>
+<a class="gg-gl" href="../platform/index.html#g-verify">ID verification and training sign-in</a>
+<ol>
+<li><a class="" href="../platform/verification.html"><span>Persona ID verification, start to finish</span></a></li>
+<li><a class="" href="../platform/training-signin.html"><span>Signing in to the training sites</span></a></li>
+<li><a class="" href="../platform/training-progress.html"><span>Training progress and completion routes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec" open><summary><span>Data and foundations</span><span class="gg-cnt">18 pages</span></summary>
+<a class="gg-ov" href="../foundations/index.html">Overview</a>
+<a class="gg-gl" href="../foundations/index.html#g-stripe">Stripe extras</a>
+<ol>
+<li><a class="" href="../foundations/connect-status.html"><span>Stripe Connect status</span></a></li>
+<li><a class="" href="../foundations/old-checkouts.html"><span>The older checkouts: subscription, per-property, billing portal</span></a></li>
+<li><a class="" href="../foundations/pricing.html"><span>Where the inspection price comes from</span></a></li>
+<li><a class="" href="../foundations/referrals.html"><span>How referral bonuses work</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-admin">Admin API routes</a>
+<ol>
+<li><a class="" href="../foundations/admin-routes.html"><span>The admin API routes not shown elsewhere</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-db">Database (Supabase)</a>
+<ol>
+<li><a class="" href="../foundations/schema-map.html"><span>Schema map: the 29 tables and how they connect</span></a></li>
+<li><a class="" href="../foundations/views.html"><span>The three views and what they join</span></a></li>
+<li><a class="on" href="../foundations/functions-triggers.html" aria-current="page"><span>Database functions and triggers</span></a></li>
+<li><a class="" href="../foundations/rls.html"><span>Row-level security, table by table</span></a></li>
+<li><a class="" href="../foundations/buckets.html"><span>Storage buckets and who can read or write each</span></a></li>
+<li><a class="" href="../foundations/migrations.html"><span>Migrations: adding one, applying it, and what they leave out</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-mongo">MongoDB</a>
+<ol>
+<li><a class="" href="../foundations/mongo-connection.html"><span>The MongoDB connection</span></a></li>
+<li><a class="" href="../foundations/mongo-models.html"><span>The MongoDB data models</span></a></li>
+<li><a class="" href="../foundations/inspection-document.html"><span>What an inspection document looks like</span></a></li>
+</ol>
+<a class="gg-gl" href="../foundations/index.html#g-shell">App shell and UI system</a>
+<ol>
+<li><a class="" href="../foundations/app-layout.html"><span>App-wide setup: providers, header, navigation, footer, 404</span></a></li>
+<li><a class="" href="../foundations/theming.html"><span>Look and feel: theming, CSS variables, shadcn/ui and the search dialog</span></a></li>
+<li><a class="" href="../foundations/shared-habits.html"><span>Shared habits: toasts, ConfirmDialog, tooltips, hooks and utils</span></a></li>
+<li><a class="" href="../foundations/types-constants.html"><span>Types and constants</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Async hooks</span><span class="gg-cnt">133</span></summary>
+<a class="gg-ov" href="../hooks/index.html">Overview: Every use… hook, searchable</a>
+<ol>
+<li><a class="" href="../hooks/companies.html"><span>Companies</span></a></li>
+<li><a class="" href="../hooks/inspections.html"><span>Inspections</span></a></li>
+<li><a class="" href="../hooks/jobs.html"><span>Jobs</span></a></li>
+<li><a class="" href="../hooks/messaging.html"><span>Messaging</span></a></li>
+<li><a class="" href="../hooks/products.html"><span>Products</span></a></li>
+<li><a class="" href="../hooks/profiles.html"><span>Profiles</span></a></li>
+<li><a class="" href="../hooks/properties.html"><span>Properties</span></a></li>
+<li><a class="" href="../hooks/remediations.html"><span>Remediations</span></a></li>
+<li><a class="" href="../hooks/tasks.html"><span>Host tasks</span></a></li>
+<li><a class="" href="../hooks/verification.html"><span>Verification</span></a></li>
+<li><a class="" href="../hooks/admin-promo-codes.html"><span>Promo codes</span></a></li>
+</ol>
+</details>
+<details class="gg-sec"><summary><span>Cards</span><span class="gg-cnt">18 cards</span></summary>
+<a class="gg-ov" href="../cards/index.html">Overview</a>
+<span class="gg-gl">Guests and properties</span>
+<ol>
+<li><a class="" href="../cards/gcard.html"><span>Guest property card</span></a></li>
+<li><a class="" href="../cards/titlecard.html"><span>Property page title card</span></a></li>
+</ol>
+<span class="gg-gl">Inspector portal</span>
+<ol>
+<li><a class="" href="../cards/portal.html"><span>Inspector portal cards</span></a></li>
+<li><a class="" href="../cards/roadmap.html"><span>Qualification roadmap</span></a></li>
+<li><a class="" href="../cards/training.html"><span>Training card</span></a></li>
+</ol>
+<span class="gg-gl">Company page</span>
+<ol>
+<li><a class="" href="../cards/cotiers.html"><span>Info, contact and compliance</span></a></li>
+<li><a class="" href="../cards/licenses.html"><span>Licenses</span></a></li>
+<li><a class="" href="../cards/team.html"><span>Team members</span></a></li>
+<li><a class="" href="../cards/invites.html"><span>Invitation card</span></a></li>
+</ol>
+<span class="gg-gl">Inspections</span>
+<ol>
+<li><a class="" href="../cards/start.html"><span>Inspection start cards</span></a></li>
+<li><a class="" href="../cards/room.html"><span>Room inspection card</span></a></li>
+<li><a class="" href="../cards/status.html"><span>Inspection status card</span></a></li>
+</ol>
+<span class="gg-gl">Settings</span>
+<ol>
+<li><a class="" href="../cards/setname.html"><span>Name card</span></a></li>
+<li><a class="" href="../cards/photo.html"><span>Profile photo card</span></a></li>
+<li><a class="" href="../cards/verify.html"><span>Verification and companies</span></a></li>
+<li><a class="" href="../cards/legal.html"><span>Legal agreements card</span></a></li>
+</ol>
+<span class="gg-gl">Everything else</span>
+<ol>
+<li><a class="" href="../cards/product.html"><span>Store product card</span></a></li>
+<li><a class="" href="../cards/simple.html"><span>The rest of the cards</span></a></li>
+</ol>
+</details>
+</nav></aside>
+
+<main class="gg-main" id="main">
+
+<nav class="gg-crumbs" aria-label="Breadcrumb"><a href="../index.html">Guide</a><span class="gg-sep">/</span><a href="../foundations/index.html">Data and foundations</a><span class="gg-sep">/</span><a href="../foundations/index.html#g-db">Database (Supabase)</a><span class="gg-sep">/</span><span aria-current="page"><a href="functions-triggers.html">Database functions and triggers</a></span></nav>
+
+<div class="wrap" id="top">
+
+<details class="gg-legend"><summary>Key: step types and status codes</summary><div class="legend">
+    <div>
+      <h3>Step types</h3>
+      <div class="chips">
+        <span class="tag k-gate">Check</span>
+        <span class="tag k-read">Supabase read</span>
+        <span class="tag k-write">Supabase write</span>
+        <span class="tag k-side">Outside service / side effect</span>
+        <span class="tag k-trig">Database trigger</span>
+        <span class="tag k-ask">Open question</span>
+        <span class="tag k-ui">Screen / TanStack / Result</span>
+      </div>
+    </div>
+    <div>
+      <h3>When a check fails, the route returns</h3>
+      <div class="codes">
+        <span>400</span><span>request is missing something or is in the wrong state</span>
+        <span>401</span><span>not logged in, bad secret or bad signature</span>
+        <span>403</span><span>logged in, but not allowed</span>
+        <span>404</span><span>the thing asked for doesn't exist</span>
+        <span>500</span><span>a database write failed, or a setting is missing</span>
+      </div>
+    </div>
+    <div>
+      <h3>Outside services</h3>
+      <p class="note" style="margin:0">This section talks to services outside Supabase: <b>Google Maps / Places</b> (maps, address lookup), <b>Persona</b> (ID checks), <b>Amazon SES</b> (email) and the two <b>training sites</b> on Cloudflare Workers. Their steps are tagged as side effects. Nothing here was run against them.</p>
+    </div>
+  </div></details>
+
+
+<section class="panel" id="rpc">
+  <header class="ph">
+    <span class="num">Database functions · called by the app or by policies</span>
+    <h3>The four functions anything still calls</h3>
+    <p class="lede">Only two functions are called from the code, both with the service key: <b>get_pending_user_id</b> during sign-up and <b>increment_promo_use_count</b> after a booking. Two more are called by row-level security policies, which is why they run as <i>definer</i>: a policy that checked <b>company_employees</b> directly would itself be filtered by that table's rules.</p>
+    <div class="files"><span>Files</span><ul><li><code>supabase/migrations/20260528000000_add_get_pending_user_id_fn.sql</code></li><li><code>app/api/auth/signup/route.ts</code></li><li><code>supabase/migrations/20260608000000_create_promo_codes.sql</code></li><li><code>app/api/jobs/create-with-dates/route.ts</code></li><li><code>app/api/payments/stripe/webhook/route.ts</code></li><li><code>supabase/migrations/20260325000000_fix_company_messages_rls.sql</code></li><li><code>supabase/migrations/20260326000000_inspection_photos_rls_and_video.sql</code></li></ul></div>
+    
+    <a class="totop" href="index.html#index">↑ Index</a>
+  </header>
+  <div class="split">
+    <div class="codecol"><div class="code" tabindex="0" aria-label="Source code for The four functions anything still calls"><div class="file">supabase/migrations/20260528000000_add_get_pending_user_id_fn.sql</div>
+<div class="cl" data-k="gp:1"><span class="no">1</span><span class="tx"><span class="t-c">-- Function to look up a recently-created, unconfirmed user by email.</span></span></div>
+<div class="cl" data-k="gp:2"><span class="no">2</span><span class="tx"><span class="t-c">-- Called server-side after signUp when the GoTrue client SDK returns null user due to</span></span></div>
+<div class="cl" data-k="gp:3"><span class="no">3</span><span class="tx"><span class="t-c">-- anti-enumeration behavior (GoTrue returns identities:[] when email confirmation is</span></span></div>
+<div class="cl" data-k="gp:4"><span class="no">4</span><span class="tx"><span class="t-c">-- required, causing the JS SDK to treat it as an existing user and zero out data.user).</span></span></div>
+<div class="cl" data-k="gp:5"><span class="no">5</span><span class="tx"><span class="t-c">-- SECURITY DEFINER runs as the function owner so it can read auth.users.</span></span></div>
+<div class="cl" data-k="gp:6"><span class="no">6</span><span class="tx"> </span></div>
+<div class="cl" data-k="gp:7"><span class="no">7</span><span class="tx"><span class="t-k">CREATE</span> <span class="t-k">OR</span> <span class="t-k">REPLACE</span> <span class="t-k">FUNCTION</span> public.get_pending_user_id(p_email text)</span></div>
+<div class="cl" data-k="gp:8"><span class="no">8</span><span class="tx"><span class="t-k">RETURNS</span> uuid</span></div>
+<div class="cl" data-k="gp:9"><span class="no">9</span><span class="tx"><span class="t-k">LANGUAGE</span> sql</span></div>
+<div class="cl" data-k="gp:10"><span class="no">10</span><span class="tx"><span class="t-k">SECURITY</span> <span class="t-k">DEFINER</span></span></div>
+<div class="cl" data-k="gp:11"><span class="no">11</span><span class="tx"><span class="t-k">SET</span> search_path = auth, public, extensions</span></div>
+<div class="cl" data-k="gp:12"><span class="no">12</span><span class="tx"><span class="t-k">AS</span> $$</span></div>
+<div class="cl" data-k="gp:13"><span class="no">13</span><span class="tx">  <span class="t-k">SELECT</span> id</span></div>
+<div class="cl" data-k="gp:14"><span class="no">14</span><span class="tx">  <span class="t-k">FROM</span> auth.users</span></div>
+<div class="cl" data-k="gp:15"><span class="no">15</span><span class="tx">  <span class="t-k">WHERE</span> lower(email) = lower(p_email)</span></div>
+<div class="cl" data-k="gp:16"><span class="no">16</span><span class="tx">    <span class="t-k">AND</span> email_confirmed_at <span class="t-k">IS</span> <span class="t-k">NULL</span></span></div>
+<div class="cl" data-k="gp:17"><span class="no">17</span><span class="tx">    <span class="t-k">AND</span> created_at &gt; now() - interval <span class="t-s">&#x27;10 minutes&#x27;</span></span></div>
+<div class="cl" data-k="gp:18"><span class="no">18</span><span class="tx">  ORDER BY created_at DESC</span></div>
+<div class="cl" data-k="gp:19"><span class="no">19</span><span class="tx">  LIMIT <span class="t-n">1</span>;</span></div>
+<div class="cl" data-k="gp:20"><span class="no">20</span><span class="tx">$$;</span></div>
+<div class="cl" data-k="gp:21"><span class="no">21</span><span class="tx"> </span></div>
+<div class="cl" data-k="gp:22"><span class="no">22</span><span class="tx"><span class="t-c">-- Restrict to service_role only — called exclusively from server-side admin client</span></span></div>
+<div class="cl" data-k="gp:23"><span class="no">23</span><span class="tx">REVOKE <span class="t-k">EXECUTE</span> <span class="t-k">ON</span> <span class="t-k">FUNCTION</span> public.get_pending_user_id(text) <span class="t-k">FROM</span> PUBLIC;</span></div>
+<div class="cl" data-k="gp:24"><span class="no">24</span><span class="tx">REVOKE <span class="t-k">EXECUTE</span> <span class="t-k">ON</span> <span class="t-k">FUNCTION</span> public.get_pending_user_id(text) <span class="t-k">FROM</span> anon;</span></div>
+<div class="cl" data-k="gp:25"><span class="no">25</span><span class="tx">REVOKE <span class="t-k">EXECUTE</span> <span class="t-k">ON</span> <span class="t-k">FUNCTION</span> public.get_pending_user_id(text) <span class="t-k">FROM</span> authenticated;</span></div>
+<div class="cl" data-k="gp:26"><span class="no">26</span><span class="tx">GRANT <span class="t-k">EXECUTE</span> <span class="t-k">ON</span> <span class="t-k">FUNCTION</span> public.get_pending_user_id(text) TO service_role;</span></div>
+<div class="file">app/api/auth/signup/route.ts</div>
+<div class="cl" data-k="su:90"><span class="no">90</span><span class="tx"> </span></div>
+<div class="cl" data-k="su:91"><span class="no">91</span><span class="tx">  <span class="t-c">// If null (anti-enumeration triggered), fall back to admin RPC lookup.</span></span></div>
+<div class="cl" data-k="su:92"><span class="no">92</span><span class="tx">  <span class="t-c">// The function only returns IDs for unconfirmed users created in the last 10 minutes.</span></span></div>
+<div class="cl" data-k="su:93"><span class="no">93</span><span class="tx">  <span class="t-k">if</span> (!userId) {</span></div>
+<div class="cl" data-k="su:94"><span class="no">94</span><span class="tx">    <span class="t-k">const</span> { data: rpcId, error: rpcError } = <span class="t-k">await</span> supabaseAdmin<span class="t-m">.rpc</span>(</span></div>
+<div class="cl" data-k="su:95"><span class="no">95</span><span class="tx">      <span class="t-s">&quot;get_pending_user_id&quot;</span>,</span></div>
+<div class="cl" data-k="su:96"><span class="no">96</span><span class="tx">      { p_email: email },</span></div>
+<div class="cl" data-k="su:97"><span class="no">97</span><span class="tx">    );</span></div>
+<div class="cl" data-k="su:98"><span class="no">98</span><span class="tx">    <span class="t-k">if</span> (!rpcError &amp;&amp; rpcId) {</span></div>
+<div class="cl" data-k="su:99"><span class="no">99</span><span class="tx">      userId = rpcId <span class="t-k">as</span> string;</span></div>
+<div class="cl" data-k="su:100"><span class="no">100</span><span class="tx">    }</span></div>
+<div class="cl" data-k="su:101"><span class="no">101</span><span class="tx">  }</span></div>
+<div class="file">supabase/migrations/20260608000000_create_promo_codes.sql</div>
+<div class="cl" data-k="ip:71"><span class="no">71</span><span class="tx"><span class="t-c">-- ─── Helper: atomic use_count increment ──────────────────────────────────────</span></span></div>
+<div class="cl" data-k="ip:72"><span class="no">72</span><span class="tx"><span class="t-c">-- Called by /api/jobs/create-with-dates after a successful job insert.</span></span></div>
+<div class="cl" data-k="ip:73"><span class="no">73</span><span class="tx"><span class="t-c">-- Using a function guarantees the increment is atomic even under concurrency.</span></span></div>
+<div class="cl" data-k="ip:74"><span class="no">74</span><span class="tx"> </span></div>
+<div class="cl" data-k="ip:75"><span class="no">75</span><span class="tx"><span class="t-k">CREATE</span> <span class="t-k">OR</span> <span class="t-k">REPLACE</span> <span class="t-k">FUNCTION</span> public.increment_promo_use_count(p_id UUID)</span></div>
+<div class="cl" data-k="ip:76"><span class="no">76</span><span class="tx"><span class="t-k">RETURNS</span> VOID</span></div>
+<div class="cl" data-k="ip:77"><span class="no">77</span><span class="tx"><span class="t-k">LANGUAGE</span> plpgsql</span></div>
+<div class="cl" data-k="ip:78"><span class="no">78</span><span class="tx"><span class="t-k">SECURITY</span> <span class="t-k">DEFINER</span></span></div>
+<div class="cl" data-k="ip:79"><span class="no">79</span><span class="tx"><span class="t-k">AS</span> $$</span></div>
+<div class="cl" data-k="ip:80"><span class="no">80</span><span class="tx"><span class="t-k">BEGIN</span></span></div>
+<div class="cl" data-k="ip:81"><span class="no">81</span><span class="tx">  <span class="t-k">UPDATE</span> public.promo_codes</span></div>
+<div class="cl" data-k="ip:82"><span class="no">82</span><span class="tx">  <span class="t-k">SET</span>    use_count = use_count + <span class="t-n">1</span></span></div>
+<div class="cl" data-k="ip:83"><span class="no">83</span><span class="tx">  <span class="t-k">WHERE</span>  id = p_id;</span></div>
+<div class="cl" data-k="ip:84"><span class="no">84</span><span class="tx"><span class="t-k">END</span>;</span></div>
+<div class="cl" data-k="ip:85"><span class="no">85</span><span class="tx">$$;</span></div>
+<div class="file">app/api/jobs/create-with-dates/route.ts</div>
+<div class="cl" data-k="cw:291"><span class="no">291</span><span class="tx">    }</span></div>
+<div class="cl" data-k="cw:292"><span class="no">292</span><span class="tx"> </span></div>
+<div class="cl" data-k="cw:293"><span class="no">293</span><span class="tx">    <span class="t-c">// Paid promo codes are counted by the Stripe webhook after payment succeeds.</span></span></div>
+<div class="cl" data-k="cw:294"><span class="no">294</span><span class="tx">    <span class="t-k">if</span> (validatedPromoId &amp;&amp; fullyFree) {</span></div>
+<div class="cl" data-k="cw:295"><span class="no">295</span><span class="tx">      <span class="t-k">const</span> { error: countError } = <span class="t-k">await</span> supabaseAdmin<span class="t-m">.rpc</span>(</span></div>
+<div class="cl" data-k="cw:296"><span class="no">296</span><span class="tx">        <span class="t-s">&quot;increment_promo_use_count&quot;</span>,</span></div>
+<div class="cl" data-k="cw:297"><span class="no">297</span><span class="tx">        { p_id: validatedPromoId },</span></div>
+<div class="cl" data-k="cw:298"><span class="no">298</span><span class="tx">      );</span></div>
+<div class="cl" data-k="cw:299"><span class="no">299</span><span class="tx">      <span class="t-k">if</span> (countError) {</span></div>
+<div class="cl" data-k="cw:300"><span class="no">300</span><span class="tx">        console.error(</span></div>
+<div class="cl" data-k="cw:301"><span class="no">301</span><span class="tx">          <span class="t-s">&quot;[CREATE-WITH-DATES] Failed to increment promo use_count:&quot;</span>,</span></div>
+<div class="cl" data-k="cw:302"><span class="no">302</span><span class="tx">          countError,</span></div>
+<div class="cl" data-k="cw:303"><span class="no">303</span><span class="tx">        );</span></div>
+<div class="file">app/api/payments/stripe/webhook/route.ts</div>
+<div class="cl" data-k="wh:183"><span class="no">183</span><span class="tx">        }</span></div>
+<div class="cl" data-k="wh:184"><span class="no">184</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:185"><span class="no">185</span><span class="tx">        <span class="t-k">if</span> (paidJob &amp;&amp; jobBeforePayment.promo_code_id) {</span></div>
+<div class="cl" data-k="wh:186"><span class="no">186</span><span class="tx">          <span class="t-k">const</span> { error: countError } = <span class="t-k">await</span> supabaseAdmin<span class="t-m">.rpc</span>(</span></div>
+<div class="cl" data-k="wh:187"><span class="no">187</span><span class="tx">            <span class="t-s">&quot;increment_promo_use_count&quot;</span>,</span></div>
+<div class="cl" data-k="wh:188"><span class="no">188</span><span class="tx">            { p_id: jobBeforePayment.promo_code_id },</span></div>
+<div class="cl" data-k="wh:189"><span class="no">189</span><span class="tx">          );</span></div>
+<div class="cl" data-k="wh:190"><span class="no">190</span><span class="tx"> </span></div>
+<div class="cl" data-k="wh:191"><span class="no">191</span><span class="tx">          <span class="t-k">if</span> (countError) {</span></div>
+<div class="cl" data-k="wh:192"><span class="no">192</span><span class="tx">            console.error(</span></div>
+<div class="cl" data-k="wh:193"><span class="no">193</span><span class="tx">              <span class="t-s">&quot;[STRIPE_WEBHOOK] Failed to increment promo use_count:&quot;</span>,</span></div>
+<div class="file">supabase/migrations/20260325000000_fix_company_messages_rls.sql</div>
+<div class="cl" data-k="cm:1"><span class="no">1</span><span class="tx"><span class="t-c">-- Fix company_messages RLS policies.</span></span></div>
+<div class="cl" data-k="cm:2"><span class="no">2</span><span class="tx"><span class="t-c">-- The original policies used inline subqueries against company_employees,</span></span></div>
+<div class="cl" data-k="cm:3"><span class="no">3</span><span class="tx"><span class="t-c">-- which has RLS enabled with no SELECT policies. This caused all client-side</span></span></div>
+<div class="cl" data-k="cm:4"><span class="no">4</span><span class="tx"><span class="t-c">-- membership checks to fail silently, blocking inserts.</span></span></div>
+<div class="cl" data-k="cm:5"><span class="no">5</span><span class="tx"><span class="t-c">--</span></span></div>
+<div class="cl" data-k="cm:6"><span class="no">6</span><span class="tx"><span class="t-c">-- Solution: use a SECURITY DEFINER function to bypass company_employees RLS.</span></span></div>
+<div class="cl" data-k="cm:7"><span class="no">7</span><span class="tx"> </span></div>
+<div class="cl" data-k="cm:8"><span class="no">8</span><span class="tx"><span class="t-c">-- 1. Create helper function</span></span></div>
+<div class="cl" data-k="cm:9"><span class="no">9</span><span class="tx"><span class="t-k">CREATE</span> <span class="t-k">OR</span> <span class="t-k">REPLACE</span> <span class="t-k">FUNCTION</span> is_active_company_member(</span></div>
+<div class="cl" data-k="cm:10"><span class="no">10</span><span class="tx">  _company_id UUID,</span></div>
+<div class="cl" data-k="cm:11"><span class="no">11</span><span class="tx">  _user_id UUID</span></div>
+<div class="cl" data-k="cm:12"><span class="no">12</span><span class="tx">)</span></div>
+<div class="cl" data-k="cm:13"><span class="no">13</span><span class="tx"><span class="t-k">RETURNS</span> BOOLEAN</span></div>
+<div class="cl" data-k="cm:14"><span class="no">14</span><span class="tx"><span class="t-k">LANGUAGE</span> sql</span></div>
+<div class="cl" data-k="cm:15"><span class="no">15</span><span class="tx"><span class="t-k">SECURITY</span> <span class="t-k">DEFINER</span></span></div>
+<div class="cl" data-k="cm:16"><span class="no">16</span><span class="tx"><span class="t-k">SET</span> search_path = public</span></div>
+<div class="cl" data-k="cm:17"><span class="no">17</span><span class="tx"><span class="t-k">AS</span> $$</span></div>
+<div class="cl" data-k="cm:18"><span class="no">18</span><span class="tx">  <span class="t-k">SELECT</span> <span class="t-k">EXISTS</span> (</span></div>
+<div class="cl" data-k="cm:19"><span class="no">19</span><span class="tx">    <span class="t-k">SELECT</span> <span class="t-n">1</span> <span class="t-k">FROM</span> company_employees ce</span></div>
+<div class="cl" data-k="cm:20"><span class="no">20</span><span class="tx">    <span class="t-k">WHERE</span> ce.company_id = _company_id</span></div>
+<div class="cl" data-k="cm:21"><span class="no">21</span><span class="tx">      <span class="t-k">AND</span> ce.employee_id = _user_id</span></div>
+<div class="cl" data-k="cm:22"><span class="no">22</span><span class="tx">      <span class="t-k">AND</span> ce.status = <span class="t-s">&#x27;active&#x27;</span></span></div>
+<div class="cl" data-k="cm:23"><span class="no">23</span><span class="tx">  );</span></div>
+<div class="cl" data-k="cm:24"><span class="no">24</span><span class="tx">$$;</span></div>
+<div class="cl" data-k="cm:25"><span class="no">25</span><span class="tx"> </span></div>
+<div class="cl" data-k="cm:26"><span class="no">26</span><span class="tx"><span class="t-c">-- 2. Drop old policies</span></span></div>
+<div class="cl" data-k="cm:27"><span class="no">27</span><span class="tx"><span class="t-k">DROP</span> <span class="t-k">POLICY</span> <span class="t-k">IF</span> <span class="t-k">EXISTS</span> <span class="t-s">&quot;Company members can read messages&quot;</span> <span class="t-k">ON</span> company_messages;</span></div>
+<div class="cl" data-k="cm:28"><span class="no">28</span><span class="tx"><span class="t-k">DROP</span> <span class="t-k">POLICY</span> <span class="t-k">IF</span> <span class="t-k">EXISTS</span> <span class="t-s">&quot;Company members can post messages&quot;</span> <span class="t-k">ON</span> company_messages;</span></div>
+<div class="cl" data-k="cm:29"><span class="no">29</span><span class="tx"> </span></div>
+<div class="cl" data-k="cm:30"><span class="no">30</span><span class="tx"><span class="t-c">-- 3. Re-create with the helper function</span></span></div>
+<div class="cl" data-k="cm:31"><span class="no">31</span><span class="tx"><span class="t-k">CREATE</span> <span class="t-k">POLICY</span> <span class="t-s">&quot;Company members can read messages&quot;</span></span></div>
+<div class="cl" data-k="cm:32"><span class="no">32</span><span class="tx">  <span class="t-k">ON</span> company_messages <span class="t-k">FOR</span> <span class="t-k">SELECT</span></span></div>
+<div class="cl" data-k="cm:33"><span class="no">33</span><span class="tx">  <span class="t-k">USING</span> (</span></div>
+<div class="cl" data-k="cm:34"><span class="no">34</span><span class="tx">    is_active_company_member(company_id, auth.uid())</span></div>
+<div class="cl" data-k="cm:35"><span class="no">35</span><span class="tx">  );</span></div>
+<div class="cl" data-k="cm:36"><span class="no">36</span><span class="tx"> </span></div>
+<div class="cl" data-k="cm:37"><span class="no">37</span><span class="tx"><span class="t-k">CREATE</span> <span class="t-k">POLICY</span> <span class="t-s">&quot;Company members can post messages&quot;</span></span></div>
+<div class="cl" data-k="cm:38"><span class="no">38</span><span class="tx">  <span class="t-k">ON</span> company_messages <span class="t-k">FOR</span> <span class="t-k">INSERT</span></span></div>
+<div class="cl" data-k="cm:39"><span class="no">39</span><span class="tx">  <span class="t-k">WITH</span> <span class="t-k">CHECK</span> (</span></div>
+<div class="cl" data-k="cm:40"><span class="no">40</span><span class="tx">    author_id = auth.uid()</span></div>
+<div class="file">supabase/migrations/20260326000000_inspection_photos_rls_and_video.sql</div>
+<div class="cl" data-k="pa:27"><span class="no">27</span><span class="tx"><span class="t-c">-- 3. Helper: check if the current user is a platform admin</span></span></div>
+<div class="cl" data-k="pa:28"><span class="no">28</span><span class="tx"><span class="t-c">--    Used in multiple policies below to grant full access.</span></span></div>
+<div class="cl" data-k="pa:29"><span class="no">29</span><span class="tx"><span class="t-c">--    Lives in public schema (storage schema is restricted on hosted Supabase).</span></span></div>
+<div class="cl" data-k="pa:30"><span class="no">30</span><span class="tx"><span class="t-k">create</span> <span class="t-k">or</span> replace function public.is_platform_admin()</span></div>
+<div class="cl" data-k="pa:31"><span class="no">31</span><span class="tx">returns boolean</span></div>
+<div class="cl" data-k="pa:32"><span class="no">32</span><span class="tx">language sql</span></div>
+<div class="cl" data-k="pa:33"><span class="no">33</span><span class="tx">security definer</span></div>
+<div class="cl" data-k="pa:34"><span class="no">34</span><span class="tx">stable</span></div>
+<div class="cl" data-k="pa:35"><span class="no">35</span><span class="tx"><span class="t-k">as</span> $$</span></div>
+<div class="cl" data-k="pa:36"><span class="no">36</span><span class="tx">  <span class="t-k">select</span> <span class="t-k">exists</span> (</span></div>
+<div class="cl" data-k="pa:37"><span class="no">37</span><span class="tx">    <span class="t-k">select</span> <span class="t-n">1</span> <span class="t-k">from</span> public.profiles</span></div>
+<div class="cl" data-k="pa:38"><span class="no">38</span><span class="tx">    <span class="t-k">where</span> id = auth.uid()</span></div>
+<div class="cl" data-k="pa:39"><span class="no">39</span><span class="tx">      <span class="t-k">and</span> is_platform_admin = true</span></div>
+<div class="cl" data-k="pa:40"><span class="no">40</span><span class="tx">  );</span></div>
+<div class="cl" data-k="pa:41"><span class="no">41</span><span class="tx">$$;</span></div></div></div>
+    <div class="flowcol"><ol class="flow"><li class="step k-read">
+  <button type="button" class="box" data-hl="gp:7-20,su:90-101">
+    <span class="tag">Sign-up</span>
+    <span class="q">Auth hid the new user's ID? Look it up: unconfirmed, same email, under 10 minutes old</span>
+    
+    
+  </button>
+  
+</li><li class="step k-gate">
+  <button type="button" class="box" data-hl="gp:22-26">
+    <span class="tag">Grants</span>
+    <span class="q">This one is locked to the service role</span>
+    <code class="sb">REVOKE EXECUTE … FROM PUBLIC, anon, authenticated</code>
+    
+  </button>
+  
+</li><li class="step k-write">
+  <button type="button" class="box" data-hl="ip:71-85">
+    <span class="tag">Promo</span>
+    <span class="q">Count a promo use atomically</span>
+    <code class="sb">UPDATE promo_codes SET use_count = use_count + 1 WHERE id = p_id</code>
+    
+  </button>
+  
+</li><li class="step k-write">
+  <button type="button" class="box" data-hl="cw:291-303,wh:183-193">
+    <span class="tag">Callers</span>
+    <span class="q">Free codes are counted at booking, paid ones when the webhook sees payment</span>
+    
+    
+  </button>
+  
+</li><li class="step k-gate">
+  <button type="button" class="box" data-hl="cm:1-24,cm:31-40">
+    <span class="tag">Policy helper</span>
+    <span class="q">Is this user an active member of the company? Bypasses company_employees' own rules</span>
+    
+    
+  </button>
+  
+</li><li class="step k-gate">
+  <button type="button" class="box" data-hl="pa:27-41">
+    <span class="tag">Policy helper</span>
+    <span class="q">Is the caller a platform admin?</span>
+    
+    
+  </button>
+  
+</li></ol></div>
+  </div>
+  <div class="incode"><b>In the code</b><code>increment_promo_use_count</code> runs as definer and doesn't revoke the default <code>EXECUTE</code>, so anyone with the anon key can call <code>POST /rest/v1/rpc/increment_promo_use_count</code> with a code's ID and use it up. Promo IDs aren't shown to hosts, which limits this, but the same <code>REVOKE</code> lines as <code>get_pending_user_id</code> would close it.</div><div class="incode"><b>In the code</b>The same applies to the other definer functions that do something: <code>archive_old_emails</code> (moves rows), <code>increment_email_retry</code> (edits a queued email) and <code>process_scheduled_emails</code> (would try to send every due email through EmailJS). None are used any more. Dropping them is simpler than locking them.</div><div class="xnote wide"><h4>All 33 functions in <code>public</code></h4>
+<p>The migrations contain 40 <code>CREATE FUNCTION</code> statements for 35 names (several are redefined as columns changed). Two were dropped (<code>insert_jobs_protected_defaults</code> with its table, and <code>init_inspector_metrics_on_profile</code>, renamed), leaving 33. “Runs as definer” means the function uses its owner's rights and skips row-level security inside. “anon can run” means the anon key can call it at <code>/rest/v1/rpc/&lt;name&gt;</code>, because Postgres grants <code>EXECUTE</code> to everyone by default and only <code>get_pending_user_id</code> revokes it. Trigger functions can't be called that way, so for them the column doesn't matter.</p>
+<table class="mtable"><thead><tr><th>Function</th><th>Status</th><th>What it does / who uses it</th><th>Runs as · who can call it</th></tr></thead><tbody><tr id="f-get_pending_user_id"><td><code>get_pending_user_id(p_email text)</code><br><small>→ uuid · sql</small></td><td class="nw"><span class="pill on">called by the app</span></td><td>Sign-up route, with the service key: finds the ID of an unconfirmed user made in the last 10 minutes when Auth hides it.</td><td class="nw"><span class="pill warn">definer</span><br><span class="pill on">service only</span></td></tr><tr id="f-increment_promo_use_count"><td><code>increment_promo_use_count(p_id uuid)</code><br><small>→ void · plpgsql</small></td><td class="nw"><span class="pill on">called by the app</span></td><td><code>create-with-dates</code> (fully free codes) and the Stripe webhook (paid ones): <code>use_count + 1</code>.</td><td class="nw"><span class="pill warn">definer</span><br><span class="pill off">anon can run</span></td></tr><tr id="f-is_active_company_member"><td><code>is_active_company_member(_company_id uuid, _user_id uuid)</code><br><small>→ boolean · sql</small></td><td class="nw"><span class="pill on">used in policies</span></td><td>The <code>company_messages</code> policies: is this user an active member of that company?</td><td class="nw"><span class="pill warn">definer</span><br><span class="pill off">anon can run</span></td></tr><tr id="f-is_platform_admin"><td><code>is_platform_admin()</code><br><small>→ boolean · sql</small></td><td class="nw"><span class="pill on">used in policies</span></td><td>Storage policies on <code>inspection-media</code> and <code>inspection-issue-images</code>: is the caller a platform admin?</td><td class="nw"><span class="pill warn">definer</span><br><span class="pill off">anon can run</span></td></tr><tr id="f-handle_new_user"><td><code>handle_new_user()</code><br><small>→ trigger · plpgsql</small></td><td class="nw"><span class="pill warn">sign-up, trigger missing</span></td><td>Makes the <code>profiles</code> row and consent rows from sign-up metadata. Written for a trigger on <code>auth.users</code> that the migrations don't create (panel c).</td><td class="nw"><span class="pill warn">definer</span><br><span class="pill off">anon can run</span></td></tr><tr id="f-auto_add_admin_as_employee"><td><code>auto_add_admin_as_employee()</code><br><small>→ trigger · plpgsql</small></td><td class="nw"><span class="pill on">trigger, on</span></td><td>Adds a new company's owner to <code>company_employees</code> as an active admin.</td><td class="nw"><span class="pill ">invoker</span><br><span class="pill off">anon can run</span></td></tr><tr id="f-check_remediation_inspector_only_updates"><td><code>check_remediation_inspector_only_updates()</code><br><small>→ trigger · plpgsql</small></td><td class="nw"><span class="pill on">trigger, on</span></td><td>Blocks hosts and non-inspectors from approving a remediation or editing inspector comments.</td><td class="nw"><span class="pill warn">definer</span><br><span class="pill off">anon can run</span></td></tr><tr id="f-format_interest_list_data"><td><code>format_interest_list_data()</code><br><small>→ trigger · plpgsql</small></td><td class="nw"><span class="pill on">trigger, on</span></td><td>Lower-cases the email and splits a full name typed into the first-name box.</td><td class="nw"><span class="pill warn">definer</span><br><span class="pill off">anon can run</span></td></tr><tr id="f-init_inspector_metrics"><td><code>init_inspector_metrics()</code><br><small>→ trigger · plpgsql</small></td><td class="nw"><span class="pill on">trigger, on</span></td><td>Creates an <code>inspector_metrics</code> row when “inspector” is added to <code>selected_roles</code>.</td><td class="nw"><span class="pill ">invoker</span><br><span class="pill off">anon can run</span></td></tr><tr id="f-send_interest_list_email"><td><code>send_interest_list_email()</code><br><small>→ trigger · plpgsql</small></td><td class="nw"><span class="pill on">trigger, on</span></td><td>Builds a welcome email and posts it to EmailJS through the <code>http</code> extension. Its insert trigger is off. Its email-change trigger is on.</td><td class="nw"><span class="pill warn">definer</span><br><span class="pill off">anon can run</span></td></tr><tr id="f-set_inspection_issues_updated_at"><td><code>set_inspection_issues_updated_at()</code><br><small>→ trigger · plpgsql</small></td><td class="nw"><span class="pill on">trigger, on</span></td><td>Sets <code>updated_at</code> on issues.</td><td class="nw"><span class="pill ">invoker</span><br><span class="pill off">anon can run</span></td></tr><tr id="f-update_company_invitations_updated_at"><td><code>update_company_invitations_updated_at()</code><br><small>→ trigger · plpgsql</small></td><td class="nw"><span class="pill on">trigger, on</span></td><td>Sets <code>updated_at</code> on invitations.</td><td class="nw"><span class="pill ">invoker</span><br><span class="pill off">anon can run</span></td></tr><tr id="f-update_inspection_companies_updated_at"><td><code>update_inspection_companies_updated_at()</code><br><small>→ trigger · plpgsql</small></td><td class="nw"><span class="pill on">trigger, on</span></td><td>Sets <code>updated_at</code>. Shared by companies, employees and licences.</td><td class="nw"><span class="pill ">invoker</span><br><span class="pill off">anon can run</span></td></tr><tr id="f-update_updated_at_column"><td><code>update_updated_at_column()</code><br><small>→ trigger · plpgsql</small></td><td class="nw"><span class="pill on">trigger, on</span></td><td>Sets <code>updated_at</code> on products.</td><td class="nw"><span class="pill ">invoker</span><br><span class="pill off">anon can run</span></td></tr><tr id="f-create_remediations_for_inspection"><td><code>create_remediations_for_inspection()</code><br><small>→ trigger · plpgsql</small></td><td class="nw"><span class="pill ">trigger, disabled</span></td><td>Old: made remediation rows from <code>inspections.remediation_data</code>. Its trigger is disabled. The app makes remediations itself.</td><td class="nw"><span class="pill warn">definer</span><br><span class="pill off">anon can run</span></td></tr><tr id="f-handle_approved_remediation"><td><code>handle_approved_remediation()</code><br><small>→ trigger · plpgsql</small></td><td class="nw"><span class="pill ">trigger, disabled</span></td><td>Old: added points back when a remediation was approved, via the dropped <code>remediations_view</code>. Trigger disabled. Would fail if enabled.</td><td class="nw"><span class="pill warn">definer</span><br><span class="pill off">anon can run</span></td></tr><tr id="f-parse_inspection_data"><td><code>parse_inspection_data()</code><br><small>→ trigger · plpgsql</small></td><td class="nw"><span class="pill ">trigger, disabled</span></td><td>Old: scored an inspection from KPA form fields in <code>inspections.data</code>. Trigger disabled.</td><td class="nw"><span class="pill warn">definer</span><br><span class="pill off">anon can run</span></td></tr><tr id="f-create_inspection_from_kpa_data"><td><code>create_inspection_from_kpa_data()</code><br><small>→ trigger · plpgsql</small></td><td class="nw"><span class="pill ">no trigger</span></td><td>Old KPA import: a trigger function with no trigger.</td><td class="nw"><span class="pill warn">definer</span><br><span class="pill off">anon can run</span></td></tr><tr id="f-parse_inspection_raw_data"><td><code>parse_inspection_raw_data()</code><br><small>→ trigger · plpgsql</small></td><td class="nw"><span class="pill ">no trigger</span></td><td>Older twin of <code>parse_inspection_data</code> reading <code>raw_data</code>, a column that no longer exists. No trigger.</td><td class="nw"><span class="pill warn">definer</span><br><span class="pill off">anon can run</span></td></tr><tr id="f-calculate_safety_tier"><td><code>calculate_safety_tier(total_score integer)</code><br><small>→ text · plpgsql</small></td><td class="nw"><span class="pill ">helper</span></td><td>Score → gold (90+), silver (75+), bronze (60+), uncertified. Called only by the disabled or unused scoring functions. The app has its own tiering.</td><td class="nw"><span class="pill ">invoker</span><br><span class="pill off">anon can run</span></td></tr><tr id="f-number_to_boolean_or_null"><td><code>number_to_boolean_or_null(json_value jsonb)</code><br><small>→ boolean · plpgsql</small></td><td class="nw"><span class="pill ">helper</span></td><td>Called only by <code>create_inspection_from_kpa_data</code>.</td><td class="nw"><span class="pill warn">definer</span><br><span class="pill off">anon can run</span></td></tr><tr id="f-add_properties_to_kpa"><td><code>add_properties_to_kpa()</code><br><small>→ void · plpgsql</small></td><td class="nw"><span class="pill ">not called</span></td><td>Old KPA sync: exports properties as CSV to the KPA API.</td><td class="nw"><span class="pill ">invoker</span><br><span class="pill off">anon can run</span></td></tr><tr id="f-add_properties_to_kpa_test"><td><code>add_properties_to_kpa_test()</code><br><small>→ json · plpgsql</small></td><td class="nw"><span class="pill ">not called</span></td><td>Test copy of the above.</td><td class="nw"><span class="pill ">invoker</span><br><span class="pill off">anon can run</span></td></tr><tr id="f-archive_old_emails"><td><code>archive_old_emails(days_old integer)</code><br><small>→ integer · plpgsql</small></td><td class="nw"><span class="pill ">not called</span></td><td>Moves sent and failed emails older than N days to the archive. Nothing in the repo schedules it.</td><td class="nw"><span class="pill warn">definer</span><br><span class="pill off">anon can run</span></td></tr><tr id="f-check_new_interest_list"><td><code>check_new_interest_list()</code><br><small>→ void · plpgsql</small></td><td class="nw"><span class="pill ">not called</span></td><td>Daily digest of new interest-list entries, sent through EmailJS.</td><td class="nw"><span class="pill ">invoker</span><br><span class="pill off">anon can run</span></td></tr><tr id="f-cleanup_old_auth_sessions"><td><code>cleanup_old_auth_sessions()</code><br><small>→ void · plpgsql</small></td><td class="nw"><span class="pill ">not called</span></td><td>Deletes <code>auth_sessions</code> older than 24 hours. Nothing schedules it.</td><td class="nw"><span class="pill ">invoker</span><br><span class="pill off">anon can run</span></td></tr><tr id="f-get_cumulative_signups"><td><code>get_cumulative_signups()</code><br><small>→ record · plpgsql</small></td><td class="nw"><span class="pill ">not called</span></td><td>Running total of interest-list sign-ups.</td><td class="nw"><span class="pill ">invoker</span><br><span class="pill off">anon can run</span></td></tr><tr id="f-get_daily_signups"><td><code>get_daily_signups()</code><br><small>→ record · plpgsql</small></td><td class="nw"><span class="pill ">not called</span></td><td>Interest-list sign-ups per day.</td><td class="nw"><span class="pill ">invoker</span><br><span class="pill off">anon can run</span></td></tr><tr id="f-get_dashboard_summary"><td><code>get_dashboard_summary()</code><br><small>→ record · plpgsql</small></td><td class="nw"><span class="pill ">not called</span></td><td>Sign-up totals and growth rates for an old dashboard.</td><td class="nw"><span class="pill ">invoker</span><br><span class="pill off">anon can run</span></td></tr><tr id="f-get_kpa_properties"><td><code>get_kpa_properties()</code><br><small>→ void · plpgsql</small></td><td class="nw"><span class="pill ">not called</span></td><td>Old KPA sync: pulls equipment records from the KPA API.</td><td class="nw"><span class="pill ">invoker</span><br><span class="pill off">anon can run</span></td></tr><tr id="f-get_signup_moving_averages"><td><code>get_signup_moving_averages()</code><br><small>→ record · plpgsql</small></td><td class="nw"><span class="pill ">not called</span></td><td>7- and 30-day moving averages of sign-ups.</td><td class="nw"><span class="pill ">invoker</span><br><span class="pill off">anon can run</span></td></tr><tr id="f-increment_email_retry"><td><code>increment_email_retry(email_id bigint, error_msg text)</code><br><small>→ void · plpgsql</small></td><td class="nw"><span class="pill ">not called</span></td><td>Bumps <code>retry_count</code> and stores the error. The SES sender updates the row directly.</td><td class="nw"><span class="pill warn">definer</span><br><span class="pill off">anon can run</span></td></tr><tr id="f-process_scheduled_emails"><td><code>process_scheduled_emails()</code><br><small>→ integer · plpgsql</small></td><td class="nw"><span class="pill ">not called</span></td><td>The original email sender: loops over due <code>scheduled_emails</code> and posts each to EmailJS. Replaced by <code>/api/email/send-scheduled</code>, which sends through SES.</td><td class="nw"><span class="pill warn">definer</span><br><span class="pill off">anon can run</span></td></tr></tbody></table></div>
+</section>
+<section class="panel" id="triggers">
+  <header class="ph">
+    <span class="num">Database triggers · the ones that are on</span>
+    <h3>What runs on its own when rows change</h3>
+    <p class="lede">Eleven triggers are on. Most set <b>updated_at</b>. The ones with real rules: a guard on <b>remediations</b>, the owner-becomes-employee step on new companies, the metrics row for new inspectors, and two on <b>interest_list</b>.</p>
+    <div class="files"><span>Files</span><ul><li><code>supabase/migrations/20260227000000_fix_remediation_trigger_selected_roles.sql</code></li><li><code>supabase/migrations/20260102000000_initial_schema.sql</code></li><li><code>supabase/migrations/20260210000000_create_inspection_companies.sql</code></li><li><code>supabase/migrations/20260213150000_fix_inspector_metrics_trigger.sql</code></li></ul></div>
+    
+    <a class="totop" href="index.html#index">↑ Index</a>
+  </header>
+  <div class="split">
+    <div class="codecol"><div class="code" tabindex="0" aria-label="Source code for What runs on its own when rows change"><div class="file">supabase/migrations/20260227000000_fix_remediation_trigger_selected_roles.sql</div>
+<div class="cl" data-k="rg:1"><span class="no">1</span><span class="tx"><span class="t-c">-- Fix: Update check_remediation_inspector_only_updates() trigger function</span></span></div>
+<div class="cl" data-k="rg:2"><span class="no">2</span><span class="tx"><span class="t-c">-- to use selected_roles array instead of the dropped is_inspector column.</span></span></div>
+<div class="cl" data-k="rg:3"><span class="no">3</span><span class="tx"><span class="t-c">-- The is_inspector column was removed in 20260212120000_remove_is_inspector_is_host.sql</span></span></div>
+<div class="cl" data-k="rg:4"><span class="no">4</span><span class="tx"><span class="t-c">-- but this trigger function was missed, causing disapproval to fail.</span></span></div>
+<div class="cl" data-k="rg:5"><span class="no">5</span><span class="tx"> </span></div>
+<div class="cl" data-k="rg:6"><span class="no">6</span><span class="tx"><span class="t-k">CREATE</span> <span class="t-k">OR</span> <span class="t-k">REPLACE</span> <span class="t-k">FUNCTION</span> public.check_remediation_inspector_only_updates()</span></div>
+<div class="cl" data-k="rg:7"><span class="no">7</span><span class="tx"> <span class="t-k">RETURNS</span> trigger</span></div>
+<div class="cl" data-k="rg:8"><span class="no">8</span><span class="tx"> <span class="t-k">LANGUAGE</span> plpgsql</span></div>
+<div class="cl" data-k="rg:9"><span class="no">9</span><span class="tx"> <span class="t-k">SECURITY</span> <span class="t-k">DEFINER</span></span></div>
+<div class="cl" data-k="rg:10"><span class="no">10</span><span class="tx"><span class="t-k">AS</span> $function$</span></div>
+<div class="cl" data-k="rg:11"><span class="no">11</span><span class="tx"><span class="t-k">DECLARE</span></span></div>
+<div class="cl" data-k="rg:12"><span class="no">12</span><span class="tx">  current_user_id UUID;</span></div>
+<div class="cl" data-k="rg:13"><span class="no">13</span><span class="tx">  is_user_inspector BOOLEAN := FALSE;</span></div>
+<div class="cl" data-k="rg:14"><span class="no">14</span><span class="tx">  is_user_host BOOLEAN := FALSE;</span></div>
+<div class="cl" data-k="rg:15"><span class="no">15</span><span class="tx"><span class="t-k">BEGIN</span></span></div>
+<div class="cl" data-k="rg:16"><span class="no">16</span><span class="tx">  <span class="t-c">-- Get current user ID from Supabase auth context</span></span></div>
+<div class="cl" data-k="rg:17"><span class="no">17</span><span class="tx">  current_user_id := (<span class="t-k">SELECT</span> auth.uid());</span></div>
+<div class="cl" data-k="rg:18"><span class="no">18</span><span class="tx"> </span></div>
+<div class="cl" data-k="rg:19"><span class="no">19</span><span class="tx">  <span class="t-c">-- If no authenticated user (service_role / Supabase dashboard), allow the update</span></span></div>
+<div class="cl" data-k="rg:20"><span class="no">20</span><span class="tx">  <span class="t-k">IF</span> current_user_id <span class="t-k">IS</span> <span class="t-k">NULL</span> <span class="t-k">THEN</span></span></div>
+<div class="cl" data-k="rg:21"><span class="no">21</span><span class="tx">    <span class="t-k">RETURN</span> NEW;</span></div>
+<div class="cl" data-k="rg:22"><span class="no">22</span><span class="tx">  <span class="t-k">END</span> <span class="t-k">IF</span>;</span></div>
+<div class="cl" data-k="rg:23"><span class="no">23</span><span class="tx"> </span></div>
+<div class="cl" data-k="rg:24"><span class="no">24</span><span class="tx">  <span class="t-c">-- Check if user is an inspector via selected_roles array</span></span></div>
+<div class="cl" data-k="rg:25"><span class="no">25</span><span class="tx">  <span class="t-k">SELECT</span> <span class="t-s">&#x27;inspector&#x27;</span> = ANY(selected_roles) <span class="t-k">INTO</span> is_user_inspector</span></div>
+<div class="cl" data-k="rg:26"><span class="no">26</span><span class="tx">  <span class="t-k">FROM</span> profiles</span></div>
+<div class="cl" data-k="rg:27"><span class="no">27</span><span class="tx">  <span class="t-k">WHERE</span> id = current_user_id;</span></div>
+<div class="cl" data-k="rg:28"><span class="no">28</span><span class="tx"> </span></div>
+<div class="cl" data-k="rg:29"><span class="no">29</span><span class="tx">  <span class="t-c">-- Check if user is the host of this property</span></span></div>
+<div class="cl" data-k="rg:30"><span class="no">30</span><span class="tx">  <span class="t-k">SELECT</span> <span class="t-k">EXISTS</span> (</span></div>
+<div class="cl" data-k="rg:31"><span class="no">31</span><span class="tx">    <span class="t-k">SELECT</span> <span class="t-n">1</span></span></div>
+<div class="cl" data-k="rg:32"><span class="no">32</span><span class="tx">    <span class="t-k">FROM</span> inspections i</span></div>
+<div class="cl" data-k="rg:33"><span class="no">33</span><span class="tx">    JOIN properties p <span class="t-k">ON</span> p.id = i.property_id</span></div>
+<div class="cl" data-k="rg:34"><span class="no">34</span><span class="tx">    <span class="t-k">WHERE</span> i.id = NEW.inspection_id</span></div>
+<div class="cl" data-k="rg:35"><span class="no">35</span><span class="tx">    <span class="t-k">AND</span> p.host_id = current_user_id</span></div>
+<div class="cl" data-k="rg:36"><span class="no">36</span><span class="tx">  ) <span class="t-k">INTO</span> is_user_host;</span></div>
+<div class="cl" data-k="rg:37"><span class="no">37</span><span class="tx"> </span></div>
+<div class="cl" data-k="rg:38"><span class="no">38</span><span class="tx">  <span class="t-c">-- Check status change to &quot;approved&quot; - only inspectors who aren&#x27;t hosts can do this</span></span></div>
+<div class="cl" data-k="rg:39"><span class="no">39</span><span class="tx">  <span class="t-k">IF</span> NEW.status = <span class="t-s">&#x27;approved&#x27;</span> <span class="t-k">AND</span> OLD.status != <span class="t-s">&#x27;approved&#x27;</span> <span class="t-k">THEN</span></span></div>
+<div class="cl" data-k="rg:40"><span class="no">40</span><span class="tx">    <span class="t-k">IF</span> <span class="t-k">NOT</span> is_user_inspector <span class="t-k">OR</span> is_user_host <span class="t-k">THEN</span></span></div>
+<div class="cl" data-k="rg:41"><span class="no">41</span><span class="tx">      <span class="t-k">RAISE</span> <span class="t-k">EXCEPTION</span> <span class="t-s">&#x27;Only inspectors who are not hosts of the property can approve remediations&#x27;</span></span></div>
+<div class="cl" data-k="rg:42"><span class="no">42</span><span class="tx">        <span class="t-k">USING</span> ERRCODE = <span class="t-s">&#x27;P0002&#x27;</span>, HINT = <span class="t-s">&#x27;User must be an inspector and cannot be the host of the property being inspected&#x27;</span>;</span></div>
+<div class="cl" data-k="rg:43"><span class="no">43</span><span class="tx">    <span class="t-k">END</span> <span class="t-k">IF</span>;</span></div>
+<div class="cl" data-k="rg:44"><span class="no">44</span><span class="tx">  <span class="t-k">END</span> <span class="t-k">IF</span>;</span></div>
+<div class="cl" data-k="rg:45"><span class="no">45</span><span class="tx"> </span></div>
+<div class="cl" data-k="rg:46"><span class="no">46</span><span class="tx">  <span class="t-c">-- Check inspector_comments modification - only inspectors who aren&#x27;t hosts can do this</span></span></div>
+<div class="cl" data-k="rg:47"><span class="no">47</span><span class="tx">  <span class="t-k">IF</span> OLD.inspector_comments <span class="t-k">IS</span> DISTINCT <span class="t-k">FROM</span> NEW.inspector_comments <span class="t-k">THEN</span></span></div>
+<div class="cl" data-k="rg:48"><span class="no">48</span><span class="tx">    <span class="t-k">IF</span> <span class="t-k">NOT</span> is_user_inspector <span class="t-k">OR</span> is_user_host <span class="t-k">THEN</span></span></div>
+<div class="cl" data-k="rg:49"><span class="no">49</span><span class="tx">      <span class="t-k">RAISE</span> <span class="t-k">EXCEPTION</span> <span class="t-s">&#x27;Only inspectors who are not hosts of the property can modify inspector comments&#x27;</span></span></div>
+<div class="cl" data-k="rg:50"><span class="no">50</span><span class="tx">        <span class="t-k">USING</span> ERRCODE = <span class="t-s">&#x27;P0003&#x27;</span>, HINT = <span class="t-s">&#x27;User must be an inspector and cannot be the host of the property being inspected&#x27;</span>;</span></div>
+<div class="cl" data-k="rg:51"><span class="no">51</span><span class="tx">    <span class="t-k">END</span> <span class="t-k">IF</span>;</span></div>
+<div class="cl" data-k="rg:52"><span class="no">52</span><span class="tx">  <span class="t-k">END</span> <span class="t-k">IF</span>;</span></div>
+<div class="cl" data-k="rg:53"><span class="no">53</span><span class="tx"> </span></div>
+<div class="cl" data-k="rg:54"><span class="no">54</span><span class="tx">  <span class="t-c">-- Allow the update if all checks pass</span></span></div>
+<div class="cl" data-k="rg:55"><span class="no">55</span><span class="tx">  <span class="t-k">RETURN</span> NEW;</span></div>
+<div class="cl" data-k="rg:56"><span class="no">56</span><span class="tx"><span class="t-k">END</span>;</span></div>
+<div class="cl" data-k="rg:57"><span class="no">57</span><span class="tx">$function$;</span></div>
+<div class="file">supabase/migrations/20260102000000_initial_schema.sql</div>
+<div class="cl" data-k="is:3221"><span class="no">3221</span><span class="tx"><span class="t-k">CREATE</span> <span class="t-k">TRIGGER</span> inspection_create_remediations_trigger <span class="t-k">AFTER</span> <span class="t-k">INSERT</span> <span class="t-k">ON</span> public.inspections <span class="t-k">FOR</span> <span class="t-k">EACH</span> <span class="t-k">ROW</span> <span class="t-k">EXECUTE</span> <span class="t-k">FUNCTION</span> public.create_remediations_for_inspection();</span></div>
+<div class="cl" data-k="is:3222"><span class="no">3222</span><span class="tx"><span class="t-k">ALTER</span> <span class="t-k">TABLE</span> <span class="t-s">&quot;public&quot;</span>.<span class="t-s">&quot;inspections&quot;</span> DISABLE <span class="t-k">TRIGGER</span> <span class="t-s">&quot;inspection_create_remediations_trigger&quot;</span>;</span></div>
+<div class="cl" data-k="is:3223"><span class="no">3223</span><span class="tx"> </span></div>
+<div class="cl" data-k="is:3224"><span class="no">3224</span><span class="tx"><span class="t-k">CREATE</span> <span class="t-k">TRIGGER</span> score_inspection_trigger <span class="t-k">AFTER</span> <span class="t-k">INSERT</span> <span class="t-k">ON</span> public.inspections <span class="t-k">FOR</span> <span class="t-k">EACH</span> <span class="t-k">ROW</span> <span class="t-k">EXECUTE</span> <span class="t-k">FUNCTION</span> public.parse_inspection_data();</span></div>
+<div class="cl" data-k="is:3225"><span class="no">3225</span><span class="tx"><span class="t-k">ALTER</span> <span class="t-k">TABLE</span> <span class="t-s">&quot;public&quot;</span>.<span class="t-s">&quot;inspections&quot;</span> DISABLE <span class="t-k">TRIGGER</span> <span class="t-s">&quot;score_inspection_trigger&quot;</span>;</span></div>
+<div class="cl" data-k="is:3226"><span class="no">3226</span><span class="tx"> </span></div>
+<div class="cl" data-k="is:3227"><span class="no">3227</span><span class="tx"><span class="t-k">CREATE</span> <span class="t-k">TRIGGER</span> format_interest_list_data_trigger <span class="t-k">BEFORE</span> <span class="t-k">INSERT</span> <span class="t-k">ON</span> public.interest_list <span class="t-k">FOR</span> <span class="t-k">EACH</span> <span class="t-k">ROW</span> <span class="t-k">EXECUTE</span> <span class="t-k">FUNCTION</span> public.format_interest_list_data();</span></div>
+<div class="gap">⋮</div>
+<div class="cl" data-k="is:3231"><span class="no">3231</span><span class="tx"><span class="t-k">CREATE</span> <span class="t-k">TRIGGER</span> interest_list_email_trigger <span class="t-k">AFTER</span> <span class="t-k">INSERT</span> <span class="t-k">ON</span> public.interest_list <span class="t-k">FOR</span> <span class="t-k">EACH</span> <span class="t-k">ROW</span> <span class="t-k">EXECUTE</span> <span class="t-k">FUNCTION</span> public.send_interest_list_email();</span></div>
+<div class="cl" data-k="is:3232"><span class="no">3232</span><span class="tx"><span class="t-k">ALTER</span> <span class="t-k">TABLE</span> <span class="t-s">&quot;public&quot;</span>.<span class="t-s">&quot;interest_list&quot;</span> DISABLE <span class="t-k">TRIGGER</span> <span class="t-s">&quot;interest_list_email_trigger&quot;</span>;</span></div>
+<div class="cl" data-k="is:3233"><span class="no">3233</span><span class="tx"> </span></div>
+<div class="cl" data-k="is:3234"><span class="no">3234</span><span class="tx"><span class="t-k">CREATE</span> <span class="t-k">TRIGGER</span> send_welcome_email_on_email_update_trigger <span class="t-k">AFTER</span> <span class="t-k">UPDATE</span> OF email <span class="t-k">ON</span> public.interest_list <span class="t-k">FOR</span> <span class="t-k">EACH</span> <span class="t-k">ROW</span> <span class="t-k">WHEN</span> ((old.email <span class="t-k">IS</span> DISTINCT <span class="t-k">FROM</span> new.email)) <span class="t-k">EXECUTE</span> <span class="t-k">FUNCTION</span> public.send_interest_list_email();</span></div>
+<div class="cl" data-k="is:3235"><span class="no">3235</span><span class="tx"> </span></div>
+<div class="cl" data-k="is:3236"><span class="no">3236</span><span class="tx"><span class="t-k">CREATE</span> <span class="t-k">TRIGGER</span> trigger_insert_jobs_protected_defaults <span class="t-k">AFTER</span> <span class="t-k">INSERT</span> <span class="t-k">ON</span> public.jobs <span class="t-k">FOR</span> <span class="t-k">EACH</span> <span class="t-k">ROW</span> <span class="t-k">EXECUTE</span> <span class="t-k">FUNCTION</span> public.insert_jobs_protected_defaults();</span></div>
+<div class="cl" data-k="is:3237"><span class="no">3237</span><span class="tx"> </span></div>
+<div class="cl" data-k="is:3238"><span class="no">3238</span><span class="tx"><span class="t-k">CREATE</span> <span class="t-k">TRIGGER</span> update_products_updated_at <span class="t-k">BEFORE</span> <span class="t-k">UPDATE</span> <span class="t-k">ON</span> public.products <span class="t-k">FOR</span> <span class="t-k">EACH</span> <span class="t-k">ROW</span> <span class="t-k">EXECUTE</span> <span class="t-k">FUNCTION</span> public.update_updated_at_column();</span></div>
+<div class="cl" data-k="is:3239"><span class="no">3239</span><span class="tx"> </span></div>
+<div class="cl" data-k="is:3240"><span class="no">3240</span><span class="tx"><span class="t-k">CREATE</span> <span class="t-k">TRIGGER</span> approve_remediation_trigger <span class="t-k">AFTER</span> <span class="t-k">UPDATE</span> <span class="t-k">ON</span> public.remediations <span class="t-k">FOR</span> <span class="t-k">EACH</span> <span class="t-k">ROW</span> <span class="t-k">WHEN</span> (((new.status = <span class="t-s">&#x27;approved&#x27;</span>::text) <span class="t-k">AND</span> (old.status &lt;&gt; <span class="t-s">&#x27;approved&#x27;</span>::text))) <span class="t-k">EXECUTE</span> <span class="t-k">FUNCTION</span> public.handle_approved_remediation();</span></div>
+<div class="cl" data-k="is:3241"><span class="no">3241</span><span class="tx"><span class="t-k">ALTER</span> <span class="t-k">TABLE</span> <span class="t-s">&quot;public&quot;</span>.<span class="t-s">&quot;remediations&quot;</span> DISABLE <span class="t-k">TRIGGER</span> <span class="t-s">&quot;approve_remediation_trigger&quot;</span>;</span></div>
+<div class="cl" data-k="is:3242"><span class="no">3242</span><span class="tx"> </span></div>
+<div class="cl" data-k="is:3243"><span class="no">3243</span><span class="tx"><span class="t-k">CREATE</span> <span class="t-k">TRIGGER</span> enforce_inspector_comments_update <span class="t-k">BEFORE</span> <span class="t-k">UPDATE</span> <span class="t-k">ON</span> public.remediations <span class="t-k">FOR</span> <span class="t-k">EACH</span> <span class="t-k">ROW</span> <span class="t-k">WHEN</span> (((old.inspector_comments <span class="t-k">IS</span> DISTINCT <span class="t-k">FROM</span> new.inspector_comments) <span class="t-k">OR</span> ((new.status = <span class="t-s">&#x27;approved&#x27;</span>::text) <span class="t-k">AND</span> (old.status &lt;&gt; <span class="t-s">&#x27;approved&#x27;</span>::text)))) <span class="t-k">EXECUTE</span> <span class="t-k">FUNCTION</span> public.check_remediation_inspector_only_updates();</span></div>
+<div class="file">supabase/migrations/20260210000000_create_inspection_companies.sql</div>
+<div class="cl" data-k="co:163"><span class="no">163</span><span class="tx"><span class="t-c">-- Function to automatically add admin as an employee</span></span></div>
+<div class="cl" data-k="co:164"><span class="no">164</span><span class="tx"><span class="t-k">CREATE</span> <span class="t-k">OR</span> <span class="t-k">REPLACE</span> <span class="t-k">FUNCTION</span> auto_add_admin_as_employee()</span></div>
+<div class="cl" data-k="co:165"><span class="no">165</span><span class="tx"><span class="t-k">RETURNS</span> <span class="t-k">TRIGGER</span> <span class="t-k">AS</span> $$</span></div>
+<div class="cl" data-k="co:166"><span class="no">166</span><span class="tx"><span class="t-k">BEGIN</span></span></div>
+<div class="cl" data-k="co:167"><span class="no">167</span><span class="tx">  <span class="t-c">-- Insert admin as an employee with &#x27;admin&#x27; role</span></span></div>
+<div class="cl" data-k="co:168"><span class="no">168</span><span class="tx">  <span class="t-k">INSERT</span> <span class="t-k">INTO</span> company_employees (</span></div>
+<div class="cl" data-k="co:169"><span class="no">169</span><span class="tx">    company_id,</span></div>
+<div class="cl" data-k="co:170"><span class="no">170</span><span class="tx">    employee_id,</span></div>
+<div class="cl" data-k="co:171"><span class="no">171</span><span class="tx">    role,</span></div>
+<div class="cl" data-k="co:172"><span class="no">172</span><span class="tx">    status</span></div>
+<div class="cl" data-k="co:173"><span class="no">173</span><span class="tx">  ) <span class="t-k">VALUES</span> (</span></div>
+<div class="cl" data-k="co:174"><span class="no">174</span><span class="tx">    NEW.id,</span></div>
+<div class="cl" data-k="co:175"><span class="no">175</span><span class="tx">    NEW.admin_id,</span></div>
+<div class="cl" data-k="co:176"><span class="no">176</span><span class="tx">    <span class="t-s">&#x27;admin&#x27;</span>,</span></div>
+<div class="cl" data-k="co:177"><span class="no">177</span><span class="tx">    <span class="t-s">&#x27;active&#x27;</span></span></div>
+<div class="cl" data-k="co:178"><span class="no">178</span><span class="tx">  )</span></div>
+<div class="cl" data-k="co:179"><span class="no">179</span><span class="tx">  <span class="t-k">ON</span> CONFLICT (company_id, employee_id) DO NOTHING; -- Prevent duplicates if already <span class="t-k">exists</span></span></div>
+<div class="cl" data-k="co:180"><span class="no">180</span><span class="tx"> </span></div>
+<div class="cl" data-k="co:181"><span class="no">181</span><span class="tx">  <span class="t-k">RETURN</span> NEW;</span></div>
+<div class="cl" data-k="co:182"><span class="no">182</span><span class="tx"><span class="t-k">END</span>;</span></div>
+<div class="cl" data-k="co:183"><span class="no">183</span><span class="tx">$$ <span class="t-k">LANGUAGE</span> plpgsql;</span></div>
+<div class="cl" data-k="co:184"><span class="no">184</span><span class="tx"> </span></div>
+<div class="cl" data-k="co:185"><span class="no">185</span><span class="tx"><span class="t-c">-- Trigger to add admin as employee when company is created</span></span></div>
+<div class="cl" data-k="co:186"><span class="no">186</span><span class="tx"><span class="t-k">CREATE</span> <span class="t-k">TRIGGER</span> trigger_auto_add_admin</span></div>
+<div class="cl" data-k="co:187"><span class="no">187</span><span class="tx">  <span class="t-k">AFTER</span> <span class="t-k">INSERT</span> <span class="t-k">ON</span> inspection_companies</span></div>
+<div class="cl" data-k="co:188"><span class="no">188</span><span class="tx">  <span class="t-k">FOR</span> <span class="t-k">EACH</span> <span class="t-k">ROW</span></span></div>
+<div class="cl" data-k="co:189"><span class="no">189</span><span class="tx">  <span class="t-k">EXECUTE</span> <span class="t-k">FUNCTION</span> auto_add_admin_as_employee();</span></div>
+<div class="file">supabase/migrations/20260213150000_fix_inspector_metrics_trigger.sql</div>
+<div class="cl" data-k="me:1"><span class="no">1</span><span class="tx"><span class="t-c">-- Fix: Ensure inspector metrics trigger uses selected_roles instead of is_inspector</span></span></div>
+<div class="cl" data-k="me:2"><span class="no">2</span><span class="tx"><span class="t-c">-- This is a safety migration in case the previous migration didn&#x27;t apply properly</span></span></div>
+<div class="cl" data-k="me:3"><span class="no">3</span><span class="tx"> </span></div>
+<div class="cl" data-k="me:4"><span class="no">4</span><span class="tx"><span class="t-c">-- Drop the old trigger and function completely</span></span></div>
+<div class="cl" data-k="me:5"><span class="no">5</span><span class="tx"><span class="t-k">DROP</span> <span class="t-k">TRIGGER</span> <span class="t-k">IF</span> <span class="t-k">EXISTS</span> trigger_init_inspector_metrics_on_profile <span class="t-k">ON</span> profiles;</span></div>
+<div class="cl" data-k="me:6"><span class="no">6</span><span class="tx"><span class="t-k">DROP</span> <span class="t-k">TRIGGER</span> <span class="t-k">IF</span> <span class="t-k">EXISTS</span> init_inspector_metrics_on_profile <span class="t-k">ON</span> profiles;</span></div>
+<div class="cl" data-k="me:7"><span class="no">7</span><span class="tx"><span class="t-k">DROP</span> <span class="t-k">FUNCTION</span> <span class="t-k">IF</span> <span class="t-k">EXISTS</span> init_inspector_metrics_on_profile() CASCADE;</span></div>
+<div class="cl" data-k="me:8"><span class="no">8</span><span class="tx"><span class="t-k">DROP</span> <span class="t-k">FUNCTION</span> <span class="t-k">IF</span> <span class="t-k">EXISTS</span> init_inspector_metrics() CASCADE;</span></div>
+<div class="cl" data-k="me:9"><span class="no">9</span><span class="tx"> </span></div>
+<div class="cl" data-k="me:10"><span class="no">10</span><span class="tx"><span class="t-c">-- Recreate the correct version that uses selected_roles</span></span></div>
+<div class="cl" data-k="me:11"><span class="no">11</span><span class="tx"><span class="t-k">CREATE</span> <span class="t-k">OR</span> <span class="t-k">REPLACE</span> <span class="t-k">FUNCTION</span> init_inspector_metrics()</span></div>
+<div class="cl" data-k="me:12"><span class="no">12</span><span class="tx"><span class="t-k">RETURNS</span> <span class="t-k">TRIGGER</span> <span class="t-k">AS</span> $$</span></div>
+<div class="cl" data-k="me:13"><span class="no">13</span><span class="tx"><span class="t-k">BEGIN</span></span></div>
+<div class="cl" data-k="me:14"><span class="no">14</span><span class="tx">  <span class="t-c">-- Check if &#x27;inspector&#x27; was added to selected_roles array</span></span></div>
+<div class="cl" data-k="me:15"><span class="no">15</span><span class="tx">  <span class="t-k">IF</span> <span class="t-s">&#x27;inspector&#x27;</span> = ANY(NEW.selected_roles) <span class="t-k">AND</span> </span></div>
+<div class="cl" data-k="me:16"><span class="no">16</span><span class="tx">     (OLD <span class="t-k">IS</span> <span class="t-k">NULL</span> <span class="t-k">OR</span> <span class="t-k">NOT</span> (<span class="t-s">&#x27;inspector&#x27;</span> = ANY(OLD.selected_roles))) <span class="t-k">THEN</span></span></div>
+<div class="cl" data-k="me:17"><span class="no">17</span><span class="tx">    <span class="t-c">-- Create metrics record if it doesn&#x27;t exist</span></span></div>
+<div class="cl" data-k="me:18"><span class="no">18</span><span class="tx">    <span class="t-k">INSERT</span> <span class="t-k">INTO</span> inspector_metrics (inspector_id)</span></div>
+<div class="cl" data-k="me:19"><span class="no">19</span><span class="tx">    <span class="t-k">VALUES</span> (NEW.id)</span></div>
+<div class="cl" data-k="me:20"><span class="no">20</span><span class="tx">    <span class="t-k">ON</span> CONFLICT (inspector_id) DO NOTHING;</span></div>
+<div class="cl" data-k="me:21"><span class="no">21</span><span class="tx">  <span class="t-k">END</span> <span class="t-k">IF</span>;</span></div>
+<div class="cl" data-k="me:22"><span class="no">22</span><span class="tx"> </span></div>
+<div class="cl" data-k="me:23"><span class="no">23</span><span class="tx">  <span class="t-k">RETURN</span> NEW;</span></div>
+<div class="cl" data-k="me:24"><span class="no">24</span><span class="tx"><span class="t-k">END</span>;</span></div>
+<div class="cl" data-k="me:25"><span class="no">25</span><span class="tx">$$ <span class="t-k">LANGUAGE</span> plpgsql;</span></div>
+<div class="cl" data-k="me:26"><span class="no">26</span><span class="tx"> </span></div>
+<div class="cl" data-k="me:27"><span class="no">27</span><span class="tx"><span class="t-k">CREATE</span> <span class="t-k">TRIGGER</span> init_inspector_metrics_on_profile</span></div>
+<div class="cl" data-k="me:28"><span class="no">28</span><span class="tx">  <span class="t-k">AFTER</span> <span class="t-k">INSERT</span> <span class="t-k">OR</span> <span class="t-k">UPDATE</span> OF selected_roles <span class="t-k">ON</span> profiles</span></div>
+<div class="cl" data-k="me:29"><span class="no">29</span><span class="tx">  <span class="t-k">FOR</span> <span class="t-k">EACH</span> <span class="t-k">ROW</span></span></div>
+<div class="cl" data-k="me:30"><span class="no">30</span><span class="tx">  <span class="t-k">EXECUTE</span> <span class="t-k">FUNCTION</span> init_inspector_metrics();</span></div>
+<div class="cl" data-k="me:31"><span class="no">31</span><span class="tx"> </span></div>
+<div class="cl" data-k="me:32"><span class="no">32</span><span class="tx"><span class="t-c">-- Backfill: Create inspector_metrics for existing inspectors who have the role selected</span></span></div>
+<div class="cl" data-k="me:33"><span class="no">33</span><span class="tx"><span class="t-k">INSERT</span> <span class="t-k">INTO</span> inspector_metrics (inspector_id)</span></div>
+<div class="cl" data-k="me:34"><span class="no">34</span><span class="tx"><span class="t-k">SELECT</span> id</span></div>
+<div class="cl" data-k="me:35"><span class="no">35</span><span class="tx"><span class="t-k">FROM</span> profiles</span></div>
+<div class="cl" data-k="me:36"><span class="no">36</span><span class="tx"><span class="t-k">WHERE</span> <span class="t-s">&#x27;inspector&#x27;</span> = ANY(selected_roles)</span></div>
+<div class="cl" data-k="me:37"><span class="no">37</span><span class="tx"><span class="t-k">ON</span> CONFLICT (inspector_id) DO NOTHING;</span></div></div></div>
+    <div class="flowcol"><ol class="flow"><li class="step k-trig">
+  <button type="button" class="box" data-hl="rg:6-57,is:3243">
+    <span class="tag">remediations</span>
+    <span class="q">Before an update that approves, or changes inspector comments: is the caller an inspector and not the host?</span>
+    <code class="sb">auth.uid() IS NULL → allow (service key)</code>
+    <p class="note">Raises P0002 or P0003 otherwise.</p>
+  </button>
+  
+</li><li class="step k-trig">
+  <button type="button" class="box" data-hl="co:163-189">
+    <span class="tag">inspection_companies</span>
+    <span class="q">After a company is created, add its owner as an active admin member</span>
+    
+    
+  </button>
+  
+</li><li class="step k-trig">
+  <button type="button" class="box" data-hl="me:1-37">
+    <span class="tag">profiles</span>
+    <span class="q">After “inspector” is added to selected_roles, make the metrics row</span>
+    
+    
+  </button>
+  
+</li><li class="step k-trig">
+  <button type="button" class="box" data-hl="is:3227,is:3234">
+    <span class="tag">interest_list</span>
+    <span class="q">Before insert, tidy the email and name. After an email change, send the welcome email again</span>
+    
+    
+  </button>
+  
+</li><li class="step k-trig">
+  <button type="button" class="box" data-hl="is:3221-3225,is:3231-3232,is:3240-3241">
+    <span class="tag">Disabled</span>
+    <span class="q">Created then switched off: remediations and scoring from inspection data, approval points, the insert email</span>
+    
+    
+  </button>
+  
+</li></ol></div>
+  </div>
+  <div class="incode"><b>In the code</b>The remediation guard only checks approval and <code>inspector_comments</code>. Every other column, including <code>status</code> to anything but “approved”, <code>due_date</code> and <code>host_comments</code>, is left to the policies, and the <code>remediations</code> UPDATE policy allows everyone (<a href="rls.html#loose">Row-level security, table by table</a>).</div><div class="incode"><b>In the code</b>The guard trusts <code>selected_roles</code> on the caller's profile, which users choose for themselves during onboarding. It doesn't check ID verification, training or company membership the way the API routes do.</div><div class="incode"><b>In the code</b><code>send_welcome_email_on_email_update_trigger</code> calls <code>extensions.http_post</code>. If the <code>http</code> extension isn't installed in a project, changing an <code>interest_list</code> email fails with an error. Nothing in the app changes those emails today.</div><div class="xnote wide"><h4>All 15 triggers</h4>
+<p>19 <code>CREATE TRIGGER</code> statements become 15: one is commented out in the initial schema, one went with the dropped <code>jobs_protected</code> table, and the inspector-metrics trigger was created three times under two names before settling on one. Four are created and immediately disabled in the initial schema. They're kept here because <code>ALTER TABLE … ENABLE TRIGGER</code> would bring them back.</p>
+<table class="mtable"><thead><tr><th>Table</th><th>Trigger</th><th>Fires</th><th>Function</th><th>State</th></tr></thead><tbody><tr><td><code>company_employees</code></td><td><code>trigger_update_company_employees_timestamp</code></td><td class="nw">before update</td><td><a href="#f-update_inspection_companies_updated_at"><code>update_inspection_companies_updated_at</code></a></td><td class="nw"><span class="pill on">on</span></td></tr><tr><td><code>company_invitations</code></td><td><code>trigger_company_invitations_updated_at</code></td><td class="nw">before update</td><td><a href="#f-update_company_invitations_updated_at"><code>update_company_invitations_updated_at</code></a></td><td class="nw"><span class="pill on">on</span></td></tr><tr><td><code>company_licenses</code></td><td><code>trigger_update_company_licenses_timestamp</code></td><td class="nw">before update</td><td><a href="#f-update_inspection_companies_updated_at"><code>update_inspection_companies_updated_at</code></a></td><td class="nw"><span class="pill on">on</span></td></tr><tr><td><code>inspection_companies</code></td><td><code>trigger_auto_add_admin</code></td><td class="nw">after insert</td><td><a href="#f-auto_add_admin_as_employee"><code>auto_add_admin_as_employee</code></a></td><td class="nw"><span class="pill on">on</span></td></tr><tr><td><code>inspection_companies</code></td><td><code>trigger_update_companies_timestamp</code></td><td class="nw">before update</td><td><a href="#f-update_inspection_companies_updated_at"><code>update_inspection_companies_updated_at</code></a></td><td class="nw"><span class="pill on">on</span></td></tr><tr><td><code>inspection_issues</code></td><td><code>trigger_set_inspection_issues_updated_at</code></td><td class="nw">before update</td><td><a href="#f-set_inspection_issues_updated_at"><code>set_inspection_issues_updated_at</code></a></td><td class="nw"><span class="pill on">on</span></td></tr><tr><td><code>interest_list</code></td><td><code>format_interest_list_data_trigger</code></td><td class="nw">before insert</td><td><a href="#f-format_interest_list_data"><code>format_interest_list_data</code></a></td><td class="nw"><span class="pill on">on</span></td></tr><tr><td><code>interest_list</code></td><td><code>send_welcome_email_on_email_update_trigger</code></td><td class="nw">after update of email<br><small>when (old.email IS DISTINCT FROM new.email)</small></td><td><a href="#f-send_interest_list_email"><code>send_interest_list_email</code></a></td><td class="nw"><span class="pill on">on</span></td></tr><tr><td><code>products</code></td><td><code>update_products_updated_at</code></td><td class="nw">before update</td><td><a href="#f-update_updated_at_column"><code>update_updated_at_column</code></a></td><td class="nw"><span class="pill on">on</span></td></tr><tr><td><code>profiles</code></td><td><code>init_inspector_metrics_on_profile</code></td><td class="nw">after insert or update of selected_roles</td><td><a href="#f-init_inspector_metrics"><code>init_inspector_metrics</code></a></td><td class="nw"><span class="pill on">on</span></td></tr><tr><td><code>remediations</code></td><td><code>enforce_inspector_comments_update</code></td><td class="nw">before update<br><small>when ((old.inspector_comments IS DISTINCT FROM new.inspector_comments) OR ((new.status = &#x27;approved&#x27;::text) AND (old.status &lt;&gt; &#x27;approved&#x27;::text)))</small></td><td><a href="#f-check_remediation_inspector_only_updates"><code>check_remediation_inspector_only_updates</code></a></td><td class="nw"><span class="pill on">on</span></td></tr><tr><td><code>inspections</code></td><td><code>inspection_create_remediations_trigger</code></td><td class="nw">after insert</td><td><a href="#f-create_remediations_for_inspection"><code>create_remediations_for_inspection</code></a></td><td class="nw"><span class="pill ">disabled</span></td></tr><tr><td><code>inspections</code></td><td><code>score_inspection_trigger</code></td><td class="nw">after insert</td><td><a href="#f-parse_inspection_data"><code>parse_inspection_data</code></a></td><td class="nw"><span class="pill ">disabled</span></td></tr><tr><td><code>interest_list</code></td><td><code>interest_list_email_trigger</code></td><td class="nw">after insert</td><td><a href="#f-send_interest_list_email"><code>send_interest_list_email</code></a></td><td class="nw"><span class="pill ">disabled</span></td></tr><tr><td><code>remediations</code></td><td><code>approve_remediation_trigger</code></td><td class="nw">after update<br><small>when ((new.status = &#x27;approved&#x27;::text) AND (old.status &lt;&gt; &#x27;approved&#x27;::text))</small></td><td><a href="#f-handle_approved_remediation"><code>handle_approved_remediation</code></a></td><td class="nw"><span class="pill ">disabled</span></td></tr></tbody></table></div>
+</section>
+<section class="panel" id="auth">
+  <header class="ph">
+    <span class="num">Database function · handle_new_user</span>
+    <h3>The sign-up trigger the migrations leave out</h3>
+    <p class="lede">Signing up creates a row in <b>auth.users</b>. Something has to create the matching <b>profiles</b> row. That's <b>handle_new_user</b>, defined four times over as consent handling changed. But the trigger that calls it lives on <b>auth.users</b>, outside the <b>public</b> schema that <code>supabase db diff --schema public</code> exports, so no migration creates it.</p>
+    <div class="files"><span>Files</span><ul><li><code>supabase/migrations/20260601000000_create_user_consents_table.sql</code></li><li><code>supabase/migrations/20260102000000_initial_schema.sql</code></li></ul></div>
+    
+    <a class="totop" href="index.html#index">↑ Index</a>
+  </header>
+  <div class="split">
+    <div class="codecol"><div class="code" tabindex="0" aria-label="Source code for The sign-up trigger the migrations leave out"><div class="file">supabase/migrations/20260601000000_create_user_consents_table.sql</div>
+<div class="cl" data-k="hu:48"><span class="no">48</span><span class="tx"><span class="t-c">-- 5. Replace handle_new_user so it writes consents to user_consents instead of profiles.</span></span></div>
+<div class="cl" data-k="hu:49"><span class="no">49</span><span class="tx"><span class="t-c">--    This supersedes the version from 20260518000000_add_privacy_consent_to_profiles.sql.</span></span></div>
+<div class="cl" data-k="hu:50"><span class="no">50</span><span class="tx"><span class="t-k">CREATE</span> <span class="t-k">OR</span> <span class="t-k">REPLACE</span> <span class="t-k">FUNCTION</span> public.handle_new_user()</span></div>
+<div class="cl" data-k="hu:51"><span class="no">51</span><span class="tx">  <span class="t-k">RETURNS</span> trigger</span></div>
+<div class="cl" data-k="hu:52"><span class="no">52</span><span class="tx">  <span class="t-k">LANGUAGE</span> plpgsql</span></div>
+<div class="cl" data-k="hu:53"><span class="no">53</span><span class="tx">  <span class="t-k">SECURITY</span> <span class="t-k">DEFINER</span></span></div>
+<div class="cl" data-k="hu:54"><span class="no">54</span><span class="tx">  <span class="t-k">SET</span> search_path TO <span class="t-s">&#x27;&#x27;</span></span></div>
+<div class="cl" data-k="hu:55"><span class="no">55</span><span class="tx"><span class="t-k">AS</span> $function$</span></div>
+<div class="cl" data-k="hu:56"><span class="no">56</span><span class="tx"><span class="t-k">BEGIN</span></span></div>
+<div class="cl" data-k="hu:57"><span class="no">57</span><span class="tx">  <span class="t-c">-- Insert the core profile row</span></span></div>
+<div class="cl" data-k="hu:58"><span class="no">58</span><span class="tx">  <span class="t-k">INSERT</span> <span class="t-k">INTO</span> public.profiles (</span></div>
+<div class="cl" data-k="hu:59"><span class="no">59</span><span class="tx">    id,</span></div>
+<div class="cl" data-k="hu:60"><span class="no">60</span><span class="tx">    email,</span></div>
+<div class="cl" data-k="hu:61"><span class="no">61</span><span class="tx">    full_name,</span></div>
+<div class="cl" data-k="hu:62"><span class="no">62</span><span class="tx">    first_name,</span></div>
+<div class="cl" data-k="hu:63"><span class="no">63</span><span class="tx">    last_name</span></div>
+<div class="cl" data-k="hu:64"><span class="no">64</span><span class="tx">  )</span></div>
+<div class="cl" data-k="hu:65"><span class="no">65</span><span class="tx">  <span class="t-k">VALUES</span> (</span></div>
+<div class="cl" data-k="hu:66"><span class="no">66</span><span class="tx">    new.id,</span></div>
+<div class="cl" data-k="hu:67"><span class="no">67</span><span class="tx">    new.email,</span></div>
+<div class="cl" data-k="hu:68"><span class="no">68</span><span class="tx">    new.raw_user_meta_data-&gt;&gt;<span class="t-s">&#x27;full_name&#x27;</span>,</span></div>
+<div class="cl" data-k="hu:69"><span class="no">69</span><span class="tx">    <span class="t-k">CASE</span></span></div>
+<div class="cl" data-k="hu:70"><span class="no">70</span><span class="tx">      <span class="t-k">WHEN</span> (new.raw_user_meta_data-&gt;&gt;<span class="t-s">&#x27;full_name&#x27;</span>) <span class="t-k">IS</span> <span class="t-k">NOT</span> <span class="t-k">NULL</span></span></div>
+<div class="cl" data-k="hu:71"><span class="no">71</span><span class="tx">        <span class="t-k">AND</span> (new.raw_user_meta_data-&gt;&gt;<span class="t-s">&#x27;full_name&#x27;</span>) &lt;&gt; <span class="t-s">&#x27;&#x27;</span></span></div>
+<div class="cl" data-k="hu:72"><span class="no">72</span><span class="tx">        <span class="t-k">THEN</span> split_part(new.raw_user_meta_data-&gt;&gt;<span class="t-s">&#x27;full_name&#x27;</span>, <span class="t-s">&#x27; &#x27;</span>, <span class="t-n">1</span>)</span></div>
+<div class="cl" data-k="hu:73"><span class="no">73</span><span class="tx">      <span class="t-k">ELSE</span> new.raw_user_meta_data-&gt;&gt;<span class="t-s">&#x27;first_name&#x27;</span></span></div>
+<div class="cl" data-k="hu:74"><span class="no">74</span><span class="tx">    <span class="t-k">END</span>,</span></div>
+<div class="cl" data-k="hu:75"><span class="no">75</span><span class="tx">    <span class="t-k">CASE</span></span></div>
+<div class="cl" data-k="hu:76"><span class="no">76</span><span class="tx">      <span class="t-k">WHEN</span> (new.raw_user_meta_data-&gt;&gt;<span class="t-s">&#x27;full_name&#x27;</span>) <span class="t-k">IS</span> <span class="t-k">NOT</span> <span class="t-k">NULL</span></span></div>
+<div class="cl" data-k="hu:77"><span class="no">77</span><span class="tx">        <span class="t-k">AND</span> (new.raw_user_meta_data-&gt;&gt;<span class="t-s">&#x27;full_name&#x27;</span>) &lt;&gt; <span class="t-s">&#x27;&#x27;</span></span></div>
+<div class="cl" data-k="hu:78"><span class="no">78</span><span class="tx">        <span class="t-k">THEN</span> ltrim(substring(</span></div>
+<div class="cl" data-k="hu:79"><span class="no">79</span><span class="tx">          new.raw_user_meta_data-&gt;&gt;<span class="t-s">&#x27;full_name&#x27;</span></span></div>
+<div class="cl" data-k="hu:80"><span class="no">80</span><span class="tx">          <span class="t-k">FROM</span> position(<span class="t-s">&#x27; &#x27;</span> IN new.raw_user_meta_data-&gt;&gt;<span class="t-s">&#x27;full_name&#x27;</span>)</span></div>
+<div class="cl" data-k="hu:81"><span class="no">81</span><span class="tx">        ))</span></div>
+<div class="cl" data-k="hu:82"><span class="no">82</span><span class="tx">      <span class="t-k">ELSE</span> new.raw_user_meta_data-&gt;&gt;<span class="t-s">&#x27;last_name&#x27;</span></span></div>
+<div class="cl" data-k="hu:83"><span class="no">83</span><span class="tx">    <span class="t-k">END</span></span></div>
+<div class="cl" data-k="hu:84"><span class="no">84</span><span class="tx">  );</span></div>
+<div class="cl" data-k="hu:85"><span class="no">85</span><span class="tx"> </span></div>
+<div class="cl" data-k="hu:86"><span class="no">86</span><span class="tx">  <span class="t-c">-- Record privacy policy consent</span></span></div>
+<div class="cl" data-k="hu:87"><span class="no">87</span><span class="tx">  <span class="t-k">IF</span> new.raw_user_meta_data-&gt;&gt;<span class="t-s">&#x27;privacy_policy_version&#x27;</span> <span class="t-k">IS</span> <span class="t-k">NOT</span> <span class="t-k">NULL</span> <span class="t-k">THEN</span></span></div>
+<div class="cl" data-k="hu:88"><span class="no">88</span><span class="tx">    <span class="t-k">INSERT</span> <span class="t-k">INTO</span> public.user_consents (user_id, consent_type, version, accepted_at)</span></div>
+<div class="cl" data-k="hu:89"><span class="no">89</span><span class="tx">    <span class="t-k">VALUES</span> (</span></div>
+<div class="cl" data-k="hu:90"><span class="no">90</span><span class="tx">      new.id,</span></div>
+<div class="cl" data-k="hu:91"><span class="no">91</span><span class="tx">      <span class="t-s">&#x27;privacy_policy&#x27;</span>,</span></div>
+<div class="cl" data-k="hu:92"><span class="no">92</span><span class="tx">      new.raw_user_meta_data-&gt;&gt;<span class="t-s">&#x27;privacy_policy_version&#x27;</span>,</span></div>
+<div class="cl" data-k="hu:93"><span class="no">93</span><span class="tx">      COALESCE(</span></div>
+<div class="cl" data-k="hu:94"><span class="no">94</span><span class="tx">        (new.raw_user_meta_data-&gt;&gt;<span class="t-s">&#x27;privacy_policy_accepted_at&#x27;</span>)::timestamptz,</span></div>
+<div class="cl" data-k="hu:95"><span class="no">95</span><span class="tx">        now()</span></div>
+<div class="cl" data-k="hu:96"><span class="no">96</span><span class="tx">      )</span></div>
+<div class="cl" data-k="hu:97"><span class="no">97</span><span class="tx">    );</span></div>
+<div class="cl" data-k="hu:98"><span class="no">98</span><span class="tx">  <span class="t-k">END</span> <span class="t-k">IF</span>;</span></div>
+<div class="cl" data-k="hu:99"><span class="no">99</span><span class="tx"> </span></div>
+<div class="cl" data-k="hu:100"><span class="no">100</span><span class="tx">  <span class="t-c">-- Record host terms consent</span></span></div>
+<div class="cl" data-k="hu:101"><span class="no">101</span><span class="tx">  <span class="t-k">IF</span> new.raw_user_meta_data-&gt;&gt;<span class="t-s">&#x27;host_terms_version&#x27;</span> <span class="t-k">IS</span> <span class="t-k">NOT</span> <span class="t-k">NULL</span> <span class="t-k">THEN</span></span></div>
+<div class="cl" data-k="hu:102"><span class="no">102</span><span class="tx">    <span class="t-k">INSERT</span> <span class="t-k">INTO</span> public.user_consents (user_id, consent_type, version, accepted_at)</span></div>
+<div class="cl" data-k="hu:103"><span class="no">103</span><span class="tx">    <span class="t-k">VALUES</span> (</span></div>
+<div class="cl" data-k="hu:104"><span class="no">104</span><span class="tx">      new.id,</span></div>
+<div class="cl" data-k="hu:105"><span class="no">105</span><span class="tx">      <span class="t-s">&#x27;host_terms&#x27;</span>,</span></div>
+<div class="cl" data-k="hu:106"><span class="no">106</span><span class="tx">      new.raw_user_meta_data-&gt;&gt;<span class="t-s">&#x27;host_terms_version&#x27;</span>,</span></div>
+<div class="cl" data-k="hu:107"><span class="no">107</span><span class="tx">      COALESCE(</span></div>
+<div class="cl" data-k="hu:108"><span class="no">108</span><span class="tx">        (new.raw_user_meta_data-&gt;&gt;<span class="t-s">&#x27;host_terms_accepted_at&#x27;</span>)::timestamptz,</span></div>
+<div class="cl" data-k="hu:109"><span class="no">109</span><span class="tx">        now()</span></div>
+<div class="cl" data-k="hu:110"><span class="no">110</span><span class="tx">      )</span></div>
+<div class="cl" data-k="hu:111"><span class="no">111</span><span class="tx">    );</span></div>
+<div class="cl" data-k="hu:112"><span class="no">112</span><span class="tx">  <span class="t-k">END</span> <span class="t-k">IF</span>;</span></div>
+<div class="cl" data-k="hu:113"><span class="no">113</span><span class="tx"> </span></div>
+<div class="cl" data-k="hu:114"><span class="no">114</span><span class="tx">  <span class="t-c">-- Record guest terms consent</span></span></div>
+<div class="cl" data-k="hu:115"><span class="no">115</span><span class="tx">  <span class="t-k">IF</span> new.raw_user_meta_data-&gt;&gt;<span class="t-s">&#x27;guest_terms_version&#x27;</span> <span class="t-k">IS</span> <span class="t-k">NOT</span> <span class="t-k">NULL</span> <span class="t-k">THEN</span></span></div>
+<div class="cl" data-k="hu:116"><span class="no">116</span><span class="tx">    <span class="t-k">INSERT</span> <span class="t-k">INTO</span> public.user_consents (user_id, consent_type, version, accepted_at)</span></div>
+<div class="cl" data-k="hu:117"><span class="no">117</span><span class="tx">    <span class="t-k">VALUES</span> (</span></div>
+<div class="cl" data-k="hu:118"><span class="no">118</span><span class="tx">      new.id,</span></div>
+<div class="cl" data-k="hu:119"><span class="no">119</span><span class="tx">      <span class="t-s">&#x27;guest_terms&#x27;</span>,</span></div>
+<div class="cl" data-k="hu:120"><span class="no">120</span><span class="tx">      new.raw_user_meta_data-&gt;&gt;<span class="t-s">&#x27;guest_terms_version&#x27;</span>,</span></div>
+<div class="cl" data-k="hu:121"><span class="no">121</span><span class="tx">      COALESCE(</span></div>
+<div class="cl" data-k="hu:122"><span class="no">122</span><span class="tx">        (new.raw_user_meta_data-&gt;&gt;<span class="t-s">&#x27;guest_terms_accepted_at&#x27;</span>)::timestamptz,</span></div>
+<div class="cl" data-k="hu:123"><span class="no">123</span><span class="tx">        now()</span></div>
+<div class="cl" data-k="hu:124"><span class="no">124</span><span class="tx">      )</span></div>
+<div class="cl" data-k="hu:125"><span class="no">125</span><span class="tx">    );</span></div>
+<div class="cl" data-k="hu:126"><span class="no">126</span><span class="tx">  <span class="t-k">END</span> <span class="t-k">IF</span>;</span></div>
+<div class="cl" data-k="hu:127"><span class="no">127</span><span class="tx"> </span></div>
+<div class="cl" data-k="hu:128"><span class="no">128</span><span class="tx">  <span class="t-k">RETURN</span> new;</span></div>
+<div class="cl" data-k="hu:129"><span class="no">129</span><span class="tx"><span class="t-k">END</span>;</span></div>
+<div class="cl" data-k="hu:130"><span class="no">130</span><span class="tx">$function$;</span></div></div></div>
+    <div class="flowcol"><ol class="flow"><li class="step k-trig">
+  <button type="button" class="box" data-hl="hu:48-55">
+    <span class="tag">auth.users</span>
+    <span class="q">After a user is inserted (trigger defined in the live project, not here)</span>
+    
+    
+  </button>
+  
+</li><li class="step k-write">
+  <button type="button" class="box" data-hl="hu:56-84">
+    <span class="tag">Supabase write</span>
+    <span class="q">Insert the profile: id, email, and a first/last name split from full_name</span>
+    
+    
+  </button>
+  
+</li><li class="step k-write">
+  <button type="button" class="box" data-hl="hu:86-127">
+    <span class="tag">Supabase write</span>
+    <span class="q">One user_consents row per agreement version found in the sign-up metadata</span>
+    <code class="sb">privacy_policy · host_terms · guest_terms</code>
+    
+  </button>
+  
+</li></ol></div>
+  </div>
+  <div class="incode"><b>In the code</b>A database built only from these migrations (a new Supabase project, a preview branch, a local <code>supabase start</code>) has no trigger on <code>auth.users</code>, so sign-ups there get no profile and every page that reads one fails. The usual definition is <code>CREATE TRIGGER on_auth_user_created AFTER INSERT ON auth.users FOR EACH ROW EXECUTE FUNCTION public.handle_new_user();</code>. The live project's trigger name isn't recorded in the repo. <a href="migrations.html">Migrations: adding one, applying it, and what they leave out</a> lists the other things a fresh build is missing.</div>
+</section>
+
+<p class="foot">Built from the guestguard-platform-next snapshot dated Sep 24, 2026, the same one as the rest of the guide, and updated Dec 14, 2026 to the master branch as of commit 6795955 (Dec 11, 2026). Line numbers match those files. Notes marked <b>In the code</b> were worked out by reading the source. None of it was run against a live database.</p>
+</div>
+
+<div class="gg-rel"><h2 class="gg-rel-h">Related pages</h2><div class="gg-chips"><a class="gg-chip" href="schema-map.html">The tables these act on</a><a class="gg-chip" href="rls.html">Policies that call these helpers</a><a class="gg-chip" href="migrations.html">Why the auth trigger isn&#x27;t in the migrations</a><a class="gg-chip" href="../flows/signup.html">Signing up</a><a class="gg-chip" href="../flows/promocreate.html">Promo codes</a></div></div>
+<div class="gg-rel"><h2 class="gg-rel-h">Everything in the same area</h2><div class="gg-chips"><a class="gg-chip gg-chip-area" href="../index.html#area-logins-keys-and-settings">Logins, keys and settings</a></div></div>
+<nav class="gg-pager" aria-label="Previous and next"><a class="gg-prev" href="../foundations/views.html"><small>Previous</small>The three views and what they join</a><a class="gg-next" href="../foundations/rls.html"><small>Next</small>Row-level security, table by table</a></nav>
+</main>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/flows.js"></script>
+</body>
+</html>
